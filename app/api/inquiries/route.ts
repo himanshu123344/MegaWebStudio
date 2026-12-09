@@ -1,0 +1,65 @@
+import { NextRequest, NextResponse } from "next/server";
+import { sendInquiryNotification } from "@/lib/mailer";
+import { prisma } from "@/lib/prisma";
+import { requireAdmin } from "@/lib/admin-auth";
+import { clientIp, rateLimit } from "@/lib/rate-limit";
+import { str } from "@/lib/json";
+import { INQUIRY_STATUSES } from "@/lib/inquiries";
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+// Public: contact / quote form submission
+export async function POST(req: NextRequest) {
+  if (!rateLimit(`inquiry:${clientIp(req)}`, 5, 10 * 60_000)) {
+    return NextResponse.json(
+      { error: "Too many submissions. Please try again in a few minutes." },
+      { status: 429 }
+    );
+  }
+
+  const body = await req.json().catch(() => null);
+  if (!body || typeof body !== "object") {
+    return NextResponse.json({ error: "Invalid request." }, { status: 400 });
+  }
+
+  // Honeypot: real users never fill this hidden field. Pretend success for bots.
+  if (str(body.website)) return NextResponse.json({ ok: true }, { status: 201 });
+
+  const name = str(body.name, 120);
+  const email = str(body.email, 200).toLowerCase();
+  const phone = str(body.phone, 40);
+  const service = str(body.service, 150);
+  const budget = str(body.budget, 100);
+  const message = str(body.message, 5000);
+  const source = str(body.source, 60) || "Contact Page";
+
+  if (name.length < 2) return NextResponse.json({ error: "Please enter your name." }, { status: 400 });
+  if (!EMAIL_RE.test(email)) return NextResponse.json({ error: "Please enter a valid email address." }, { status: 400 });
+  if (phone.replace(/\D/g, "").length < 7)
+    return NextResponse.json({ error: "Please enter a valid phone number." }, { status: 400 });
+  if (!service) return NextResponse.json({ error: "Please choose a service." }, { status: 400 });
+  if (message.length < 10)
+    return NextResponse.json({ error: "Please tell us a little more about your project (at least 10 characters)." }, { status: 400 });
+
+  const inquiry = await prisma.inquiry.create({
+    data: { name, email, phone, service, budget: budget || null, message, source },
+  });
+
+  // Email the team before responding: on serverless hosts (Netlify/Vercel) work scheduled after
+  // the response can be cut off. The mailer has short timeouts and never throws, so a mail problem
+  // can't block or fail the visitor's submission — the inquiry is already saved.
+  await sendInquiryNotification(inquiry);
+
+  return NextResponse.json({ ok: true }, { status: 201 });
+}
+
+// Admin: list inquiries (optional ?status=NEW)
+export async function GET(req: NextRequest) {
+  const denied = await requireAdmin();
+  if (denied) return denied;
+
+  const status = req.nextUrl.searchParams.get("status");
+  const where = status && (INQUIRY_STATUSES as readonly string[]).includes(status) ? { status } : {};
+  const inquiries = await prisma.inquiry.findMany({ where, orderBy: { createdAt: "desc" }, take: 500 });
+  return NextResponse.json({ inquiries }, { headers: { "Cache-Control": "no-store" } });
+}

@@ -1,0 +1,83 @@
+import type { Metadata } from "next";
+import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { getCategories, getSiteSettings, whatsappLink } from "@/lib/site";
+import { container, PageHero } from "@/app/components/ui";
+import ContactForm from "./ContactForm";
+
+export const metadata: Metadata = {
+  title: "Contact Us — Get a Free Quote",
+  description:
+    "Tell us about your website, app or marketing project. Our strategists reply within 24 hours with a tailored roadmap and quote.",
+  alternates: { canonical: "/contact" },
+};
+
+type Props = { searchParams: Promise<{ service?: string | string[] }> };
+
+export default async function ContactPage({ searchParams }: Props) {
+  const [{ service }, settings, categories] = await Promise.all([searchParams, getSiteSettings(), getCategories()]);
+  const services = categories.flatMap((c) => c.services.map((s) => s.title));
+  const requested = (Array.isArray(service) ? service[0] : service)?.slice(0, 150) ?? "";
+  const wa = whatsappLink(settings.whatsappNumber);
+
+  const items = [
+    { Icon: Phone, label: "Call Us", value: settings.contactPhone, href: `tel:${settings.contactPhone.replace(/[^\d+]/g, "")}`, color: "text-blue-600 bg-blue-50" },
+    ...(wa ? [{ Icon: MessageCircle, label: "WhatsApp", value: "Chat with our team", href: wa, external: true, color: "text-emerald-600 bg-emerald-50" }] : []),
+    { Icon: Mail, label: "Email Us", value: settings.contactEmail, href: `mailto:${settings.contactEmail}`, color: "text-violet-600 bg-violet-50" },
+  ];
+
+  return (
+    <>
+      <PageHero
+        kicker="Contact Us"
+        title="Let's Discuss Your Project"
+        desc="Fill out the form and our strategists will get back to you within 24 hours with a tailored roadmap and quote."
+      />
+      <section className="py-16">
+        <div className={`${container} grid lg:grid-cols-12 gap-10`}>
+          <div className="lg:col-span-5 space-y-4">
+            {items.map(({ Icon, label, value, href, color, ...rest }) => (
+              <a
+                key={label}
+                href={href}
+                {...("external" in rest ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                className="flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm hover:border-slate-300 hover:shadow-md transition"
+              >
+                <span className={`w-12 h-12 rounded-xl flex items-center justify-center ${color}`}>
+                  <Icon className="w-5 h-5" aria-hidden />
+                </span>
+                <span>
+                  <span className="block text-sm text-slate-500">{label}</span>
+                  <span className="block font-semibold text-slate-900">{value}</span>
+                </span>
+              </a>
+            ))}
+            <div className="flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+              <span className="w-12 h-12 rounded-xl flex items-center justify-center text-amber-600 bg-amber-50">
+                <MapPin className="w-5 h-5" aria-hidden />
+              </span>
+              <span>
+                <span className="block text-sm text-slate-500">Office Address</span>
+                <address className="not-italic font-semibold text-slate-900">{settings.address}</address>
+              </span>
+            </div>
+            <div className="flex items-center gap-4 rounded-2xl border border-slate-200 bg-slate-50 p-5">
+              <span className="w-12 h-12 rounded-xl flex items-center justify-center text-slate-600 bg-white border border-slate-200">
+                <Clock className="w-5 h-5" aria-hidden />
+              </span>
+              <span>
+                <span className="block text-sm text-slate-500">Working Hours</span>
+                <span className="block font-semibold text-slate-900">Mon – Sat, 10:00 AM – 7:00 PM IST</span>
+              </span>
+            </div>
+          </div>
+
+          <div className="lg:col-span-7">
+            <div className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-9 shadow-xl shadow-slate-200/60">
+              <ContactForm services={services} initialService={requested} />
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

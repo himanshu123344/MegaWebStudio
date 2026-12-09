@@ -1,0 +1,6 @@
+# Netlify build settings. Next.js is detected automatically (Netlify's Next.js runtime).
+[build]
+  command = "npm run build"
+
+[build.environment]
+  NODE_VERSION = "22"

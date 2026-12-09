@@ -1,0 +1,117 @@
+"use client";
+
+import { useCallback, useState } from "react";
+import { useRouter } from "next/navigation";
+import { Briefcase, ExternalLink, FileText, Inbox, LayoutDashboard, LogOut, Settings } from "lucide-react";
+import { ghostBtn } from "./ui";
+import Overview, { type OverviewStats, type RecentInquiry } from "./Overview";
+import InquiriesPanel from "./InquiriesPanel";
+import BlogPanel from "./BlogPanel";
+import ProjectsPanel from "./ProjectsPanel";
+import SettingsPanel from "./SettingsPanel";
+
+export type AdminTab = "overview" | "inquiries" | "blog" | "portfolio" | "settings";
+
+const TABS: { id: AdminTab; label: string; Icon: typeof Inbox }[] = [
+  { id: "overview", label: "Dashboard", Icon: LayoutDashboard },
+  { id: "inquiries", label: "Inquiries", Icon: Inbox },
+  { id: "blog", label: "Blog", Icon: FileText },
+  { id: "portfolio", label: "Portfolio", Icon: Briefcase },
+  { id: "settings", label: "Settings", Icon: Settings },
+];
+
+export default function AdminDashboard({
+  admin,
+  initialTab,
+  stats,
+  recentInquiries,
+}: {
+  admin: { name: string; email: string };
+  initialTab: AdminTab;
+  stats: OverviewStats;
+  recentInquiries: RecentInquiry[];
+}) {
+  const router = useRouter();
+  const [tab, setTab] = useState<AdminTab>(initialTab);
+  const [toast, setToast] = useState("");
+
+  const flash = useCallback((msg: string) => {
+    setToast(msg);
+    window.setTimeout(() => setToast(""), 2600);
+  }, []);
+
+  // Session expired: re-render the server page, which shows the login form.
+  const onUnauthorized = useCallback(() => router.refresh(), [router]);
+
+  const go = (t: AdminTab) => {
+    setTab(t);
+    window.history.replaceState(null, "", t === "overview" ? "/admin" : `/admin?tab=${t}`);
+    if (t === "overview") router.refresh(); // refresh counts
+  };
+
+  const logout = async () => {
+    await fetch("/api/admin/logout", { method: "POST" });
+    router.refresh();
+  };
+
+  const panelProps = { flash, onUnauthorized };
+
+  return (
+    <>
+      <header className="border-b border-white/10 bg-[#050714]/90 backdrop-blur sticky top-0 z-20">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+          <div className="min-w-0">
+            <div className="text-sm font-extrabold text-white leading-tight">MegaWebStudio Admin</div>
+            <div className="text-[11px] text-slate-500 leading-tight truncate">{admin.email}</div>
+          </div>
+          <div className="flex items-center gap-2">
+            <a href="/" target="_blank" rel="noreferrer" className={ghostBtn}>
+              <ExternalLink className="w-3.5 h-3.5" aria-hidden /> <span className="hidden sm:inline">View site</span>
+            </a>
+            <button type="button" onClick={logout} className={ghostBtn}>
+              <LogOut className="w-3.5 h-3.5" aria-hidden /> <span className="hidden sm:inline">Logout</span>
+            </button>
+          </div>
+        </div>
+        <nav aria-label="Admin sections" className="max-w-6xl mx-auto px-4 sm:px-6 flex gap-1 overflow-x-auto">
+          {TABS.map(({ id, label, Icon }) => (
+            <button
+              key={id}
+              type="button"
+              onClick={() => go(id)}
+              aria-current={tab === id ? "page" : undefined}
+              className={`px-4 py-3 text-sm font-semibold flex items-center gap-2 border-b-2 whitespace-nowrap cursor-pointer transition-colors ${
+                tab === id ? "border-[#3B6EF5] text-white" : "border-transparent text-slate-400 hover:text-white"
+              }`}
+            >
+              <Icon className="w-4 h-4" aria-hidden />
+              {label}
+              {id === "inquiries" && stats.newInquiries > 0 && (
+                <span className="px-1.5 py-0.5 rounded-full bg-[#3B6EF5] text-[10px] text-white">{stats.newInquiries}</span>
+              )}
+            </button>
+          ))}
+        </nav>
+      </header>
+
+      <main className="max-w-6xl mx-auto px-4 sm:px-6 py-10">
+        {tab === "overview" && <Overview name={admin.name} stats={stats} recent={recentInquiries} onNavigate={go} />}
+        {tab === "inquiries" && <InquiriesPanel {...panelProps} />}
+        {tab === "blog" && <BlogPanel {...panelProps} />}
+        {tab === "portfolio" && <ProjectsPanel {...panelProps} />}
+        {tab === "settings" && <SettingsPanel {...panelProps} />}
+      </main>
+
+      {toast && (
+        <div
+          role="status"
+          className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-sm font-semibold text-emerald-300 shadow-xl"
+        >
+          {toast}
+        </div>
+      )}
+    </>
+  );
+}
+
+export type PanelProps = { flash: (msg: string) => void; onUnauthorized: () => void };

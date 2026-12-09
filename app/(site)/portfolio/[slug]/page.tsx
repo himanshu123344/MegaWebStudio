@@ -1,0 +1,141 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { cache } from "react";
+import { ArrowRight, ExternalLink } from "lucide-react";
+import { prisma } from "@/lib/prisma";
+import { PROJECT_GRADIENTS, toProject } from "@/lib/projects";
+import { getSiteSettings, SITE_URL, whatsappLink } from "@/lib/site";
+import Breadcrumbs from "@/app/components/Breadcrumbs";
+import JsonLd from "@/app/components/JsonLd";
+import CardImage from "@/app/components/CardImage";
+import CtaBanner from "@/app/components/CtaBanner";
+import { btnPrimary, btnSecondary, card, container } from "@/app/components/ui";
+
+type Props = { params: Promise<{ slug: string }> };
+
+const getProject = cache(async (slug: string) => {
+  const row = await prisma.project.findUnique({ where: { slug } });
+  return row ? toProject(row) : null;
+});
+
+export async function generateStaticParams() {
+  const rows = await prisma.project.findMany({ select: { slug: true } });
+  return rows.map((r) => ({ slug: r.slug }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const p = await getProject(slug);
+  if (!p) return {};
+  return {
+    title: p.seoTitle || `${p.title} — Case Study`,
+    description: p.seoDesc || p.summary,
+    alternates: { canonical: `/portfolio/${p.slug}` },
+    openGraph: { title: p.title, description: p.summary, ...(p.imageUrl ? { images: [p.imageUrl] } : {}) },
+  };
+}
+
+export default async function ProjectPage({ params }: Props) {
+  const { slug } = await params;
+  const [project, settings] = await Promise.all([getProject(slug), getSiteSettings()]);
+  if (!project) notFound();
+
+  return (
+    <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "CreativeWork",
+          name: project.title,
+          abstract: project.summary,
+          genre: project.category,
+          url: `${SITE_URL}/portfolio/${project.slug}`,
+          ...(project.imageUrl ? { image: project.imageUrl.startsWith("/") ? `${SITE_URL}${project.imageUrl}` : project.imageUrl } : {}),
+          keywords: project.technologies.join(", "),
+          creator: { "@id": `${SITE_URL}/#organization` },
+        }}
+      />
+      <section className="bg-slate-50 border-b border-slate-200">
+        <div className={`${container} py-14`}>
+          <Breadcrumbs
+            items={[
+              { name: "Home", href: "/" },
+              { name: "Portfolio", href: "/portfolio" },
+              { name: project.title, href: `/portfolio/${project.slug}` },
+            ]}
+          />
+          <div className="mt-8 max-w-4xl">
+            <span className="inline-flex rounded-full bg-blue-50 border border-blue-200 px-4 py-1.5 text-sm font-semibold text-blue-700">{project.category}</span>
+            <h1 className="mt-5 font-display text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 leading-[1.1]">{project.title}</h1>
+            <p className="mt-5 text-lg text-slate-600 leading-relaxed">{project.summary}</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-14">
+        <div className={container}>
+          <div className="relative aspect-[21/9] rounded-3xl overflow-hidden border border-slate-200 bg-slate-100 shadow-xl shadow-slate-900/5">
+            {project.imageUrl ? (
+              <CardImage src={project.imageUrl} alt={project.title} sizes="100vw" priority />
+            ) : (
+              <div className={`absolute inset-0 bg-gradient-to-br ${PROJECT_GRADIENTS[project.order % PROJECT_GRADIENTS.length]}`} aria-hidden />
+            )}
+          </div>
+
+          <div className="mt-14 grid lg:grid-cols-12 gap-12">
+            <div className="lg:col-span-8">
+              <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">About the project</h2>
+              <div className="mt-5 space-y-4 text-lg text-slate-600 leading-relaxed">
+                {project.description
+                  .split(/\n{2,}/)
+                  .filter(Boolean)
+                  .map((para, i) => (
+                    <p key={i} className="whitespace-pre-line">
+                      {para}
+                    </p>
+                  ))}
+              </div>
+            </div>
+            <aside className="lg:col-span-4 space-y-4">
+              <dl className={`${card} p-7 space-y-5`}>
+                {project.clientName && (
+                  <div>
+                    <dt className="text-xs font-bold uppercase tracking-wider text-slate-500">Client</dt>
+                    <dd className="mt-1 font-semibold text-slate-900">{project.clientName}</dd>
+                  </div>
+                )}
+                <div>
+                  <dt className="text-xs font-bold uppercase tracking-wider text-slate-500">Category</dt>
+                  <dd className="mt-1 font-semibold text-slate-900">{project.category}</dd>
+                </div>
+                {project.technologies.length > 0 && (
+                  <div>
+                    <dt className="text-xs font-bold uppercase tracking-wider text-slate-500">Technologies</dt>
+                    <dd className="mt-2 flex flex-wrap gap-2">
+                      {project.technologies.map((t) => (
+                        <span key={t} className="text-xs font-medium px-2.5 py-1 rounded-md bg-slate-100 text-slate-700">
+                          {t}
+                        </span>
+                      ))}
+                    </dd>
+                  </div>
+                )}
+              </dl>
+              {project.liveUrl && (
+                <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className={`${btnSecondary} w-full`}>
+                  Visit Live Site <ExternalLink className="w-4 h-4" aria-hidden />
+                </a>
+              )}
+              <Link href={`/contact?service=${encodeURIComponent(`Project like ${project.title}`)}`} className={`${btnPrimary} w-full`}>
+                Request a Similar Project <ArrowRight className="w-4 h-4" aria-hidden />
+              </Link>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <CtaBanner whatsapp={whatsappLink(settings.whatsappNumber)} />
+    </>
+  );
+}

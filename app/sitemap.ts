@@ -1,0 +1,37 @@
+import type { MetadataRoute } from "next";
+import { prisma } from "@/lib/prisma";
+import { SITE_URL } from "@/lib/site";
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const [categories, posts, projects] = await Promise.all([
+    prisma.serviceCategory.findMany({ include: { services: { select: { slug: true, updatedAt: true } } } }),
+    prisma.blogPost.findMany({ where: { published: true }, select: { slug: true, updatedAt: true } }),
+    prisma.project.findMany({ select: { slug: true, updatedAt: true } }),
+  ]);
+
+  const staticRoutes: MetadataRoute.Sitemap = [
+    { path: "", priority: 1 },
+    { path: "/services", priority: 0.9 },
+    { path: "/contact", priority: 0.9 },
+    { path: "/pricing", priority: 0.8 },
+    { path: "/portfolio", priority: 0.8 },
+    { path: "/about", priority: 0.7 },
+    { path: "/blog", priority: 0.7 },
+    { path: "/privacy-policy", priority: 0.2 },
+    { path: "/terms", priority: 0.2 },
+  ].map(({ path, priority }) => ({ url: `${SITE_URL}${path}`, priority }));
+
+  return [
+    ...staticRoutes,
+    ...categories.map((cat) => ({ url: `${SITE_URL}/services/${cat.slug}`, priority: 0.8 })),
+    ...categories.flatMap((cat) =>
+      cat.services.map((srv) => ({
+        url: `${SITE_URL}/services/${cat.slug}/${srv.slug}`,
+        lastModified: srv.updatedAt,
+        priority: 0.8,
+      }))
+    ),
+    ...posts.map((p) => ({ url: `${SITE_URL}/blog/${p.slug}`, lastModified: p.updatedAt, priority: 0.6 })),
+    ...projects.map((p) => ({ url: `${SITE_URL}/portfolio/${p.slug}`, lastModified: p.updatedAt, priority: 0.5 })),
+  ];
+}

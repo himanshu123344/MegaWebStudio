@@ -1,0 +1,145 @@
+datasource db {
+  provider = "sqlite"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+
+model AdminUser {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  name      String
+  createdAt DateTime @default(now())
+}
+
+model SiteSettings {
+  id             String   @id @default("default")
+  siteName       String   @default("MegaWebStudio")
+  tagline        String   @default("Building Digital Experiences That Drive Business Growth.")
+  logoUrl        String?
+  headerCtaText  String   @default("Get a Quote")
+  footerAbout    String
+  contactEmail   String
+  contactPhone   String
+  whatsappNumber String
+  address        String
+  socialLinks    String   // JSON string
+  homeStats      String   // JSON string
+  updatedAt      DateTime @updatedAt
+}
+
+model Inquiry {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  phone     String
+  service   String
+  budget    String?
+  message   String
+  source    String   @default("Contact Page")
+  status    String   @default("NEW") // NEW | CONTACTED | QUALIFIED | WON | LOST
+  notes     String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+
+  @@index([status])
+  @@index([createdAt])
+}
+
+model ServiceCategory {
+  id        String    @id @default(cuid())
+  slug      String    @unique
+  title     String
+  shortDesc String
+  icon      String
+  order     Int       @default(0)
+  seoTitle  String?
+  seoDesc   String?
+  services  Service[]
+}
+
+model Service {
+  id           String          @id @default(cuid())
+  slug         String          @unique
+  title        String
+  heroTitle    String
+  heroDesc     String
+  introContent String
+  features     String          // JSON string
+  benefits     String          // JSON string
+  processSteps String          // JSON string
+  technologies String          // JSON string
+  faqs         String          // JSON string
+  categoryId   String
+  category     ServiceCategory @relation(fields: [categoryId], references: [id])
+  seoTitle     String?
+  seoDesc      String?
+  canonicalUrl String?
+  ogImage      String?
+  updatedAt    DateTime        @updatedAt
+}
+
+model PricingPlan {
+  id          String  @id @default(cuid())
+  category    String
+  tier        String
+  priceINR    String
+  priceUSD    String
+  description String
+  features    String  // JSON string
+  isPopular   Boolean @default(false)
+  order       Int     @default(0)
+}
+
+model Project {
+  id           String   @id @default(cuid())
+  slug         String   @unique
+  title        String
+  category     String
+  clientName   String?
+  summary      String
+  description  String
+  technologies String   // JSON string
+  imageUrl     String?
+  liveUrl      String?
+  featured     Boolean  @default(false)
+  order        Int      @default(0)
+  seoTitle     String?
+  seoDesc      String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @default(now()) @updatedAt
+}
+
+model BlogPost {
+  id         String   @id @default(cuid())
+  slug       String   @unique
+  title      String
+  excerpt    String
+  sections   String   // JSON string: [{ heading, body }]
+  category   String
+  author     String   @default("MegaWebStudio Team")
+  authorRole String   @default("Digital Agency")
+  readTime   String   @default("1 min read")
+  coverImage String?
+  published  Boolean  @default(true)
+  seoTitle   String?
+  seoDesc    String?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([published, createdAt])
+}
+
+model PageSeo {
+  pageKey      String   @id
+  seoTitle     String
+  seoDesc      String
+  keywords     String?
+  canonicalUrl String?
+  ogImage      String?
+  schemaJson   String?
+  updatedAt    DateTime @updatedAt
+}
