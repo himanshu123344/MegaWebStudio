@@ -17,7 +17,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
     }),
   ]);
   const sameAs = Object.values(settings.socialLinks).filter(Boolean);
-  const wa = whatsappLink(settings.whatsappNumber, "Hi MegaWebStudio, I'd like to discuss a project.");
+  const wa = whatsappLink(settings.whatsappNumber, "Hi MetaWebStudio, I'd like to discuss a project.");
 
   return (
     <>
@@ -37,7 +37,15 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
             telephone: settings.contactPhone,
             priceRange: "₹₹",
             areaServed: [{ "@type": "Country", name: "India" }, "Worldwide"],
-            address: { "@type": "PostalAddress", streetAddress: settings.address, addressCountry: "IN" },
+            address: /noida/i.test(settings.address)
+              ? { "@type": "PostalAddress", streetAddress: settings.address.split(",")[0].trim(), addressLocality: "Noida", addressRegion: "Uttar Pradesh", addressCountry: "IN" }
+              : { "@type": "PostalAddress", streetAddress: settings.address, addressCountry: "IN" },
+            openingHoursSpecification: {
+              "@type": "OpeningHoursSpecification",
+              dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+              opens: "10:00",
+              closes: "19:00",
+            },
             contactPoint: {
               "@type": "ContactPoint",
               telephone: settings.contactPhone,

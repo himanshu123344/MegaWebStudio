@@ -47,11 +47,11 @@ export default function PricingTable({ groups }: { groups: PricingGroup[] }) {
         </div>
       </div>
 
-      <div className="grid md:grid-cols-3 gap-6 items-stretch">
+      <div className="flex flex-wrap justify-center gap-6">
         {active.plans.map((plan) => (
           <div
             key={plan.id}
-            className={`relative rounded-3xl p-8 flex flex-col ${
+            className={`relative w-full md:w-[calc(33.333%-1rem)] rounded-3xl p-8 flex flex-col ${
               plan.popular ? "bg-slate-900 text-white shadow-2xl shadow-slate-900/25 md:-translate-y-3" : "bg-white border border-slate-200 shadow-sm"
             }`}
           >
@@ -62,7 +62,8 @@ export default function PricingTable({ groups }: { groups: PricingGroup[] }) {
             )}
             <h2 className={`font-display text-xl font-bold ${plan.popular ? "text-white" : "text-slate-900"}`}>{plan.tier}</h2>
             <p className={`mt-2 text-sm leading-relaxed ${plan.popular ? "text-slate-300" : "text-slate-600"}`}>{plan.desc}</p>
-            <p className={`mt-6 font-display text-4xl font-extrabold ${plan.popular ? "text-white" : "text-slate-900"}`}>
+            <p className={`mt-6 text-xs font-bold uppercase tracking-wider ${plan.popular ? "text-blue-300" : "text-slate-500"}`}>Starting at</p>
+            <p className={`mt-1 font-display text-4xl font-extrabold ${plan.popular ? "text-white" : "text-slate-900"}`}>
               {currency === "INR" ? plan.inr : plan.usd}
             </p>
             <ul className={`mt-7 space-y-3.5 flex-1 border-t pt-7 ${plan.popular ? "border-white/10" : "border-slate-100"}`}>
@@ -74,12 +75,12 @@ export default function PricingTable({ groups }: { groups: PricingGroup[] }) {
               ))}
             </ul>
             <Link
-              href={`/contact?service=${encodeURIComponent(`${active.category} - ${plan.tier}`)}`}
+              href={`/contact?service=${encodeURIComponent(plan.tier)}`}
               className={`mt-8 w-full py-3.5 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition ${
                 plan.popular ? "bg-blue-600 text-white hover:bg-blue-500" : "bg-slate-900 text-white hover:bg-slate-800"
               }`}
             >
-              Get Started <ArrowRight className="w-4 h-4" aria-hidden />
+              Get a Quote <ArrowRight className="w-4 h-4" aria-hidden />
             </Link>
           </div>
         ))}

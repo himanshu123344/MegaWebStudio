@@ -2,12 +2,16 @@ import Link from "next/link";
 import { ArrowRight, MessageCircle } from "lucide-react";
 
 export default function CtaBanner({
-  title = "Start Your Project With MegaWebStudio",
-  desc = "Share your goals and get a free strategy call, a clear roadmap and a transparent quote within 24 hours.",
+  title = "Ready to Grow Your Business Online?",
+  desc = "Tell us what you need and we will reply within 24 hours with a clear plan and quote.",
+  cta = "Start Your Project",
+  href = "/contact",
   whatsapp,
 }: {
   title?: string;
   desc?: string;
+  cta?: string;
+  href?: string;
   whatsapp?: string | null;
 }) {
   return (
@@ -23,8 +27,8 @@ export default function CtaBanner({
               <p className="mt-4 text-slate-300 leading-relaxed">{desc}</p>
             </div>
             <div className="flex flex-wrap gap-3 shrink-0">
-              <Link href="/contact" className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-6 py-3.5 text-sm font-bold text-white hover:bg-blue-500 transition">
-                Start a Project <ArrowRight className="w-4 h-4" aria-hidden />
+              <Link href={href} className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-6 py-3.5 text-sm font-bold text-white hover:bg-blue-500 transition">
+                {cta} <ArrowRight className="w-4 h-4" aria-hidden />
               </Link>
               {whatsapp && (
                 <a

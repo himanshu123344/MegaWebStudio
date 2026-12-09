@@ -7,18 +7,19 @@ const inter = Inter({ subsets: ["latin"], display: "swap", variable: "--font-int
 const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], display: "swap", variable: "--font-jakarta" });
 
 const DESCRIPTION =
-  "MegaWebStudio is a full-service digital agency for custom website design, web & mobile app development, branding, SEO, AI search (GEO) and performance marketing.";
+  "MetaWebStudio is a Noida web design and digital marketing agency. We build fast websites, apps and SEO systems that bring in real leads. Get a free quote today.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "MegaWebStudio | Website Design & Digital Marketing Agency",
-    template: "%s | MegaWebStudio",
+    default: "Website Design & Digital Marketing Agency in Noida | MetaWebStudio",
+    template: "%s | MetaWebStudio",
   },
   description: DESCRIPTION,
-  applicationName: "MegaWebStudio",
+  applicationName: "MetaWebStudio",
   keywords: [
-    "website design company",
+    "website design company in Noida",
+    "digital marketing agency in Noida",
     "web development agency",
     "ecommerce website development",
     "mobile app development",
@@ -30,17 +31,19 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     type: "website",
-    siteName: "MegaWebStudio",
+    siteName: "MetaWebStudio",
     locale: "en_IN",
-    title: "MegaWebStudio | Website Design, Development & Digital Marketing Agency",
+    title: "Website Design & Digital Marketing Agency in Noida | MetaWebStudio",
     description: DESCRIPTION,
   },
   twitter: {
     card: "summary_large_image",
-    title: "MegaWebStudio | Digital Agency",
+    title: "Website Design & Digital Marketing Agency in Noida | MetaWebStudio",
     description: DESCRIPTION,
   },
   robots: { index: true, follow: true },
+  // Google Search Console ownership check (<meta name="google-site-verification">).
+  verification: { google: "Z1ieR4oaTcMq0c_Yq6eRKWv0SQmBLXWbWlFmYfOKl30" },
   formatDetection: { telephone: false },
 };
 

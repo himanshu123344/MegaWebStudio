@@ -235,7 +235,7 @@ export default function ProjectsPanel({ flash, onUnauthorized }: PanelProps) {
           <textarea id="p-summary" required rows={2} value={form.summary} onChange={(e) => set("summary", e.target.value)} className={`${inputCls} resize-y`} />
         </div>
         <div className="sm:col-span-2">
-          <label className={labelCls} htmlFor="p-desc">Case study description * (blank line = new paragraph)</label>
+          <label className={labelCls} htmlFor="p-desc">Case study description * (blank line = new paragraph; <code>## Heading</code>, <code>- </code> bullets, **bold** supported)</label>
           <textarea id="p-desc" required rows={8} value={form.description} onChange={(e) => set("description", e.target.value)} className={`${inputCls} resize-y`} />
         </div>
         <div className="sm:col-span-2">

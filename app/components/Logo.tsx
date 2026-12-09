@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-/** Splits "MegaWebStudio" into ["MegaWeb", "Studio"] so the last word can be highlighted. */
+/** Splits "MetaWebStudio" into ["MetaWeb", "Studio"] so the last word can be highlighted. */
 function splitName(name: string): [string, string] {
   const m = name.match(/^(.+?)([A-Z][a-z]+)$/);
   return m ? [m[1], m[2]] : [name, ""];

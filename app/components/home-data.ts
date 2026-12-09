@@ -1,46 +1,22 @@
-export const TESTIMONIALS = [
-  {
-    quote:
-      "MegaWebStudio transformed our outdated website into a high-converting digital platform. Within 60 days of launch, our qualified inbound demo requests grew significantly.",
-    author: "Aarav Mehta",
-    role: "Founder & CEO, FinEdge Technologies",
-    tag: "Web Design & SEO",
-  },
-  {
-    quote:
-      "Their engineering team delivered our custom ecommerce store and CRM integration ahead of schedule. Page speed jumped to 98/100 on mobile devices.",
-    author: "Priya Nair",
-    role: "Head of Digital, UrbanCart Retail",
-    tag: "Ecommerce Development",
-  },
-  {
-    quote:
-      "From brand logo identity to performance Meta & Google Ads campaigns, MegaWebStudio operates like an extended in-house growth team.",
-    author: "Rohan Kapoor",
-    role: "Director, Apex Realty Group",
-    tag: "Branding & Performance Ads",
-  },
-];
-
 export const HOME_FAQS = [
   {
-    q: "How long does it take to design and develop a custom website?",
-    a: "A standard corporate or service website typically takes 2 to 3 weeks, while custom ecommerce platforms, CRM systems, or mobile applications take 4 to 8 weeks depending on feature complexity and integrations.",
+    q: "How much does a website cost?",
+    a: "A professional business website usually starts from around ₹25,000 and an online store from around ₹60,000. The final price depends on the number of pages, features and integrations. After a short call we send a fixed quote with no hidden charges.",
   },
   {
-    q: "Do you offer both INR and USD pricing for international clients?",
-    a: "Yes. We work with businesses across India and globally, offering transparent milestone-based pricing in both INR (₹) and USD ($).",
+    q: "How long does it take to build a website?",
+    a: "A business website takes 2 to 4 weeks. An eCommerce store or custom software takes 6 to 12 weeks. Timelines depend mostly on how fast we receive your content and feedback.",
   },
   {
-    q: "Will my website be SEO-friendly and optimized for AI search engines?",
-    a: "Every website we build includes clean semantic code, Core Web Vitals speed optimization, mobile-first responsiveness, Schema.org structured data, and AI SEO / GEO readiness.",
+    q: "Will my website rank on Google?",
+    a: "Every site we build follows SEO best practice: fast loading, mobile-friendly, clean structure and proper metadata. Ranking competitive keywords also needs ongoing content and links, which we offer as a monthly SEO service. We do not promise a fixed position because no honest agency can.",
   },
   {
-    q: "Can I manage website content and leads myself after launch?",
-    a: "Yes. We provide an admin panel where you can view contact inquiries, publish blog posts, update portfolio projects, and edit contact details without writing code.",
+    q: "Can I update the website myself?",
+    a: "Yes. We build on WordPress or a simple admin panel and train you to edit text, images and blog posts without touching code.",
   },
   {
-    q: "Do you provide post-launch maintenance and digital marketing support?",
-    a: "Yes, we offer ongoing website maintenance, security monitoring, SEO, Google Ads (PPC), and Meta Ads lead generation packages.",
+    q: "Do you offer maintenance after launch?",
+    a: "Yes. Monthly plans cover backups, security updates, speed checks, small content changes and uptime monitoring.",
   },
 ];

@@ -1,22 +1,22 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, Eye, ShieldCheck, Target } from "lucide-react";
+import { ArrowRight, CheckCircle2, Handshake, MapPin, Wrench } from "lucide-react";
 import { getCategories, getSiteSettings, whatsappLink } from "@/lib/site";
 import CtaBanner from "@/app/components/CtaBanner";
 import { btnPrimary, card, container, eyebrow, h2 } from "@/app/components/ui";
 
 export const metadata: Metadata = {
-  title: "About Us",
+  title: { absolute: "About MetaWebStudio | Web & Digital Marketing Team in Noida" },
   description:
-    "Learn about MegaWebStudio's mission, vision, full-stack engineering expertise, and growth-focused digital approach.",
+    "Meet MetaWebStudio, a Noida team of designers, developers and marketers helping businesses in India and abroad grow online with honest, result-focused work.",
   alternates: { canonical: "/about" },
 };
 
-const VALUES = [
-  { title: "Our Mission", desc: "To give every business access to modern, measurable digital solutions that generate leads, sales and brand authority.", Icon: Target, color: "text-blue-600 bg-blue-50" },
-  { title: "Our Vision", desc: "To be the most trusted technology and digital growth partner for ambitious brands in India and worldwide.", Icon: Eye, color: "text-violet-600 bg-violet-50" },
-  { title: "Our Values", desc: "Transparent communication, clean maintainable code, deadline accountability and data-backed marketing decisions.", Icon: ShieldCheck, color: "text-emerald-600 bg-emerald-50" },
+const BELIEFS = [
+  "A website is a sales tool, not a brochure.",
+  "Speed, clarity and trust decide whether a visitor becomes a customer.",
+  "Honest timelines and honest advice build longer client relationships than big promises.",
 ];
 
 export default async function AboutPage() {
@@ -27,17 +27,17 @@ export default async function AboutPage() {
       <section className="bg-slate-50 border-b border-slate-200">
         <div className={`${container} py-16 sm:py-20 grid lg:grid-cols-2 gap-12 items-center`}>
           <div>
-            <p className={eyebrow}>About {settings.siteName}</p>
+            <p className={eyebrow}>Our Story</p>
             <h1 className="mt-4 font-display text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 leading-[1.1]">
-              Building Digital Experiences That Drive Real Business Growth.
+              About {settings.siteName}
             </h1>
             <p className="mt-6 text-lg text-slate-600 leading-relaxed">
-              {settings.siteName} is a full-service digital design, engineering and growth-marketing agency. We partner with startups,
-              SMEs and enterprises to turn ambitious ideas into high-performing websites, scalable web &amp; mobile apps and
-              ROI-driven marketing engines.
+              {settings.siteName} started with a simple frustration: too many businesses pay for a good-looking website that nobody finds. We set
+              up in Noida to fix that by putting design, development and marketing in one team, so every page we build is made to be found and
+              to convert.
             </p>
             <Link href="/contact" className={`${btnPrimary} mt-8`}>
-              Schedule a Free Consultation <ArrowRight className="w-4 h-4" aria-hidden />
+              Book a Free 20-Minute Call <ArrowRight className="w-4 h-4" aria-hidden />
             </Link>
           </div>
           <div className="relative aspect-[4/3] rounded-3xl overflow-hidden border border-slate-200 shadow-2xl shadow-slate-900/10">
@@ -48,25 +48,52 @@ export default async function AboutPage() {
 
       <section className="py-20">
         <div className={container}>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {settings.homeStats.map((s) => (
-              <div key={s.label} className={`${card} p-6`}>
-                <p className="font-display text-4xl font-extrabold text-slate-900">{s.value}</p>
-                <p className="mt-1.5 text-sm text-slate-500">{s.label}</p>
-              </div>
-            ))}
+          <div className="grid md:grid-cols-3 gap-6">
+            <div className={`${card} p-8`}>
+              <span className="w-12 h-12 rounded-xl flex items-center justify-center text-blue-600 bg-blue-50">
+                <CheckCircle2 className="w-6 h-6" aria-hidden />
+              </span>
+              <h2 className="mt-5 text-xl font-bold text-slate-900">What we believe</h2>
+              <ul className="mt-4 space-y-3 text-slate-600 leading-relaxed">
+                {BELIEFS.map((b) => (
+                  <li key={b} className="flex gap-3">
+                    <span className="mt-[0.6em] h-1.5 w-1.5 shrink-0 rounded-full bg-blue-600" aria-hidden />
+                    {b}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className={`${card} p-8`}>
+              <span className="w-12 h-12 rounded-xl flex items-center justify-center text-violet-600 bg-violet-50">
+                <Handshake className="w-6 h-6" aria-hidden />
+              </span>
+              <h2 className="mt-5 text-xl font-bold text-slate-900">How we work</h2>
+              <p className="mt-4 text-slate-600 leading-relaxed">
+                Small senior team, direct communication on WhatsApp and email, fixed scope and fixed quote before work begins, and a written
+                handover so you always own your website, domain and data.
+              </p>
+            </div>
+            <div className={`${card} p-8`}>
+              <span className="w-12 h-12 rounded-xl flex items-center justify-center text-emerald-600 bg-emerald-50">
+                <Wrench className="w-6 h-6" aria-hidden />
+              </span>
+              <h2 className="mt-5 text-xl font-bold text-slate-900">Our strengths</h2>
+              <p className="mt-4 text-slate-600 leading-relaxed">
+                WordPress and custom development, Next.js and React web apps, eCommerce, mobile apps, SEO and paid advertising.
+              </p>
+            </div>
           </div>
 
-          <div className="mt-16 grid md:grid-cols-3 gap-6">
-            {VALUES.map(({ title, desc, Icon, color }) => (
-              <div key={title} className={`${card} p-8`}>
-                <span className={`w-12 h-12 rounded-xl flex items-center justify-center ${color}`}>
-                  <Icon className="w-6 h-6" aria-hidden />
-                </span>
-                <h2 className="mt-5 text-xl font-bold text-slate-900">{title}</h2>
-                <p className="mt-2.5 text-slate-600 leading-relaxed">{desc}</p>
-              </div>
-            ))}
+          <div className="mt-6 flex flex-col sm:flex-row sm:items-center gap-5 rounded-2xl border border-slate-200 bg-slate-50 p-8">
+            <span className="w-12 h-12 shrink-0 rounded-xl flex items-center justify-center text-amber-600 bg-white border border-slate-200">
+              <MapPin className="w-6 h-6" aria-hidden />
+            </span>
+            <div>
+              <h2 className="text-xl font-bold text-slate-900">Where we are</h2>
+              <p className="mt-1.5 text-slate-600 leading-relaxed">
+                Sector 63, Noida, Uttar Pradesh. We serve clients across India and work remotely with businesses in the USA, UK and Europe.
+              </p>
+            </div>
           </div>
         </div>
       </section>
@@ -74,7 +101,7 @@ export default async function AboutPage() {
       <section className="py-20 bg-slate-50 border-y border-slate-200">
         <div className={container}>
           <p className={eyebrow}>What We Do</p>
-          <h2 className={`${h2} mt-3 mb-10`}>Expertise Across the Full Digital Journey</h2>
+          <h2 className={`${h2} mt-3 mb-10`}>Design, Development and Marketing in One Team</h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
             {categories.map((c) => (
               <Link key={c.id} href={`/services/${c.slug}`} className={`${card} p-6 hover:border-blue-300 hover:shadow-md transition`}>
@@ -87,7 +114,12 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      <CtaBanner whatsapp={whatsappLink(settings.whatsappNumber)} />
+      <CtaBanner
+        title="Want to know if we are the right fit?"
+        desc="Book a free 20-minute call. We will listen to your goals and tell you honestly what we would do, and what it would cost."
+        cta="Book a Free Call"
+        whatsapp={whatsappLink(settings.whatsappNumber)}
+      />
     </>
   );
 }

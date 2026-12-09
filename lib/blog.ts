@@ -66,8 +66,7 @@ export function validateBlogInput(
     })
     .filter((s) => s.heading || s.body);
   if (sections.length === 0) return { ok: false, error: "Add at least one content section." };
-  if (sections.some((s) => !s.heading || !s.body))
-    return { ok: false, error: "Every section needs both a heading and body text." };
+  if (sections.some((s) => !s.body)) return { ok: false, error: "Every section needs body text (the heading is optional)." };
 
   const coverImage = str(b.coverImage, 1000);
   if (coverImage && !isSafeUrl(coverImage))
@@ -79,7 +78,7 @@ export function validateBlogInput(
       slug,
       title,
       category,
-      author: str(b.author, 120) || "MegaWebStudio Team",
+      author: str(b.author, 120) || "MetaWebStudio Team",
       authorRole: str(b.authorRole, 120) || "Digital Agency",
       readTime: str(b.readTime, 40) || estimateReadTime(sections, excerpt),
       excerpt,

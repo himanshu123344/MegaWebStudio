@@ -1,6 +1,6 @@
-# MegaWebStudio
+# MetaWebStudio
 
-Marketing website and admin panel for MegaWebStudio, a digital agency. Built with **Next.js 16 (App Router)**, **React 19**, **Tailwind CSS 4** and **Prisma 7** on SQLite.
+Marketing website and admin panel for MetaWebStudio, a digital agency. Built with **Next.js 16 (App Router)**, **React 19**, **Tailwind CSS 4** and **Prisma 7** on SQLite.
 
 ## Features
 

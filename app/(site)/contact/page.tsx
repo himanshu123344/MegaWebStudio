@@ -5,9 +5,9 @@ import { container, PageHero } from "@/app/components/ui";
 import ContactForm from "./ContactForm";
 
 export const metadata: Metadata = {
-  title: "Contact Us — Get a Free Quote",
+  title: { absolute: "Contact MetaWebStudio | Get a Free Quote in Noida" },
   description:
-    "Tell us about your website, app or marketing project. Our strategists reply within 24 hours with a tailored roadmap and quote.",
+    "Talk to MetaWebStudio about your website, app or marketing project. Call, WhatsApp or send a message and get a reply within 24 hours.",
   alternates: { canonical: "/contact" },
 };
 
@@ -29,8 +29,8 @@ export default async function ContactPage({ searchParams }: Props) {
     <>
       <PageHero
         kicker="Contact Us"
-        title="Let's Discuss Your Project"
-        desc="Fill out the form and our strategists will get back to you within 24 hours with a tailored roadmap and quote."
+        title={`Contact ${settings.siteName}`}
+        desc="Tell us about your project and we will reply within 24 hours with questions, ideas and a clear quote. No pressure, no jargon."
       />
       <section className="py-16">
         <div className={`${container} grid lg:grid-cols-12 gap-10`}>
@@ -66,8 +66,19 @@ export default async function ContactPage({ searchParams }: Props) {
               </span>
               <span>
                 <span className="block text-sm text-slate-500">Working Hours</span>
-                <span className="block font-semibold text-slate-900">Mon – Sat, 10:00 AM – 7:00 PM IST</span>
+                <span className="block font-semibold text-slate-900">Monday to Saturday, 10:00 AM to 7:00 PM IST</span>
               </span>
+            </div>
+            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+              <h2 className="font-bold text-slate-900">What happens next</h2>
+              <ol className="mt-4 space-y-3">
+                {["We read your message.", "We call or message you to understand the goal.", "You receive a fixed quote and timeline."].map((step, i) => (
+                  <li key={step} className="flex items-start gap-3 text-sm text-slate-600">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-slate-900 text-xs font-bold text-white">{i + 1}</span>
+                    <span className="pt-0.5">{step}</span>
+                  </li>
+                ))}
+              </ol>
             </div>
           </div>
 

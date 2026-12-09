@@ -3,11 +3,13 @@ import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { getSiteSettings, whatsappLink } from "@/lib/site";
 import { toExplorerCategories } from "@/lib/service-meta";
+import { CATEGORY_CONTENT } from "@/lib/content/services";
 import Breadcrumbs from "@/app/components/Breadcrumbs";
 import ServiceCard from "@/app/components/ServiceCard";
 import CtaBanner from "@/app/components/CtaBanner";
+import ContentSections from "@/app/components/ContentSections";
 import { CategoryIcon } from "@/app/components/icons";
-import { container, eyebrow, lead } from "@/app/components/ui";
+import { container, eyebrow, h2, lead } from "@/app/components/ui";
 
 type Props = { params: Promise<{ categorySlug: string }> };
 
@@ -27,9 +29,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { categorySlug } = await params;
   const cat = await getCategory(categorySlug);
   if (!cat) return {};
+  const content = CATEGORY_CONTENT[cat.slug];
   return {
-    title: { absolute: cat.seoTitle || `${cat.title} Services | MegaWebStudio` },
-    description: cat.seoDesc || cat.shortDesc,
+    title: { absolute: content?.seoTitle || cat.seoTitle || `${cat.title} Services | MetaWebStudio` },
+    description: content?.seoDesc || cat.seoDesc || cat.shortDesc,
     alternates: { canonical: `/services/${cat.slug}` },
   };
 }
@@ -39,6 +42,8 @@ export default async function CategoryPage({ params }: Props) {
   const [category, settings] = await Promise.all([getCategory(categorySlug), getSiteSettings()]);
   if (!category) notFound();
   const [data] = toExplorerCategories([category]);
+  const content = CATEGORY_CONTENT[category.slug];
+  const contactHref = `/contact?service=${encodeURIComponent(category.title)}`;
 
   return (
     <>
@@ -57,22 +62,41 @@ export default async function CategoryPage({ params }: Props) {
             </span>
             <div className="max-w-3xl">
               <p className={eyebrow}>{data.services.length} Specialised Services</p>
-              <h1 className="mt-3 font-display text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900">{category.title} Services</h1>
-              <p className={`${lead} mt-4`}>{category.shortDesc}</p>
+              <h1 className="mt-3 font-display text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900">
+                {content?.h1 ?? `${category.title} Services`}
+              </h1>
+              <p className={`${lead} mt-4`}>{content?.intro ?? category.shortDesc}</p>
             </div>
           </div>
         </div>
       </section>
 
       <section className="py-16">
-        <div className={`${container} grid sm:grid-cols-2 lg:grid-cols-4 gap-6`}>
-          {data.services.map((s) => (
-            <ServiceCard key={s.id} s={s} />
-          ))}
+        <div className={container}>
+          <h2 className={`${h2} mb-8`}>{category.title} Services</h2>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {data.services.map((s) => (
+              <ServiceCard key={s.id} s={s} />
+            ))}
+          </div>
         </div>
       </section>
 
-      <CtaBanner title={`Need ${category.title}? Let's talk.`} whatsapp={whatsappLink(settings.whatsappNumber)} />
+      {content && content.sections.length > 0 && (
+        <section className="pb-8">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <ContentSections sections={content.sections} />
+          </div>
+        </section>
+      )}
+
+      <CtaBanner
+        title={`Need ${category.title}? Let's talk.`}
+        desc={`Tell us your goal and we will reply within 24 hours with a clear plan and a fixed quote. Call or WhatsApp ${settings.contactPhone}.`}
+        cta={content?.cta}
+        href={contactHref}
+        whatsapp={whatsappLink(settings.whatsappNumber)}
+      />
     </>
   );
 }

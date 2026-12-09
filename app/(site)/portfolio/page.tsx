@@ -7,9 +7,9 @@ import { container, PageHero } from "@/app/components/ui";
 import PortfolioGrid from "./PortfolioGrid";
 
 export const metadata: Metadata = {
-  title: "Portfolio & Case Studies",
+  title: { absolute: "Our Work: Websites, Apps & Brand Projects | MetaWebStudio" },
   description:
-    "See how MegaWebStudio helps startups and established businesses build fast, scalable, high-converting websites, apps and brands.",
+    "See how MetaWebStudio designs and builds websites, apps and brands for fintech, retail, healthcare, mobility and B2B businesses.",
   alternates: { canonical: "/portfolio" },
 };
 
@@ -23,9 +23,9 @@ export default async function PortfolioPage() {
   return (
     <>
       <PageHero
-        kicker="Our Work"
-        title="Featured Case Studies & Projects"
-        desc="How we help startups and established businesses launch fast, scalable and high-converting digital products."
+        kicker="Portfolio"
+        title="Our Work"
+        desc="A selection of projects where design, development and marketing worked together. Each case shows the problem, what we built and the outcome."
       />
       <section className="py-16">
         <div className={container}>
@@ -36,7 +36,7 @@ export default async function PortfolioPage() {
           )}
         </div>
       </section>
-      <CtaBanner title="Want results like these?" whatsapp={whatsappLink(settings.whatsappNumber)} />
+      <CtaBanner title="Planning a similar project?" cta="Get a Free Quote" whatsapp={whatsappLink(settings.whatsappNumber)} />
     </>
   );
 }

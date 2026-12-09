@@ -10,6 +10,7 @@ import Breadcrumbs from "@/app/components/Breadcrumbs";
 import JsonLd from "@/app/components/JsonLd";
 import CardImage from "@/app/components/CardImage";
 import CtaBanner from "@/app/components/CtaBanner";
+import RichText from "@/app/components/RichText";
 import { btnPrimary, btnSecondary, card, container } from "@/app/components/ui";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -29,7 +30,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = await getProject(slug);
   if (!p) return {};
   return {
-    title: p.seoTitle || `${p.title} — Case Study`,
+    // A custom SEO title that already names the brand is used as-is (no " | MetaWebStudio" suffix).
+    title: p.seoTitle ? (p.seoTitle.includes("|") ? { absolute: p.seoTitle } : p.seoTitle) : `${p.title} — Case Study`,
     description: p.seoDesc || p.summary,
     alternates: { canonical: `/portfolio/${p.slug}` },
     openGraph: { title: p.title, description: p.summary, ...(p.imageUrl ? { images: [p.imageUrl] } : {}) },
@@ -85,17 +87,10 @@ export default async function ProjectPage({ params }: Props) {
 
           <div className="mt-14 grid lg:grid-cols-12 gap-12">
             <div className="lg:col-span-8">
-              <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">About the project</h2>
-              <div className="mt-5 space-y-4 text-lg text-slate-600 leading-relaxed">
-                {project.description
-                  .split(/\n{2,}/)
-                  .filter(Boolean)
-                  .map((para, i) => (
-                    <p key={i} className="whitespace-pre-line">
-                      {para}
-                    </p>
-                  ))}
-              </div>
+              {!project.description.trimStart().startsWith("## ") && (
+                <h2 className="mb-5 font-display text-2xl sm:text-3xl font-extrabold text-slate-900">About the project</h2>
+              )}
+              <RichText text={project.description} className="text-lg text-slate-600 leading-relaxed [&>h2:first-child]:pt-0" />
             </div>
             <aside className="lg:col-span-4 space-y-4">
               <dl className={`${card} p-7 space-y-5`}>

@@ -154,6 +154,8 @@ Then:
 
 - **Code or design change:** `git add -A; git commit -m "…"; git push`. Netlify rebuilds automatically.
 - **Content (blog, portfolio, settings, inquiries):** use `/admin`. Changes appear on the live site within seconds. No deploy is needed.
+- **Service, category and pricing text:** edit `lib/content/services.ts` (service and category pages) or `prisma/content.ts` (pricing), then push. Service and category pages update with the deploy. Pricing, and the service titles and descriptions on cards and menus, are stored in the database, so also run the seed against Turso. Set the Turso variables as in step 3, then run `npm run db:seed`.
+- **Replace blog posts, case studies and site name/footer text with the versions in `prisma/content.ts`:** run `npm run db:seed:overwrite` with the Turso variables. This **overwrites** any edits made to those posts and projects in `/admin`.
 - **Database schema change:**
   1. Edit `prisma/schema.prisma`.
   2. Run `npm run db:migrate:dev -- --name <change>` locally.

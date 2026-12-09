@@ -1,0 +1,453 @@
+/**
+ * Seed content for the database: site settings, pricing, portfolio projects and blog posts.
+ * Blog bodies and project descriptions use the small format described in app/components/RichText.tsx.
+ */
+
+export const SITE_SETTINGS = {
+  siteName: "MetaWebStudio",
+  tagline: "Website design, development and digital marketing in Noida.",
+  footerAbout:
+    "MetaWebStudio is a web design and digital marketing agency in Sector 63, Noida. We build fast websites, apps and SEO systems that bring in real leads for businesses across India, the USA, the UK and Europe.",
+  contactEmail: "hello@metawebstudio.in",
+};
+
+// -----------------------------------------------------------------------------
+// Pricing: starting prices. Each tab is a group of service cards.
+// -----------------------------------------------------------------------------
+
+type SeedPlan = { tier: string; inr: string; usd: string; desc: string; features: string[]; popular?: boolean };
+
+export const PRICING_PLANS: { category: string; plans: SeedPlan[] }[] = [
+  {
+    category: "Websites",
+    plans: [
+      {
+        tier: "Business Website",
+        inr: "₹25,000",
+        usd: "$450",
+        popular: true,
+        desc: "A 5 to 8 page website for service businesses, clinics, consultants and startups.",
+        features: ["Custom design", "Mobile responsive", "Basic on-page SEO", "Contact form, WhatsApp and click-to-call", "2 to 4 weeks delivery"],
+      },
+      {
+        tier: "eCommerce Website",
+        inr: "₹60,000",
+        usd: "$900",
+        desc: "An online store that is easy to manage and simple to buy from on a phone.",
+        features: ["Product catalogue", "Payment gateway (UPI, cards, COD)", "Order management", "Shipping and GST settings", "6 to 12 weeks delivery"],
+      },
+      {
+        tier: "Website Redesign",
+        inr: "₹20,000",
+        usd: "$350",
+        desc: "A modern look and faster pages for an outdated website, without losing rankings.",
+        features: ["New design", "Speed improvement", "SEO retained with 301 redirects", "Free website review first"],
+      },
+    ],
+  },
+  {
+    category: "Apps & Software",
+    plans: [
+      {
+        tier: "Custom CRM / Web App",
+        inr: "₹1,50,000",
+        usd: "$2,200",
+        popular: true,
+        desc: "Software built around your exact sales or operations process.",
+        features: ["Requirement study", "Custom modules", "Admin dashboard", "Role-based access", "Training and handover"],
+      },
+      {
+        tier: "Mobile App (Android or iOS)",
+        inr: "₹2,00,000",
+        usd: "$3,000",
+        desc: "A mobile app from idea to Play Store or App Store.",
+        features: ["UI design", "Development", "Backend and admin panel", "Store publishing"],
+      },
+    ],
+  },
+  {
+    category: "Branding",
+    plans: [
+      {
+        tier: "Logo and Brand Kit",
+        inr: "₹5,000",
+        usd: "$80",
+        popular: true,
+        desc: "An original logo with the files and guide you need to use it everywhere.",
+        features: ["3 logo concepts", "Final files (PNG, SVG, PDF)", "Colour and black-and-white versions", "Usage guide", "5 to 7 working days"],
+      },
+    ],
+  },
+  {
+    category: "Digital Marketing",
+    plans: [
+      {
+        tier: "SEO",
+        inr: "₹15,000/mo",
+        usd: "$250/mo",
+        popular: true,
+        desc: "Steady rankings and enquiries from Google, built month by month.",
+        features: ["SEO audit", "On-page SEO", "Content plan", "Link building", "Monthly report"],
+      },
+      {
+        tier: "Google or Meta Ads Management",
+        inr: "₹10,000/mo",
+        usd: "$180/mo",
+        desc: "Lead campaigns on Google or Facebook and Instagram. Ad spend is paid separately.",
+        features: ["Campaign setup", "Ad creatives", "Conversion tracking", "Weekly optimisation", "Monthly report"],
+      },
+      {
+        tier: "Social Media Management",
+        inr: "₹12,000/mo",
+        usd: "$200/mo",
+        desc: "A consistent, professional presence on the platforms your customers use.",
+        features: ["Content calendar", "Post and story design", "Community replies", "Monthly report"],
+      },
+    ],
+  },
+];
+
+// -----------------------------------------------------------------------------
+// Portfolio
+// -----------------------------------------------------------------------------
+
+export const PROJECTS = [
+  {
+    slug: "spendflow-fintech-web-platform",
+    title: "SpendFlow: A Fintech Web Platform Built for Clarity",
+    seoTitle: "SpendFlow Fintech Web Platform Case Study | MetaWebStudio",
+    seoDesc:
+      "How we designed and built a clean expense-tracking web platform with dashboards, secure login and fast performance for a fintech brand.",
+    category: "Website Design",
+    clientName: "SpendFlow",
+    summary: "A clean expense-tracking web platform with dashboards, secure login and fast performance for a fintech brand.",
+    description: `## The challenge
+
+Fintech users want to feel safe and understand their numbers quickly. The brand needed a platform that made money tracking simple instead of intimidating.
+
+## Our solution
+
+We designed a clear dashboard with simple charts, plain labels and a calm colour palette. We built secure login, category tracking and monthly summaries, with a fast front end and clean code.
+
+## What we delivered
+
+- Brand-aligned UI design
+- User dashboard with spending summaries
+- Secure authentication
+- Responsive layout for mobile and desktop
+- Marketing pages with SEO structure
+
+**Services:** Website design, web development`,
+    technologies: ["Next.js", "Tailwind CSS", "PostgreSQL", "Secure authentication"],
+    featured: true,
+  },
+  {
+    slug: "luxecart-fashion-store",
+    title: "LuxeCart: A Fashion Store Designed to Convert",
+    seoTitle: "LuxeCart Fashion eCommerce Store Case Study | MetaWebStudio",
+    seoDesc:
+      "A premium fashion online store with mobile-first design, smooth checkout and fast product browsing, built to turn visitors into buyers.",
+    category: "Ecommerce",
+    clientName: "LuxeCart",
+    summary: "A premium fashion online store with mobile-first design, smooth checkout and fast product browsing.",
+    description: `## The challenge
+
+Fashion shoppers decide visually and on their phones. The store needed to look premium while loading fast and making checkout effortless.
+
+## Our solution
+
+We created a clean, image-led layout with quick filters, large product photography, size guides and a short checkout with UPI and card payments. Images were compressed to keep pages fast.
+
+## What we delivered
+
+- Image-led home and collection pages
+- Filters by size, colour and price
+- Wishlist and quick view
+- One-page mobile checkout
+- Payment and shipping integration
+
+**Services:** eCommerce design and development`,
+    technologies: ["WooCommerce", "Razorpay", "UPI", "Shipping integration"],
+    featured: true,
+  },
+  {
+    slug: "medcore-diagnostics-portal",
+    title: "MedCore Diagnostics: A Portal Patients Can Trust",
+    seoTitle: "MedCore Diagnostics Portal Case Study | MetaWebStudio",
+    seoDesc:
+      "A diagnostics centre website and patient portal for test booking, report access and clear service information, built for trust and ease of use.",
+    category: "WordPress",
+    clientName: "MedCore Diagnostics",
+    summary: "A diagnostics centre website and patient portal for test booking, report access and clear service information.",
+    description: `## The challenge
+
+Patients wanted to book tests and download reports without calling or visiting. The centre also needed a website that felt professional and trustworthy.
+
+## Our solution
+
+We built a calm, accessible design with clear test listings, online booking and a secure report download area. Large text, simple steps and a strong contact section made it easy for all ages.
+
+## What we delivered
+
+- Test and package listing pages
+- Online booking form with confirmation
+- Secure patient login and report access
+- Location and timing pages for each branch
+- Local SEO setup
+
+**Services:** Web design, web development`,
+    technologies: ["WordPress", "PHP", "Schema.org", "Local SEO"],
+    featured: true,
+  },
+  {
+    slug: "swiftride-mobility-app",
+    title: "SwiftRide: A Mobility App Built for Speed and Simplicity",
+    seoTitle: "SwiftRide Mobility App Case Study | MetaWebStudio",
+    seoDesc:
+      "How we designed and developed a ride-booking mobile app with live tracking, simple booking and secure payments for a mobility startup.",
+    category: "Mobile Apps",
+    clientName: "SwiftRide",
+    summary: "A ride-booking mobile app with live tracking, simple booking and secure payments for a mobility startup.",
+    description: `## The challenge
+
+Ride booking must be quick and reliable. Users abandon an app that takes more than a few taps to book or that feels uncertain about the driver's arrival.
+
+## Our solution
+
+We designed a three-step booking flow, live map tracking and clear fare display. The backend supports driver and rider accounts, notifications and payments.
+
+## What we delivered
+
+- Rider and driver app interfaces
+- Live location tracking
+- Fare estimate and secure payments
+- Push notifications
+- Admin dashboard for trips and users
+
+**Services:** Mobile app design and development`,
+    technologies: ["React Native", "Node.js", "Firebase", "Google Maps"],
+    featured: true,
+  },
+  {
+    slug: "veloce-ev-brand-identity",
+    title: "Veloce: A Brand Identity for an Electric Future",
+    seoTitle: "Veloce EV Brand Identity Case Study | MetaWebStudio",
+    seoDesc:
+      "A modern brand identity for an electric vehicle company, including logo, colour system, typography and marketing materials.",
+    category: "Branding",
+    clientName: "Veloce EV",
+    summary: "A modern brand identity for an electric vehicle company: logo, colour system, typography and marketing materials.",
+    description: `## The challenge
+
+The EV space is crowded. Veloce needed an identity that felt modern, trustworthy and distinct from other vehicle brands.
+
+## Our solution
+
+We developed a logo with a sense of motion, a clean colour system built around energy and technology, and a type style that works from vehicle badges to digital screens.
+
+## What we delivered
+
+- Logo suite and usage rules
+- Colour palette and typography
+- Brochure and presentation templates
+- Social media design kit
+- Brand guideline PDF
+
+**Services:** Logo design, brand identity, graphic design`,
+    technologies: ["Illustrator", "InDesign", "Figma"],
+    featured: true,
+  },
+  {
+    slug: "scalepulse-b2b-growth-engine",
+    title: "ScalePulse: Building a B2B Lead Pipeline",
+    seoTitle: "ScalePulse B2B Lead Generation Case Study | MetaWebStudio",
+    seoDesc:
+      "How a combined website, SEO and Google Ads setup built a steady pipeline of B2B enquiries for a growth-focused company.",
+    category: "Digital Marketing",
+    clientName: "ScalePulse",
+    summary: "A combined website, SEO and Google Ads setup that built a steady pipeline of B2B enquiries.",
+    description: `## The challenge
+
+B2B buyers research for a long time before enquiring. ScalePulse needed a website and marketing system that earned trust and captured serious leads.
+
+## Our solution
+
+We built a focused website with service and industry pages, added in-depth content for search, and ran Google Ads on high-intent keywords with proper conversion tracking and a lead follow-up routine.
+
+## What we delivered
+
+- Service and industry landing pages
+- Technical SEO and content plan
+- Google Ads search campaigns
+- Lead form and call tracking
+- Monthly performance reporting
+
+**Services:** Website, SEO, Google Ads, lead tracking`,
+    technologies: ["Next.js", "Google Ads", "GA4", "Search Console"],
+    featured: true,
+  },
+];
+
+// -----------------------------------------------------------------------------
+// Blog
+// -----------------------------------------------------------------------------
+
+export const BLOG_POSTS = [
+  {
+    slug: "ai-seo-geo-optimization-guide",
+    seoTitle: "AI SEO and GEO Guide: Get Recommended by AI Tools",
+    seoDesc:
+      "Learn what GEO is, how it differs from SEO and the 7 steps to make your business visible in ChatGPT, Google AI Overviews and Perplexity.",
+    title: "AI SEO and GEO: How to Get Your Business Recommended by AI Search",
+    category: "Digital Marketing",
+    excerpt: "What Generative Engine Optimisation is and a practical 7-step plan to appear in AI answers.",
+    readTime: "6 min read",
+    sections: [
+      {
+        heading: "",
+        body: "Search is changing. Instead of scrolling ten blue links, many people now ask ChatGPT, Google AI Overviews or Perplexity a question and read one combined answer. If your business is not part of that answer, you are invisible to a growing group of buyers. This guide explains what to do about it.",
+      },
+      {
+        heading: "What is GEO?",
+        body: "Generative Engine Optimisation (GEO) is the practice of structuring your website and online presence so that AI tools can understand your business, trust it and mention it in their answers. Traditional SEO tries to rank a page in a list. GEO tries to get your brand named inside an answer.",
+      },
+      {
+        heading: "GEO vs SEO: the difference in one minute",
+        body: `| | SEO | GEO |
+|---|---|---|
+| Goal | Rank pages in search results | Be quoted or recommended in AI answers |
+| Output | A list of links | One written answer, sometimes with sources |
+| Key signals | Keywords, links, speed | Clarity, structure, trust, consistent facts |
+
+The two work together. A site that is fast, well-structured and trusted does well in both.`,
+      },
+      {
+        heading: "7 steps to improve your AI search visibility",
+        body: `1. **Say clearly what you do.** Put a plain sentence on your home page such as "We are a web design agency in Noida that builds websites for clinics and local businesses." AI tools prefer clear statements over clever slogans.
+2. **Answer real questions.** Write pages and FAQs that answer what customers ask, in short direct paragraphs. Put the answer first, then the detail.
+3. **Use headings and lists.** Structured content is easier for machines to extract. One topic per page and meaningful H2 and H3 headings help.
+4. **Add schema markup.** Organization, LocalBusiness, Service and FAQPage schema give AI and search engines facts in a format they can read directly.
+5. **Keep your facts consistent.** Business name, address, phone, services and profile links should match everywhere: website, Google Business Profile, LinkedIn and directories.
+6. **Earn mentions from trusted places.** Reviews, directory listings, guest articles and press mentions all help AI tools see you as a real, credible business.
+7. **Show real expertise.** Case studies, named authors, original examples and honest comparisons build the trust that AI tools look for.`,
+      },
+      {
+        heading: "How to check where you stand",
+        body: 'Ask ChatGPT, Gemini and Perplexity the questions your customers would ask, such as "best web design company in Noida". Note whether you appear, what is said about you and which competitors are named. Repeat monthly.',
+      },
+      {
+        heading: "Common mistakes",
+        body: `- Hiding key information inside images or sliders
+- Thin pages with vague marketing language
+- Different business details on different websites
+- Ignoring basic SEO while chasing AI trends`,
+      },
+      {
+        heading: "Final thought",
+        body: "GEO is not a trick. It rewards businesses that explain themselves clearly and are genuinely trusted. If you want an honest review of how your website looks to AI tools, our team can run a visibility check for you.\n\n[Get an AI search visibility check](/services/digital-marketing/ai-seo-geo-optimization)",
+      },
+    ],
+  },
+  {
+    slug: "high-converting-website-design-checklist",
+    seoTitle: "High-Converting Website Design Checklist (12 Points)",
+    seoDesc:
+      "A practical 12-point checklist to turn website visitors into enquiries, covering headline, speed, mobile, trust, forms and calls to action.",
+    title: "High-Converting Website Design: A 12-Point Checklist",
+    category: "Website Designing",
+    excerpt: "Twelve checks to find why your website gets visitors but few enquiries.",
+    readTime: "5 min read",
+    sections: [
+      {
+        heading: "",
+        body: "A website can look beautiful and still bring no business. The difference between a nice website and a working one is conversion: the share of visitors who call, message or buy. Use this checklist to find what is holding yours back.",
+      },
+      {
+        heading: "Message and clarity",
+        body: `1. **A clear headline.** A new visitor should understand what you offer and who it is for within five seconds.
+2. **One main action per page.** Decide whether the page wants a call, a form fill or a purchase, and make that the most visible button.
+3. **Benefits before features.** Explain how you solve the customer's problem first, then list what is included.`,
+      },
+      {
+        heading: "Speed and usability",
+        body: `4. **Fast loading.** Compress images, limit plugins and use good hosting. Slow pages lose visitors before they read a word.
+5. **Mobile first.** Check every page on a real phone. Buttons should be easy to tap and text easy to read without zooming.
+6. **Simple navigation.** Five to seven menu items are enough. Make services and contact easy to find.`,
+      },
+      {
+        heading: "Trust",
+        body: `7. **Real testimonials.** Use names, photos or company names where possible. Specific comments beat generic praise.
+8. **Proof of work.** Show case studies with the problem, your solution and the result.
+9. **Visible contact details.** Phone number, address and email should appear in the header or footer. A WhatsApp button helps in India.`,
+      },
+      {
+        heading: "Conversion elements",
+        body: `10. **Short forms.** Ask only for what you need. Every extra field reduces submissions.
+11. **Strong calls to action.** Replace "Submit" with specific words like "Get My Free Quote".
+12. **Tracking.** Set up Google Analytics and conversion tracking so you can see which pages and sources bring enquiries.`,
+      },
+      {
+        heading: "How to use this checklist",
+        body: "Score your site out of 12. Fix the lowest-scoring areas first, starting with clarity and mobile experience because they affect every visitor. Then test one change at a time so you know what worked.\n\nWant a second opinion? We offer a free website review that covers these points and tells you what to fix first. See our [website designing services](/services/website-designing) or [get a free website review](/contact).",
+      },
+    ],
+  },
+  {
+    slug: "wordpress-vs-nextjs-for-business",
+    seoTitle: "WordPress vs Next.js for Business Websites: Which to Pick",
+    seoDesc:
+      "WordPress or Next.js? Compare cost, speed, SEO, editing ease and scalability to choose the right technology for your business website.",
+    title: "WordPress vs Next.js: Which Is Right for Your Business Website?",
+    category: "Website Development",
+    excerpt: "A plain-language comparison to help you choose between WordPress and Next.js.",
+    readTime: "5 min read",
+    sections: [
+      {
+        heading: "",
+        body: "This is one of the most common questions we hear. The honest answer is that both are good, and the right choice depends on what you need. Here is a simple way to decide.",
+      },
+      {
+        heading: "WordPress in short",
+        body: "WordPress is a content management system. You log in, edit pages and publish posts without writing code. It has thousands of plugins for forms, SEO, bookings and online stores.",
+      },
+      {
+        heading: "Next.js in short",
+        body: "Next.js is a framework for building custom web applications with React. Developers write the code, which gives full control over design, speed and features.",
+      },
+      {
+        heading: "Side-by-side comparison",
+        body: `| Factor | WordPress | Next.js |
+|---|---|---|
+| Typical cost | Lower | Higher |
+| Build time | Faster | Longer |
+| Editing content | Very easy for non-technical teams | Needs a CMS or developer set up |
+| Speed | Good when well built and cached | Excellent by default |
+| SEO | Strong with good setup | Strong, needs developer care |
+| Custom features | Plugins or custom plugins | Fully custom |
+| Ongoing maintenance | Updates and security needed | Fewer updates, developer needed for changes |`,
+      },
+      {
+        heading: "Choose WordPress if...",
+        body: `- You want a business website, blog or online store live quickly
+- Your team will update content regularly
+- You want to keep costs predictable
+- You need common features like forms, bookings or WooCommerce`,
+      },
+      {
+        heading: "Choose Next.js if...",
+        body: `- You are building a web application, dashboard or SaaS product
+- You need very custom features or complex user logins
+- Performance at scale is critical
+- You have developer support for ongoing changes`,
+      },
+      {
+        heading: "A middle path",
+        body: "Some businesses use WordPress as the content manager and Next.js for the front end. This gives easy editing and fast pages, but costs more and needs more skill to maintain. It makes sense for larger content sites, not for most small businesses.",
+      },
+      {
+        heading: "Our recommendation",
+        body: "For most small and mid-sized businesses, a well-built WordPress site is the best balance of cost, speed and ease. For products and platforms with unique logic, Next.js is a better foundation. If you are unsure, describe your project to us and we will tell you honestly which fits.\n\nSee our [WordPress website development service](/services/website-development/wordpress-website-development) or [talk to us about your project](/contact).",
+      },
+    ],
+  },
+];

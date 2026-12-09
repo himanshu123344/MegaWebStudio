@@ -3,8 +3,8 @@ import { getSiteSettings } from "@/lib/site";
 import LegalPage from "../LegalPage";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy",
-  description: "How MegaWebStudio collects, uses and protects the personal information you share with us.",
+  title: { absolute: "Privacy Policy | MetaWebStudio" },
+  description: "Read how MetaWebStudio collects, uses and protects your personal information when you use our website and services.",
   alternates: { canonical: "/privacy-policy" },
 };
 
@@ -15,51 +15,39 @@ export default async function PrivacyPolicyPage() {
     <LegalPage
       title="Privacy Policy"
       updated="December 2026"
-      intro={`${siteName} ("we", "us", "our") respects your privacy. This policy explains what personal information we collect through this website, why we collect it, and how we keep it safe.`}
+      intro={`This policy explains what personal information ${siteName} collects, how we use it and the choices you have.`}
       sections={[
+        { heading: "Who we are", body: [`${siteName}, ${address}. Contact: ${contactEmail}.`] },
         {
           heading: "Information we collect",
           body: [
-            "When you submit our contact or quote form we collect your name, email address, phone number, the service you are interested in, your budget range and the project details you choose to share.",
-            "Like most websites, our servers may record basic technical data such as your IP address, browser type and the pages you visit. We use this only to keep the site secure and working well.",
+            "Details you give us through forms, email, phone or WhatsApp, such as name, email, phone number, company and project details.",
+            "We also collect basic usage data such as pages visited, device type and approximate location through analytics tools and cookies.",
           ],
         },
         {
-          heading: "How we use your information",
-          body: [
-            "We use the details you send us to reply to your inquiry, prepare proposals and quotes, and deliver the services you request.",
-            "We do not use your details for unrelated marketing without your consent, and we never sell or rent your personal data to anyone.",
-          ],
+          heading: "How we use it",
+          body: ["To reply to your enquiries, provide quotes and services, improve our website, send updates you have asked for and meet legal obligations."],
         },
         {
-          heading: "Storage and security",
+          heading: "Sharing",
           body: [
-            "Inquiries are stored in a secured database that only authorised team members can access through a password-protected admin panel.",
-            "We keep inquiry data only for as long as needed to respond to you and to meet legal or accounting obligations.",
+            "We do not sell your personal data. We may share it with trusted service providers such as hosting, email and analytics tools, only as needed to run our business, or when required by law.",
           ],
         },
         {
           heading: "Cookies",
-          body: [
-            "This website does not use advertising or tracking cookies. A strictly necessary cookie is used only to keep administrators signed in to the admin panel.",
-          ],
+          body: ["We use cookies for analytics and to improve your experience. You can disable cookies in your browser settings."],
         },
         {
-          heading: "Third-party links",
-          body: [
-            "Our website may link to other sites such as WhatsApp or social networks. Their privacy practices are governed by their own policies.",
-          ],
+          heading: "Data security",
+          body: ["We use reasonable technical and organisational measures to protect your information, but no online system is completely secure."],
         },
         {
           heading: "Your rights",
-          body: [
-            `You can ask us to access, correct or delete the personal information we hold about you at any time by emailing ${contactEmail}.`,
-          ],
+          body: [`You can ask us to access, correct or delete your personal data by emailing ${contactEmail}.`],
         },
-        {
-          heading: "Contact",
-          body: [`${siteName}, ${address}. Email: ${contactEmail}.`],
-        },
+        { heading: "Changes", body: ["We may update this policy and will change the date above when we do."] },
       ]}
     />
   );

@@ -11,6 +11,7 @@ import JsonLd from "@/app/components/JsonLd";
 import CardImage from "@/app/components/CardImage";
 import BlogCard from "@/app/components/BlogCard";
 import CtaBanner from "@/app/components/CtaBanner";
+import RichText from "@/app/components/RichText";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -31,8 +32,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const title = post.seoTitle || post.title;
   const description = post.seoDesc || post.excerpt;
   return {
-    // Skip the " | MegaWebStudio" suffix when it would push the title past ~60 characters.
-    title: `${title} | MegaWebStudio`.length > 60 ? { absolute: title } : title,
+    // Skip the " | MetaWebStudio" suffix when it would push the title past ~60 characters.
+    title: title.includes("|") || `${title} | MetaWebStudio`.length > 60 ? { absolute: title } : title,
     description,
     alternates: { canonical: `/blog/${post.slug}` },
     openGraph: {
@@ -106,18 +107,8 @@ export default async function BlogPostPage({ params }: Props) {
           <div className="max-w-3xl mx-auto space-y-10">
             {post.sections.map((s, i) => (
               <section key={i}>
-                <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-900">{s.heading}</h2>
-                <div className="mt-4 space-y-4 text-lg text-slate-700 leading-relaxed">
-                  {s.body
-                    .split(/\n{2,}/)
-                    .map((para) => para.trim())
-                    .filter(Boolean)
-                    .map((para, j) => (
-                      <p key={j} className="whitespace-pre-line">
-                        {para}
-                      </p>
-                    ))}
-                </div>
+                {s.heading && <h2 className="mb-4 font-display text-2xl sm:text-3xl font-bold text-slate-900">{s.heading}</h2>}
+                <RichText text={s.body} className="text-lg text-slate-700 leading-relaxed" />
               </section>
             ))}
             <Link href="/blog" className="inline-flex items-center gap-2 text-sm font-semibold text-slate-500 hover:text-blue-600">

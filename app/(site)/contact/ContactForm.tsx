@@ -58,7 +58,7 @@ export default function ContactForm({ services, initialService }: { services: st
         <CheckCircle2 className="w-14 h-14 text-emerald-500 mx-auto" aria-hidden />
         <h2 className="font-display text-2xl font-bold text-slate-900">Inquiry Received!</h2>
         <p className="text-slate-600 max-w-md mx-auto">
-          Thank you for contacting MegaWebStudio. Our team will get back to you within 24 hours.
+          Thank you for contacting MetaWebStudio. Our team will get back to you within 24 hours.
         </p>
         <button
           type="button"

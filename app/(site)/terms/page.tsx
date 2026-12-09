@@ -3,8 +3,8 @@ import { getSiteSettings } from "@/lib/site";
 import LegalPage from "../LegalPage";
 
 export const metadata: Metadata = {
-  title: "Terms & Conditions",
-  description: "The terms that apply when you use the MegaWebStudio website or engage us for digital services.",
+  title: { absolute: "Terms of Service | MetaWebStudio" },
+  description: "The terms that apply when you use the MetaWebStudio website or hire us for web design, development or marketing services.",
   alternates: { canonical: "/terms" },
 };
 
@@ -13,71 +13,53 @@ export default async function TermsPage() {
 
   return (
     <LegalPage
-      title="Terms & Conditions"
+      title="Terms of Service"
       updated="December 2026"
-      intro={`These terms apply to your use of the ${siteName} website and to any services you engage us for. By using this website or accepting a proposal from us, you agree to these terms.`}
+      intro={`These terms apply when you use the ${siteName} website or hire us for our services.`}
       sections={[
         {
-          heading: "Use of this website",
+          heading: "Services",
           body: [
-            "The content on this website is provided for general information. We work to keep it accurate and up to date, but it does not form a binding offer.",
-            "You agree not to misuse the website, attempt to gain unauthorised access to it, or submit false or harmful information through its forms.",
+            "We provide web design, development, graphic design, app development and digital marketing services as described in each written quote or agreement.",
           ],
         },
         {
-          heading: "Proposals, pricing and payment",
+          heading: "Quotes and payment",
           body: [
-            "Prices shown on the website are starting prices. Each project is confirmed through a written proposal or quotation that sets out the scope, timeline and fees.",
-            "Unless agreed otherwise in writing, projects are billed in milestones, with an advance payment before work begins. Applicable taxes (including GST) are charged in addition to quoted fees.",
-            "Monthly marketing services are billed in advance and can be cancelled with 30 days' written notice.",
+            "Work begins after you approve a written quote and pay the agreed advance. Remaining payments follow the milestones in the quote. Prices exclude GST and third-party costs unless stated.",
           ],
         },
         {
           heading: "Client responsibilities",
+          body: ["You agree to provide content, images and feedback on time and to own or have permission to use the material you supply."],
+        },
+        {
+          heading: "Timelines",
+          body: ["Delivery dates depend on timely feedback and content. Delays from the client side may extend the schedule."],
+        },
+        {
+          heading: "Ownership",
           body: [
-            "You agree to provide content, feedback, access credentials and approvals in a timely way. Delays in receiving these may move delivery dates.",
-            "You confirm that any material you supply (text, images, logos) is yours to use or properly licensed.",
+            "After full payment, you own the final website design and content created for you. We keep ownership of our tools, frameworks and general know-how, and may show the finished work in our portfolio unless you ask us not to.",
           ],
         },
         {
-          heading: "Revisions and changes in scope",
-          body: [
-            "Each proposal includes a stated number of revision rounds. Work outside the agreed scope is quoted separately before it starts.",
-          ],
+          heading: "Third-party services",
+          body: ["Hosting, plugins, domains and ad platforms are provided by third parties and are subject to their own terms."],
         },
         {
-          heading: "Intellectual property",
-          body: [
-            "Once all fees are paid in full, ownership of the final deliverables created specifically for you transfers to you.",
-            "Third-party software, plugins, fonts and stock assets remain subject to their own licences. We may show completed work in our portfolio unless you ask us not to in writing.",
-          ],
-        },
-        {
-          heading: "Hosting, maintenance and third-party services",
-          body: [
-            "Hosting, domains, payment gateways and other third-party services are provided by their respective vendors and are subject to their terms. We are not responsible for outages or changes made by those providers.",
-          ],
-        },
-        {
-          heading: "Marketing results",
-          body: [
-            "SEO, AI search and advertising results depend on factors outside our control, such as search engine algorithms and competition. We commit to best practices and transparent reporting, but we do not guarantee specific rankings or revenue.",
-          ],
+          heading: "No guarantee of rankings or sales",
+          body: ["We follow best practice but cannot guarantee specific search rankings, traffic or revenue."],
         },
         {
           heading: "Limitation of liability",
-          body: [
-            `To the extent permitted by law, ${siteName}'s total liability for any claim relating to a project is limited to the fees paid for that project. We are not liable for indirect or consequential losses.`,
-          ],
+          body: ["To the extent permitted by law, our liability is limited to the amount you paid for the service in question."],
         },
         {
           heading: "Governing law",
-          body: ["These terms are governed by the laws of India. Courts in Uttar Pradesh, India have jurisdiction over any disputes."],
+          body: ["These terms are governed by the laws of India, with courts in Gautam Buddha Nagar, Uttar Pradesh having jurisdiction."],
         },
-        {
-          heading: "Contact",
-          body: [`Questions about these terms? Email us at ${contactEmail}.`],
-        },
+        { heading: "Contact", body: [contactEmail] },
       ]}
     />
   );

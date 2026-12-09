@@ -27,7 +27,7 @@ const emptyForm = (): Form => ({
   title: "",
   slug: "",
   category: BLOG_CATEGORIES[0],
-  author: "MegaWebStudio Team",
+  author: "MetaWebStudio Team",
   authorRole: "Digital Agency",
   readTime: "",
   excerpt: "",
@@ -343,7 +343,7 @@ export default function BlogPanel({ flash, onUnauthorized }: PanelProps) {
               {form.sections.length} section{form.sections.length > 1 ? "s" : ""}
             </span>
           </div>
-          <p className="text-xs text-slate-400 mb-5">Each section has a heading and body text. Leave a blank line between paragraphs.</p>
+          <p className="text-xs text-slate-400 mb-5">Heading is optional (leave it empty for an intro). Formatting: blank line = new paragraph, <code>- </code> bullet list, <code>1. </code> numbered list, **bold**, [link text](/page), and | table | rows |.</p>
 
           <div className="space-y-4">
             {form.sections.map((s, i) => (
@@ -368,7 +368,7 @@ export default function BlogPanel({ flash, onUnauthorized }: PanelProps) {
                     </button>
                   </div>
                 </div>
-                <input value={s.heading} onChange={(e) => setSection(i, { heading: e.target.value })} placeholder="Section heading" aria-label={`Section ${i + 1} heading`} className={`${inputCls} mb-3 font-semibold`} />
+                <input value={s.heading} onChange={(e) => setSection(i, { heading: e.target.value })} placeholder="Section heading (optional)" aria-label={`Section ${i + 1} heading`} className={`${inputCls} mb-3 font-semibold`} />
                 <textarea rows={6} value={s.body} onChange={(e) => setSection(i, { body: e.target.value })} placeholder="Write the section content here..." aria-label={`Section ${i + 1} body`} className={`${inputCls} resize-y leading-relaxed`} />
               </div>
             ))}

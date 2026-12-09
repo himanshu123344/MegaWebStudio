@@ -129,7 +129,7 @@ export default function Footer({
               </li>
               <li>
                 <Link href="/terms" className={linkCls}>
-                  Terms &amp; Conditions
+                  Terms of Service
                 </Link>
               </li>
               <li>

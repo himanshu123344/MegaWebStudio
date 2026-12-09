@@ -6,22 +6,20 @@ import {
   ArrowUpRight,
   Briefcase,
   Building2,
-  Check,
+  Flower2,
   GraduationCap,
   Headphones,
   HeartPulse,
   Landmark,
   Layers,
-  Phone,
-  Plane,
-  Quote,
-  Rocket,
+  MapPin,
+  MessageCircle,
   ShieldCheck,
   ShoppingBag,
   Sparkles,
   TrendingUp,
+  Truck,
   Zap,
-  Globe,
 } from "lucide-react";
 import { FaqAccordion } from "@/app/components/HomeInteractive";
 import ServicesBento from "@/app/components/ServicesBento";
@@ -29,7 +27,7 @@ import BlogCard from "@/app/components/BlogCard";
 import CardImage from "@/app/components/CardImage";
 import CtaBanner from "@/app/components/CtaBanner";
 import JsonLd from "@/app/components/JsonLd";
-import { HOME_FAQS, TESTIMONIALS } from "@/app/components/home-data";
+import { HOME_FAQS } from "@/app/components/home-data";
 import { btnPrimary, btnSecondary, card, container, gradientText, SectionHeading } from "@/app/components/ui";
 import { prisma } from "@/lib/prisma";
 import { getCategories, getSiteSettings, whatsappLink } from "@/lib/site";
@@ -38,34 +36,44 @@ import { toBlogPost } from "@/lib/blog";
 import { toExplorerCategories } from "@/lib/service-meta";
 
 export const metadata: Metadata = {
+  title: { absolute: "Website Design & Digital Marketing Agency in Noida | MetaWebStudio" },
+  description:
+    "MetaWebStudio is a Noida web design and digital marketing agency. We build fast websites, apps and SEO systems that bring in real leads. Get a free quote today.",
   alternates: { canonical: "/" },
 };
 
 const PROCESS = [
-  { step: "01", title: "Discover & Audit", desc: "We study your business, audience, competitors and analytics to set clear, measurable goals." },
-  { step: "02", title: "Plan & Design", desc: "Sitemap, wireframes, UI design and tech-stack decisions — approved by you before any code is written." },
-  { step: "03", title: "Build & Launch", desc: "Fast, secure, SEO-ready development with weekly previews, full QA and a smooth launch." },
-  { step: "04", title: "Grow & Scale", desc: "SEO, Google Ads, Meta Ads and conversion improvements with transparent monthly reports." },
+  { step: "01", title: "Discover", desc: "We study your business, customers and competitors before opening any design tool." },
+  { step: "02", title: "Plan & Design", desc: "You get a clear sitemap, wireframes and a visual design to approve." },
+  { step: "03", title: "Build & Launch", desc: "We develop, test on real devices and launch with speed and security checks done." },
+  { step: "04", title: "Grow", desc: "After launch we track results and improve rankings, leads and conversions every month." },
 ];
 
 const WHY = [
-  { title: "Customised Solutions", desc: "Every website, app and campaign is built around your business model — no generic templates.", Icon: Layers },
-  { title: "Modern Technology", desc: "Next.js, React, Laravel, WordPress, Kotlin, Swift and AI-ready stacks that scale with you.", Icon: Zap },
-  { title: "Mobile-First Design", desc: "A flawless experience on phones, tablets, laptops and large desktop screens.", Icon: Globe },
-  { title: "SEO & AI-Search Ready", desc: "Clean semantic code, schema markup and GEO so you rank on Google and AI assistants.", Icon: Sparkles },
-  { title: "Speed & Security", desc: "Sub-second page loads, strong Core Web Vitals, SSL and security best practices.", Icon: ShieldCheck },
-  { title: "Dedicated Support", desc: "A single point of contact, clear milestones and reliable post-launch support.", Icon: Headphones },
+  { title: "One accountable team", desc: "No handoffs between agencies. One point of contact from brief to launch.", Icon: Layers },
+  {
+    title: "Built for search from day one",
+    desc: "Clean code, fast loading, proper headings and schema are part of every build, not an add-on.",
+    Icon: Zap,
+  },
+  {
+    title: "Ready for AI search",
+    desc: "Your content is structured so Google, ChatGPT and other AI tools can understand and recommend you.",
+    Icon: Sparkles,
+  },
+  { title: "Transparent pricing", desc: "You know the cost and timeline before we start.", Icon: ShieldCheck },
+  { title: "Support after launch", desc: "Fixes, updates and monthly reports are available when you need them.", Icon: Headphones },
 ];
 
 const INDUSTRIES = [
-  { name: "Healthcare", Icon: HeartPulse },
-  { name: "Education", Icon: GraduationCap },
+  { name: "Healthcare & Clinics", Icon: HeartPulse },
   { name: "Real Estate", Icon: Building2 },
-  { name: "Ecommerce", Icon: ShoppingBag },
-  { name: "Finance", Icon: Landmark },
-  { name: "Travel", Icon: Plane },
-  { name: "Corporate", Icon: Briefcase },
-  { name: "Startups", Icon: Rocket },
+  { name: "Education", Icon: GraduationCap },
+  { name: "eCommerce & Fashion", Icon: ShoppingBag },
+  { name: "Fintech", Icon: Landmark },
+  { name: "Logistics", Icon: Truck },
+  { name: "Spas & Salons", Icon: Flower2 },
+  { name: "Professional Services", Icon: Briefcase },
 ];
 
 /** Large featured case study card (image with text overlay). */
@@ -139,8 +147,7 @@ export default async function HomePage() {
   const projects = projectRows.map(toProject);
   const posts = postRows.map(toBlogPost);
   const explorer = toExplorerCategories(categories);
-  const serviceCount = explorer.reduce((n, c) => n + c.services.length, 0);
-  const wa = whatsappLink(settings.whatsappNumber, "Hi MegaWebStudio, I'd like to discuss a project.");
+  const wa = whatsappLink(settings.whatsappNumber, "Hi MetaWebStudio, I'd like to discuss a project.");
   const [statA, , , statD] = settings.homeStats;
 
   return (
@@ -161,32 +168,29 @@ export default async function HomePage() {
           <div className="grid lg:grid-cols-2 gap-14 lg:gap-10 items-center">
             <div>
               <span className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-4 py-1.5 text-sm font-semibold text-blue-700">
-                <span className="w-1.5 h-1.5 rounded-full bg-blue-600" aria-hidden /> Full-Service Digital Growth Agency
+                <span className="w-1.5 h-1.5 rounded-full bg-blue-600" aria-hidden /> Design · Development · Apps · Marketing
               </span>
-              <h1 className="mt-7 font-display text-[2.6rem] sm:text-6xl font-extrabold tracking-tight text-slate-900 leading-[1.05]">
-                Your Vision. Our Creativity. <span className={gradientText}>Powerful Digital Results.</span>
+              <h1 className="mt-7 font-display text-[2.4rem] sm:text-[3.4rem] font-extrabold tracking-tight text-slate-900 leading-[1.07]">
+                Website Design &amp; <span className={gradientText}>Digital Marketing Agency</span> in Noida
               </h1>
               <p className="mt-7 text-lg text-slate-600 leading-relaxed max-w-xl">
-                {settings.siteName} brings together <strong className="font-semibold text-slate-900">website design</strong>,{" "}
-                <strong className="font-semibold text-slate-900">web &amp; app development</strong>,{" "}
-                <strong className="font-semibold text-slate-900">branding</strong> and{" "}
-                <strong className="font-semibold text-slate-900">digital marketing</strong> — one team accountable for your growth.
+                We design, build and market websites that load fast, rank on Google and turn visitors into enquiries. One team for design,
+                development, apps and growth.
               </p>
               <div className="mt-9 flex flex-wrap gap-3.5">
                 <Link href="/contact" className={btnPrimary}>
-                  Get Free Consultation <ArrowRight className="w-4 h-4" aria-hidden />
+                  Get a Free Quote <ArrowRight className="w-4 h-4" aria-hidden />
                 </Link>
-                <a href={`tel:${settings.contactPhone.replace(/[^\d+]/g, "")}`} className={btnSecondary}>
-                  <Phone className="w-4 h-4 text-blue-600" aria-hidden /> {settings.contactPhone}
-                </a>
+                {wa && (
+                  <a href={wa} target="_blank" rel="noopener noreferrer" className={btnSecondary}>
+                    <MessageCircle className="w-4 h-4 text-emerald-600" aria-hidden /> Chat on WhatsApp
+                  </a>
+                )}
               </div>
-              <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-[15px] text-slate-700">
-                {[`${serviceCount} specialised services`, "INR & USD pricing", "Reply within 24 hours"].map((t) => (
-                  <li key={t} className="flex items-center gap-2">
-                    <Check className="w-4 h-4 text-emerald-600 shrink-0" aria-hidden /> {t}
-                  </li>
-                ))}
-              </ul>
+              <p className="mt-8 flex items-start gap-2 text-[15px] text-slate-600 max-w-xl">
+                <MapPin className="w-4 h-4 text-blue-600 shrink-0 mt-1" aria-hidden />
+                Based in Sector 63, Noida. Working with businesses across India, the USA, the UK and Europe.
+              </p>
             </div>
 
             {/* Photo collage */}
@@ -248,8 +252,8 @@ export default async function HomePage() {
         <div className={container}>
           <SectionHeading
             kicker="What We Do"
-            title={`${explorer.length} Expert Divisions. ${serviceCount} Specialised Services.`}
-            desc="Everything you need to launch, run and grow your business online — under one roof."
+            title="Web, App and Marketing Services Under One Roof"
+            desc="Most businesses juggle a designer, a developer and a marketer who never talk to each other. At MetaWebStudio one team handles all of it, so your website, your ads and your SEO work towards the same goal: more customers."
             action={
               <Link href="/services" className="inline-flex items-center gap-1.5 text-sm font-bold text-blue-600 hover:text-blue-700 shrink-0">
                 View All Services <ArrowRight className="w-4 h-4" aria-hidden />
@@ -295,7 +299,7 @@ export default async function HomePage() {
       {/* PROCESS — timeline */}
       <section className="py-24">
         <div className={container}>
-          <SectionHeading center kicker="How We Work" title="From First Call to Measurable Growth" desc="A simple, transparent four-step process — you always know what happens next." />
+          <SectionHeading center kicker="How We Work" title="A Simple 4-Step Process" desc="You always know what happens next, and what it costs." />
           <div className="relative">
           <div className="absolute left-7 top-7 bottom-7 w-px bg-gradient-to-b from-blue-600 via-violet-500 to-emerald-500 lg:left-[12.5%] lg:right-[12.5%] lg:top-7 lg:bottom-auto lg:h-px lg:w-auto lg:bg-gradient-to-r" aria-hidden />
           <ol className="relative grid gap-10 lg:grid-cols-4 lg:gap-6">
@@ -318,8 +322,8 @@ export default async function HomePage() {
       {/* WHY + INDUSTRIES */}
       <section className="py-24 bg-slate-50 border-y border-slate-200">
         <div className={container}>
-          <SectionHeading center kicker={`The ${settings.siteName} Advantage`} title="Why Growing Brands Choose Us" />
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <SectionHeading center kicker={`Why ${settings.siteName}`} title="Why Businesses Choose Us" />
+          <div className="flex flex-wrap justify-center gap-5 *:w-full sm:*:w-[calc(50%-0.625rem)] lg:*:w-[calc(33.333%-0.834rem)]">
             {WHY.map(({ title, desc, Icon }) => (
               <div key={title} className={`${card} p-7`}>
                 <span className="w-11 h-11 rounded-xl bg-blue-50 flex items-center justify-center">
@@ -332,7 +336,7 @@ export default async function HomePage() {
           </div>
 
           <div className="mt-16 rounded-3xl border border-slate-200 bg-white p-8 sm:p-10">
-            <p className="text-center text-xs font-bold uppercase tracking-[0.25em] text-slate-500">Industries We Serve</p>
+            <h2 className="text-center text-xs font-bold uppercase tracking-[0.25em] text-slate-500">Industries We Serve</h2>
             <ul className="mt-6 flex flex-wrap justify-center gap-3">
               {INDUSTRIES.map(({ name, Icon }) => (
                 <li key={name} className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm font-semibold text-slate-700">
@@ -344,33 +348,13 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* TESTIMONIALS */}
-      <section className="py-24">
-        <div className={container}>
-          <SectionHeading center kicker="Client Stories" title="Trusted by Growth-Focused Leaders" />
-          <div className="grid md:grid-cols-3 gap-6">
-            {TESTIMONIALS.map((t) => (
-              <figure key={t.author} className={`${card} p-7 flex flex-col`}>
-                <Quote className="w-8 h-8 text-blue-200" aria-hidden />
-                <blockquote className="mt-4 flex-1 text-slate-700 leading-relaxed">&ldquo;{t.quote}&rdquo;</blockquote>
-                <figcaption className="mt-6 pt-5 border-t border-slate-100">
-                  <p className="font-bold text-slate-900">{t.author}</p>
-                  <p className="text-sm text-slate-500">{t.role}</p>
-                  <span className="mt-3 inline-block rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-blue-700">{t.tag}</span>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* BLOG */}
       {posts.length > 0 && (
-        <section className="py-24 bg-slate-50 border-y border-slate-200">
+        <section className="py-24">
           <div className={container}>
             <SectionHeading
-              kicker="Growth Playbooks"
-              title="Latest Insights & Guides"
+              kicker="Latest Insights"
+              title="Guides From Our Blog"
               action={
                 <Link href="/blog" className="inline-flex items-center gap-1.5 text-sm font-bold text-blue-600 hover:text-blue-700 shrink-0">
                   Read All Articles <ArrowRight className="w-4 h-4" aria-hidden />
@@ -387,14 +371,19 @@ export default async function HomePage() {
       )}
 
       {/* FAQ */}
-      <section className="py-24">
+      <section className="py-24 bg-slate-50 border-y border-slate-200">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionHeading center kicker="Clarity Before Commitment" title="Frequently Asked Questions" desc="Straight answers on timelines, pricing, SEO, ownership and support." />
+          <SectionHeading center kicker="FAQ" title="Frequently Asked Questions" desc="Straight answers on cost, timelines, SEO, editing and support." />
           <FaqAccordion items={HOME_FAQS} />
         </div>
       </section>
 
-      <CtaBanner whatsapp={wa} />
+      <CtaBanner
+        title="Ready to Grow Your Business Online?"
+        desc={`Tell us what you need and we will reply within 24 hours with a clear plan and quote. Call or WhatsApp ${settings.contactPhone}, or send us a message.`}
+        cta="Start Your Project"
+        whatsapp={wa}
+      />
     </>
   );
 }

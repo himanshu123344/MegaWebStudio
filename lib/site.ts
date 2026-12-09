@@ -22,12 +22,12 @@ export type SiteSettingsData = {
 };
 
 export const DEFAULT_SETTINGS: SiteSettingsData = {
-  siteName: "MegaWebStudio",
-  tagline: "Building Digital Experiences That Drive Business Growth.",
+  siteName: "MetaWebStudio",
+  tagline: "Website design, development and digital marketing in Noida.",
   headerCtaText: "Get a Quote",
   footerAbout:
-    "MegaWebStudio is a full-service digital agency specializing in custom website design, full-stack web & mobile app development, branding, and ROI-driven digital marketing.",
-  contactEmail: "hello@megawebstudio.com",
+    "MetaWebStudio is a web design and digital marketing agency in Sector 63, Noida. We build fast websites, apps and SEO systems that bring in real leads for businesses across India, the USA, the UK and Europe.",
+  contactEmail: "hello@metawebstudio.in",
   contactPhone: "+91 95402-26920",
   whatsappNumber: "919540226920",
   address: "Sector 63, Noida, Uttar Pradesh, India",

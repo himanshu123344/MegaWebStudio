@@ -82,7 +82,7 @@ export async function sendInquiryNotification(inq: InquiryMail) {
 
   try {
     await getTransporter().sendMail({
-      from: `"MegaWebStudio Website" <${process.env.SMTP_FROM || process.env.SMTP_USER}>`,
+      from: `"MetaWebStudio Website" <${process.env.SMTP_FROM || process.env.SMTP_USER}>`,
       to: process.env.NOTIFY_EMAIL,
       replyTo: { name: inq.name, address: inq.email },
       subject: `New inquiry: ${inq.service} — ${inq.name}`.replace(/[\r\n]+/g, " ").slice(0, 200),

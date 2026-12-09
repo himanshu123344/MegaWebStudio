@@ -5,9 +5,9 @@ import BlogCard from "@/app/components/BlogCard";
 import { container, PageHero } from "@/app/components/ui";
 
 export const metadata: Metadata = {
-  title: "Blog & Digital Growth Insights",
+  title: { absolute: "Web Design, SEO & AI Search Guides | MetaWebStudio Blog" },
   description:
-    "Practical guides on web development, UI/UX design, SEO, AI SEO & GEO optimization, and performance marketing from the MegaWebStudio team.",
+    "Practical guides on website design, SEO, AI search optimisation and choosing the right technology for your business, written by the MetaWebStudio team.",
   alternates: { canonical: "/blog" },
 };
 
@@ -17,9 +17,9 @@ export default async function BlogPage() {
   return (
     <>
       <PageHero
-        kicker="Insights & Resources"
-        title="Growth Playbooks & Guides"
-        desc="Actionable advice on websites, apps, SEO, AI search and paid advertising — written by our team."
+        kicker="Blog"
+        title="Insights and Guides for Growing Online"
+        desc="Short, practical articles on web design, SEO and digital marketing. No fluff, just what works for small and growing businesses."
       />
       <section className="py-16">
         <div className={container}>

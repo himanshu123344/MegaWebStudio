@@ -61,7 +61,7 @@ export default function AdminDashboard({
       <header className="border-b border-white/10 bg-[#050714]/90 backdrop-blur sticky top-0 z-20">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
           <div className="min-w-0">
-            <div className="text-sm font-extrabold text-white leading-tight">MegaWebStudio Admin</div>
+            <div className="text-sm font-extrabold text-white leading-tight">MetaWebStudio Admin</div>
             <div className="text-[11px] text-slate-500 leading-tight truncate">{admin.email}</div>
           </div>
           <div className="flex items-center gap-2">
