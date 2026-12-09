@@ -9,6 +9,8 @@ export const SITE_SETTINGS = {
   footerAbout:
     "MetaWebStudio is a web design and digital marketing agency in Sector 63, Noida. We build fast websites, apps and SEO systems that bring in real leads for businesses across India, the USA, the UK and Europe.",
   contactEmail: "hello@metawebstudio.in",
+  // No social profiles yet. Add real URLs in Admin → Settings once they exist.
+  socialLinks: JSON.stringify({}),
 };
 
 // -----------------------------------------------------------------------------

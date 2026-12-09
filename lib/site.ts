@@ -40,6 +40,19 @@ export const DEFAULT_SETTINGS: SiteSettingsData = {
   ],
 };
 
+/** Drop placeholder links such as "https://facebook.com" that point at no actual profile. */
+function realProfiles(links: SocialLinks): SocialLinks {
+  const out: SocialLinks = {};
+  for (const [key, url] of Object.entries(links) as [keyof SocialLinks, string | undefined][]) {
+    try {
+      if (url && new URL(url).pathname.replace(/\/+$/, "")) out[key] = url;
+    } catch {
+      // Ignore malformed URLs.
+    }
+  }
+  return out;
+}
+
 /** Site-wide settings (deduplicated per request with React cache). */
 export const getSiteSettings = cache(async (): Promise<SiteSettingsData> => {
   const row = await prisma.siteSettings.findUnique({ where: { id: "default" } });
@@ -53,7 +66,7 @@ export const getSiteSettings = cache(async (): Promise<SiteSettingsData> => {
     contactPhone: row.contactPhone,
     whatsappNumber: row.whatsappNumber,
     address: row.address,
-    socialLinks: parseJson<SocialLinks>(row.socialLinks, {}),
+    socialLinks: realProfiles(parseJson<SocialLinks>(row.socialLinks, {})),
     homeStats: parseJson<Stat[]>(row.homeStats, DEFAULT_SETTINGS.homeStats),
   };
 });
