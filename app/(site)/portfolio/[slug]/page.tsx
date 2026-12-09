@@ -79,7 +79,7 @@ export default async function ProjectPage({ params }: Props) {
         <div className={container}>
           <div className="relative aspect-[21/9] rounded-3xl overflow-hidden border border-slate-200 bg-slate-100 shadow-xl shadow-slate-900/5">
             {project.imageUrl ? (
-              <CardImage src={project.imageUrl} alt={project.title} sizes="100vw" priority />
+              <CardImage src={project.imageUrl} alt={`${project.title} – ${project.category} project screenshot`} sizes="100vw" priority />
             ) : (
               <div className={`absolute inset-0 bg-gradient-to-br ${PROJECT_GRADIENTS[project.order % PROJECT_GRADIENTS.length]}`} aria-hidden />
             )}

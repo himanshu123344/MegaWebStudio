@@ -2,6 +2,7 @@ import Navbar from "@/app/components/Navbar";
 import Footer from "@/app/components/Footer";
 import JsonLd from "@/app/components/JsonLd";
 import WhatsAppButton from "@/app/components/WhatsAppButton";
+import GoogleTagManager from "@/app/components/GoogleTagManager";
 import { prisma } from "@/lib/prisma";
 import { getNavCategories, getSiteSettings, SITE_URL, whatsappLink } from "@/lib/site";
 
@@ -17,15 +18,17 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
     }),
   ]);
   const sameAs = Object.values(settings.socialLinks).filter(Boolean);
+  const AREAS = ["Noida", "Greater Noida", "Delhi", "Gurugram", "Ghaziabad", "Faridabad"];
   const wa = whatsappLink(settings.whatsappNumber, "Hi MetaWebStudio, I'd like to discuss a project.");
 
   return (
     <>
+      <GoogleTagManager />
       <JsonLd
         data={[
           {
             "@context": "https://schema.org",
-            "@type": "ProfessionalService",
+            "@type": ["ProfessionalService", "Organization"],
             "@id": `${SITE_URL}/#organization`,
             name: settings.siteName,
             description: settings.footerAbout,
@@ -36,9 +39,16 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
             email: settings.contactEmail,
             telephone: settings.contactPhone,
             priceRange: "₹₹",
-            areaServed: [{ "@type": "Country", name: "India" }, "Worldwide"],
+            areaServed: [...AREAS.map((name) => ({ "@type": "City", name })), { "@type": "Country", name: "India" }],
             address: /noida/i.test(settings.address)
-              ? { "@type": "PostalAddress", streetAddress: settings.address.split(",")[0].trim(), addressLocality: "Noida", addressRegion: "Uttar Pradesh", addressCountry: "IN" }
+              ? {
+                  "@type": "PostalAddress",
+                  streetAddress: settings.address.split(",")[0].trim(),
+                  addressLocality: "Noida",
+                  addressRegion: "Uttar Pradesh",
+                  ...(/sector\s*63\b/i.test(settings.address) ? { postalCode: "201301" } : {}),
+                  addressCountry: "IN",
+                }
               : { "@type": "PostalAddress", streetAddress: settings.address, addressCountry: "IN" },
             openingHoursSpecification: {
               "@type": "OpeningHoursSpecification",
@@ -51,7 +61,21 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
               telephone: settings.contactPhone,
               email: settings.contactEmail,
               contactType: "sales",
+              areaServed: "IN",
               availableLanguage: ["English", "Hindi"],
+            },
+            hasOfferCatalog: {
+              "@type": "OfferCatalog",
+              name: "Services",
+              itemListElement: categories.map((c) => ({
+                "@type": "OfferCatalog",
+                name: c.title,
+                url: `${SITE_URL}/services/${c.slug}`,
+                itemListElement: c.services.map((s) => ({
+                  "@type": "Offer",
+                  itemOffered: { "@type": "Service", name: s.title, url: `${SITE_URL}/services/${c.slug}/${s.slug}` },
+                })),
+              })),
             },
             ...(sameAs.length ? { sameAs } : {}),
           },

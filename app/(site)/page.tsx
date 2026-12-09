@@ -84,7 +84,7 @@ function FeaturedProjectLarge({ p }: { p: Project }) {
       className="group relative flex min-h-[460px] flex-col justify-end overflow-hidden rounded-3xl bg-slate-900 p-8 text-white shadow-xl shadow-slate-900/10 lg:row-span-2"
     >
       {p.imageUrl ? (
-        <CardImage src={p.imageUrl} alt="" sizes="(min-width: 1024px) 58vw, 100vw" className="transition duration-700 group-hover:scale-105" />
+        <CardImage src={p.imageUrl} alt={`${p.title} – ${p.category} project by MetaWebStudio`} sizes="(min-width: 1024px) 58vw, 100vw" className="transition duration-700 group-hover:scale-105" />
       ) : (
         <div className={`absolute inset-0 bg-gradient-to-br ${PROJECT_GRADIENTS[0]}`} aria-hidden />
       )}
@@ -117,7 +117,7 @@ function FeaturedProjectSmall({ p, index }: { p: Project; index: number }) {
     >
       <div className="relative col-span-2 min-h-[200px] bg-slate-100">
         {p.imageUrl ? (
-          <CardImage src={p.imageUrl} alt="" sizes="(min-width: 1024px) 17vw, 40vw" className="transition duration-700 group-hover:scale-105" />
+          <CardImage src={p.imageUrl} alt={`${p.title} – ${p.category} project by MetaWebStudio`} sizes="(min-width: 1024px) 17vw, 40vw" className="transition duration-700 group-hover:scale-105" />
         ) : (
           <div className={`absolute inset-0 bg-gradient-to-br ${PROJECT_GRADIENTS[index % PROJECT_GRADIENTS.length]}`} aria-hidden />
         )}
@@ -206,7 +206,7 @@ export default async function HomePage() {
                 />
               </div>
               <div className="absolute bottom-10 left-0 aspect-[4/3] w-[46%] overflow-hidden rounded-3xl border-[6px] border-white shadow-2xl shadow-slate-900/20">
-                <Image src="/images/services/website-designing.jpg" alt="Website design work on screen" fill priority sizes="(min-width: 1024px) 22vw, 45vw" className="object-cover" />
+                <Image src="/images/services/website-designing.jpg" alt="Website design work on screen at MetaWebStudio, Noida" fill priority sizes="(min-width: 1024px) 22vw, 45vw" className="object-cover" />
               </div>
               {statA && (
                 <div className="absolute top-8 left-[6%] flex items-center gap-3 rounded-2xl bg-white px-4 py-3 shadow-xl shadow-slate-900/10">

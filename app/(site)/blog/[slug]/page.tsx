@@ -68,8 +68,10 @@ export default async function BlogPostPage({ params }: Props) {
           description: post.excerpt,
           datePublished: post.createdAt,
           dateModified: post.updatedAt,
-          author: { "@type": "Person", name: post.author, jobTitle: post.authorRole },
-          publisher: { "@type": "Organization", name: settings.siteName, url: SITE_URL },
+          author: /team/i.test(post.author)
+            ? { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: post.author }
+            : { "@type": "Person", name: post.author, jobTitle: post.authorRole },
+          publisher: { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: settings.siteName, url: SITE_URL, logo: { "@type": "ImageObject", url: `${SITE_URL}/icon.png` } },
           mainEntityOfPage: `${SITE_URL}/blog/${post.slug}`,
           ...(post.coverImage ? { image: post.coverImage.startsWith("/") ? `${SITE_URL}${post.coverImage}` : post.coverImage } : {}),
         }}
@@ -101,7 +103,7 @@ export default async function BlogPostPage({ params }: Props) {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
           {post.coverImage && (
             <div className="relative aspect-[16/9] rounded-3xl overflow-hidden border border-slate-200 bg-slate-100 mb-12">
-              <CardImage src={post.coverImage} alt="" sizes="(min-width: 896px) 896px, 100vw" priority />
+              <CardImage src={post.coverImage} alt={post.title} sizes="(min-width: 896px) 896px, 100vw" priority />
             </div>
           )}
           <div className="max-w-3xl mx-auto space-y-10">

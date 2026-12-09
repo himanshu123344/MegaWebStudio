@@ -91,7 +91,7 @@ export default async function ServicePage({ params }: Props) {
             serviceType: service.category.title,
             url: `${SITE_URL}/services/${service.category.slug}/${service.slug}`,
             provider: { "@type": "ProfessionalService", "@id": `${SITE_URL}/#organization`, name: settings.siteName, url: SITE_URL },
-            areaServed: [{ "@type": "Country", name: "India" }, "Worldwide"],
+            areaServed: [...["Noida", "Delhi", "Gurugram", "Ghaziabad"].map((name) => ({ "@type": "City", name })), { "@type": "Country", name: "India" }],
             ...(service.ogImage ? { image: `${SITE_URL}${service.ogImage}` } : {}),
           },
           ...(content.faqs.length

@@ -9,7 +9,7 @@ export default function BlogCard({ post }: { post: BlogPost }) {
     <article className="group flex flex-col rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-sm transition hover:shadow-xl hover:shadow-slate-200/80 hover:-translate-y-0.5">
       <div className="relative aspect-[16/9] bg-gradient-to-br from-blue-100 to-indigo-100 overflow-hidden">
         {post.coverImage && (
-          <CardImage src={post.coverImage} alt="" sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" className="transition duration-500 group-hover:scale-105" />
+          <CardImage src={post.coverImage} alt={post.title} sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" className="transition duration-500 group-hover:scale-105" />
         )}
       </div>
       <div className="flex-1 p-6">

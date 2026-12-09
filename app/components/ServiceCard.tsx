@@ -20,7 +20,7 @@ export default function ServiceCard({ s }: { s: ServiceCardData }) {
     <article className="group flex flex-col rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-sm transition hover:shadow-xl hover:shadow-slate-200/80 hover:-translate-y-0.5">
       <div className="relative aspect-[2/1] bg-slate-100 overflow-hidden">
         {s.image ? (
-          <CardImage src={s.image} alt="" className="transition duration-500 group-hover:scale-105" />
+          <CardImage src={s.image} alt={`${s.title} services in Noida`} className="transition duration-500 group-hover:scale-105" />
         ) : (
           <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-100">
             <CategoryIcon name={s.categoryIcon} className="w-10 h-10" />
