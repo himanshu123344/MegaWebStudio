@@ -39,6 +39,12 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  async redirects() {
+    return [
+      // This service page duplicated its own category page. Merged into the category page.
+      { source: "/services/website-designing/website-designing", destination: "/services/website-designing", statusCode: 301 },
+    ];
+  },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },

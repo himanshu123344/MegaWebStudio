@@ -2,6 +2,9 @@ import type { MetadataRoute } from "next";
 import { prisma } from "@/lib/prisma";
 import { SITE_URL } from "@/lib/site";
 
+/** Last content update for pages whose copy lives in code (static pages and service categories). */
+const CONTENT_UPDATED = new Date("2026-12-11");
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [categories, posts, projects] = await Promise.all([
     prisma.serviceCategory.findMany({ include: { services: { select: { slug: true, updatedAt: true } } } }),
@@ -19,15 +22,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/blog", priority: 0.7 },
     { path: "/privacy-policy", priority: 0.2 },
     { path: "/terms", priority: 0.2 },
-  ].map(({ path, priority }) => ({ url: `${SITE_URL}${path}`, priority }));
+  ].map(({ path, priority }) => ({ url: `${SITE_URL}${path}`, lastModified: CONTENT_UPDATED, priority }));
 
   return [
     ...staticRoutes,
-    ...categories.map((cat) => ({ url: `${SITE_URL}/services/${cat.slug}`, priority: 0.8 })),
+    ...categories.map((cat) => ({ url: `${SITE_URL}/services/${cat.slug}`, lastModified: CONTENT_UPDATED, priority: 0.8 })),
     ...categories.flatMap((cat) =>
       cat.services.map((srv) => ({
         url: `${SITE_URL}/services/${cat.slug}/${srv.slug}`,
-        lastModified: srv.updatedAt,
+        // Service copy lives in lib/content/services.ts, so use whichever is newer.
+        lastModified: srv.updatedAt > CONTENT_UPDATED ? srv.updatedAt : CONTENT_UPDATED,
         priority: 0.8,
       }))
     ),

@@ -22,13 +22,15 @@ const adapter = new PrismaLibSql({
 const prisma = new PrismaClient({ adapter });
 
 /** Category structure; the page copy lives in lib/content/services.ts. */
+/** Services that were removed. "website-designing" duplicated its category page and now redirects to it. */
+const RETIRED_SERVICE_SLUGS = ["website-designing"];
+
 const CATEGORIES: { slug: string; icon: string; order: number; services: { slug: string; technologies: string[] }[] }[] = [
   {
     slug: "website-designing",
     icon: "Layout",
     order: 1,
     services: [
-      { slug: "website-designing", technologies: ["Figma", "HTML5", "CSS3", "Tailwind CSS", "WordPress"] },
       { slug: "ecommerce-website-designing", technologies: ["Figma", "Shopify", "WooCommerce", "UX Prototyping"] },
       { slug: "website-redesigning", technologies: ["UX Audit", "Figma", "Core Web Vitals", "Search Console"] },
       { slug: "mobile-responsive-designing", technologies: ["CSS Grid", "Flexbox", "Tailwind CSS", "Real-Device Testing"] },
@@ -114,6 +116,8 @@ async function main() {
   });
 
   // Services and categories have no editor in the admin panel, so the seed owns them.
+  // Retired services (now redirected elsewhere) are removed first.
+  await prisma.service.deleteMany({ where: { slug: { in: RETIRED_SERVICE_SLUGS } } });
   for (const cat of CATEGORIES) {
     const c = CATEGORY_CONTENT[cat.slug];
     if (!c) throw new Error(`Missing content for category "${cat.slug}" in lib/content/services.ts`);

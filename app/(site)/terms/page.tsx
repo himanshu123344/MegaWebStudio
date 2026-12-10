@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { getSiteSettings } from "@/lib/site";
 import LegalPage from "../LegalPage";
 
-export const metadata: Metadata = {
-  title: { absolute: "Terms of Service | MetaWebStudio" },
-  description: "The terms that apply when you use the MetaWebStudio website or hire us for web design, development or marketing services.",
-  alternates: { canonical: "/terms" },
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Terms of Service | MetaWebStudio",
+  description:
+    "The terms that apply when you use the MetaWebStudio website or hire us for web design, development or marketing services.",
+  path: "/terms",
+});
 
 export default async function TermsPage() {
   const { siteName, contactEmail } = await getSiteSettings();

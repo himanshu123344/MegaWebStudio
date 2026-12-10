@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { prisma } from "@/lib/prisma";
 import { toBlogPost } from "@/lib/blog";
 import BlogCard from "@/app/components/BlogCard";
 import { container, PageHero } from "@/app/components/ui";
 
-export const metadata: Metadata = {
-  title: { absolute: "Web Design, SEO & AI Search Guides | MetaWebStudio Blog" },
+export const metadata: Metadata = pageMetadata({
+  title: "Web Design, SEO & AI Search Guides | MetaWebStudio Blog",
   description:
     "Practical guides on website design, SEO, AI search optimisation and choosing the right technology for your business, written by the MetaWebStudio team.",
-  alternates: { canonical: "/blog" },
-};
+  path: "/blog",
+});
 
 export default async function BlogPage() {
   const posts = (await prisma.blogPost.findMany({ where: { published: true }, orderBy: { createdAt: "desc" } })).map(toBlogPost);

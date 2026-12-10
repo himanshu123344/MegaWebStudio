@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { getSiteSettings } from "@/lib/site";
 import LegalPage from "../LegalPage";
 
-export const metadata: Metadata = {
-  title: { absolute: "Privacy Policy | MetaWebStudio" },
-  description: "Read how MetaWebStudio collects, uses and protects your personal information when you use our website and services.",
-  alternates: { canonical: "/privacy-policy" },
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Privacy Policy | MetaWebStudio",
+  description:
+    "Read how MetaWebStudio collects, uses and protects your personal information when you use our website and services.",
+  path: "/privacy-policy",
+});
 
 export default async function PrivacyPolicyPage() {
   const { siteName, contactEmail, address } = await getSiteSettings();

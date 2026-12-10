@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
+import { blogLinks } from "@/lib/related-links";
+import RelatedServices from "@/app/components/RelatedServices";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cache } from "react";
@@ -32,22 +35,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!post) return {};
   const title = post.seoTitle || post.title;
   const description = post.seoDesc || post.excerpt;
-  return {
+  return pageMetadata({
     // Skip the " | MetaWebStudio" suffix when it would push the title past ~60 characters.
-    title: title.includes("|") || `${title} | MetaWebStudio`.length > 60 ? { absolute: title } : title,
+    title: title.includes("|") || `${title} | MetaWebStudio`.length > 60 ? title : `${title} | MetaWebStudio`,
     description,
-    alternates: { canonical: `/blog/${post.slug}` },
-    openGraph: {
-      type: "article",
-      title,
-      description,
-      url: `/blog/${post.slug}`,
-      publishedTime: post.createdAt,
-      modifiedTime: post.updatedAt,
-      authors: [post.author],
-      ...(post.coverImage ? { images: [post.coverImage] } : {}),
-    },
-  };
+    path: `/blog/${post.slug}`,
+    image: post.coverImage,
+    type: "article",
+    article: { publishedTime: post.createdAt, modifiedTime: post.updatedAt, authors: [post.author] },
+  });
 }
 
 export default async function BlogPostPage({ params }: Props) {
@@ -97,6 +93,11 @@ export default async function BlogPostPage({ params }: Props) {
                 <span className="font-semibold text-white">{post.author}</span> · {post.authorRole}
               </span>
               <time dateTime={post.createdAt}>{formatDate(post.createdAt)}</time>
+              {Date.parse(post.updatedAt) - Date.parse(post.createdAt) > 864e5 && (
+                <span>
+                  Updated <time dateTime={post.updatedAt}>{formatDate(post.updatedAt)}</time>
+                </span>
+              )}
               <span>{post.readTime}</span>
             </div>
           </div>
@@ -115,6 +116,7 @@ export default async function BlogPostPage({ params }: Props) {
                 <RichText text={s.body} className="text-lg text-slate-700 leading-relaxed" />
               </section>
             ))}
+            <RelatedServices links={blogLinks(post.slug, post.category)} topic="this" />
             <Link href="/blog" className="inline-flex items-center gap-2 text-sm font-semibold text-slate-500 hover:text-blue-600">
               <ArrowLeft className="w-4 h-4" aria-hidden /> All articles
             </Link>

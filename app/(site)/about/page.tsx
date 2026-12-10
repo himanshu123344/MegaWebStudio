@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, CheckCircle2, Handshake, MapPin, Wrench } from "lucide-react";
@@ -6,12 +7,12 @@ import { getCategories, getSiteSettings, whatsappLink } from "@/lib/site";
 import CtaBanner from "@/app/components/CtaBanner";
 import { btnLight, card, container, DarkBanner, eyebrow, eyebrowDark, h2 } from "@/app/components/ui";
 
-export const metadata: Metadata = {
-  title: { absolute: "About MetaWebStudio | Web & Digital Marketing Team in Noida" },
+export const metadata: Metadata = pageMetadata({
+  title: "About MetaWebStudio | Web & Digital Marketing Team in Noida",
   description:
     "Meet MetaWebStudio, a Noida team of designers, developers and marketers helping businesses in India and abroad grow online with honest, result-focused work.",
-  alternates: { canonical: "/about" },
-};
+  path: "/about",
+});
 
 const BELIEFS = [
   "A website is a sales tool, not a brochure.",

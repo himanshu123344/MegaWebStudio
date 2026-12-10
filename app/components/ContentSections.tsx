@@ -1,23 +1,29 @@
 import { CheckCircle2 } from "lucide-react";
 import type { ContentItem, ContentSection } from "@/lib/content/services";
+import { inline } from "./RichText";
 
 function Item({ item }: { item: ContentItem }) {
-  if (typeof item === "string") return <>{item}</>;
+  if (typeof item === "string") return <>{inline(item)}</>;
   return (
     <>
-      <strong className="font-semibold text-slate-900">{item.title}:</strong> {item.desc}
+      <strong className="font-semibold text-slate-900">{item.title}:</strong> {inline(item.desc)}
     </>
   );
 }
 
-/** Headings with a paragraph and/or a list, used on service and category pages. */
+/** Headings with paragraphs and/or a list, used on service and category pages. Text supports **bold** and [links](/path). */
 export default function ContentSections({ sections }: { sections: ContentSection[] }) {
   return (
     <div className="space-y-12">
       {sections.map((s) => (
         <section key={s.heading}>
           <h2 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">{s.heading}</h2>
-          {s.body && <p className="mt-4 text-lg text-slate-600 leading-relaxed">{s.body}</p>}
+          {s.body &&
+            s.body.split(/\n{2,}/).map((para, i) => (
+              <p key={i} className="mt-4 text-lg text-slate-600 leading-relaxed">
+                {inline(para)}
+              </p>
+            ))}
           {s.items && s.ordered && (
             <ol className="mt-5 space-y-3">
               {s.items.map((item, i) => (

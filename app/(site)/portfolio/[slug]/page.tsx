@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
+import { projectLinks } from "@/lib/related-links";
+import RelatedServices from "@/app/components/RelatedServices";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cache } from "react";
@@ -29,13 +32,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const p = await getProject(slug);
   if (!p) return {};
-  return {
+  const base = p.seoTitle || `${p.title} — Case Study`;
+  return pageMetadata({
     // A custom SEO title that already names the brand is used as-is (no " | MetaWebStudio" suffix).
-    title: p.seoTitle ? (p.seoTitle.includes("|") ? { absolute: p.seoTitle } : p.seoTitle) : `${p.title} — Case Study`,
+    title: base.includes("|") || `${base} | MetaWebStudio`.length > 60 ? base : `${base} | MetaWebStudio`,
     description: p.seoDesc || p.summary,
-    alternates: { canonical: `/portfolio/${p.slug}` },
-    openGraph: { title: p.title, description: p.summary, ...(p.imageUrl ? { images: [p.imageUrl] } : {}) },
-  };
+    path: `/portfolio/${p.slug}`,
+    image: p.imageUrl,
+  });
 }
 
 export default async function ProjectPage({ params }: Props) {
@@ -109,6 +113,9 @@ export default async function ProjectPage({ params }: Props) {
                 <h2 className="mb-5 font-display text-2xl sm:text-3xl font-extrabold text-slate-900">About the project</h2>
               )}
               <RichText text={project.description} className="text-lg text-slate-600 leading-relaxed [&>h2:first-child]:pt-0" />
+              <div className="mt-12">
+                <RelatedServices links={projectLinks(project.slug, project.category)} topic={`a project like this`} />
+              </div>
             </div>
             <aside className="lg:col-span-4 space-y-4">
               <dl className={`${card} p-7 space-y-5`}>

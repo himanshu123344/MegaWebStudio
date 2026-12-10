@@ -7,38 +7,26 @@ const inter = Inter({ subsets: ["latin"], display: "swap", variable: "--font-int
 const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], display: "swap", variable: "--font-jakarta" });
 
 const DESCRIPTION =
-  "MetaWebStudio is a Noida web design and digital marketing agency. We build fast websites, apps and SEO systems that bring in real leads. Get a free quote today.";
+  "Noida agency for website design, development, mobile apps and SEO. 150+ projects delivered. Transparent pricing from ₹25,000. Get a free quote.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Website Design & Digital Marketing Agency in Noida | MetaWebStudio",
+    default: "Web Design & Digital Marketing Agency Noida | MetaWebStudio",
     template: "%s | MetaWebStudio",
   },
   description: DESCRIPTION,
   applicationName: "MetaWebStudio",
-  keywords: [
-    "website design company in Noida",
-    "digital marketing agency in Noida",
-    "web development agency",
-    "ecommerce website development",
-    "mobile app development",
-    "SEO services",
-    "AI SEO",
-    "GEO optimization",
-    "Google Ads agency",
-    "Meta Ads lead generation",
-  ],
   openGraph: {
     type: "website",
     siteName: "MetaWebStudio",
     locale: "en_IN",
-    title: "Website Design & Digital Marketing Agency in Noida | MetaWebStudio",
+    title: "Web Design & Digital Marketing Agency Noida | MetaWebStudio",
     description: DESCRIPTION,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Website Design & Digital Marketing Agency in Noida | MetaWebStudio",
+    title: "Web Design & Digital Marketing Agency Noida | MetaWebStudio",
     description: DESCRIPTION,
   },
   robots: { index: true, follow: true },

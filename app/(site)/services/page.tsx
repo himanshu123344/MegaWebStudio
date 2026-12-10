@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { getCategories, getSiteSettings, whatsappLink } from "@/lib/site";
 import { toExplorerCategories } from "@/lib/service-meta";
 import ServicesExplorer from "@/app/components/ServicesExplorer";
 import CtaBanner from "@/app/components/CtaBanner";
 import { container, PageHero } from "@/app/components/ui";
 
-export const metadata: Metadata = {
-  title: { absolute: "Web, App & Digital Marketing Services in Noida | MetaWebStudio" },
+export const metadata: Metadata = pageMetadata({
+  title: "Our Services: Web, Apps, Design & Marketing | MetaWebStudio",
   description:
-    "Explore 18 services across web design, development, graphics, mobile apps and digital marketing. One Noida team for your whole online presence.",
-  alternates: { canonical: "/services" },
-};
+    "Explore MetaWebStudio services: website design and development, mobile apps, graphic design and digital marketing. One team, clear pricing.",
+  path: "/services",
+});
 
 export default async function AllServicesPage() {
   const [categories, settings] = await Promise.all([getCategories(), getSiteSettings()]);

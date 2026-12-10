@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import WhatsAppIcon from "@/app/components/WhatsAppIcon";
 import { getCategories, getSiteSettings, whatsappLink } from "@/lib/site";
 import { container, PageHero } from "@/app/components/ui";
 import ContactForm from "./ContactForm";
 
-export const metadata: Metadata = {
-  title: { absolute: "Contact MetaWebStudio | Get a Free Quote in Noida" },
+export const metadata: Metadata = pageMetadata({
+  title: "Contact MetaWebStudio | Get a Free Quote in Noida",
   description:
     "Talk to MetaWebStudio about your website, app or marketing project. Call, WhatsApp or send a message and get a reply within 24 hours.",
-  alternates: { canonical: "/contact" },
-};
+  path: "/contact",
+});
 
 type Props = { searchParams: Promise<{ service?: string | string[] }> };
 

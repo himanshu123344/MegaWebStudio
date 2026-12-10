@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { prisma } from "@/lib/prisma";
 import { toProject } from "@/lib/projects";
 import { getSiteSettings, whatsappLink } from "@/lib/site";
@@ -6,12 +7,12 @@ import CtaBanner from "@/app/components/CtaBanner";
 import { container, PageHero } from "@/app/components/ui";
 import PortfolioGrid from "./PortfolioGrid";
 
-export const metadata: Metadata = {
-  title: { absolute: "Our Work: Websites, Apps & Brand Projects | MetaWebStudio" },
+export const metadata: Metadata = pageMetadata({
+  title: "Our Work: Websites, Apps & Brand Projects | MetaWebStudio",
   description:
     "See how MetaWebStudio designs and builds websites, apps and brands for fintech, retail, healthcare, mobility and B2B businesses.",
-  alternates: { canonical: "/portfolio" },
-};
+  path: "/portfolio",
+});
 
 export default async function PortfolioPage() {
   const [rows, settings] = await Promise.all([

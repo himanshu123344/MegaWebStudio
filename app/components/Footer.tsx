@@ -69,7 +69,7 @@ export default function Footer({
           </div>
 
           <nav aria-label="Navigation" className="lg:col-span-2">
-            <h2 className={headCls}>Navigation</h2>
+            <p className={headCls}>Navigation</p>
             <ul className="space-y-3 text-sm">
               {[
                 ["/", "Home"],
@@ -89,7 +89,7 @@ export default function Footer({
           </nav>
 
           <nav aria-label="Services" className="lg:col-span-2">
-            <h2 className={headCls}>Services</h2>
+            <p className={headCls}>Services</p>
             <ul className="space-y-3 text-sm">
               {categories.map((cat) => (
                 <li key={cat.id}>
@@ -102,7 +102,7 @@ export default function Footer({
           </nav>
 
           <nav aria-label="Blog" className="lg:col-span-2">
-            <h2 className={headCls}>Insights</h2>
+            <p className={headCls}>Insights</p>
             <ul className="space-y-3 text-sm">
               <li>
                 <Link href="/blog" className="text-blue-400 hover:text-blue-300 font-semibold inline-flex items-center gap-1">
@@ -120,7 +120,7 @@ export default function Footer({
           </nav>
 
           <nav aria-label="Legal" className="lg:col-span-2">
-            <h2 className={headCls}>Legal</h2>
+            <p className={headCls}>Legal</p>
             <ul className="space-y-3 text-sm">
               <li>
                 <Link href="/privacy-policy" className={linkCls}>

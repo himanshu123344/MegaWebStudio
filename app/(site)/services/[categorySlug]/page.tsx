@@ -1,15 +1,18 @@
 import type { Metadata } from "next";
+import { pageMetadata, plainText } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
-import { getSiteSettings, whatsappLink } from "@/lib/site";
+import { getSiteSettings, SITE_URL, whatsappLink } from "@/lib/site";
 import { toExplorerCategories } from "@/lib/service-meta";
 import { CATEGORY_CONTENT } from "@/lib/content/services";
 import Breadcrumbs from "@/app/components/Breadcrumbs";
 import ServiceCard from "@/app/components/ServiceCard";
 import CtaBanner from "@/app/components/CtaBanner";
 import ContentSections from "@/app/components/ContentSections";
+import JsonLd from "@/app/components/JsonLd";
+import { FaqAccordion } from "@/app/components/HomeInteractive";
 import { CategoryIcon } from "@/app/components/icons";
-import { container, DarkBanner, eyebrowDark, h2, leadDark } from "@/app/components/ui";
+import { container, DarkBanner, eyebrow, eyebrowDark, h2, leadDark } from "@/app/components/ui";
 
 type Props = { params: Promise<{ categorySlug: string }> };
 
@@ -30,11 +33,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const cat = await getCategory(categorySlug);
   if (!cat) return {};
   const content = CATEGORY_CONTENT[cat.slug];
-  return {
-    title: { absolute: content?.seoTitle || cat.seoTitle || `${cat.title} Services | MetaWebStudio` },
+  return pageMetadata({
+    title: content?.seoTitle || cat.seoTitle || `${cat.title} Services | MetaWebStudio`,
     description: content?.seoDesc || cat.seoDesc || cat.shortDesc,
-    alternates: { canonical: `/services/${cat.slug}` },
-  };
+    path: `/services/${cat.slug}`,
+  });
 }
 
 export default async function CategoryPage({ params }: Props) {
@@ -45,8 +48,35 @@ export default async function CategoryPage({ params }: Props) {
   const content = CATEGORY_CONTENT[category.slug];
   const contactHref = `/contact?service=${encodeURIComponent(category.title)}`;
 
+  const faqs = content?.faqs ?? [];
+  const url = `${SITE_URL}/services/${category.slug}`;
+
   return (
     <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Service",
+              name: content?.title ?? category.title,
+              serviceType: category.title,
+              description: content?.seoDesc || category.shortDesc,
+              url,
+              provider: { "@id": `${SITE_URL}/#organization` },
+              areaServed: ["Noida", "Greater Noida", "Delhi NCR", "India"],
+            },
+            ...(faqs.length
+              ? [
+                  {
+                    "@type": "FAQPage",
+                    mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: plainText(f.answer) } })),
+                  },
+                ]
+              : []),
+          ],
+        }}
+      />
       <DarkBanner>
         <div className={`${container} py-14 sm:py-16`}>
           <Breadcrumbs
@@ -87,6 +117,16 @@ export default async function CategoryPage({ params }: Props) {
         <section className="pb-8">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <ContentSections sections={content.sections} />
+          </div>
+        </section>
+      )}
+
+      {faqs.length > 0 && (
+        <section className="py-16">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <p className={eyebrow}>FAQs</p>
+            <h2 className={`${h2} mt-3 mb-8`}>Frequently Asked Questions</h2>
+            <FaqAccordion items={faqs.map((f) => ({ q: f.question, a: f.answer }))} />
           </div>
         </section>
       )}

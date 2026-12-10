@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata, plainText } from "@/lib/seo";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -29,7 +30,8 @@ import CtaBanner from "@/app/components/CtaBanner";
 import JsonLd from "@/app/components/JsonLd";
 import WhatsAppIcon from "@/app/components/WhatsAppIcon";
 import TestimonialsSection from "@/app/components/Testimonials";
-import { HOME_FAQS } from "@/app/components/home-data";
+import RichText from "@/app/components/RichText";
+import { HOME_FAQS, HOME_PARTNER_COPY } from "@/app/components/home-data";
 import { card, container, SectionHeading } from "@/app/components/ui";
 import { prisma } from "@/lib/prisma";
 import { getCategories, getSiteSettings, whatsappLink } from "@/lib/site";
@@ -38,12 +40,12 @@ import { toBlogPost } from "@/lib/blog";
 import { toTestimonial } from "@/lib/testimonials";
 import { toExplorerCategories } from "@/lib/service-meta";
 
-export const metadata: Metadata = {
-  title: { absolute: "Website Design & Digital Marketing Agency in Noida | MetaWebStudio" },
+export const metadata: Metadata = pageMetadata({
+  title: "Web Design & Digital Marketing Agency Noida | MetaWebStudio",
   description:
-    "MetaWebStudio is a Noida web design and digital marketing agency. We build fast websites, apps and SEO systems that bring in real leads. Get a free quote today.",
-  alternates: { canonical: "/" },
-};
+    "Noida agency for website design, development, mobile apps and SEO. 150+ projects delivered. Transparent pricing from ₹25,000. Get a free quote.",
+  path: "/",
+});
 
 const PROCESS = [
   { step: "01", title: "Discover", desc: "We study your business, customers and competitors before opening any design tool." },
@@ -165,7 +167,7 @@ export default async function HomePage() {
         data={{
           "@context": "https://schema.org",
           "@type": "FAQPage",
-          mainEntity: HOME_FAQS.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+          mainEntity: HOME_FAQS.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: plainText(f.a) } })),
         }}
       />
 
@@ -321,6 +323,18 @@ export default async function HomePage() {
             }
           />
           <ServicesBento categories={explorer} />
+        </div>
+      </section>
+
+      {/* SEO INTRO — who we are, with links into every service area */}
+      <section className="pb-24" aria-labelledby="partner-title">
+        <div className={container}>
+          <div className="grid lg:grid-cols-12 gap-10 rounded-3xl border border-slate-200 bg-slate-50 p-8 sm:p-12">
+            <h2 id="partner-title" className="lg:col-span-4 font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 leading-tight">
+              Your Web Design and Digital Marketing Partner in Noida
+            </h2>
+            <RichText text={HOME_PARTNER_COPY} className="lg:col-span-8 text-lg text-slate-600 leading-relaxed" />
+          </div>
         </div>
       </section>
 

@@ -1,6 +1,5 @@
 /** Short positioning tag shown above each service title on cards. */
 export const SERVICE_TAGS: Record<string, string> = {
-  "website-designing": "UI/UX & Conversion Design",
   "ecommerce-website-designing": "D2C Storefront UX",
   "website-redesigning": "Modernisation & SEO Safe",
   "mobile-responsive-designing": "Mobile-First & Adaptive UX",

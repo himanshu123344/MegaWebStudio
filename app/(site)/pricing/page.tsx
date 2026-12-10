@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata, plainText } from "@/lib/seo";
 import { prisma } from "@/lib/prisma";
 import { parseJson } from "@/lib/json";
 import { getSiteSettings, SITE_URL, whatsappLink } from "@/lib/site";
@@ -8,12 +9,12 @@ import { FaqAccordion } from "@/app/components/HomeInteractive";
 import { container, PageHero } from "@/app/components/ui";
 import PricingTable, { type PricingGroup } from "./PricingTable";
 
-export const metadata: Metadata = {
-  title: { absolute: "Website Design & SEO Pricing in India | MetaWebStudio" },
+export const metadata: Metadata = pageMetadata({
+  title: "Website Design & SEO Pricing in India | MetaWebStudio",
   description:
     "Clear starting prices for website design, eCommerce, mobile apps, SEO and ads in INR and USD. Fixed quotes, no hidden charges. Get your custom quote.",
-  alternates: { canonical: "/pricing" },
-};
+  path: "/pricing",
+});
 
 const PRICING_FAQS = [
   { q: "Do you take advance payment?", a: "Yes, typically 40 to 50 percent to start and the rest in milestones." },
@@ -51,7 +52,7 @@ export default async function PricingPage() {
         data={{
           "@context": "https://schema.org",
           "@type": "FAQPage",
-          mainEntity: PRICING_FAQS.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+          mainEntity: PRICING_FAQS.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: plainText(f.a) } })),
         }}
       />
       <JsonLd

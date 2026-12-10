@@ -355,7 +355,7 @@ We designed a full-screen hero with the project render, a sticky "Book a site vi
   {
     slug: "spice-trail-restaurant-ordering",
     title: "Spice Trail Kitchen: A Restaurant Website With Direct Online Ordering",
-    seoTitle: "Restaurant Website and Online Ordering Concept | MetaWebStudio",
+    seoTitle: "Restaurant Website & Online Ordering Concept | MetaWebStudio",
     seoDesc:
       "A concept restaurant website with a mobile menu, direct online ordering, table reservations and UPI payments. Designed by MetaWebStudio.",
     category: "Ecommerce",
@@ -625,6 +625,64 @@ The two work together. A site that is fast, well-structured and trusted does wel
       {
         heading: "Our recommendation",
         body: "For most small and mid-sized businesses, a well-built WordPress site is the best balance of cost, speed and ease. For products and platforms with unique logic, Next.js is a better foundation. If you are unsure, describe your project to us and we will tell you honestly which fits.\n\nSee our [WordPress website development service](/services/website-development/wordpress-website-development) or [talk to us about your project](/contact).",
+      },
+    ],
+  },
+  {
+    slug: "ecommerce-website-development-cost-india",
+    seoTitle: "eCommerce Website Development Cost in India | MetaWebStudio",
+    seoDesc:
+      "What does an eCommerce website cost in India? See what sets the price, what is included and how to get a clear quote. Stores from ₹60,000.",
+    title: "eCommerce Website Development Cost in India (2026 Guide)",
+    category: "Website Development",
+    excerpt: "What decides the price of an online store in India, what a typical project includes and how to get an accurate quote.",
+    readTime: "5 min read",
+    sections: [
+      {
+        heading: "",
+        body: "Planning an online store and wondering what it will cost? The honest answer is that the price depends on what you need the store to do. At MetaWebStudio, online stores start from around ₹60,000, and the final quote depends on the factors below.",
+      },
+      {
+        heading: "What decides the cost of an eCommerce website in India",
+        body: `- **Platform:** WooCommerce on WordPress, Shopify or a custom build.
+- **Design:** a ready theme with your branding versus a fully custom design.
+- **Number of products and categories,** and whether products have variations like size and color.
+- **Payments and shipping:** Indian payment gateways, UPI, cash on delivery and shipping partner integrations.
+- **Custom features:** discount rules, subscriptions, multi-language, customer dashboards or a CRM.
+- **Content and SEO:** product descriptions, images and on-page SEO setup.
+- **Support after launch:** maintenance, updates and security.`,
+      },
+      {
+        heading: "What a typical store project includes",
+        body: "Store design, product and category setup, cart and checkout, payment gateway and shipping setup, mobile-friendly layouts, basic SEO, testing and launch. Anything beyond this scope is listed separately in your quote, so there are no surprises.",
+      },
+      {
+        heading: "Cost ranges",
+        body: `| Project type | What it covers | Starting price |
+|---|---|---|
+| Business website (no online payments) | 5 to 8 pages, custom design, enquiry forms and WhatsApp | from around ₹25,000 |
+| Online store | Product catalogue, payment gateway (UPI, cards, COD), order management, shipping and GST settings | from around ₹60,000 |
+| Custom store | Custom features, integrations, admin and reporting tools | Fixed quote after a discovery call |
+
+Most online stores take 6 to 12 weeks, depending on catalogue size, integrations and how quickly content is ready.`,
+      },
+      {
+        heading: "How to get an accurate quote",
+        body: "Share your product count, the platform you prefer, must-have features and a rough timeline. We reply with a fixed quote and scope. Ready to start? See our [eCommerce website development service](/services/website-development/ecommerce-website-development), the [design side](/services/website-designing/ecommerce-website-designing), or [contact us](/contact) for a free quote. See [pricing](/pricing) for other websites.",
+      },
+      {
+        heading: "Frequently asked questions",
+        body: `### Why do eCommerce websites cost more than business websites?
+
+Stores need product catalogs, cart, checkout, payments, shipping and order management, which adds design and development work. Business websites start from around ₹25,000.
+
+### Are there monthly costs after launch?
+
+Usually hosting, domain, payment gateway fees and optional maintenance or marketing. We list these clearly in your quote so you know the running cost before you start.
+
+### Can I start small and add features later?
+
+Yes. We can launch with essentials and add features as sales grow.`,
       },
     ],
   },

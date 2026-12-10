@@ -19,6 +19,7 @@ export type CategoryContent = {
   h1: string;
   intro: string;
   sections: ContentSection[];
+  faqs?: Faq[];
   cta: string;
 };
 
@@ -46,16 +47,57 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
     shortDesc: "Clean, mobile-first designs for business sites, online stores and redesigns.",
     seoTitle: "Website Designing Company in Noida | MetaWebStudio",
     seoDesc:
-      "Custom website design that looks sharp on every device and turns visitors into leads. Business sites, online stores and redesigns from our Noida studio.",
-    h1: "Website Designing Services in Noida",
+      "Looking for the best website designing company in Noida? We design fast, mobile-friendly websites that turn visitors into enquiries. Free quote.",
+    h1: "Website Designing Company in Noida for Businesses That Want Leads",
     intro:
-      "Your website is often the first thing a customer sees. We design websites that look professional, load quickly and guide visitors towards one clear action: calling, booking or buying.",
+      "A good website does three things: it loads fast, it ranks on Google and it turns visitors into enquiries. As a website designing company in Noida, we design sites around those three goals, not around trends. Every layout is built mobile-first, planned for search, and tested before launch. We also serve clients in Greater Noida, Delhi NCR and abroad.",
     sections: [
-      { heading: "What we design", body: "Business websites, eCommerce stores, redesigns of outdated sites and mobile-responsive layouts." },
       {
-        heading: "Our design approach",
-        body: "We start with your customer and your goal, then plan the page structure, then design. Every layout is tested on phones first because most visitors browse on mobile.",
+        heading: "What our website designing service includes",
+        body: "Business websites, landing pages and [eCommerce website designing](/services/website-designing/ecommerce-website-designing), [website redesigning](/services/website-designing/website-redesigning) for outdated sites, and [mobile responsive designing](/services/website-designing/mobile-responsive-designing) so your site works on every screen. Each project covers page layouts, brand-matched visuals, clear calls to action, speed-friendly images and on-page SEO basics such as titles, headings and meta tags.",
+        items: [
+          "Custom layout and visual design, not a recycled template",
+          "Clear page structure and navigation",
+          "Mobile, tablet and desktop versions",
+          "Contact forms, WhatsApp button and click-to-call",
+          "Basic on-page SEO: titles, descriptions, headings and image names",
+          "Fast loading images and clean code",
+        ],
       },
+      {
+        heading: "Why businesses choose us as their website design company in Noida",
+        body: "One team handles design and build, so nothing gets lost between a designer and a developer. You get a fixed price and scope before we start. After launch, our [SEO team](/services/digital-marketing/search-engine-optimization) can help your new site get found, and our [development team](/services/website-development) can add features as you grow. See what we have built in our [portfolio](/portfolio).\n\nPlanning a new site? Our [high-converting website design checklist](/blog/high-converting-website-design-checklist) shows what every page needs before launch.",
+      },
+      {
+        heading: "Timeline",
+        body: "A 5 to 8 page business website usually takes 2 to 4 weeks. We confirm the timeline in writing before we start.",
+      },
+    ],
+    faqs: [
+      {
+        question: "What is the cost of website designing in Noida?",
+        answer:
+          "Business websites at MetaWebStudio start from around ₹25,000. Price depends on pages, custom design and features. Visit our [pricing page](/pricing) or request a free quote.",
+      },
+      {
+        question: "Do you design websites for businesses in Greater Noida and Delhi NCR?",
+        answer: "Yes. We work with clients across Noida, Greater Noida, Delhi NCR and internationally, mostly over calls and WhatsApp.",
+      },
+      {
+        question: "Will my website work on mobile?",
+        answer:
+          "Yes. Every website we design is mobile-first and tested on common phone and tablet sizes. Read more on [mobile responsive designing](/services/website-designing/mobile-responsive-designing).",
+      },
+      {
+        question: "Can you redesign my existing website without losing my Google rankings?",
+        answer:
+          "Yes. We keep important URLs, set proper redirects and preserve useful content. See our [website redesigning service](/services/website-designing/website-redesigning).",
+      },
+      {
+        question: "Do I need to provide content?",
+        answer: "You can share your own text and photos, or we can write the content for an additional fee.",
+      },
+      { question: "How many revisions are included?", answer: "Two rounds of design revisions are included." },
     ],
     cta: "Get a Free Design Consultation",
   },
@@ -64,15 +106,44 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
     shortDesc: "WordPress, PHP, eCommerce and custom CRM software built to scale.",
     seoTitle: "Website Development Company in Noida | MetaWebStudio",
     seoDesc:
-      "Secure, fast and scalable website development in WordPress, PHP and custom code. eCommerce, CRM and business web apps built by our Noida team.",
-    h1: "Website Development Services in Noida",
+      "Custom website development in Noida: WordPress, PHP, eCommerce and CRM software. Fast, secure, SEO-ready builds with transparent pricing.",
+    h1: "Website Development Company in Noida for Custom, Fast Websites",
     intro:
-      "A good design needs solid engineering behind it. We build websites and web applications that are fast, secure and easy to grow, using the right technology for your goal instead of one tool for everything.",
+      "We are a website development company in Noida that builds websites and business software that are fast, secure and ready for search. Whether you need a simple company site, an online store or an internal CRM, we choose the technology that fits your goal and budget instead of forcing one stack on every project.",
     sections: [
-      { heading: "What we build", body: "WordPress websites, PHP websites, eCommerce stores and CRM or custom business software." },
+      {
+        heading: "Our website development services",
+        body: "[WordPress website development](/services/website-development/wordpress-website-development) for sites you can edit yourself. [PHP website development](/services/website-development/php-website-development) for custom logic. [eCommerce website development](/services/website-development/ecommerce-website-development) for online stores. [CRM software development](/services/website-development/crm-software-development) for managing leads, customers and teams.",
+      },
+      {
+        heading: "How we build",
+        body: "We start with your goals and a clear scope. Then we design, develop and test in stages, so you see progress and can give feedback early. Pages are built for speed, clean code and basic SEO from the start. Not sure between WordPress and a custom framework? Read our guide on [WordPress vs Next.js for business](/blog/wordpress-vs-nextjs-for-business). Want a design-first approach? See our [website designing](/services/website-designing) service.",
+      },
       {
         heading: "Our standards",
         body: "Clean, documented code. Speed and security checks before launch. SEO-friendly structure. Full ownership of code and data handed over to you.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Which technology should I choose for my website?",
+        answer:
+          "It depends on your needs. WordPress suits most business sites and is easy to edit. Custom frameworks suit complex web apps. We recommend what fits after understanding your goals. This [WordPress vs Next.js guide](/blog/wordpress-vs-nextjs-for-business) explains the difference.",
+      },
+      {
+        question: "Do you build online stores?",
+        answer:
+          "Yes. See our [eCommerce website development](/services/website-development/ecommerce-website-development) service for payment gateway, shipping and inventory setups.",
+      },
+      {
+        question: "Can you build a custom CRM for my business?",
+        answer:
+          "Yes. Our [CRM software development](/services/website-development/crm-software-development) covers lead tracking, customer records, reports and user roles.",
+      },
+      {
+        question: "Will the website be SEO-ready?",
+        answer:
+          "We build with clean code, fast loading, proper headings and meta tags. For ongoing growth, add our [SEO service](/services/digital-marketing/search-engine-optimization).",
       },
     ],
     cta: "Discuss Your Project",
@@ -80,17 +151,34 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
   "graphics-designing": {
     title: "Graphics Designing",
     shortDesc: "Logos, brochures and social media creatives that match your brand.",
-    seoTitle: "Graphic Design Services in Noida | MetaWebStudio",
+    seoTitle: "Graphic Design Company in Noida | MetaWebStudio",
     seoDesc:
-      "Professional logo, brochure and social media design that makes your brand look credible and consistent. Fast delivery from our Noida design team.",
-    h1: "Graphic Designing Services for Brands That Want to Stand Out",
+      "Graphic design in Noida: logos, brochures and social media posts that match your brand. Clean, professional work delivered on time. Free quote.",
+    h1: "Graphic Design Company in Noida for Logos, Brochures and Social Posts",
     intro:
-      "People judge your business in seconds, and what they see is your design. We create logos, brochures and social media graphics that look professional and stay consistent across every place your brand appears.",
+      "Good design makes a business look trustworthy. We create logos, brochures and social media graphics that match your brand and work across web and print.",
     sections: [
+      {
+        heading: "What we design",
+        body: "[Logo designing](/services/graphics-designing/logo-designing) for a clear brand identity, [PDF brochure design](/services/graphics-designing/pdf-brochure-design) for company profiles and offers, and [social media post design](/services/graphics-designing/social-media-post-design) for consistent, scroll-stopping content. Pair your new brand with a [website](/services/website-designing) and promote it through [social media marketing](/services/digital-marketing/social-media-marketing). See our [Veloce EV brand identity project](/portfolio/veloce-ev-brand-identity).",
+      },
       {
         heading: "Why consistency matters",
         body: "A matching logo, colours, fonts and layout style make a small business look established. We give you a simple guide so anyone on your team can follow it.",
       },
+    ],
+    faqs: [
+      {
+        question: "How many logo concepts do I get?",
+        answer:
+          "You get 3 original logo concepts, then revisions on the concept you choose. See our [logo designing](/services/graphics-designing/logo-designing) service for the full process.",
+      },
+      {
+        question: "Do I get the source files?",
+        answer:
+          "Yes. After final payment you receive the final files in PNG, SVG and PDF, with colour and black-and-white versions and a transparent background.",
+      },
+      { question: "Can you design a full brand kit?", answer: "Yes, including colors, fonts and usage guidelines." },
     ],
     cta: "Get a Design Quote",
   },
@@ -99,15 +187,28 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
     shortDesc: "Android and iOS apps from idea to Play Store and App Store.",
     seoTitle: "Mobile App Development Company in Noida | MetaWebStudio",
     seoDesc:
-      "Custom Android and iOS app development from idea to launch. Clean UI, secure code and full Play Store and App Store publishing support.",
-    h1: "Mobile App Development Services in Noida",
+      "Android and iOS app development in Noida. From idea and design to launch and support. Apps built for real business use. Free consultation.",
+    h1: "Mobile App Development Company in Noida: Android and iOS",
     intro:
-      "Apps keep your customers one tap away. We design and develop mobile apps that are simple to use, reliable and built to grow with your business.",
+      "We design and build mobile apps for businesses that want to serve customers, run operations or launch a product. From a first idea to the app store release, we keep the scope clear and the process visible.",
     sections: [
+      {
+        heading: "Our app services",
+        body: "[Android app development](/services/mobile-app-development/android-app-development) and [iOS app development](/services/mobile-app-development/ios-app-development), UI/UX design, backend and API integration, testing and store submission, and post-launch support. For a companion website or admin panel, see [website development](/services/website-development). To get users, add [digital marketing](/services/digital-marketing). See our [SwiftRide mobility app case study](/portfolio/swiftride-mobility-app).",
+      },
       {
         heading: "Our approach",
         body: "We begin with the problem the app must solve, build a clickable prototype for your approval, then develop in short phases so you see progress every week.",
       },
+    ],
+    faqs: [
+      {
+        question: "How much does a mobile app cost?",
+        answer:
+          "Mobile apps start from around ₹2,00,000, including UI design, development and store publishing. The final cost depends on features, platforms and backend needs, and we give a fixed quote after a discovery call.",
+      },
+      { question: "Do you build for both Android and iOS?", answer: "Yes, together or one at a time." },
+      { question: "Do you help publish the app?", answer: "Yes, including store listing setup and submission." },
     ],
     cta: "Discuss Your App Idea",
   },
@@ -116,14 +217,37 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
     shortDesc: "SEO, AI search optimisation, Google Ads, Meta Ads and social media.",
     seoTitle: "Digital Marketing Agency in Noida | MetaWebStudio",
     seoDesc:
-      "SEO, AI search optimisation, Google Ads, Meta Ads and social media marketing focused on leads and sales, not vanity metrics. Get a free growth plan.",
-    h1: "Digital Marketing Services in Noida",
+      "Digital marketing agency in Noida for SEO, AI SEO, Google Ads, Meta Ads and social media. Focused on leads, with clear monthly reporting.",
+    h1: "Digital Marketing Agency in Noida Focused on Leads, Not Vanity Metrics",
     intro:
-      "Traffic is only useful if it turns into customers. We run SEO, paid ads and social media with one goal: more enquiries and sales at a cost that makes sense for your business.",
+      "We are a digital marketing agency in Noida that measures success in enquiries and sales, not just clicks and likes. We combine search, paid ads and social media so each channel supports the others, and we report in plain language every month.",
     sections: [
+      {
+        heading: "Our digital marketing services",
+        body: "[SEO](/services/digital-marketing/search-engine-optimization) to rank on Google for customer-intent searches. [AI SEO and GEO](/services/digital-marketing/ai-seo-geo-optimization) to appear in AI-generated answers. [Google Ads](/services/digital-marketing/google-adwords-ppc) for immediate, high-intent traffic. [Meta Ads lead generation](/services/digital-marketing/meta-ads-lead-generation) on Facebook and Instagram. [Social media marketing](/services/digital-marketing/social-media-marketing) to build trust and keep your audience engaged.",
+      },
+      {
+        heading: "Marketing that starts with a good website",
+        body: "Marketing works best when the website behind it converts. If yours needs work, our [website designing](/services/website-designing) and [development](/services/website-development) teams can fix it first, so ad spend and SEO effort are not wasted.\n\nSee how this comes together in our [ScalePulse B2B growth case study](/portfolio/scalepulse-b2b-growth-engine), and read our [AI SEO and GEO guide](/blog/ai-seo-geo-optimization-guide) to see where search is heading.",
+      },
       {
         heading: "How we report",
         body: "Every month you get a plain-language report showing leads, cost per lead and what we will improve next. No confusing charts of numbers that do not matter.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Which digital marketing service should I start with?",
+        answer:
+          "If you need leads quickly, start with [Google Ads](/services/digital-marketing/google-adwords-ppc) or [Meta Ads](/services/digital-marketing/meta-ads-lead-generation). For long-term, lower-cost traffic, start with [SEO](/services/digital-marketing/search-engine-optimization). Many clients combine both.",
+      },
+      {
+        question: "How long does SEO take to show results?",
+        answer: "SEO usually takes a few months to build momentum, depending on competition and site health. Paid ads can produce enquiries faster.",
+      },
+      {
+        question: "Do you guarantee rankings?",
+        answer: "No. Anyone who guarantees rankings is overpromising. We commit to clear work, transparent reporting and steady improvement.",
       },
     ],
     cta: "Get a Free Growth Plan",
@@ -170,68 +294,19 @@ export const CATEGORY_PROCESS: Record<string, ProcessStep[]> = {
 
 export const SERVICE_CONTENT: Record<string, ServiceContent> = {
   // ---------------------------------------------------------------- Website Designing
-  "website-designing": {
-    title: "Website Designing",
-    seoTitle: "Custom Website Design for Business | MetaWebStudio Noida",
-    seoDesc:
-      "Get a custom business website designed around your customers. Fast, mobile-friendly and SEO-ready. Free consultation and fixed quote from MetaWebStudio.",
-    h1: "Custom Website Design for Your Business",
-    intro:
-      "Templates make every business look the same. We design each website around your brand, your customers and your goals, so visitors understand what you do in five seconds and know what to do next.",
-    sections: [
-      {
-        heading: "What you get",
-        items: [
-          "Custom layout and visual design, not a recycled template",
-          "Clear page structure and navigation",
-          "Mobile, tablet and desktop versions",
-          "Contact forms, WhatsApp button and click-to-call",
-          "Basic on-page SEO: titles, descriptions, headings and image names",
-          "Fast loading images and clean code",
-        ],
-      },
-      {
-        heading: "Who it is for",
-        body: "Service businesses, clinics, consultants, startups, local shops and anyone who needs a credible online presence.",
-      },
-      {
-        heading: "Process",
-        items: ["Brief and research", "Sitemap and wireframes", "Visual design", "Your feedback and revisions", "Development and launch"],
-        ordered: true,
-      },
-      { heading: "Timeline", body: "2 to 4 weeks for a 5 to 8 page website." },
-    ],
-    benefits: [
-      "A professional first impression that builds instant credibility",
-      "More enquiries from the same amount of traffic",
-      "Consistent branding across every page and device",
-      "A design system that makes future pages quick to add",
-    ],
-    faqs: [
-      {
-        question: "Do I need to provide content?",
-        answer: "You can share your own text and photos, or we can write the content for an additional fee.",
-      },
-      { question: "How many revisions are included?", answer: "Two rounds of design revisions are included." },
-      {
-        question: "How much does a business website cost?",
-        answer:
-          "A 5 to 8 page business website starts from around ₹25,000. The final price depends on pages, features and integrations, and you get a fixed written quote before we start.",
-      },
-    ],
-    cta: "Request a Quote",
-  },
+  // (The old "website-designing" service page duplicated its category page. It now redirects there.)
   "ecommerce-website-designing": {
     title: "eCommerce Website Designing",
-    seoTitle: "eCommerce Website Design Company in India | MetaWebStudio",
+    seoTitle: "eCommerce Website Design Services in India | MetaWebStudio",
     seoDesc:
-      "Online store designs built to sell. Easy product pages, simple checkout and mobile-first layouts for Shopify, WooCommerce and custom stores.",
-    h1: "eCommerce Website Designing That Helps You Sell More",
+      "eCommerce website design services in India from a Noida agency. Clean product pages, smooth checkout, mobile-first layouts. Stores from ₹60,000.",
+    h1: "eCommerce Website Design Services in India, from a Noida Agency",
     intro:
-      "A good online store removes every reason to leave. We design product pages, category pages and checkout flows that feel simple on a phone and build trust at every step.",
+      "An online store should make buying easy. As an eCommerce website design company in Noida serving brands across India, we design eCommerce websites with clear product pages, simple navigation, fast loading and a checkout that does not lose customers. Online stores at MetaWebStudio start from around ₹60,000.",
     sections: [
       {
         heading: "What we design",
+        body: "Home, category and product page layouts, cart and checkout flow, trust elements (reviews, returns, secure payments) and mobile-first screens, since most shoppers buy on phones. When your design is ready, our [eCommerce website development](/services/website-development/ecommerce-website-development) team builds it on the platform that suits you. See an example in our [LuxeCart fashion store case study](/portfolio/luxecart-fashion-store).",
         items: [
           "Home page with clear offers and best sellers",
           "Category pages with filters and sorting",
@@ -243,7 +318,7 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
       { heading: "Platforms", body: "WooCommerce, Shopify and custom stores." },
       {
         heading: "Why design matters for sales",
-        body: "Even a small improvement in product page clarity or checkout steps can noticeably reduce abandoned carts. We design with that in mind and recommend what to test after launch.",
+        body: "Even a small improvement in product page clarity or checkout steps can noticeably reduce abandoned carts. We design with that in mind and recommend what to test after launch. Wondering about budget? Read our guide to [eCommerce website development cost in India](/blog/ecommerce-website-development-cost-india) or see our [pricing](/pricing).",
       },
     ],
     benefits: [
@@ -254,8 +329,18 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
     ],
     faqs: [
       {
-        question: "Can you design for Indian payment methods?",
-        answer: "Yes: UPI, cards, net banking, wallets and cash on delivery.",
+        question: "Which platform do you use for online stores?",
+        answer:
+          "We choose based on your needs, commonly WooCommerce on WordPress or Shopify, and a custom build when your business model needs it.",
+      },
+      {
+        question: "Can you integrate Indian payment gateways and UPI?",
+        answer: "Yes. We set up gateways such as Razorpay and PayU with UPI, cards, net banking, wallets and cash on delivery.",
+      },
+      {
+        question: "Do you also market the store?",
+        answer:
+          "Yes, through [SEO](/services/digital-marketing/search-engine-optimization) and [Meta Ads](/services/digital-marketing/meta-ads-lead-generation).",
       },
       { question: "Can I add products myself?", answer: "Yes, we show you how." },
       {
@@ -269,8 +354,8 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
     title: "Website Redesigning",
     seoTitle: "Website Redesign Services in Noida | MetaWebStudio",
     seoDesc:
-      "Old website slow or outdated? Our redesign keeps your SEO, modernises your look and improves speed and conversions. Free website review included.",
-    h1: "Website Redesigning for a Faster, Modern Website",
+      "Outdated website? Redesign for speed, trust and leads while keeping your SEO value. Noida agency, free quote.",
+    h1: "Website Redesign Services in Noida",
     intro:
       "If your website looks dated, loads slowly or does not bring enquiries, a redesign can fix that without starting from zero. We keep what works, fix what does not and protect the search rankings you have already earned.",
     sections: [
@@ -287,6 +372,10 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
       {
         heading: "Signs you need a redesign",
         items: ["Slow loading", "Not mobile-friendly", "Outdated look", "High bounce rate", "Difficult to update", "Low enquiries"],
+      },
+      {
+        heading: "Part of a complete website service",
+        body: "A redesign is one of our [website designing services](/services/website-designing). We make every redesign [mobile responsive](/services/website-designing/mobile-responsive-designing), and after relaunch our [SEO team](/services/digital-marketing/search-engine-optimization) can help the new site climb further. Use our [website design checklist](/blog/high-converting-website-design-checklist) to see what to improve first.",
       },
     ],
     benefits: [
@@ -307,16 +396,15 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
       },
       {
         question: "How much does a website redesign cost?",
-        answer: "Redesigns start from around ₹20,000. You get a fixed quote after our free website review.",
+        answer: "Redesigns start from around ₹20,000. You get a fixed quote after our free website review. See our [pricing](/pricing).",
       },
     ],
     cta: "Get a Free Website Review",
   },
   "mobile-responsive-designing": {
     title: "Mobile Responsive Designing",
-    seoTitle: "Mobile Responsive Web Design | MetaWebStudio Noida",
-    seoDesc:
-      "Make your website perfect on every phone, tablet and desktop. Mobile-first design that loads fast and ranks better on Google. Get a free check.",
+    seoTitle: "Mobile Responsive Website Design | MetaWebStudio",
+    seoDesc: "Mobile-first website design that works on every phone, tablet and desktop. Built in Noida for better leads.",
     h1: "Mobile Responsive Website Design",
     intro:
       "Most of your visitors are on a phone. Google also judges your site mainly by its mobile version. A website that is hard to read or tap on a small screen loses customers and rankings.",
@@ -332,6 +420,10 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
         ],
       },
       { heading: "How we test", body: "On real Android and iPhone devices and in common browsers, not only in a desktop preview." },
+      {
+        heading: "When responsive fixes are not enough",
+        body: "If the site is old or slow at its core, a full [website redesign](/services/website-designing/website-redesigning) is often cheaper than patching it. Every website from our [website designing](/services/website-designing) team is mobile-first from day one, and a fast mobile site gives our [SEO work](/services/digital-marketing/search-engine-optimization) a strong base.",
+      },
     ],
     benefits: [
       "Better rankings under Google's mobile-first indexing",
@@ -349,6 +441,10 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
         question: "Does a responsive design help SEO?",
         answer: "Yes. Google indexes the mobile version of your site first, so a good mobile experience directly supports rankings.",
       },
+      {
+        question: "Which devices do you test on?",
+        answer: "Real Android phones and iPhones in common sizes, plus tablets and the main desktop browsers.",
+      },
     ],
     cta: "Check My Website on Mobile",
   },
@@ -356,15 +452,16 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
   // ---------------------------------------------------------------- Website Development
   "wordpress-website-development": {
     title: "WordPress Website Development",
-    seoTitle: "WordPress Development Company in Noida | MetaWebStudio",
+    seoTitle: "WordPress Website Development Noida | MetaWebStudio",
     seoDesc:
-      "Custom WordPress websites, themes and plugins built for speed, security and SEO. Easy to edit and ready to grow. Request a free quote today.",
-    h1: "WordPress Website Development",
+      "WordPress website development in Noida. Custom themes, WooCommerce, speed and security. Easy to edit, built for SEO. Get a free quote.",
+    h1: "WordPress Website Development Company in Noida",
     intro:
-      "WordPress powers a large share of the web because it is flexible and easy to manage. We build WordPress websites that are fast, secure and simple for your team to update, without the bloat that slows down typical themes.",
+      "WordPress powers a large share of business websites because it is flexible and easy to manage. We build custom WordPress websites that look the way you want, load quickly and let you update content without a developer.",
     sections: [
       {
-        heading: "What we do",
+        heading: "What we build with WordPress",
+        body: "Company websites, service sites, blogs, landing pages, membership and booking features, and WooCommerce stores. We also handle migrations, speed tuning and security hardening. Need a store? See [eCommerce website development](/services/website-development/ecommerce-website-development). Unsure whether WordPress is right? Read [WordPress vs Next.js for business](/blog/wordpress-vs-nextjs-for-business).",
         items: [
           "Custom WordPress websites with Elementor or custom themes",
           "Custom plugin development for features you cannot get off the shelf",
@@ -380,7 +477,7 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
       },
       {
         heading: "Our difference",
-        body: "We keep plugin count low, optimise images and caching, and structure every page for SEO so the site stays fast as it grows.",
+        body: "We keep plugin count low, optimise images and caching, and structure every page for SEO so the site stays fast as it grows. It is one of our [website development services](/services/website-development).",
       },
     ],
     benefits: [
@@ -390,21 +487,23 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
       "Lower long-term running cost",
     ],
     faqs: [
+      {
+        question: "Is WordPress good for SEO?",
+        answer:
+          "Yes, when built properly with clean code, fast hosting and good structure. Learn more about our [SEO services](/services/digital-marketing/search-engine-optimization).",
+      },
+      { question: "Can you move my existing site to WordPress?", answer: "Yes, we handle migration with URL and content preservation." },
+      { question: "Do you build custom plugins?", answer: "Yes, for features that off-the-shelf plugins do not cover." },
       { question: "Can you convert my Figma design to WordPress?", answer: "Yes, pixel-accurate and fully responsive." },
       { question: "Will I be able to edit the site?", answer: "Yes, and we provide a short training video." },
-      {
-        question: "Can you migrate my site to WordPress?",
-        answer: "Yes. We move your content and set up redirects so you keep your search rankings.",
-      },
     ],
     cta: "Get a WordPress Quote",
   },
   "php-website-development": {
     title: "PHP Website Development",
-    seoTitle: "PHP Website Development Services in India | MetaWebStudio",
-    seoDesc:
-      "Custom PHP and Laravel website development for dynamic sites, portals and business tools. Secure, scalable and built to your exact requirements.",
-    h1: "PHP Website Development",
+    seoTitle: "PHP Website Development in Noida | MetaWebStudio",
+    seoDesc: "Custom PHP website development for business logic, portals and dashboards. Secure, fast and scalable.",
+    h1: "PHP Website Development Company in Noida",
     intro:
       "When your project needs custom logic that a ready-made CMS cannot handle, PHP gives you full control. We build dynamic websites, portals and business tools that are secure, well-structured and easy to extend.",
     sections: [
@@ -424,6 +523,10 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
         heading: "Security",
         body: "Input validation, protection against SQL injection and cross-site scripting, and secure password handling are built into every project.",
       },
+      {
+        heading: "PHP or something simpler?",
+        body: "If you mainly need pages you can edit yourself, [WordPress website development](/services/website-development/wordpress-website-development) is usually faster and cheaper. If you need to manage leads and teams, look at [CRM software development](/services/website-development/crm-software-development). See all our [website development services](/services/website-development).",
+      },
     ],
     benefits: [
       "A web application built exactly around your workflow",
@@ -437,20 +540,25 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
         answer: "Yes. We review the code, fix urgent issues and then offer monthly maintenance and upgrades.",
       },
       { question: "Will I get the source code?", answer: "Yes. Once the project is paid in full, you own the complete source code and database." },
+      {
+        question: "How much does a custom PHP web app cost?",
+        answer: "Custom web apps start from around ₹1,50,000. The final price depends on modules and integrations. See our [pricing](/pricing).",
+      },
     ],
     cta: "Share Your Requirements",
   },
   "ecommerce-website-development": {
     title: "eCommerce Website Development",
-    seoTitle: "eCommerce Website Development in India | MetaWebStudio",
+    seoTitle: "eCommerce Website Development Company India | MetaWebStudio",
     seoDesc:
-      "Build a secure online store with payments, inventory and shipping integrated. WooCommerce, Shopify and custom eCommerce development from Noida.",
-    h1: "eCommerce Website Development",
+      "eCommerce website development company in India, based in Noida. WooCommerce stores with payments, shipping and inventory. Free quote.",
+    h1: "eCommerce Website Development Company in India (Noida-Based)",
     intro:
-      "An online store is more than product pages. It needs reliable payments, accurate stock, smooth shipping and fast loading. We develop stores that handle all of this without constant manual work.",
+      "MetaWebStudio is an eCommerce website development company based in Noida, building online stores for brands across India, the USA, the UK and Europe. We build stores that load fast, make checkout simple and are ready for search from day one. Online stores start from around ₹60,000. The final price depends on your products, features and integrations, and we confirm it in a fixed quote before we start.",
     sections: [
       {
-        heading: "Features we develop",
+        heading: "eCommerce development services we offer",
+        body: "**Custom eCommerce development** for features that off-the-shelf themes cannot do. **WooCommerce stores** on [WordPress](/services/website-development/wordpress-website-development) that you can manage yourself. **Payment and UPI setup** with Indian payment gateways. **Shipping and inventory integrations**, order management and customer accounts. **Admin and reporting tools**, including a custom [CRM](/services/website-development/crm-software-development) when you need to track leads and repeat customers.",
         items: [
           "Product catalogue with variants, filters and search",
           "Payment gateways: Razorpay, PayU, Stripe, PayPal, UPI and cash on delivery",
@@ -460,7 +568,20 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
           "GST invoices and tax settings",
         ],
       },
-      { heading: "Platforms", body: "WooCommerce, Shopify and custom builds." },
+      {
+        heading: "From store design to sales growth",
+        body: "A store sells when it is easy to use and easy to find. Our [eCommerce website designing](/services/website-designing/ecommerce-website-designing) team plans product pages and checkout for conversions. After launch, our [SEO team](/services/digital-marketing/search-engine-optimization) helps shoppers find you on Google and our [Meta Ads team](/services/digital-marketing/meta-ads-lead-generation) brings traffic from Facebook and Instagram. See a real example in our [LuxeCart fashion store case study](/portfolio/luxecart-fashion-store).",
+      },
+      {
+        heading: "How we build your online store",
+        ordered: true,
+        items: [
+          { title: "Plan", desc: "Goals, products, payment and shipping needs." },
+          { title: "Design", desc: "Product, category, cart and checkout layouts." },
+          { title: "Build", desc: "Development and integrations in stages, with demos." },
+          { title: "Launch and support", desc: "Testing, go-live and post-launch help." },
+        ],
+      },
       {
         heading: "Which platform should I choose?",
         body: "WooCommerce suits businesses that want full control and no platform fee. Shopify suits teams that want a simple managed setup. Custom builds suit unique business models. We recommend after understanding your catalogue and budget.",
@@ -474,22 +595,37 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
     ],
     faqs: [
       {
-        question: "How much does an eCommerce website cost?",
-        answer: "Online stores start from around ₹60,000, including the catalogue, payment gateway and order management.",
+        question: "How much does eCommerce website development cost in India?",
+        answer:
+          "Online stores at MetaWebStudio start from around ₹60,000. Price depends on the number of products, custom features and integrations. Read our full guide to [eCommerce website development cost in India](/blog/ecommerce-website-development-cost-india).",
       },
       {
-        question: "How long does an eCommerce website take?",
-        answer: "Usually 6 to 12 weeks, depending on the catalogue size, integrations and how quickly content is ready.",
+        question: "Which platform do you build online stores on?",
+        answer:
+          "Commonly WooCommerce on WordPress or Shopify, and a custom build for unique business models. We choose based on your catalogue, budget and how you want to manage the store.",
+      },
+      {
+        question: "How long does it take to build an online store?",
+        answer:
+          "Usually 6 to 12 weeks, depending on catalogue size, custom features and how quickly content is ready. We confirm the timeline in writing.",
+      },
+      {
+        question: "Are you an eCommerce development company near me in Delhi NCR?",
+        answer:
+          "We are based in Sector 63, Noida and work with clients across Delhi NCR, India and abroad, over calls, WhatsApp and video meetings.",
+      },
+      {
+        question: "Can you add new features to my store later?",
+        answer: "Yes. We offer ongoing support and can add features as your business grows.",
       },
     ],
     cta: "Start My Online Store",
   },
   "crm-software-development": {
     title: "CRM Software Development",
-    seoTitle: "Custom CRM Software Development | MetaWebStudio Noida",
-    seoDesc:
-      "Custom CRM software built around your sales process. Track leads, follow-ups, documents and reports in one dashboard. Talk to our team today.",
-    h1: "Custom CRM Software Development",
+    seoTitle: "CRM Software Development in Noida | MetaWebStudio",
+    seoDesc: "Custom CRM software for leads, customers, teams and reports. Built around your process. Free consultation.",
+    h1: "CRM Software Development Company in Noida",
     intro:
       "Ready-made CRMs often force you to change how you work. A custom CRM is built around your exact process: how leads arrive, who follows up, what documents you collect and how you report.",
     sections: [
@@ -513,6 +649,10 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
         heading: "How we build",
         body: "Requirement workshop, prototype for your approval, phased development, training and support. You can start with core features and add modules later.",
       },
+      {
+        heading: "Connect your CRM to your marketing",
+        body: "A CRM works best when leads flow in automatically. We connect it to your website forms, [Meta Ads lead campaigns](/services/digital-marketing/meta-ads-lead-generation) and [Google Ads](/services/digital-marketing/google-adwords-ppc). CRM projects are part of our [website development services](/services/website-development), alongside custom [PHP development](/services/website-development/php-website-development).",
+      },
     ],
     benefits: [
       "No more leads lost in spreadsheets and chats",
@@ -530,6 +670,10 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
         question: "Is my CRM data secure?",
         answer: "Yes. We use role-based access, encrypted connections and regular backups, and you own all the data.",
       },
+      {
+        question: "How much does a custom CRM cost?",
+        answer: "Custom CRMs start from around ₹1,50,000, depending on modules, users and integrations. See our [pricing](/pricing).",
+      },
     ],
     cta: "Book a CRM Discovery Call",
   },
@@ -537,10 +681,9 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
   // ---------------------------------------------------------------- Graphics Designing
   "logo-designing": {
     title: "Logo Designing",
-    seoTitle: "Professional Logo Design Services | MetaWebStudio Noida",
-    seoDesc:
-      "Get a memorable, original logo with 3 concepts, revision rounds and all file formats. Built for web, print and social media.",
-    h1: "Professional Logo Designing",
+    seoTitle: "Logo Design Company in Noida | MetaWebStudio",
+    seoDesc: "Professional logo design in Noida that gives your brand a clear, memorable identity. Free quote.",
+    h1: "Logo Design Company in Noida",
     intro:
       "A logo should be simple, memorable and clear at any size, from a favicon to a shop signboard. We design original logos based on your business, audience and personality, not stock templates.",
     sections: [
@@ -560,6 +703,10 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
         ordered: true,
       },
       { heading: "Timeline", body: "5 to 7 working days." },
+      {
+        heading: "Use your new logo everywhere",
+        body: "Once your logo is ready, carry it into a matching [company brochure](/services/graphics-designing/pdf-brochure-design), [social media posts](/services/graphics-designing/social-media-post-design) and a new [website](/services/website-designing). See our [Veloce EV brand identity project](/portfolio/veloce-ev-brand-identity) for an example.",
+      },
     ],
     benefits: [
       "A brand people recognise and remember",
@@ -573,15 +720,18 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
         question: "Can you redesign my existing logo?",
         answer: "Yes. We can modernise your current logo while keeping the recognition you have built.",
       },
+      {
+        question: "How much does a logo cost?",
+        answer: "A logo with brand kit starts from around ₹5,000, including 3 concepts and all final files. See our [pricing](/pricing).",
+      },
     ],
     cta: "Start My Logo",
   },
   "pdf-brochure-design": {
     title: "PDF Brochure Design",
-    seoTitle: "PDF Brochure & Company Profile Design | MetaWebStudio",
-    seoDesc:
-      "Professionally designed PDF brochures and company profiles that explain your offer clearly and help close sales. Print-ready and email-friendly.",
-    h1: "PDF Brochure and Company Profile Design",
+    seoTitle: "Brochure Design Services in Noida | MetaWebStudio",
+    seoDesc: "PDF brochure and company profile design in Noida. Clean layouts for print and digital. Free quote.",
+    h1: "Brochure and Company Profile Design in Noida",
     intro:
       "A well-designed brochure helps a prospect understand your offer without a long call. We design clean, easy-to-read PDFs that you can email, share on WhatsApp or print for meetings.",
     sections: [
@@ -603,6 +753,10 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
         heading: "What we need from you",
         body: "Your text, logo, product images and any brand colours. If you do not have copy ready, we can help write it.",
       },
+      {
+        heading: "Keep your brand consistent",
+        body: "Brochures look best when they match the rest of your brand. Start with a [logo and brand kit](/services/graphics-designing/logo-designing), reuse the same style in [social media posts](/services/graphics-designing/social-media-post-design), and see all our [graphic design services](/services/graphics-designing).",
+      },
     ],
     benefits: [
       "Win client trust in meetings, tenders and pitches",
@@ -615,15 +769,22 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
         question: "How many pages can a brochure have?",
         answer: "Anything from a single-page flyer to a 40+ page catalogue. Pricing depends on page count.",
       },
+      {
+        question: "Do I get a print-ready file?",
+        answer: "Yes. You get a print-ready PDF with bleed and crop marks, plus a lighter PDF for email and WhatsApp.",
+      },
+      {
+        question: "Can you write the brochure content?",
+        answer: "Yes. If your copy is not ready, we can help write it from a short call and your existing material.",
+      },
     ],
     cta: "Design My Brochure",
   },
   "social-media-post-design": {
     title: "Social Media Post Design",
     seoTitle: "Social Media Post Design Services | MetaWebStudio",
-    seoDesc:
-      "Eye-catching Instagram, Facebook and LinkedIn post designs, carousels and stories that match your brand. Monthly packages available.",
-    h1: "Social Media Post Design",
+    seoDesc: "Branded social media post designs for Instagram, Facebook and LinkedIn. Consistent and scroll-stopping.",
+    h1: "Social Media Post Design Services",
     intro:
       "Scrolling is fast. Your post has about a second to earn attention. We create consistent, on-brand graphics that look good in the feed and make people stop, read and engage.",
     sections: [
@@ -641,6 +802,10 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
         heading: "Monthly packages",
         body: "Choose a set number of designs each month, delivered on a content calendar so you never run out of posts.",
       },
+      {
+        heading: "Designs that support your marketing",
+        body: "Want us to plan and publish the posts too? See [social media marketing](/services/digital-marketing/social-media-marketing). Running ads? We design creatives for [Meta Ads lead generation](/services/digital-marketing/meta-ads-lead-generation). See all our [graphic design services](/services/graphics-designing).",
+      },
     ],
     benefits: [
       "More engagement from better visuals",
@@ -651,7 +816,16 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
     faqs: [
       {
         question: "Do you also write captions?",
-        answer: "Captions and hashtags are part of our social media marketing service.",
+        answer:
+          "Captions and hashtags are part of our [social media marketing](/services/digital-marketing/social-media-marketing) service.",
+      },
+      {
+        question: "Which sizes do you design for?",
+        answer: "Feed posts, carousels, stories and covers in the right size for Instagram, Facebook, LinkedIn and YouTube.",
+      },
+      {
+        question: "Can the designs match my brand?",
+        answer: "Yes. We use your logo, colours and fonts so every post looks consistent. No logo yet? Start with [logo designing](/services/graphics-designing/logo-designing).",
       },
     ],
     cta: "Get a Monthly Design Plan",
@@ -660,10 +834,9 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
   // ---------------------------------------------------------------- Mobile App Development
   "android-app-development": {
     title: "Android App Development",
-    seoTitle: "Android App Development Services | MetaWebStudio Noida",
-    seoDesc:
-      "Custom Android apps built with modern tools, tested on real devices and published on Google Play. Get a free app consultation and quote.",
-    h1: "Android App Development",
+    seoTitle: "Android App Development Company Noida | MetaWebStudio",
+    seoDesc: "Android app development in Noida: design, build, test and launch on Google Play. Free consultation.",
+    h1: "Android App Development Company in Noida",
     intro:
       "Android has the largest user base in India. We build Android apps that run smoothly on a wide range of phones and screen sizes.",
     sections: [
@@ -683,6 +856,10 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
         ],
       },
       { heading: "After launch", body: "Bug fixes, OS updates and new features under a support plan." },
+      {
+        heading: "Android, iPhone or both",
+        body: "Many businesses launch on Android first, then add [iOS app development](/services/mobile-app-development/ios-app-development). See all our [mobile app development services](/services/mobile-app-development), our [SwiftRide mobility app case study](/portfolio/swiftride-mobility-app), and how [digital marketing](/services/digital-marketing) can bring your first users.",
+      },
     ],
     benefits: [
       "Reach India's largest smartphone audience",
@@ -700,15 +877,18 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
         question: "Will you publish the app on the Play Store?",
         answer: "Yes. We prepare the listing, assets and builds and handle the submission process.",
       },
+      {
+        question: "Can the same app also run on iPhone?",
+        answer: "Yes. A cross-platform build can serve Android and iPhone from one codebase. We advise which option fits your budget and goals.",
+      },
     ],
     cta: "Get an Android App Quote",
   },
   "ios-app-development": {
     title: "iOS App Development",
-    seoTitle: "iOS App Development Services | MetaWebStudio Noida",
-    seoDesc:
-      "Polished iPhone and iPad apps built to Apple guidelines and published on the App Store. Talk to our team about your iOS app idea today.",
-    h1: "iOS App Development",
+    seoTitle: "iOS App Development Company Noida | MetaWebStudio",
+    seoDesc: "iPhone and iPad app development in Noida with clean design and App Store launch support.",
+    h1: "iOS App Development Company in Noida",
     intro:
       "iPhone users expect smooth, polished apps. We build iOS apps that follow Apple's design guidelines, feel natural to use and pass App Store review without delays.",
     sections: [
@@ -725,7 +905,7 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
       },
       {
         heading: "One app for both platforms?",
-        body: "If your budget is tight, a cross-platform app can serve Android and iPhone from one codebase. We will advise on the best option for your goal.",
+        body: "If your budget is tight, a cross-platform app can serve Android and iPhone from one codebase. We will advise on the best option for your goal. See [Android app development](/services/mobile-app-development/android-app-development) and all our [mobile app development services](/services/mobile-app-development). Need an admin panel or website for the app? See [website development](/services/website-development).",
       },
     ],
     benefits: [
@@ -743,6 +923,10 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
         question: "How long does App Store approval take?",
         answer: "Usually a few days. We prepare everything to reduce the chance of rejection.",
       },
+      {
+        question: "How much does an iOS app cost?",
+        answer: "Mobile apps start from around ₹2,00,000, including design, development and App Store publishing. See our [pricing](/pricing).",
+      },
     ],
     cta: "Get an iOS App Quote",
   },
@@ -752,26 +936,33 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
     title: "Search Engine Optimization (SEO)",
     seoTitle: "SEO Services in Noida | MetaWebStudio",
     seoDesc:
-      "Rank higher on Google with technical SEO, content and local SEO from a Noida team. Monthly reporting on rankings, traffic and leads.",
+      "SEO services in Noida that bring customers from Google. Technical SEO, content, local SEO and monthly reporting. Honest timelines, no guarantees.",
     h1: "SEO Services That Bring Customers From Google",
     intro:
-      "When people search for what you sell, your business should appear. SEO makes that happen through a better website, better content and stronger signals that Google can trust you.",
+      "SEO company in Noida for local and international businesses. When people search for what you sell, your business should appear. SEO makes that happen through a better website, better content and stronger signals that Google can trust you.",
     sections: [
       {
-        heading: "What is included",
+        heading: "What our SEO services in Noida include",
+        body: "**Technical SEO:** site speed, crawlability, indexing, mobile usability, schema markup and fixing errors that block rankings.\n\n**On-page SEO:** keyword research, titles, headings, meta descriptions, internal links and content improvements for each page.\n\n**Content SEO:** service pages, blog posts and FAQs written around what your customers search.\n\n**Local SEO:** Google Business Profile, local citations and consistent name, address and phone details, which matter a lot for \"near me\" and \"in Noida\" searches.\n\n**Reporting:** a clear monthly report on rankings, traffic and enquiries.",
+      },
+      {
+        heading: "Our SEO process",
+        ordered: true,
         items: [
-          { title: "SEO audit", desc: "Technical issues, speed, indexing and competitor gaps" },
-          { title: "Keyword research", desc: "Terms your customers actually search, grouped by intent" },
-          { title: "On-page SEO", desc: "Titles, descriptions, headings, internal links and schema markup" },
-          { title: "Content", desc: "Service pages and blog posts that answer real customer questions" },
-          { title: "Local SEO", desc: "Google Business Profile, citations and reviews" },
-          { title: "Link building", desc: "Relevant, quality mentions and listings" },
-          { title: "Reporting", desc: "Monthly rankings, traffic and leads" },
+          { title: "Audit", desc: "We check your site for technical and content issues." },
+          { title: "Keyword plan", desc: "We pick terms that match buying intent, not just high volume." },
+          { title: "Fix and optimize", desc: "We implement changes page by page." },
+          { title: "Publish and link", desc: "We add content and strengthen [internal linking](/blog/high-converting-website-design-checklist)." },
+          { title: "Track and improve", desc: "We review results monthly and adjust." },
         ],
       },
       {
+        heading: "SEO plus the rest of your marketing",
+        body: "SEO works best with a fast, well-built site. Our [website development](/services/website-development) team can fix technical problems, and our [AI SEO and GEO service](/services/digital-marketing/ai-seo-geo-optimization) helps you appear in AI-generated answers too. For quicker leads while SEO builds, add [Google Ads](/services/digital-marketing/google-adwords-ppc). See all our [digital marketing services](/services/digital-marketing).",
+      },
+      {
         heading: "Realistic timeline",
-        body: "SEO is a long-term channel. Most sites see early movement in 3 months and stronger results in 6 to 9 months, depending on competition. We do not guarantee a number one rank because no one honestly can.",
+        body: "SEO is a long-term channel. Most sites see early movement in 3 months and stronger results in 6 to 9 months, depending on competition. We do not guarantee a number one rank because no one honestly can. Read our [AI SEO and GEO guide](/blog/ai-seo-geo-optimization-guide) to see how search is changing.",
       },
     ],
     benefits: [
@@ -782,27 +973,37 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
     ],
     faqs: [
       {
-        question: "Do you guarantee first-page rankings?",
-        answer: "No honest agency can guarantee rankings. We guarantee best-practice work and transparent reporting on the results.",
+        question: "How much do SEO services cost?",
+        answer:
+          "SEO is priced monthly, depending on your industry, competition and the number of pages to work on. Plans start from around ₹15,000 per month. After a free audit we share a clear scope and price.",
       },
       {
-        question: "How much do SEO services cost?",
-        answer: "Monthly SEO starts from around ₹15,000, covering audit, on-page work, a content plan, link building and a monthly report.",
+        question: "Can you guarantee first-page rankings?",
+        answer: "No honest agency can guarantee rankings. We focus on the work that moves rankings and share monthly progress.",
+      },
+      {
+        question: "How long before I see results?",
+        answer: "Usually a few months, depending on competition and the starting state of your site.",
+      },
+      {
+        question: "Do you offer local SEO in Noida?",
+        answer: "Yes. We set up and optimize your Google Business Profile and local signals so nearby customers find you.",
       },
     ],
     cta: "Get a Free SEO Audit",
   },
   "ai-seo-geo-optimization": {
     title: "AI SEO & GEO Optimization",
-    seoTitle: "AI SEO & GEO Services for AI Search | MetaWebStudio",
+    seoTitle: "AI SEO & GEO Optimization Services | MetaWebStudio",
     seoDesc:
-      "Get your business recommended by ChatGPT, Google AI Overviews and Perplexity. Generative Engine Optimisation (GEO) services from MetaWebStudio.",
-    h1: "AI SEO and Generative Engine Optimisation (GEO)",
+      "AI SEO and GEO services to help your business appear in Google AI answers, ChatGPT and other AI search tools. Based in Noida, serving India and abroad.",
+    h1: "AI SEO and GEO Optimization: Get Found in AI Search Answers",
     intro:
-      "More people now ask AI tools instead of searching Google. If your business is not clearly described and trusted online, AI tools will not mention you. GEO is the work of making your brand easy for AI to find, understand and recommend.",
+      "More people now get answers from AI tools and AI summaries in search results. Generative Engine Optimization (GEO) helps your business get mentioned and cited in those answers. We combine classic SEO with AI-ready content so you show up in both places.",
     sections: [
       {
-        heading: "What we do",
+        heading: "What AI SEO and GEO work includes",
+        body: "Clear, factual content structured so AI systems can understand it. Schema markup for your business, services and FAQs. Strong \"about\" and expertise pages. Consistent business details across the web. Content built around real customer questions. This builds on solid [SEO](/services/digital-marketing/search-engine-optimization) foundations, so we usually start there.",
         items: [
           "Rewrite key pages in clear question-and-answer format that AI can quote",
           "Add structured data (schema) for your business, services and FAQs",
@@ -812,8 +1013,8 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
         ],
       },
       {
-        heading: "GEO and SEO together",
-        body: "GEO builds on strong SEO. We usually combine both so you appear in traditional search results and in AI answers.",
+        heading: "Who this is for",
+        body: "Service businesses, clinics, agencies, eCommerce brands and B2B companies that want to be recommended when people ask AI tools for providers like them. Read our [AI SEO and GEO guide](/blog/ai-seo-geo-optimization-guide) for a deeper look.\n\nSchema and site speed often need developer work, which our [website development](/services/website-development) team handles. See all our [digital marketing services](/services/digital-marketing).",
       },
     ],
     benefits: [
@@ -824,9 +1025,16 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
     ],
     faqs: [
       {
-        question: "What is GEO (Generative Engine Optimisation)?",
-        answer:
-          "GEO is the practice of making your brand easy for AI tools like ChatGPT, Gemini and Perplexity to understand, trust and recommend in their answers.",
+        question: "What is GEO?",
+        answer: "Generative Engine Optimization is the practice of making your content easy for AI tools to find, understand and cite.",
+      },
+      {
+        question: "Is GEO different from SEO?",
+        answer: "They overlap. Good SEO supports GEO, but GEO adds structured, answer-first content and stronger brand and entity signals.",
+      },
+      {
+        question: "Can you guarantee AI mentions?",
+        answer: "No. AI systems change often. We improve the signals that make your business a likely source and track results.",
       },
       {
         question: "How do you measure AI search visibility?",
@@ -837,23 +1045,27 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
   },
   "google-adwords-ppc": {
     title: "Google Ads (PPC)",
-    seoTitle: "Google Ads Management Company in Noida | MetaWebStudio",
+    seoTitle: "Google Ads Agency in Noida (PPC) | MetaWebStudio",
     seoDesc:
-      "Get qualified leads fast with expert Google Ads management. Search, Display and Shopping campaigns with clear tracking and monthly reports.",
-    h1: "Google Ads (PPC) Management",
+      "Google Ads and PPC management in Noida. Search, display and remarketing campaigns focused on leads and low cost per enquiry. Clear reporting.",
+    h1: "Google Ads Agency in Noida for Leads and Sales",
     intro:
-      "Google Ads puts your business in front of people who are searching right now. Done well it brings quick leads. Done badly it burns budget. We focus on tracking, targeting and ongoing optimisation so every rupee is accountable.",
+      "Google Ads puts your business in front of people who are already searching for what you offer. We plan, launch and optimize campaigns around cost per enquiry, not clicks, and we send simple reports so you always know what your budget is doing.",
     sections: [
       {
         heading: "What we manage",
+        body: "Account setup and tracking, keyword and audience research, ad copy, landing page recommendations, bid and budget optimization, negative keywords and remarketing. Landing pages matter as much as ads, so our [website designing team](/services/website-designing) can build pages that convert.",
         items: [
           "Search campaigns for high-intent keywords",
           "Display and remarketing to win back visitors",
           "Shopping campaigns for online stores",
           "Call and form conversion tracking",
           "Negative keywords, bid and budget optimisation",
-          "Landing page suggestions to improve conversion",
         ],
+      },
+      {
+        heading: "Ads and SEO together",
+        body: "Ads give you traffic now, [SEO](/services/digital-marketing/search-engine-optimization) builds traffic for later. Many clients run both. If your audience is on social, see [Meta Ads lead generation](/services/digital-marketing/meta-ads-lead-generation). See all our [digital marketing services](/services/digital-marketing).",
       },
       {
         heading: "Our process",
@@ -870,22 +1082,30 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
     ],
     faqs: [
       {
-        question: "Who owns the Google Ads account?",
-        answer: "You do. We work inside your account so all data and history stay with you.",
+        question: "What budget do I need for Google Ads?",
+        answer:
+          "It depends on your industry and city. We recommend a test budget first and scale what works. Our management fee starts from around ₹10,000 per month, and your ad spend is paid directly to Google.",
       },
       {
-        question: "How much is the management fee?",
-        answer: "Ads management starts from around ₹10,000 per month. Your ad spend is paid directly to Google.",
+        question: "How soon will I get leads?",
+        answer: "Campaigns can generate enquiries soon after launch, but the first few weeks are used to learn and optimize.",
+      },
+      {
+        question: "Do you handle landing pages too?",
+        answer: "Yes, through our [website designing service](/services/website-designing).",
+      },
+      {
+        question: "Who owns the Google Ads account?",
+        answer: "You do. We work inside your account so all data and history stay with you.",
       },
     ],
     cta: "Get a Google Ads Plan",
   },
   "social-media-marketing": {
     title: "Social Media Marketing",
-    seoTitle: "Social Media Marketing Services in Noida | MetaWebStudio",
-    seoDesc:
-      "Grow your brand on Instagram, Facebook and LinkedIn with a clear content plan, quality designs and community management. Monthly packages available.",
-    h1: "Social Media Marketing",
+    seoTitle: "Social Media Marketing Agency in Noida | MetaWebStudio",
+    seoDesc: "Social media marketing in Noida: content, posting, community and ads that build trust and leads.",
+    h1: "Social Media Marketing Agency in Noida",
     intro:
       "Social media builds trust before a customer ever contacts you. We plan, design and publish content that fits your brand and your audience, and we track what actually brings enquiries.",
     sections: [
@@ -901,6 +1121,10 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
         ],
       },
       { heading: "Platforms", body: "Instagram, Facebook, LinkedIn and YouTube." },
+      {
+        heading: "Organic and paid together",
+        body: "Organic posts build trust, while [Meta Ads lead generation](/services/digital-marketing/meta-ads-lead-generation) brings enquiries faster. Our [social media post design](/services/graphics-designing/social-media-post-design) team keeps every creative on-brand. See all our [digital marketing services](/services/digital-marketing).",
+      },
     ],
     benefits: [
       "A consistent, professional social presence",
@@ -916,22 +1140,28 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
       },
       {
         question: "Is paid advertising included?",
-        answer: "Organic management is separate from paid ads. See our Meta Ads Lead Generation service for paid campaigns.",
+        answer:
+          "Organic management is separate from paid ads. See our [Meta Ads lead generation](/services/digital-marketing/meta-ads-lead-generation) service for paid campaigns.",
+      },
+      {
+        question: "How much does social media management cost?",
+        answer: "Social media management starts from around ₹12,000 per month. See our [pricing](/pricing).",
       },
     ],
     cta: "Get a Social Media Plan",
   },
   "meta-ads-lead-generation": {
     title: "Meta Ads Lead Generation",
-    seoTitle: "Meta Ads Lead Generation Services | MetaWebStudio Noida",
+    seoTitle: "Meta Ads Agency in Noida | MetaWebStudio",
     seoDesc:
-      "Facebook and Instagram ad campaigns built to generate qualified leads at a controlled cost. Creatives, targeting and lead tracking handled for you.",
-    h1: "Meta Ads (Facebook and Instagram) Lead Generation",
+      "Meta Ads lead generation on Facebook and Instagram. Creatives, targeting, lead forms and tracking by a Noida agency. Pay for results you can measure.",
+    h1: "Meta Ads Lead Generation on Facebook and Instagram",
     intro:
-      "Meta Ads let you reach the exact audience you want by location, interest and behaviour. We build lead campaigns with strong creatives, clear offers and lead forms or landing pages that capture real enquiries.",
+      "Facebook and Instagram let you reach the right people by location, interest and behavior. We build Meta Ads campaigns that collect real enquiries through lead forms, WhatsApp or your website, and we track every lead back to the ad that produced it.",
     sections: [
       {
         heading: "What we do",
+        body: "Audience research, ad creatives and copy, lead forms and landing pages, Pixel and conversion tracking, retargeting and weekly optimization. Need fresh creatives? Our [graphic design team](/services/graphics-designing/social-media-post-design) makes ad images and social posts. For free organic reach as well, see [social media marketing](/services/digital-marketing/social-media-marketing).",
         items: [
           "Audience research and targeting",
           "Ad creative design and copy",
@@ -941,7 +1171,10 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
           "Lead follow-up advice and monthly reporting",
         ],
       },
-      { heading: "Best for", body: "Clinics, spas, real estate, education, coaching, local services and eCommerce brands." },
+      {
+        heading: "Best for",
+        body: "Clinics, spas, real estate, education, coaching, local services and eCommerce brands. Want search traffic as well? See [Google Ads](/services/digital-marketing/google-adwords-ppc), our [ScalePulse B2B growth case study](/portfolio/scalepulse-b2b-growth-engine) and all our [digital marketing services](/services/digital-marketing).",
+      },
     ],
     benefits: [
       "A steady flow of new leads",
@@ -950,6 +1183,18 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
       "Clear reporting on spend, leads and cost per lead",
     ],
     faqs: [
+      {
+        question: "Which businesses benefit most from Meta Ads?",
+        answer: "Local services, clinics, real estate, education, eCommerce and any business with a clear offer.",
+      },
+      {
+        question: "Do I pay Meta directly?",
+        answer: "Yes, ad spend goes to Meta. We charge a separate management fee, starting from around ₹10,000 per month.",
+      },
+      {
+        question: "How do you track leads?",
+        answer: "Through Meta lead forms, WhatsApp clicks and website conversion tracking.",
+      },
       {
         question: "How do you improve lead quality?",
         answer: "We add qualifying questions to forms, refine audiences and optimise for real conversions using proper tracking.",
