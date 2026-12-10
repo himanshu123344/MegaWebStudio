@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cache } from "react";
-import { ArrowRight, ExternalLink } from "lucide-react";
+import { ArrowRight, ExternalLink, Lightbulb } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { PROJECT_GRADIENTS, toProject } from "@/lib/projects";
 import { getSiteSettings, SITE_URL, whatsappLink } from "@/lib/site";
@@ -69,7 +69,14 @@ export default async function ProjectPage({ params }: Props) {
             ]}
           />
           <div className="mt-8 max-w-4xl">
-            <span className="inline-flex rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-sm font-semibold text-blue-200 backdrop-blur">{project.category}</span>
+            <div className="flex flex-wrap gap-2">
+              <span className="inline-flex rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-sm font-semibold text-blue-200 backdrop-blur">{project.category}</span>
+              {project.concept && (
+                <span className="inline-flex rounded-full border border-cyan-300/30 bg-cyan-400/15 px-4 py-1.5 text-sm font-semibold text-cyan-200 backdrop-blur">
+                  Concept design
+                </span>
+              )}
+            </div>
             <h1 className="mt-5 font-display text-4xl sm:text-5xl font-extrabold tracking-tight text-white leading-[1.1]">{project.title}</h1>
             <p className="mt-5 text-lg text-slate-300 leading-relaxed">{project.summary}</p>
           </div>
@@ -88,6 +95,16 @@ export default async function ProjectPage({ params }: Props) {
 
           <div className="mt-14 grid lg:grid-cols-12 gap-12">
             <div className="lg:col-span-8">
+              {project.concept && (
+                <div className="mb-8 flex gap-3 rounded-2xl border border-cyan-200 bg-cyan-50 p-5 text-sm text-cyan-900 leading-relaxed">
+                  <Lightbulb className="w-5 h-5 shrink-0 text-cyan-600" aria-hidden />
+                  <p>
+                    <strong>Concept project.</strong> Our team designed this to show how we would approach a project for this kind of
+                    business. It is not a client project. Want something like it for your business?{" "}
+                    <Link href="/contact" className="font-semibold underline underline-offset-2">Talk to us</Link>.
+                  </p>
+                </div>
+              )}
               {!project.description.trimStart().startsWith("## ") && (
                 <h2 className="mb-5 font-display text-2xl sm:text-3xl font-extrabold text-slate-900">About the project</h2>
               )}
@@ -95,11 +112,18 @@ export default async function ProjectPage({ params }: Props) {
             </div>
             <aside className="lg:col-span-4 space-y-4">
               <dl className={`${card} p-7 space-y-5`}>
-                {project.clientName && (
+                {project.concept ? (
                   <div>
-                    <dt className="text-xs font-bold uppercase tracking-wider text-slate-500">Client</dt>
-                    <dd className="mt-1 font-semibold text-slate-900">{project.clientName}</dd>
+                    <dt className="text-xs font-bold uppercase tracking-wider text-slate-500">Project type</dt>
+                    <dd className="mt-1 font-semibold text-slate-900">Concept design by MetaWebStudio</dd>
                   </div>
+                ) : (
+                  project.clientName && (
+                    <div>
+                      <dt className="text-xs font-bold uppercase tracking-wider text-slate-500">Client</dt>
+                      <dd className="mt-1 font-semibold text-slate-900">{project.clientName}</dd>
+                    </div>
+                  )
                 )}
                 <div>
                   <dt className="text-xs font-bold uppercase tracking-wider text-slate-500">Category</dt>

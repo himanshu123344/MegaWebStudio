@@ -26,7 +26,13 @@ export default function ProjectCard({ project, index, priority = false }: { proj
       <div className="flex-1 p-6">
         <div className="flex items-center justify-between gap-3">
           <span className={`px-3 py-1 rounded-full text-xs font-bold ${TAG_COLORS[index % TAG_COLORS.length]}`}>{project.category}</span>
-          {project.clientName && <span className="text-xs text-slate-400 truncate">{project.clientName}</span>}
+          {project.concept ? (
+            <span className="shrink-0 rounded-full border border-cyan-200 bg-cyan-50 px-2.5 py-0.5 text-[11px] font-bold text-cyan-700" title="Our own sample design, not a client project">
+              Concept design
+            </span>
+          ) : (
+            project.clientName && <span className="text-xs text-slate-400 truncate">{project.clientName}</span>
+          )}
         </div>
         <h3 className="mt-4 text-xl font-bold text-slate-900 leading-snug">
           <Link href={href} className="hover:text-blue-600 transition">

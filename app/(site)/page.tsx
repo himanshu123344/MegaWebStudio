@@ -94,6 +94,7 @@ function FeaturedProjectLarge({ p }: { p: Project }) {
       <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/60 to-transparent" aria-hidden />
       <div className="relative">
         <span className="inline-block rounded-full bg-white/15 backdrop-blur px-3 py-1 text-xs font-bold">{p.category}</span>
+        {p.concept && <span className="ml-2 inline-block rounded-full bg-cyan-400/20 backdrop-blur px-3 py-1 text-xs font-bold text-cyan-200">Concept design</span>}
         <h3 className="mt-4 text-3xl sm:text-4xl font-bold leading-tight max-w-xl">{p.title}</h3>
         <p className="mt-3 max-w-xl text-slate-300 leading-relaxed">{p.summary}</p>
         <div className="mt-6 flex flex-wrap items-center gap-2">
@@ -127,7 +128,10 @@ function FeaturedProjectSmall({ p, index }: { p: Project; index: number }) {
       </div>
       <div className="col-span-3 flex flex-col justify-between p-6">
         <div>
-          <p className="text-[11px] font-bold uppercase tracking-wider text-blue-600">{p.category}</p>
+          <p className="text-[11px] font-bold uppercase tracking-wider text-blue-600">
+            {p.category}
+            {p.concept && <span className="ml-2 text-cyan-600">· Concept</span>}
+          </p>
           <h3 className="mt-2 text-lg font-bold text-slate-900 leading-snug group-hover:text-blue-600 transition">{p.title}</h3>
           <p className="mt-2 text-sm text-slate-600 leading-relaxed line-clamp-3">{p.summary}</p>
         </div>

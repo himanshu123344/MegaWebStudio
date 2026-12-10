@@ -29,6 +29,7 @@ export type ProjectInput = {
   imageUrl: string | null;
   liveUrl: string | null;
   featured: boolean;
+  concept: boolean;
   order: number;
 };
 
@@ -70,6 +71,7 @@ export function validateProjectInput(
       imageUrl: imageUrl || null,
       liveUrl: liveUrl || null,
       featured: b.featured === true,
+      concept: b.concept === true,
       order: Number.isFinite(order) ? Math.trunc(order) : 0,
     },
   };

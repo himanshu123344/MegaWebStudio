@@ -11,7 +11,7 @@ import { PrismaClient } from "@prisma/client";
 import { PrismaLibSql } from "@prisma/adapter-libsql";
 import bcrypt from "bcryptjs";
 import { CATEGORY_CONTENT, CATEGORY_PROCESS, SERVICE_CONTENT } from "../lib/content/services";
-import { BLOG_POSTS, PRICING_PLANS, PROJECTS, RETIRED_PROJECT_SLUGS, SITE_SETTINGS } from "./content";
+import { BLOG_POSTS, CONCEPT_PROJECTS, PRICING_PLANS, PROJECTS, RETIRED_PROJECT_SLUGS, SITE_SETTINGS } from "./content";
 
 const OVERWRITE = process.argv.includes("--overwrite");
 
@@ -166,7 +166,8 @@ async function main() {
   // Portfolio and blog are edited in the admin panel: only created when missing,
   // unless --overwrite is passed.
   await prisma.project.deleteMany({ where: { slug: { in: RETIRED_PROJECT_SLUGS } } });
-  for (const [i, p] of PROJECTS.entries()) {
+  const allProjects = [...PROJECTS.map((p) => ({ ...p, concept: false })), ...CONCEPT_PROJECTS.map((p) => ({ ...p, featured: false, concept: true }))];
+  for (const [i, p] of allProjects.entries()) {
     const data = { ...p, technologies: JSON.stringify(p.technologies), order: i, imageUrl: `/images/projects/${p.slug}.jpg` };
     await prisma.project.upsert({ where: { slug: p.slug }, update: OVERWRITE ? data : {}, create: data });
   }

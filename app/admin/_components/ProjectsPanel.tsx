@@ -18,6 +18,7 @@ type Form = {
   imageUrl: string;
   liveUrl: string;
   featured: boolean;
+  concept: boolean;
   order: number;
 };
 
@@ -32,6 +33,7 @@ const emptyForm = (order = 0): Form => ({
   imageUrl: "",
   liveUrl: "",
   featured: true,
+  concept: false,
   order,
 });
 
@@ -81,6 +83,7 @@ export default function ProjectsPanel({ flash, onUnauthorized }: PanelProps) {
       imageUrl: p.imageUrl ?? "",
       liveUrl: p.liveUrl ?? "",
       featured: p.featured,
+      concept: p.concept,
       order: p.order,
     });
     setSlugTouched(true);
@@ -152,6 +155,7 @@ export default function ProjectsPanel({ flash, onUnauthorized }: PanelProps) {
                   <div className="flex items-center gap-2 mb-1.5">
                     <span className="text-[11px] text-slate-500">#{p.order}</span>
                     <span className="text-[11px] font-bold text-[#7C9BFF]">{p.category}</span>
+                    {p.concept && <span className="text-[11px] font-bold text-cyan-300">Concept</span>}
                     {p.featured && (
                       <span className="inline-flex items-center gap-1 text-[11px] font-bold text-amber-400">
                         <Star className="w-3 h-3" aria-hidden /> Featured
@@ -253,6 +257,10 @@ export default function ProjectsPanel({ flash, onUnauthorized }: PanelProps) {
         <label className="sm:col-span-2 flex items-center gap-3 text-sm text-slate-200 cursor-pointer">
           <input type="checkbox" checked={form.featured} onChange={(e) => set("featured", e.target.checked)} className="w-4 h-4 accent-[#3B6EF5]" />
           Feature this project on the homepage
+        </label>
+        <label className="sm:col-span-2 flex items-center gap-3 text-sm text-slate-200 cursor-pointer">
+          <input type="checkbox" checked={form.concept} onChange={(e) => set("concept", e.target.checked)} className="w-4 h-4 accent-[#3B6EF5]" />
+          Concept design (our own sample work, not a client project; shows a &ldquo;Concept design&rdquo; label)
         </label>
       </div>
 
