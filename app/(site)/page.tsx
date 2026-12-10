@@ -6,6 +6,7 @@ import {
   ArrowUpRight,
   Briefcase,
   Building2,
+  CheckCircle2,
   Flower2,
   GraduationCap,
   Headphones,
@@ -13,7 +14,6 @@ import {
   Landmark,
   Layers,
   MapPin,
-  MessageCircle,
   ShieldCheck,
   ShoppingBag,
   Sparkles,
@@ -27,8 +27,9 @@ import BlogCard from "@/app/components/BlogCard";
 import CardImage from "@/app/components/CardImage";
 import CtaBanner from "@/app/components/CtaBanner";
 import JsonLd from "@/app/components/JsonLd";
+import WhatsAppIcon from "@/app/components/WhatsAppIcon";
 import { HOME_FAQS } from "@/app/components/home-data";
-import { btnPrimary, btnSecondary, card, container, gradientText, SectionHeading } from "@/app/components/ui";
+import { card, container, SectionHeading } from "@/app/components/ui";
 import { prisma } from "@/lib/prisma";
 import { getCategories, getSiteSettings, whatsappLink } from "@/lib/site";
 import { PROJECT_GRADIENTS, toProject, type Project } from "@/lib/projects";
@@ -160,56 +161,89 @@ export default async function HomePage() {
         }}
       />
 
-      {/* HERO — copy + photo collage */}
-      <section className="relative overflow-hidden bg-white">
-        <div className="absolute -top-40 right-0 h-[520px] w-[520px] rounded-full bg-blue-100/70 blur-3xl" aria-hidden />
-        <div className="absolute top-40 -left-40 h-[420px] w-[420px] rounded-full bg-violet-100/60 blur-3xl" aria-hidden />
-        <div className={`${container} relative pt-14 pb-20 lg:pt-20 lg:pb-28`}>
-          <div className="grid lg:grid-cols-2 gap-14 lg:gap-10 items-center">
+      {/* HERO — copy + animated photo collage */}
+      <section className="relative overflow-hidden bg-gradient-to-b from-slate-50 via-white to-white">
+        <div className="absolute inset-0 bg-hero-grid" aria-hidden />
+        <div className="absolute -top-32 right-[-8%] h-[520px] w-[520px] rounded-full bg-blue-200/50 blur-3xl animate-blob motion-loop" aria-hidden />
+        <div className="absolute top-48 -left-40 h-[440px] w-[440px] rounded-full bg-violet-200/45 blur-3xl animate-blob motion-loop [animation-delay:-7s]" aria-hidden />
+        <div className={`${container} relative pt-12 pb-20 lg:pt-20 lg:pb-28`}>
+          <div className="grid lg:grid-cols-[1.05fr_1fr] gap-14 lg:gap-12 items-center">
             <div>
-              <span className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-4 py-1.5 text-sm font-semibold text-blue-700">
-                <span className="w-1.5 h-1.5 rounded-full bg-blue-600" aria-hidden /> Design · Development · Apps · Marketing
+              <span className="inline-flex items-center gap-2.5 rounded-full border border-slate-200 bg-white/80 backdrop-blur px-4 py-1.5 text-sm font-semibold text-slate-700 shadow-sm animate-fade-up">
+                <span className="relative flex h-2.5 w-2.5" aria-hidden>
+                  <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75 animate-ping motion-loop" />
+                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500" />
+                </span>
+                Design · Development · Apps · Marketing
               </span>
-              <h1 className="mt-7 font-display text-[2.4rem] sm:text-[3.4rem] font-extrabold tracking-tight text-slate-900 leading-[1.07]">
-                Website Design &amp; <span className={gradientText}>Digital Marketing Agency</span> in Noida
+              <h1 className="mt-7 font-display text-[2.5rem] sm:text-[3.6rem] font-extrabold tracking-tight text-slate-900 leading-[1.05]">
+                Website Design &amp;{" "}
+                <span className="bg-gradient-to-r from-blue-600 via-violet-600 to-blue-600 bg-[length:200%_auto] bg-clip-text text-transparent animate-gradient-x motion-loop">
+                  Digital Marketing Agency
+                </span>{" "}
+                in Noida
               </h1>
-              <p className="mt-7 text-lg text-slate-600 leading-relaxed max-w-xl">
+              <p className="mt-6 text-lg text-slate-600 leading-relaxed max-w-xl animate-fade-up [animation-delay:120ms]">
                 We design, build and market websites that load fast, rank on Google and turn visitors into enquiries. One team for design,
                 development, apps and growth.
               </p>
-              <div className="mt-9 flex flex-wrap gap-3.5">
-                <Link href="/contact" className={btnPrimary}>
-                  Get a Free Quote <ArrowRight className="w-4 h-4" aria-hidden />
+              <div className="mt-9 flex flex-wrap gap-3.5 animate-fade-up [animation-delay:220ms]">
+                <Link
+                  href="/contact"
+                  className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 px-7 py-3.5 font-bold text-white shadow-xl shadow-blue-600/30 transition hover:-translate-y-0.5 hover:shadow-blue-600/40"
+                >
+                  <span className="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/35 to-transparent animate-shine motion-loop" aria-hidden />
+                  <span className="relative">Get a Free Quote</span>
+                  <ArrowRight className="relative w-4 h-4 transition-transform group-hover:translate-x-1" aria-hidden />
                 </Link>
                 {wa && (
-                  <a href={wa} target="_blank" rel="noopener noreferrer" className={btnSecondary}>
-                    <MessageCircle className="w-4 h-4 text-emerald-600" aria-hidden /> Chat on WhatsApp
+                  <a
+                    href={wa}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-7 py-3.5 font-bold text-slate-900 shadow-sm transition hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-md"
+                  >
+                    <WhatsAppIcon className="w-5 h-5 text-[#25D366]" /> Chat on WhatsApp
                   </a>
                 )}
               </div>
-              <p className="mt-8 flex items-start gap-2 text-[15px] text-slate-600 max-w-xl">
-                <MapPin className="w-4 h-4 text-blue-600 shrink-0 mt-1" aria-hidden />
+              <ul className="mt-9 flex flex-wrap gap-x-6 gap-y-2.5 text-[15px] font-medium text-slate-700 animate-fade-up [animation-delay:320ms]">
+                {["Fixed-price quotes", "Fast, SEO-ready builds", "Support after launch"].map((t) => (
+                  <li key={t} className="flex items-center gap-2">
+                    <CheckCircle2 className="w-[18px] h-[18px] text-emerald-500" aria-hidden /> {t}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-6 flex items-start gap-2 text-sm text-slate-500 max-w-xl animate-fade-up [animation-delay:400ms]">
+                <MapPin className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" aria-hidden />
                 Based in Sector 63, Noida. Working with businesses across India, the USA, the UK and Europe.
               </p>
             </div>
 
             {/* Photo collage */}
-            <div className="relative mx-auto w-full max-w-xl lg:max-w-none">
-              <div className="relative ml-auto aspect-[4/5] w-[82%] overflow-hidden rounded-[2rem] shadow-2xl shadow-slate-900/20">
-                <Image
-                  src="/images/projects/scalepulse-b2b-growth-engine.jpg"
-                  alt="Our team planning a client project"
-                  fill
-                  priority
-                  sizes="(min-width: 1024px) 40vw, 80vw"
-                  className="object-cover"
+            <div className="relative mx-auto w-full max-w-xl lg:max-w-none animate-rise">
+              <div className="relative ml-auto w-[82%]">
+                <div
+                  className="absolute -inset-3 rounded-[2.4rem] bg-[conic-gradient(from_0deg,#2563eb,#7c3aed,#06b6d4,#2563eb)] opacity-60 blur-xl animate-spin-slow motion-loop"
+                  aria-hidden
                 />
+                <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] border-4 border-white shadow-2xl shadow-slate-900/20">
+                  <Image
+                    src="/images/projects/scalepulse-b2b-growth-engine.jpg"
+                    alt="Our team planning a client project"
+                    fill
+                    preload
+                    fetchPriority="high"
+                    sizes="(min-width: 1024px) 40vw, 80vw"
+                    className="object-cover"
+                  />
+                </div>
               </div>
-              <div className="absolute bottom-10 left-0 aspect-[4/3] w-[46%] overflow-hidden rounded-3xl border-[6px] border-white shadow-2xl shadow-slate-900/20">
-                <Image src="/images/services/website-designing.jpg" alt="Website design work on screen at MetaWebStudio, Noida" fill priority sizes="(min-width: 1024px) 22vw, 45vw" className="object-cover" />
+              <div className="absolute bottom-10 left-0 aspect-[4/3] w-[46%] overflow-hidden rounded-3xl border-[6px] border-white shadow-2xl shadow-slate-900/25 animate-float-slow motion-loop">
+                <Image src="/images/services/website-designing.jpg" alt="Website design work on screen at MetaWebStudio, Noida" fill sizes="(min-width: 1024px) 22vw, 45vw" className="object-cover" />
               </div>
               {statA && (
-                <div className="absolute top-8 left-[6%] flex items-center gap-3 rounded-2xl bg-white px-4 py-3 shadow-xl shadow-slate-900/10">
+                <div className="absolute top-8 left-[4%] flex items-center gap-3 rounded-2xl border border-white/60 bg-white/90 backdrop-blur px-4 py-3 shadow-xl shadow-slate-900/10 animate-float motion-loop">
                   <span className="w-10 h-10 rounded-xl bg-emerald-50 flex items-center justify-center">
                     <TrendingUp className="w-5 h-5 text-emerald-600" aria-hidden />
                   </span>
@@ -220,7 +254,7 @@ export default async function HomePage() {
                 </div>
               )}
               {statD && (
-                <div className="absolute -bottom-4 right-6 rounded-2xl bg-slate-900 px-5 py-4 text-white shadow-xl shadow-slate-900/30">
+                <div className="absolute -bottom-4 right-6 rounded-2xl bg-slate-900 px-5 py-4 text-white shadow-xl shadow-slate-900/30 animate-float motion-loop [animation-delay:-3s]">
                   <span className="block font-display text-2xl font-extrabold leading-none">{statD.value}</span>
                   <span className="block text-xs text-slate-300 mt-1">{statD.label}</span>
                 </div>
@@ -229,6 +263,24 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* SERVICES MARQUEE */}
+      <div className="relative overflow-hidden border-y border-slate-200 bg-white py-4" aria-hidden>
+        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-24 bg-gradient-to-r from-white to-transparent" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-24 bg-gradient-to-l from-white to-transparent" />
+        <div className="flex w-max animate-marquee motion-loop hover:[animation-play-state:paused]">
+          {[0, 1].map((copy) => (
+            <ul key={copy} className="flex shrink-0 items-center">
+              {categories.flatMap((c) => c.services).map((s) => (
+                <li key={`${copy}-${s.id}`} className="flex items-center gap-6 px-6 text-sm font-semibold text-slate-500 whitespace-nowrap">
+                  {s.title}
+                  <Sparkles className="w-3.5 h-3.5 text-blue-500" />
+                </li>
+              ))}
+            </ul>
+          ))}
+        </div>
+      </div>
 
       {/* STATS BAND */}
       <section className="bg-slate-900" aria-label="Key numbers">

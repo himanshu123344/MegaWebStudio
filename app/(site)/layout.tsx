@@ -3,6 +3,7 @@ import Footer from "@/app/components/Footer";
 import JsonLd from "@/app/components/JsonLd";
 import WhatsAppButton from "@/app/components/WhatsAppButton";
 import GoogleTagManager from "@/app/components/GoogleTagManager";
+import TopBar from "@/app/components/TopBar";
 import { prisma } from "@/lib/prisma";
 import { getNavCategories, getSiteSettings, SITE_URL, whatsappLink } from "@/lib/site";
 
@@ -96,6 +97,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       >
         Skip to content
       </a>
+      <TopBar phone={settings.contactPhone} email={settings.contactEmail} address={settings.address} whatsapp={wa} />
       <Navbar
         categories={categories}
         siteName={settings.siteName}

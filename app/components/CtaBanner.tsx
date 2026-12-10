@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { ArrowRight, MessageCircle } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import WhatsAppIcon from "./WhatsAppIcon";
 
 export default function CtaBanner({
   title = "Ready to Grow Your Business Online?",
@@ -37,7 +38,7 @@ export default function CtaBanner({
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-6 py-3.5 text-sm font-bold text-white hover:bg-white/10 transition"
                 >
-                  <MessageCircle className="w-4 h-4" aria-hidden /> Chat on WhatsApp
+                  <WhatsAppIcon className="w-[18px] h-[18px]" /> Chat on WhatsApp
                 </a>
               )}
             </div>

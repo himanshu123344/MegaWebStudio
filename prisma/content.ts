@@ -113,15 +113,18 @@ export const PRICING_PLANS: { category: string; plans: SeedPlan[] }[] = [
 // Portfolio
 // -----------------------------------------------------------------------------
 
+/** Slugs of portfolio projects that were removed. The seed deletes them from the database. */
+export const RETIRED_PROJECT_SLUGS = ["spendflow-fintech-web-platform"];
+
 export const PROJECTS = [
   {
-    slug: "spendflow-fintech-web-platform",
-    title: "SpendFlow: A Fintech Web Platform Built for Clarity",
-    seoTitle: "SpendFlow Fintech Web Platform Case Study | MetaWebStudio",
+    slug: "fintech-expense-dashboard",
+    title: "Fintech Expense Dashboard: A Web Platform That Makes Money Simple",
+    seoTitle: "Fintech Expense Dashboard Case Study | MetaWebStudio",
     seoDesc:
       "How we designed and built a clean expense-tracking web platform with dashboards, secure login and fast performance for a fintech brand.",
     category: "Website Design",
-    clientName: "SpendFlow",
+    clientName: "Fintech startup",
     summary: "A clean expense-tracking web platform with dashboards, secure login and fast performance for a fintech brand.",
     description: `## The challenge
 

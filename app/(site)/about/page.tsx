@@ -41,7 +41,7 @@ export default async function AboutPage() {
             </Link>
           </div>
           <div className="relative aspect-[4/3] rounded-3xl overflow-hidden border border-slate-200 shadow-2xl shadow-slate-900/10">
-            <Image src="/images/about/team.jpg" alt={`${settings.siteName} team at work`} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" priority />
+            <Image src="/images/about/team.jpg" alt={`${settings.siteName} team at work`} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" preload />
           </div>
         </div>
       </section>

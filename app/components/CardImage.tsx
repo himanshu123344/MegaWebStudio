@@ -19,7 +19,7 @@ export default function CardImage({
 }) {
   const cls = `object-cover ${className}`;
   if (src.startsWith("/")) {
-    return <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className={cls} />;
+    return <Image src={src} alt={alt} fill sizes={sizes} preload={priority} className={cls} />;
   }
   return (
     // eslint-disable-next-line @next/next/no-img-element -- external URL entered in the admin panel

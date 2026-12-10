@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { Clock, Mail, MapPin, Phone } from "lucide-react";
+import WhatsAppIcon from "@/app/components/WhatsAppIcon";
 import { getCategories, getSiteSettings, whatsappLink } from "@/lib/site";
 import { container, PageHero } from "@/app/components/ui";
 import ContactForm from "./ContactForm";
@@ -21,7 +22,7 @@ export default async function ContactPage({ searchParams }: Props) {
 
   const items = [
     { Icon: Phone, label: "Call Us", value: settings.contactPhone, href: `tel:${settings.contactPhone.replace(/[^\d+]/g, "")}`, color: "text-blue-600 bg-blue-50" },
-    ...(wa ? [{ Icon: MessageCircle, label: "WhatsApp", value: "Chat with our team", href: wa, external: true, color: "text-emerald-600 bg-emerald-50" }] : []),
+    ...(wa ? [{ Icon: WhatsAppIcon, label: "WhatsApp", value: "Chat with our team", href: wa, external: true, color: "text-emerald-600 bg-emerald-50" }] : []),
     { Icon: Mail, label: "Email Us", value: settings.contactEmail, href: `mailto:${settings.contactEmail}`, color: "text-violet-600 bg-violet-50" },
   ];
 
