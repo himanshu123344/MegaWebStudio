@@ -35,12 +35,14 @@ export default function AdminDashboard({
 }) {
   const router = useRouter();
   const [tab, setTab] = useState<AdminTab>(initialTab);
-  const [toast, setToast] = useState("");
+  const [toast, setToast] = useState<{ msg: string; error: boolean } | null>(null);
   const [prefill, setPrefill] = useState<ProposalPrefill | null>(null);
 
-  const flash = useCallback((msg: string) => {
-    setToast(msg);
-    window.setTimeout(() => setToast(""), 2600);
+  const flash = useCallback((msg: string, tone?: "error") => {
+    const error = tone === "error";
+    setToast({ msg, error });
+    // Errors stay longer so there is time to read them.
+    window.setTimeout(() => setToast((t) => (t?.msg === msg ? null : t)), error ? 9000 : 2600);
   }, []);
 
   // Session expired: re-render the server page, which shows the login form.
@@ -117,14 +119,18 @@ export default function AdminDashboard({
 
       {toast && (
         <div
-          role="status"
-          className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-sm font-semibold text-emerald-300 shadow-xl"
+          role={toast.error ? "alert" : "status"}
+          className={`fixed bottom-6 left-1/2 -translate-x-1/2 z-50 max-w-[90vw] px-5 py-3 rounded-xl border text-sm font-semibold shadow-xl ${
+            toast.error
+              ? "bg-red-950/90 border-red-500/40 text-red-200"
+              : "bg-emerald-500/15 border-emerald-500/30 text-emerald-300"
+          }`}
         >
-          {toast}
+          {toast.msg}
         </div>
       )}
     </>
   );
 }
 
-export type PanelProps = { flash: (msg: string) => void; onUnauthorized: () => void };
+export type PanelProps = { flash: (msg: string, tone?: "error") => void; onUnauthorized: () => void };

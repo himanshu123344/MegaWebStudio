@@ -70,7 +70,7 @@ export default function BlogPanel({ flash, onUnauthorized }: PanelProps) {
   const handle = useCallback(
     (e: unknown) => {
       if (e instanceof UnauthorizedError) return onUnauthorized();
-      flash(e instanceof Error ? e.message : "Something went wrong.");
+      flash(e instanceof Error ? e.message : "Something went wrong.", "error");
     },
     [flash, onUnauthorized]
   );

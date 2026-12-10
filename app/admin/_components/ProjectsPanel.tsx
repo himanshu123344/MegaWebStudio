@@ -113,7 +113,7 @@ export default function ProjectsPanel({ flash, onUnauthorized }: PanelProps) {
       flash("Project deleted.");
     } catch (err) {
       if (err instanceof UnauthorizedError) return onUnauthorized();
-      flash(err instanceof Error ? err.message : "Could not delete the project.");
+      flash(err instanceof Error ? err.message : "Could not delete the project.", "error");
     }
   };
 

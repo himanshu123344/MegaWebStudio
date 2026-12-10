@@ -67,6 +67,21 @@ function replyToAddress(brand: Brand) {
   return process.env.REPLY_TO_EMAIL || process.env.NOTIFY_EMAIL || brand.email;
 }
 
+/** Turns a nodemailer error into a short reason the admin can act on (no secrets included). */
+function smtpErrorMessage(err: unknown) {
+  const e = err as { code?: string; responseCode?: number; response?: string; message?: string };
+  const host = `${process.env.SMTP_HOST || "smtp.gmail.com"}:${process.env.SMTP_PORT || 465}`;
+  if (e.code === "EAUTH" || e.responseCode === 535) {
+    return `Email login failed on ${host}. Check SMTP_USER and SMTP_PASS (and that SMTP_HOST matches your email provider).`;
+  }
+  if (e.code === "ETIMEDOUT" || e.code === "ECONNECTION" || e.code === "ESOCKET" || e.code === "EDNS") {
+    return `Could not connect to the mail server ${host}. Check SMTP_HOST and SMTP_PORT.`;
+  }
+  if (e.code === "EENVELOPE") return "The recipient email address was rejected. Check the client's email.";
+  const detail = String(e.response || e.message || "").slice(0, 160);
+  return `The email could not be sent (${e.code || "error"}${detail ? `: ${detail}` : ""}).`;
+}
+
 /** Sends one email. Never throws; returns an error message on failure. */
 async function send(to: string, mail: Email, opts: { replyTo?: string | { name: string; address: string }; fromName: string }) {
   try {
@@ -81,7 +96,7 @@ async function send(to: string, mail: Email, opts: { replyTo?: string | { name: 
     return null;
   } catch (err) {
     console.error("[mailer] Failed to send email:", err);
-    return "The email could not be sent. Check the SMTP settings.";
+    return smtpErrorMessage(err);
   }
 }
 
