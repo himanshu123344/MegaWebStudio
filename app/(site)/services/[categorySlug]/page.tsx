@@ -9,7 +9,7 @@ import ServiceCard from "@/app/components/ServiceCard";
 import CtaBanner from "@/app/components/CtaBanner";
 import ContentSections from "@/app/components/ContentSections";
 import { CategoryIcon } from "@/app/components/icons";
-import { container, eyebrow, h2, lead } from "@/app/components/ui";
+import { container, DarkBanner, eyebrowDark, h2, leadDark } from "@/app/components/ui";
 
 type Props = { params: Promise<{ categorySlug: string }> };
 
@@ -47,9 +47,10 @@ export default async function CategoryPage({ params }: Props) {
 
   return (
     <>
-      <section className="bg-slate-50 border-b border-slate-200">
+      <DarkBanner>
         <div className={`${container} py-14 sm:py-16`}>
           <Breadcrumbs
+            dark
             items={[
               { name: "Home", href: "/" },
               { name: "Services", href: "/services" },
@@ -57,19 +58,19 @@ export default async function CategoryPage({ params }: Props) {
             ]}
           />
           <div className="mt-8 flex items-start gap-5">
-            <span className="hidden sm:flex w-14 h-14 rounded-2xl bg-white border border-slate-200 shadow-sm items-center justify-center shrink-0">
+            <span className="hidden sm:flex w-14 h-14 rounded-2xl bg-white/10 border border-white/15 backdrop-blur items-center justify-center shrink-0">
               <CategoryIcon name={category.icon} className="w-6 h-6" />
             </span>
             <div className="max-w-3xl">
-              <p className={eyebrow}>{data.services.length} Specialised Services</p>
-              <h1 className="mt-3 font-display text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900">
+              <p className={eyebrowDark}>{data.services.length} Specialised Services</p>
+              <h1 className="mt-3 font-display text-4xl sm:text-5xl font-extrabold tracking-tight text-white">
                 {content?.h1 ?? `${category.title} Services`}
               </h1>
-              <p className={`${lead} mt-4`}>{content?.intro ?? category.shortDesc}</p>
+              <p className={`${leadDark} mt-4`}>{content?.intro ?? category.shortDesc}</p>
             </div>
           </div>
         </div>
-      </section>
+      </DarkBanner>
 
       <section className="py-16">
         <div className={container}>

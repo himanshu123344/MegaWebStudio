@@ -17,6 +17,13 @@ export const btnPrimary = `${btnBase} bg-slate-900 text-white shadow-lg shadow-s
 export const btnSecondary = `${btnBase} border border-slate-200 bg-white text-slate-900 hover:border-slate-300 hover:bg-slate-50`;
 export const btnBlue = `${btnBase} bg-blue-600 text-white shadow-lg shadow-blue-600/25 hover:bg-blue-700`;
 
+// Variants for text and buttons placed on the dark page banners.
+export const eyebrowDark = "text-xs font-bold uppercase tracking-[0.25em] text-blue-300";
+export const leadDark = "text-base sm:text-lg text-slate-300 leading-relaxed";
+export const pillDark = "inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-sm font-semibold text-blue-200 backdrop-blur";
+export const btnLight = `${btnBase} bg-white text-slate-900 shadow-lg shadow-black/20 hover:bg-blue-50 hover:-translate-y-0.5`;
+export const btnGhostDark = `${btnBase} border border-white/20 bg-white/5 text-white hover:border-white/40 hover:bg-white/10`;
+
 export function SectionHeading({
   kicker,
   title,
@@ -51,18 +58,31 @@ export function SectionHeading({
   );
 }
 
+/** Dark banner background shared by the top section of every inner page. */
+export function DarkBanner({ as: Tag = "section", children }: { as?: "section" | "header"; children: React.ReactNode }) {
+  return (
+    <Tag className="relative overflow-hidden bg-slate-950 text-white">
+      <div className="absolute inset-0 bg-hero-grid opacity-20 invert" aria-hidden />
+      <div className="absolute -top-40 -right-24 h-[460px] w-[460px] rounded-full bg-blue-600/30 blur-3xl animate-blob motion-loop" aria-hidden />
+      <div className="absolute -bottom-48 -left-32 h-[420px] w-[420px] rounded-full bg-violet-600/25 blur-3xl animate-blob motion-loop [animation-delay:-8s]" aria-hidden />
+      <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-blue-500/60 to-transparent" aria-hidden />
+      <div className="relative">{children}</div>
+    </Tag>
+  );
+}
+
 /** Page header used at the top of inner pages. */
 export function PageHero({ kicker, title, desc, children }: { kicker: string; title: React.ReactNode; desc?: React.ReactNode; children?: React.ReactNode }) {
   return (
-    <section className="bg-slate-50 border-b border-slate-200">
-      <div className={`${container} py-16 sm:py-20`}>
+    <DarkBanner>
+      <div className={`${container} py-16 sm:py-24`}>
         <div className="max-w-3xl">
-          <p className={eyebrow}>{kicker}</p>
-          <h1 className={`font-display text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 leading-tight mt-3`}>{title}</h1>
-          {desc && <p className={`${lead} mt-5`}>{desc}</p>}
+          <p className={`${eyebrowDark} animate-fade-up`}>{kicker}</p>
+          <h1 className="font-display text-4xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight mt-4">{title}</h1>
+          {desc && <p className={`${leadDark} mt-5 animate-fade-up [animation-delay:120ms]`}>{desc}</p>}
         </div>
         {children}
       </div>
-    </section>
+    </DarkBanner>
   );
 }

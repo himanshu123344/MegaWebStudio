@@ -6,7 +6,7 @@ import { SITE_URL } from "@/lib/site";
 type Crumb = { name: string; href: string };
 
 /** Visible breadcrumb trail + BreadcrumbList structured data. The last item is the current page. */
-export default function Breadcrumbs({ items }: { items: Crumb[] }) {
+export default function Breadcrumbs({ items, dark = false }: { items: Crumb[]; dark?: boolean }) {
   return (
     <>
       <JsonLd
@@ -22,21 +22,21 @@ export default function Breadcrumbs({ items }: { items: Crumb[] }) {
         }}
       />
       <nav aria-label="Breadcrumb">
-        <ol className="flex flex-wrap items-center gap-2 text-sm text-slate-500">
+        <ol className={`flex flex-wrap items-center gap-2 text-sm ${dark ? "text-slate-400" : "text-slate-500"}`}>
           {items.map((c, i) => {
             const last = i === items.length - 1;
             return (
               <li key={c.href} className="flex items-center gap-2">
                 {last ? (
-                  <span className="text-slate-900 font-semibold line-clamp-1" aria-current="page">
+                  <span className={`font-semibold line-clamp-1 ${dark ? "text-white" : "text-slate-900"}`} aria-current="page">
                     {c.name}
                   </span>
                 ) : (
                   <>
-                    <Link href={c.href} className="hover:text-blue-600">
+                    <Link href={c.href} className={dark ? "hover:text-white" : "hover:text-blue-600"}>
                       {c.name}
                     </Link>
-                    <ChevronRight className="w-3.5 h-3.5 text-slate-400" aria-hidden />
+                    <ChevronRight className={`w-3.5 h-3.5 ${dark ? "text-slate-600" : "text-slate-400"}`} aria-hidden />
                   </>
                 )}
               </li>

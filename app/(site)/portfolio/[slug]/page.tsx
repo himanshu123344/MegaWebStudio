@@ -11,7 +11,7 @@ import JsonLd from "@/app/components/JsonLd";
 import CardImage from "@/app/components/CardImage";
 import CtaBanner from "@/app/components/CtaBanner";
 import RichText from "@/app/components/RichText";
-import { btnPrimary, btnSecondary, card, container } from "@/app/components/ui";
+import { btnPrimary, btnSecondary, card, container, DarkBanner } from "@/app/components/ui";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -58,9 +58,10 @@ export default async function ProjectPage({ params }: Props) {
           creator: { "@id": `${SITE_URL}/#organization` },
         }}
       />
-      <section className="bg-slate-50 border-b border-slate-200">
+      <DarkBanner>
         <div className={`${container} py-14`}>
           <Breadcrumbs
+            dark
             items={[
               { name: "Home", href: "/" },
               { name: "Portfolio", href: "/portfolio" },
@@ -68,12 +69,12 @@ export default async function ProjectPage({ params }: Props) {
             ]}
           />
           <div className="mt-8 max-w-4xl">
-            <span className="inline-flex rounded-full bg-blue-50 border border-blue-200 px-4 py-1.5 text-sm font-semibold text-blue-700">{project.category}</span>
-            <h1 className="mt-5 font-display text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 leading-[1.1]">{project.title}</h1>
-            <p className="mt-5 text-lg text-slate-600 leading-relaxed">{project.summary}</p>
+            <span className="inline-flex rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-sm font-semibold text-blue-200 backdrop-blur">{project.category}</span>
+            <h1 className="mt-5 font-display text-4xl sm:text-5xl font-extrabold tracking-tight text-white leading-[1.1]">{project.title}</h1>
+            <p className="mt-5 text-lg text-slate-300 leading-relaxed">{project.summary}</p>
           </div>
         </div>
-      </section>
+      </DarkBanner>
 
       <section className="py-14">
         <div className={container}>

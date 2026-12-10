@@ -4,7 +4,7 @@ import Image from "next/image";
 import { ArrowRight, CheckCircle2, Handshake, MapPin, Wrench } from "lucide-react";
 import { getCategories, getSiteSettings, whatsappLink } from "@/lib/site";
 import CtaBanner from "@/app/components/CtaBanner";
-import { btnPrimary, card, container, eyebrow, h2 } from "@/app/components/ui";
+import { btnLight, card, container, DarkBanner, eyebrow, eyebrowDark, h2 } from "@/app/components/ui";
 
 export const metadata: Metadata = {
   title: { absolute: "About MetaWebStudio | Web & Digital Marketing Team in Noida" },
@@ -24,27 +24,27 @@ export default async function AboutPage() {
 
   return (
     <>
-      <section className="bg-slate-50 border-b border-slate-200">
+      <DarkBanner>
         <div className={`${container} py-16 sm:py-20 grid lg:grid-cols-2 gap-12 items-center`}>
           <div>
-            <p className={eyebrow}>Our Story</p>
-            <h1 className="mt-4 font-display text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 leading-[1.1]">
+            <p className={eyebrowDark}>Our Story</p>
+            <h1 className="mt-4 font-display text-4xl sm:text-5xl font-extrabold tracking-tight text-white leading-[1.1]">
               About {settings.siteName}
             </h1>
-            <p className="mt-6 text-lg text-slate-600 leading-relaxed">
+            <p className="mt-6 text-lg text-slate-300 leading-relaxed">
               {settings.siteName} started with a simple frustration: too many businesses pay for a good-looking website that nobody finds. We set
               up in Noida to fix that by putting design, development and marketing in one team, so every page we build is made to be found and
               to convert.
             </p>
-            <Link href="/contact" className={`${btnPrimary} mt-8`}>
+            <Link href="/contact" className={`${btnLight} mt-8`}>
               Book a Free 20-Minute Call <ArrowRight className="w-4 h-4" aria-hidden />
             </Link>
           </div>
-          <div className="relative aspect-[4/3] rounded-3xl overflow-hidden border border-slate-200 shadow-2xl shadow-slate-900/10">
+          <div className="relative aspect-[4/3] rounded-3xl overflow-hidden border border-white/10 shadow-2xl shadow-black/40">
             <Image src="/images/about/team.jpg" alt={`${settings.siteName} team at work`} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" preload />
           </div>
         </div>
-      </section>
+      </DarkBanner>
 
       <section className="py-20">
         <div className={container}>

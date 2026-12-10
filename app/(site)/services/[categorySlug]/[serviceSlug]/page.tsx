@@ -14,7 +14,7 @@ import ServiceCard from "@/app/components/ServiceCard";
 import CtaBanner from "@/app/components/CtaBanner";
 import ContentSections from "@/app/components/ContentSections";
 import { FaqAccordion } from "@/app/components/HomeInteractive";
-import { btnPrimary, btnSecondary, card, container, eyebrow, h2 } from "@/app/components/ui";
+import { btnGhostDark, btnLight, card, container, DarkBanner, eyebrow, h2 } from "@/app/components/ui";
 
 type Props = { params: Promise<{ categorySlug: string; serviceSlug: string }> };
 type Faq = { question: string; answer: string };
@@ -107,9 +107,10 @@ export default async function ServicePage({ params }: Props) {
       />
 
       {/* Hero */}
-      <section className="bg-slate-50 border-b border-slate-200">
+      <DarkBanner>
         <div className={`${container} py-14 sm:py-16`}>
           <Breadcrumbs
+            dark
             items={[
               { name: "Home", href: "/" },
               { name: "Services", href: "/services" },
@@ -119,28 +120,28 @@ export default async function ServicePage({ params }: Props) {
           />
           <div className="mt-10 grid lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-7">
-              <span className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-4 py-1.5 text-sm font-semibold text-blue-700">
+              <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-sm font-semibold text-blue-200 backdrop-blur">
                 {serviceTag(service.slug, service.category.title)}
               </span>
-              <h1 className="mt-6 font-display text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 leading-[1.1]">{content.h1}</h1>
-              <p className="mt-6 text-lg text-slate-600 leading-relaxed">{content.intro}</p>
+              <h1 className="mt-6 font-display text-4xl sm:text-5xl font-extrabold tracking-tight text-white leading-[1.1]">{content.h1}</h1>
+              <p className="mt-6 text-lg text-slate-300 leading-relaxed">{content.intro}</p>
               <div className="mt-8 flex flex-wrap gap-3.5">
-                <Link href={contactHref} className={btnPrimary}>
+                <Link href={contactHref} className={btnLight}>
                   {content.cta} <ArrowRight className="w-4 h-4" aria-hidden />
                 </Link>
-                <a href={`tel:${settings.contactPhone.replace(/[^\d+]/g, "")}`} className={btnSecondary}>
-                  <Phone className="w-4 h-4 text-blue-600" aria-hidden /> {settings.contactPhone}
+                <a href={`tel:${settings.contactPhone.replace(/[^\d+]/g, "")}`} className={btnGhostDark}>
+                  <Phone className="w-4 h-4 text-blue-300" aria-hidden /> {settings.contactPhone}
                 </a>
               </div>
             </div>
             <div className="lg:col-span-5">
-              <div className="relative aspect-[4/3] rounded-3xl overflow-hidden border border-slate-200 bg-slate-100 shadow-2xl shadow-slate-900/10">
+              <div className="relative aspect-[4/3] rounded-3xl overflow-hidden border border-white/10 bg-slate-800 shadow-2xl shadow-black/40">
                 {service.ogImage && <CardImage src={service.ogImage} alt={title} sizes="(min-width: 1024px) 40vw, 100vw" priority />}
               </div>
             </div>
           </div>
         </div>
-      </section>
+      </DarkBanner>
 
       {/* Main content + benefits */}
       <section className="py-20">

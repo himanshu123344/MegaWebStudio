@@ -12,6 +12,7 @@ import CardImage from "@/app/components/CardImage";
 import BlogCard from "@/app/components/BlogCard";
 import CtaBanner from "@/app/components/CtaBanner";
 import RichText from "@/app/components/RichText";
+import { DarkBanner } from "@/app/components/ui";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -78,27 +79,28 @@ export default async function BlogPostPage({ params }: Props) {
       />
 
       <article>
-        <header className="bg-slate-50 border-b border-slate-200">
+        <DarkBanner as="header">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
             <Breadcrumbs
+            dark
               items={[
                 { name: "Home", href: "/" },
                 { name: "Blog", href: "/blog" },
                 { name: post.title, href: `/blog/${post.slug}` },
               ]}
             />
-            <p className="mt-8 text-xs font-bold uppercase tracking-[0.2em] text-blue-600">{post.category}</p>
-            <h1 className="mt-4 font-display text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 leading-[1.1]">{post.title}</h1>
-            <p className="mt-5 text-lg text-slate-600 leading-relaxed">{post.excerpt}</p>
-            <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-slate-500">
+            <p className="mt-8 text-xs font-bold uppercase tracking-[0.2em] text-blue-300">{post.category}</p>
+            <h1 className="mt-4 font-display text-4xl sm:text-5xl font-extrabold tracking-tight text-white leading-[1.1]">{post.title}</h1>
+            <p className="mt-5 text-lg text-slate-300 leading-relaxed">{post.excerpt}</p>
+            <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-slate-400">
               <span>
-                <span className="font-semibold text-slate-900">{post.author}</span> · {post.authorRole}
+                <span className="font-semibold text-white">{post.author}</span> · {post.authorRole}
               </span>
               <time dateTime={post.createdAt}>{formatDate(post.createdAt)}</time>
               <span>{post.readTime}</span>
             </div>
           </div>
-        </header>
+        </DarkBanner>
 
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
           {post.coverImage && (
