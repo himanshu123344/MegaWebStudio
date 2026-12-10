@@ -2,19 +2,21 @@
 
 import { useCallback, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Briefcase, ExternalLink, FileText, Inbox, LayoutDashboard, LogOut, Settings } from "lucide-react";
+import { Briefcase, ExternalLink, FileSignature, FileText, Inbox, LayoutDashboard, LogOut, Settings } from "lucide-react";
 import { ghostBtn } from "./ui";
 import Overview, { type OverviewStats, type RecentInquiry } from "./Overview";
 import InquiriesPanel from "./InquiriesPanel";
 import BlogPanel from "./BlogPanel";
 import ProjectsPanel from "./ProjectsPanel";
 import SettingsPanel from "./SettingsPanel";
+import ProposalsPanel, { type ProposalPrefill } from "./ProposalsPanel";
 
-export type AdminTab = "overview" | "inquiries" | "blog" | "portfolio" | "settings";
+export type AdminTab = "overview" | "inquiries" | "proposals" | "blog" | "portfolio" | "settings";
 
 const TABS: { id: AdminTab; label: string; Icon: typeof Inbox }[] = [
   { id: "overview", label: "Dashboard", Icon: LayoutDashboard },
   { id: "inquiries", label: "Inquiries", Icon: Inbox },
+  { id: "proposals", label: "Proposals", Icon: FileSignature },
   { id: "blog", label: "Blog", Icon: FileText },
   { id: "portfolio", label: "Portfolio", Icon: Briefcase },
   { id: "settings", label: "Settings", Icon: Settings },
@@ -34,6 +36,7 @@ export default function AdminDashboard({
   const router = useRouter();
   const [tab, setTab] = useState<AdminTab>(initialTab);
   const [toast, setToast] = useState("");
+  const [prefill, setPrefill] = useState<ProposalPrefill | null>(null);
 
   const flash = useCallback((msg: string) => {
     setToast(msg);
@@ -44,6 +47,7 @@ export default function AdminDashboard({
   const onUnauthorized = useCallback(() => router.refresh(), [router]);
 
   const go = (t: AdminTab) => {
+    if (t !== "proposals") setPrefill(null);
     setTab(t);
     window.history.replaceState(null, "", t === "overview" ? "/admin" : `/admin?tab=${t}`);
     if (t === "overview") router.refresh(); // refresh counts
@@ -96,7 +100,16 @@ export default function AdminDashboard({
 
       <main className="max-w-6xl mx-auto px-4 sm:px-6 py-10">
         {tab === "overview" && <Overview name={admin.name} stats={stats} recent={recentInquiries} onNavigate={go} />}
-        {tab === "inquiries" && <InquiriesPanel {...panelProps} />}
+        {tab === "inquiries" && (
+          <InquiriesPanel
+            {...panelProps}
+            onCreateProposal={(p) => {
+              setPrefill(p);
+              go("proposals");
+            }}
+          />
+        )}
+        {tab === "proposals" && <ProposalsPanel {...panelProps} prefill={prefill} />}
         {tab === "blog" && <BlogPanel {...panelProps} />}
         {tab === "portfolio" && <ProjectsPanel {...panelProps} />}
         {tab === "settings" && <SettingsPanel {...panelProps} />}

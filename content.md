@@ -11,7 +11,7 @@ Is doc me metawebstudio.in ke saare 41 pages ka unique content hai. Har page me 
 | Brand name       | MetaWebStudio                          | Site par ek hi naam rakho (abhi MegaWebStudio bhi dikhta hai) |
 | Location         | Sector 63, Noida, Uttar Pradesh, India | Footer wala address                                           |
 | Phone / WhatsApp | +91 95402-26920                        | Site par jo number hai wahi                                   |
-| Email            | hello@metawebstudio.in                 | Agar alag hai to replace karo                                 |
+| Email            | info@metawebstudio.in                 | Agar alag hai to replace karo                                 |
 
 Zaroori baatein:
 
@@ -180,7 +180,7 @@ Tell us what you need and we will reply within 24 hours with a clear plan and qu
 **Contact details:**
 
 - Phone and WhatsApp: +91 95402-26920
-- Email: hello@metawebstudio.in
+- Email: info@metawebstudio.in
 - Address: Sector 63, Noida, Uttar Pradesh, India
 - Working hours: Monday to Saturday, 10:00 AM to 7:00 PM IST
 
@@ -1061,7 +1061,7 @@ Ye general drafts hain. Live karne se pehle kisi lawyer se check karwa lena.
 
 **Last updated:** December 2026
 
-**Who we are:** MetaWebStudio, Sector 63, Noida, Uttar Pradesh, India. Contact: hello@metawebstudio.in.
+**Who we are:** MetaWebStudio, Sector 63, Noida, Uttar Pradesh, India. Contact: info@metawebstudio.in.
 
 **Information we collect:** Details you give us through forms, email, phone or WhatsApp, such as name, email, phone number, company and project details. We also collect basic usage data such as pages visited, device type and approximate location through analytics tools and cookies.
 
@@ -1073,7 +1073,7 @@ Ye general drafts hain. Live karne se pehle kisi lawyer se check karwa lena.
 
 **Data security:** We use reasonable technical and organisational measures to protect your information, but no online system is completely secure.
 
-**Your rights:** You can ask us to access, correct or delete your personal data by emailing hello@metawebstudio.in.
+**Your rights:** You can ask us to access, correct or delete your personal data by emailing info@metawebstudio.in.
 
 **Changes:** We may update this policy and will change the date above when we do.
 
@@ -1105,4 +1105,4 @@ Ye general drafts hain. Live karne se pehle kisi lawyer se check karwa lena.
 
 **Governing law:** These terms are governed by the laws of India, with courts in Gautam Buddha Nagar, Uttar Pradesh having jurisdiction.
 
-**Contact:** hello@metawebstudio.in
+**Contact:** info@metawebstudio.in

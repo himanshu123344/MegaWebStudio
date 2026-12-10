@@ -4,6 +4,10 @@ const STYLES: Record<string, string> = {
   QUALIFIED: "bg-violet-500/10 text-violet-300",
   WON: "bg-emerald-500/10 text-emerald-400",
   LOST: "bg-slate-500/15 text-slate-400",
+  DRAFT: "bg-slate-500/15 text-slate-300",
+  SENT: "bg-[#3B6EF5]/15 text-[#7C9BFF]",
+  ACCEPTED: "bg-emerald-500/10 text-emerald-400",
+  DECLINED: "bg-red-500/10 text-red-300",
 };
 
 export default function StatusBadge({ status }: { status: string }) {

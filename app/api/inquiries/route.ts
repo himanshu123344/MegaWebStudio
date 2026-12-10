@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { sendInquiryNotification } from "@/lib/mailer";
+import { sendInquiryEmails } from "@/lib/mailer";
 import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/admin-auth";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
@@ -45,10 +45,10 @@ export async function POST(req: NextRequest) {
     data: { name, email, phone, service, budget: budget || null, message, source },
   });
 
-  // Email the team before responding: on serverless hosts (Netlify/Vercel) work scheduled after
+  // Email the team and the visitor before responding: on serverless hosts (Netlify/Vercel) work scheduled after
   // the response can be cut off. The mailer has short timeouts and never throws, so a mail problem
   // can't block or fail the visitor's submission — the inquiry is already saved.
-  await sendInquiryNotification(inquiry);
+  await sendInquiryEmails(inquiry);
 
   return NextResponse.json({ ok: true }, { status: 201 });
 }

@@ -1,4 +1,16 @@
 import nodemailer from "nodemailer";
+import { getSiteSettings, SITE_URL, whatsappLink } from "./site";
+import { proposalPath, type Proposal } from "./proposals";
+import {
+  inquiryAutoReply,
+  inquiryNotification,
+  projectWelcome,
+  proposalAcceptedNotification,
+  proposalEmail,
+  proposalFollowUp,
+  type Brand,
+  type Email,
+} from "./email/templates";
 
 type InquiryMail = {
   name: string;
@@ -10,12 +22,14 @@ type InquiryMail = {
   source: string;
 };
 
-const esc = (s: string) =>
-  s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+/** True when SMTP login details are present. */
+export function smtpConfigured() {
+  return Boolean(process.env.SMTP_USER && process.env.SMTP_PASS);
+}
 
-/** True when SMTP settings and a notification address are present in the environment. */
+/** True when SMTP settings and a team notification address are present in the environment. */
 export function mailConfigured() {
-  return Boolean(process.env.SMTP_USER && process.env.SMTP_PASS && process.env.NOTIFY_EMAIL);
+  return smtpConfigured() && Boolean(process.env.NOTIFY_EMAIL);
 }
 
 let transporter: nodemailer.Transporter | null = null;
@@ -36,60 +50,84 @@ function getTransporter() {
   return transporter;
 }
 
-/** Emails the team about a new website inquiry. Never throws — failures are only logged. */
-export async function sendInquiryNotification(inq: InquiryMail) {
-  if (!mailConfigured()) {
-    console.warn("[mailer] SMTP_USER / SMTP_PASS / NOTIFY_EMAIL not set — skipping inquiry email.");
-    return;
-  }
-  const site = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/+$/, "");
-  const rows: [string, string][] = [
-    ["Name", inq.name],
-    ["Email", inq.email],
-    ["Phone", inq.phone],
-    ["Service", inq.service],
-    ["Budget", inq.budget || "—"],
-    ["Source", inq.source],
-  ];
+export async function getBrand(): Promise<Brand> {
+  const s = await getSiteSettings();
+  return {
+    siteName: s.siteName,
+    siteUrl: SITE_URL,
+    email: s.contactEmail,
+    phone: s.contactPhone,
+    whatsapp: whatsappLink(s.whatsappNumber, `Hi ${s.siteName}, `),
+    address: s.address,
+  };
+}
 
-  const text = [
-    `New inquiry from ${inq.name}`,
-    "",
-    ...rows.map(([k, v]) => `${k}: ${v}`),
-    "",
-    "Message:",
-    inq.message,
-    "",
-    `Manage inquiries: ${site}/admin?tab=inquiries`,
-  ].join("\n");
+/** Where client replies should land: the team inbox. */
+function replyToAddress(brand: Brand) {
+  return process.env.REPLY_TO_EMAIL || process.env.NOTIFY_EMAIL || brand.email;
+}
 
-  const html = `
-<div style="font-family:Arial,sans-serif;max-width:600px;color:#0f172a">
-  <h2 style="margin:0 0 16px">New website inquiry</h2>
-  <table style="border-collapse:collapse;width:100%;font-size:14px">
-    ${rows
-      .map(
-        ([k, v]) =>
-          `<tr><td style="padding:6px 12px 6px 0;color:#64748b;width:90px;vertical-align:top">${k}</td><td style="padding:6px 0">${esc(v)}</td></tr>`
-      )
-      .join("")}
-  </table>
-  <p style="margin:20px 0 6px;color:#64748b;font-size:13px">Message</p>
-  <div style="white-space:pre-wrap;background:#f1f5f9;border-radius:8px;padding:14px;font-size:14px">${esc(inq.message)}</div>
-  <p style="margin-top:24px"><a href="${esc(site)}/admin?tab=inquiries" style="background:#3267e8;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-size:14px">Open admin panel</a></p>
-  <p style="color:#94a3b8;font-size:12px">Reply to this email to answer ${esc(inq.name)} directly.</p>
-</div>`;
-
+/** Sends one email. Never throws; returns an error message on failure. */
+async function send(to: string, mail: Email, opts: { replyTo?: string | { name: string; address: string }; fromName: string }) {
   try {
     await getTransporter().sendMail({
-      from: `"MetaWebStudio Website" <${process.env.SMTP_FROM || process.env.SMTP_USER}>`,
-      to: process.env.NOTIFY_EMAIL,
-      replyTo: { name: inq.name, address: inq.email },
-      subject: `New inquiry: ${inq.service} — ${inq.name}`.replace(/[\r\n]+/g, " ").slice(0, 200),
-      text,
-      html,
+      from: `"${opts.fromName.replace(/"/g, "")}" <${process.env.SMTP_FROM || process.env.SMTP_USER}>`,
+      to,
+      replyTo: opts.replyTo,
+      subject: mail.subject,
+      text: mail.text,
+      html: mail.html,
     });
+    return null;
   } catch (err) {
-    console.error("[mailer] Failed to send inquiry notification:", err);
+    console.error("[mailer] Failed to send email:", err);
+    return "The email could not be sent. Check the SMTP settings.";
   }
+}
+
+/**
+ * Emails the team about a new website inquiry and sends the visitor a branded confirmation.
+ * Never throws — failures are only logged, the inquiry is already saved.
+ */
+export async function sendInquiryEmails(inq: InquiryMail) {
+  if (!smtpConfigured()) {
+    console.warn("[mailer] SMTP_USER / SMTP_PASS not set — skipping inquiry emails.");
+    return;
+  }
+  const brand = await getBrand();
+  const jobs: Promise<unknown>[] = [
+    send(inq.email, inquiryAutoReply(inq, brand), { fromName: brand.siteName, replyTo: replyToAddress(brand) }),
+  ];
+  if (process.env.NOTIFY_EMAIL) {
+    jobs.push(
+      send(process.env.NOTIFY_EMAIL, inquiryNotification(inq, brand), {
+        fromName: `${brand.siteName} Website`,
+        replyTo: { name: inq.name, address: inq.email },
+      })
+    );
+  } else {
+    console.warn("[mailer] NOTIFY_EMAIL not set — skipping the team notification.");
+  }
+  await Promise.all(jobs);
+}
+
+export type ProposalEmailKind = "proposal" | "followup" | "welcome";
+
+/** Sends a proposal, follow-up or welcome email to the client. Returns an error message or null. */
+export async function sendProposalEmail(kind: ProposalEmailKind, pr: Proposal): Promise<string | null> {
+  if (!smtpConfigured()) return "Email is not set up: add SMTP_USER and SMTP_PASS in the hosting environment variables.";
+  const brand = await getBrand();
+  const link = `${brand.siteUrl}${proposalPath(pr.token)}`;
+  const mail = kind === "proposal" ? proposalEmail(pr, link, brand) : kind === "followup" ? proposalFollowUp(pr, link, brand) : projectWelcome(pr, link, brand);
+  return send(pr.clientEmail, mail, { fromName: brand.siteName, replyTo: replyToAddress(brand) });
+}
+
+/** Tells the team a client accepted a proposal online. Never throws. */
+export async function sendProposalAcceptedNotification(pr: Proposal) {
+  if (!mailConfigured()) return;
+  const brand = await getBrand();
+  await send(process.env.NOTIFY_EMAIL!, proposalAcceptedNotification(pr, brand), {
+    fromName: `${brand.siteName} Website`,
+    replyTo: { name: pr.clientName, address: pr.clientEmail },
+  });
 }

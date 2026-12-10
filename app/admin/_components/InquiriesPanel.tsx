@@ -1,12 +1,13 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { ChevronDown, Download, Inbox, Loader2, Mail, MessageCircle, Phone, Search, Trash2 } from "lucide-react";
+import { ChevronDown, Download, FileSignature, Inbox, Loader2, Mail, MessageCircle, Phone, Search, Trash2 } from "lucide-react";
 import type { Inquiry } from "@prisma/client";
 import { INQUIRY_STATUSES } from "@/lib/inquiries";
 import type { PanelProps } from "./AdminDashboard";
 import { api, cardCls, fmtDateTime, ghostBtn, iconBtn, inputCls, UnauthorizedError } from "./ui";
 import StatusBadge from "./StatusBadge";
+import type { ProposalPrefill } from "./ProposalsPanel";
 
 type Row = Omit<Inquiry, "createdAt" | "updatedAt"> & { createdAt: string; updatedAt: string };
 
@@ -16,7 +17,7 @@ function toCsv(rows: Row[]) {
   return [cols.join(","), ...rows.map((r) => cols.map((c) => esc(r[c])).join(","))].join("\r\n");
 }
 
-export default function InquiriesPanel({ flash, onUnauthorized }: PanelProps) {
+export default function InquiriesPanel({ flash, onUnauthorized, onCreateProposal }: PanelProps & { onCreateProposal?: (p: ProposalPrefill) => void }) {
   const [rows, setRows] = useState<Row[] | null>(null);
   const [error, setError] = useState("");
   const [filter, setFilter] = useState<string>("ALL");
@@ -201,6 +202,17 @@ export default function InquiriesPanel({ flash, onUnauthorized }: PanelProps) {
                           <a href={`https://wa.me/${wa}`} target="_blank" rel="noopener noreferrer" className={ghostBtn}>
                             <MessageCircle className="w-3.5 h-3.5" aria-hidden /> WhatsApp
                           </a>
+                        )}
+                        {onCreateProposal && (
+                          <button
+                            type="button"
+                            onClick={() =>
+                              onCreateProposal({ inquiryId: r.id, clientName: r.name, clientEmail: r.email, clientPhone: r.phone, service: r.service })
+                            }
+                            className={ghostBtn}
+                          >
+                            <FileSignature className="w-3.5 h-3.5" aria-hidden /> Create proposal
+                          </button>
                         )}
                       </div>
                     </div>

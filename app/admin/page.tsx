@@ -3,7 +3,7 @@ import { prisma } from "@/lib/prisma";
 import LoginForm from "./_components/LoginForm";
 import AdminDashboard, { type AdminTab } from "./_components/AdminDashboard";
 
-const TABS: AdminTab[] = ["overview", "inquiries", "blog", "portfolio", "settings"];
+const TABS: AdminTab[] = ["overview", "inquiries", "proposals", "blog", "portfolio", "settings"];
 
 type Props = { searchParams: Promise<{ tab?: string }> };
 

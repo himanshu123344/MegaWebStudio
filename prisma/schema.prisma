@@ -143,3 +143,31 @@ model PageSeo {
   schemaJson   String?
   updatedAt    DateTime @updatedAt
 }
+/// A client proposal / quote. Shared with the client at /proposal/<token>.
+model Proposal {
+  id          String    @id @default(cuid())
+  token       String    @unique // unguessable public link id
+  number      String    // e.g. MWS-2026-001
+  inquiryId   String?
+  clientName  String
+  clientEmail String
+  clientPhone String    @default("")
+  company     String    @default("")
+  title       String
+  intro       String    @default("")
+  items       String    @default("[]") // JSON: [{ title, desc, price }]
+  gstPercent  Int       @default(18)
+  timeline    String    @default("")
+  terms       String    @default("")
+  validUntil  DateTime?
+  status      String    @default("DRAFT") // DRAFT | SENT | ACCEPTED | DECLINED
+  sentAt      DateTime?
+  followUpAt  DateTime?
+  welcomeAt   DateTime?
+  acceptedAt  DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @default(now()) @updatedAt
+
+  @@index([status])
+  @@index([createdAt])
+}
