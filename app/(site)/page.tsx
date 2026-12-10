@@ -28,12 +28,14 @@ import CardImage from "@/app/components/CardImage";
 import CtaBanner from "@/app/components/CtaBanner";
 import JsonLd from "@/app/components/JsonLd";
 import WhatsAppIcon from "@/app/components/WhatsAppIcon";
+import TestimonialsSection from "@/app/components/Testimonials";
 import { HOME_FAQS } from "@/app/components/home-data";
 import { card, container, SectionHeading } from "@/app/components/ui";
 import { prisma } from "@/lib/prisma";
 import { getCategories, getSiteSettings, whatsappLink } from "@/lib/site";
 import { PROJECT_GRADIENTS, toProject, type Project } from "@/lib/projects";
 import { toBlogPost } from "@/lib/blog";
+import { toTestimonial } from "@/lib/testimonials";
 import { toExplorerCategories } from "@/lib/service-meta";
 
 export const metadata: Metadata = {
@@ -138,15 +140,17 @@ function FeaturedProjectSmall({ p, index }: { p: Project; index: number }) {
 }
 
 export default async function HomePage() {
-  const [settings, categories, projectRows, postRows] = await Promise.all([
+  const [settings, categories, projectRows, postRows, reviewRows] = await Promise.all([
     getSiteSettings(),
     getCategories(),
     prisma.project.findMany({ where: { featured: true }, orderBy: [{ order: "asc" }, { createdAt: "desc" }], take: 3 }),
     prisma.blogPost.findMany({ where: { published: true }, orderBy: { createdAt: "desc" }, take: 3 }),
+    prisma.testimonial.findMany({ where: { published: true }, orderBy: [{ order: "asc" }, { createdAt: "desc" }], take: 12 }),
   ]);
 
   const projects = projectRows.map(toProject);
   const posts = postRows.map(toBlogPost);
+  const reviews = reviewRows.map(toTestimonial);
   const explorer = toExplorerCategories(categories);
   const wa = whatsappLink(settings.whatsappNumber, "Hi MetaWebStudio, I'd like to discuss a project.");
   const [statA, , , statD] = settings.homeStats;
@@ -347,6 +351,9 @@ export default async function HomePage() {
           </div>
         </section>
       )}
+
+      {/* CLIENT REVIEWS — only published reviews; hidden when there are none */}
+      <TestimonialsSection reviews={reviews} />
 
       {/* PROCESS — timeline */}
       <section className="py-24">

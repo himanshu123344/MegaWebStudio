@@ -2,7 +2,7 @@
 
 import { useCallback, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Briefcase, ExternalLink, FileSignature, FileText, Inbox, LayoutDashboard, LogOut, Settings } from "lucide-react";
+import { Briefcase, ExternalLink, FileSignature, FileText, Inbox, LayoutDashboard, LogOut, MessageSquareQuote, Settings } from "lucide-react";
 import { ghostBtn } from "./ui";
 import Overview, { type OverviewStats, type RecentInquiry } from "./Overview";
 import InquiriesPanel from "./InquiriesPanel";
@@ -10,8 +10,9 @@ import BlogPanel from "./BlogPanel";
 import ProjectsPanel from "./ProjectsPanel";
 import SettingsPanel from "./SettingsPanel";
 import ProposalsPanel, { type ProposalPrefill } from "./ProposalsPanel";
+import ReviewsPanel from "./ReviewsPanel";
 
-export type AdminTab = "overview" | "inquiries" | "proposals" | "blog" | "portfolio" | "settings";
+export type AdminTab = "overview" | "inquiries" | "proposals" | "blog" | "portfolio" | "reviews" | "settings";
 
 const TABS: { id: AdminTab; label: string; Icon: typeof Inbox }[] = [
   { id: "overview", label: "Dashboard", Icon: LayoutDashboard },
@@ -19,6 +20,7 @@ const TABS: { id: AdminTab; label: string; Icon: typeof Inbox }[] = [
   { id: "proposals", label: "Proposals", Icon: FileSignature },
   { id: "blog", label: "Blog", Icon: FileText },
   { id: "portfolio", label: "Portfolio", Icon: Briefcase },
+  { id: "reviews", label: "Reviews", Icon: MessageSquareQuote },
   { id: "settings", label: "Settings", Icon: Settings },
 ];
 
@@ -114,6 +116,7 @@ export default function AdminDashboard({
         {tab === "proposals" && <ProposalsPanel {...panelProps} prefill={prefill} />}
         {tab === "blog" && <BlogPanel {...panelProps} />}
         {tab === "portfolio" && <ProjectsPanel {...panelProps} />}
+        {tab === "reviews" && <ReviewsPanel {...panelProps} />}
         {tab === "settings" && <SettingsPanel {...panelProps} />}
       </main>
 

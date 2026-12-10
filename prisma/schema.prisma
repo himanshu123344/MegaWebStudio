@@ -171,3 +171,24 @@ model Proposal {
   @@index([status])
   @@index([createdAt])
 }
+
+// Client reviews shown on the homepage. Only published ones are public.
+model Testimonial {
+  id        String   @id @default(cuid())
+  name      String
+  role      String   @default("")
+  company   String   @default("")
+  quote     String
+  rating    Int      @default(5)
+  source    String   @default("DIRECT") // GOOGLE | CLUTCH | LINKEDIN | JUSTDIAL | DIRECT
+  sourceUrl String?
+  highlight String   @default("")
+  avatarUrl String?
+  featured  Boolean  @default(false)
+  published Boolean  @default(false)
+  order     Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+
+  @@index([published, order])
+}
