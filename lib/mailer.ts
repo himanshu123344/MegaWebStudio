@@ -40,6 +40,8 @@ function getTransporter() {
       host: process.env.SMTP_HOST || "smtp.gmail.com",
       port,
       secure: port === 465,
+      // Greet the mail server with our own domain instead of the serverless host's random name.
+      name: (process.env.SMTP_FROM || process.env.SMTP_USER || "").split("@")[1]?.replace(/>.*$/, "") || undefined,
       auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
       // Keep the contact form responsive even if the mail server is slow or unreachable.
       connectionTimeout: 7000,
