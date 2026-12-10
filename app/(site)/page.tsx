@@ -67,14 +67,14 @@ const WHY = [
 ];
 
 const INDUSTRIES = [
-  { name: "Healthcare & Clinics", Icon: HeartPulse },
-  { name: "Real Estate", Icon: Building2 },
-  { name: "Education", Icon: GraduationCap },
-  { name: "eCommerce & Fashion", Icon: ShoppingBag },
-  { name: "Fintech", Icon: Landmark },
-  { name: "Logistics", Icon: Truck },
-  { name: "Spas & Salons", Icon: Flower2 },
-  { name: "Professional Services", Icon: Briefcase },
+  { name: "Healthcare & Clinics", desc: "Appointment booking, doctor profiles and local SEO.", Icon: HeartPulse, tint: "from-rose-500 to-pink-500" },
+  { name: "Real Estate", desc: "Property listings, enquiry forms and lead ads.", Icon: Building2, tint: "from-amber-500 to-orange-500" },
+  { name: "Education", desc: "Course pages, admissions and student portals.", Icon: GraduationCap, tint: "from-sky-500 to-blue-600" },
+  { name: "eCommerce & Fashion", desc: "Online stores, UPI checkout and catalogue ads.", Icon: ShoppingBag, tint: "from-violet-500 to-purple-600" },
+  { name: "Fintech", desc: "Secure dashboards, onboarding and trust-first design.", Icon: Landmark, tint: "from-emerald-500 to-teal-600" },
+  { name: "Logistics", desc: "Quote forms, tracking pages and B2B lead flows.", Icon: Truck, tint: "from-cyan-500 to-sky-600" },
+  { name: "Spas & Salons", desc: "Service menus, online booking and Instagram growth.", Icon: Flower2, tint: "from-fuchsia-500 to-pink-600" },
+  { name: "Professional Services", desc: "Credible sites for CA, legal and consulting firms.", Icon: Briefcase, tint: "from-indigo-500 to-blue-700" },
 ];
 
 /** Large featured case study card (image with text overlay). */
@@ -387,15 +387,45 @@ export default async function HomePage() {
             ))}
           </div>
 
-          <div className="mt-16 rounded-3xl border border-slate-200 bg-white p-8 sm:p-10">
-            <h2 className="text-center text-xs font-bold uppercase tracking-[0.25em] text-slate-500">Industries We Serve</h2>
-            <ul className="mt-6 flex flex-wrap justify-center gap-3">
-              {INDUSTRIES.map(({ name, Icon }) => (
-                <li key={name} className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm font-semibold text-slate-700">
-                  <Icon className="w-4 h-4 text-blue-600" aria-hidden /> {name}
-                </li>
-              ))}
-            </ul>
+          <div className="relative mt-16 overflow-hidden rounded-[2rem] bg-slate-950 p-8 sm:p-12 text-white">
+            <div className="absolute inset-0 bg-hero-grid opacity-[0.15] invert" aria-hidden />
+            <div className="absolute -top-24 -left-24 h-80 w-80 rounded-full bg-blue-600/30 blur-3xl animate-blob motion-loop" aria-hidden />
+            <div className="absolute -bottom-28 right-0 h-80 w-80 rounded-full bg-violet-600/25 blur-3xl animate-blob motion-loop [animation-delay:-8s]" aria-hidden />
+            <div className="relative grid gap-10 lg:grid-cols-[0.8fr_1.6fr] lg:gap-14 items-center">
+              <div>
+                <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-bold uppercase tracking-[0.2em] text-blue-300">
+                  <Layers className="w-3.5 h-3.5" aria-hidden /> Industries
+                </span>
+                <h2 className="mt-5 font-display text-3xl sm:text-4xl font-extrabold leading-tight">
+                  Built for the way <span className="bg-gradient-to-r from-blue-400 to-violet-400 bg-clip-text text-transparent">your industry</span> sells
+                </h2>
+                <p className="mt-4 text-slate-300 leading-relaxed">
+                  Every industry wins customers differently. We plan the pages, features and campaigns around how your buyers actually decide.
+                </p>
+                <Link
+                  href="/contact"
+                  className="group mt-8 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold text-slate-900 transition hover:-translate-y-0.5 hover:bg-blue-50"
+                >
+                  Discuss Your Project <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" aria-hidden />
+                </Link>
+              </div>
+              <ul className="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-3.5" role="list">
+                {INDUSTRIES.map(({ name, desc, Icon, tint }) => (
+                  <li
+                    key={name}
+                    className="group relative rounded-2xl border border-white/10 bg-white/[0.04] p-4 sm:p-5 backdrop-blur transition duration-300 hover:-translate-y-1 hover:border-white/25 hover:bg-white/[0.08]"
+                  >
+                    <span
+                      className={`flex w-11 h-11 items-center justify-center rounded-xl bg-gradient-to-br ${tint} shadow-lg shadow-black/20 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6`}
+                    >
+                      <Icon className="w-5 h-5 text-white" aria-hidden />
+                    </span>
+                    <h3 className="mt-3.5 sm:mt-4 text-sm sm:text-[15px] font-bold leading-snug">{name}</h3>
+                    <p className="mt-1.5 hidden sm:block text-[13px] text-slate-400 leading-relaxed">{desc}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
       </section>
