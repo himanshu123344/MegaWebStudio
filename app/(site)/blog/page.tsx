@@ -6,9 +6,9 @@ import BlogCard from "@/app/components/BlogCard";
 import { container, PageHero } from "@/app/components/ui";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Web Design, SEO & AI Search Guides | MetaWebStudio Blog",
+  title: "Web Design, SEO & AI Search Guides | Meta Web Studio Blog",
   description:
-    "Practical guides on website design, SEO, AI search optimisation and choosing the right technology for your business, written by the MetaWebStudio team.",
+    "Practical guides on website design, SEO, AI search optimisation and choosing the right technology for your business, written by the Meta Web Studio team.",
   path: "/blog",
 });
 

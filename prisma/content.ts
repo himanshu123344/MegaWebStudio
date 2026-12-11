@@ -4,10 +4,10 @@
  */
 
 export const SITE_SETTINGS = {
-  siteName: "MetaWebStudio",
+  siteName: "Meta Web Studio",
   tagline: "Website design, development and digital marketing in Noida.",
   footerAbout:
-    "MetaWebStudio is a web design and digital marketing agency in Sector 63, Noida. We build fast websites, apps and SEO systems that bring in real leads for businesses across India, the USA, the UK and Europe.",
+    "Meta Web Studio is a web design and digital marketing agency in Sector 63, Noida. We build fast websites, apps and SEO systems that bring in real leads for businesses across India, the USA, the UK and Europe.",
   contactEmail: "info@metawebstudio.in",
   // No social profiles yet. Add real URLs in Admin → Settings once they exist.
   socialLinks: JSON.stringify({}),
@@ -120,7 +120,7 @@ export const PROJECTS = [
   {
     slug: "fintech-expense-dashboard",
     title: "Fintech Expense Dashboard: A Web Platform That Makes Money Simple",
-    seoTitle: "Fintech Expense Dashboard Case Study | MetaWebStudio",
+    seoTitle: "Fintech Expense Dashboard Case Study | Meta Web Studio",
     seoDesc:
       "How we designed and built a clean expense-tracking web platform with dashboards, secure login and fast performance for a fintech brand.",
     category: "Website Design",
@@ -149,7 +149,7 @@ We designed a clear dashboard with simple charts, plain labels and a calm colour
   {
     slug: "luxecart-fashion-store",
     title: "LuxeCart: A Fashion Store Designed to Convert",
-    seoTitle: "LuxeCart Fashion eCommerce Store Case Study | MetaWebStudio",
+    seoTitle: "LuxeCart Fashion eCommerce Case Study | Meta Web Studio",
     seoDesc:
       "A premium fashion online store with mobile-first design, smooth checkout and fast product browsing, built to turn visitors into buyers.",
     category: "Ecommerce",
@@ -178,7 +178,7 @@ We created a clean, image-led layout with quick filters, large product photograp
   {
     slug: "medcore-diagnostics-portal",
     title: "MedCore Diagnostics: A Portal Patients Can Trust",
-    seoTitle: "MedCore Diagnostics Portal Case Study | MetaWebStudio",
+    seoTitle: "MedCore Diagnostics Portal Case Study | Meta Web Studio",
     seoDesc:
       "A diagnostics centre website and patient portal for test booking, report access and clear service information, built for trust and ease of use.",
     category: "WordPress",
@@ -207,7 +207,7 @@ We built a calm, accessible design with clear test listings, online booking and 
   {
     slug: "swiftride-mobility-app",
     title: "SwiftRide: A Mobility App Built for Speed and Simplicity",
-    seoTitle: "SwiftRide Mobility App Case Study | MetaWebStudio",
+    seoTitle: "SwiftRide Mobility App Case Study | Meta Web Studio",
     seoDesc:
       "How we designed and developed a ride-booking mobile app with live tracking, simple booking and secure payments for a mobility startup.",
     category: "Mobile Apps",
@@ -236,7 +236,7 @@ We designed a three-step booking flow, live map tracking and clear fare display.
   {
     slug: "veloce-ev-brand-identity",
     title: "Veloce: A Brand Identity for an Electric Future",
-    seoTitle: "Veloce EV Brand Identity Case Study | MetaWebStudio",
+    seoTitle: "Veloce EV Brand Identity Case Study | Meta Web Studio",
     seoDesc:
       "A modern brand identity for an electric vehicle company, including logo, colour system, typography and marketing materials.",
     category: "Branding",
@@ -265,7 +265,7 @@ We developed a logo with a sense of motion, a clean colour system built around e
   {
     slug: "scalepulse-b2b-growth-engine",
     title: "ScalePulse: Building a B2B Lead Pipeline",
-    seoTitle: "ScalePulse B2B Lead Generation Case Study | MetaWebStudio",
+    seoTitle: "ScalePulse B2B Lead Generation Case Study | Meta Web Studio",
     seoDesc:
       "How a combined website, SEO and Google Ads setup built a steady pipeline of B2B enquiries for a growth-focused company.",
     category: "Digital Marketing",
@@ -299,9 +299,9 @@ export const CONCEPT_PROJECTS = [
   {
     slug: "brightsmile-dental-clinic-website",
     title: "BrightSmile Dental: A Clinic Website With Online Booking",
-    seoTitle: "Dental Clinic Website Design Concept | MetaWebStudio",
+    seoTitle: "Dental Clinic Website Design Concept | Meta Web Studio",
     seoDesc:
-      "A concept website for a dental clinic with online appointment booking, treatment pages, doctor profiles and WhatsApp enquiries. Designed by MetaWebStudio.",
+      "A concept website for a dental clinic with online appointment booking, treatment pages, doctor profiles and WhatsApp enquiries. Designed by Meta Web Studio.",
     category: "Website Design",
     summary: "A calm, trustworthy clinic website where patients can see treatments, meet the doctors and book an appointment in under a minute.",
     description: `## The idea
@@ -327,9 +327,9 @@ We designed a light, clean layout with soft blues and real-feeling photography. 
   {
     slug: "greenaxis-real-estate-microsite",
     title: "GreenAxis Residences: A Real Estate Microsite for Site-Visit Leads",
-    seoTitle: "Real Estate Project Website Design Concept | MetaWebStudio",
+    seoTitle: "Real Estate Project Website Design Concept | Meta Web Studio",
     seoDesc:
-      "A concept real estate microsite with floor plans, price list requests, amenities, location map and site-visit booking. Designed by MetaWebStudio.",
+      "A concept real estate microsite with floor plans, price list requests, amenities, location map and site-visit booking. Designed by Meta Web Studio.",
     category: "Website Design",
     summary: "A fast project microsite that shows floor plans, amenities and location, and turns visitors into site-visit bookings.",
     description: `## The idea
@@ -355,9 +355,9 @@ We designed a full-screen hero with the project render, a sticky "Book a site vi
   {
     slug: "spice-trail-restaurant-ordering",
     title: "Spice Trail Kitchen: A Restaurant Website With Direct Online Ordering",
-    seoTitle: "Restaurant Website & Online Ordering Concept | MetaWebStudio",
+    seoTitle: "Restaurant Ordering Website Concept | Meta Web Studio",
     seoDesc:
-      "A concept restaurant website with a mobile menu, direct online ordering, table reservations and UPI payments. Designed by MetaWebStudio.",
+      "A concept restaurant website with a mobile menu, direct online ordering, table reservations and UPI payments. Designed by Meta Web Studio.",
     category: "Ecommerce",
     summary: "A mouth-watering restaurant website with a mobile menu, direct online ordering and table booking, without heavy app commissions.",
     description: `## The idea
@@ -383,9 +383,9 @@ We designed a warm, photo-led layout that works best on phones. The menu loads f
   {
     slug: "scholarpath-coaching-institute",
     title: "ScholarPath Academy: A Coaching Institute Website That Fills Batches",
-    seoTitle: "Coaching Institute Website Design Concept | MetaWebStudio",
+    seoTitle: "Coaching Institute Website Design Concept | Meta Web Studio",
     seoDesc:
-      "A concept website for a coaching institute with course pages, batch timings, faculty profiles, results and demo-class enquiries. Designed by MetaWebStudio.",
+      "A concept website for a coaching institute with course pages, batch timings, faculty profiles, results and demo-class enquiries. Designed by Meta Web Studio.",
     category: "WordPress",
     summary: "An easy-to-update institute website with course pages, batch timings and demo-class enquiries that parents and students trust.",
     description: `## The idea
@@ -411,9 +411,9 @@ We designed the site on WordPress with a simple admin, so new batches, notices a
   {
     slug: "ledgerwise-ca-firm-website",
     title: "LedgerWise & Co.: A Professional Website for a CA Firm",
-    seoTitle: "CA Firm Website Design Concept | MetaWebStudio",
+    seoTitle: "CA Firm Website Design Concept | Meta Web Studio",
     seoDesc:
-      "A concept website for a chartered accountancy firm with service pages for GST, income tax, audit and company registration. Designed by MetaWebStudio.",
+      "A concept website for a chartered accountancy firm with service pages for GST, income tax, audit and company registration. Designed by Meta Web Studio.",
     category: "Website Design",
     summary: "A clean, credible website for a chartered accountancy firm with clear service pages for GST, tax, audit and company registration.",
     description: `## The idea
@@ -439,9 +439,9 @@ We designed a calm navy and white layout with plenty of white space, clear servi
   {
     slug: "fitforge-gym-app",
     title: "FitForge: A Gym Membership and Class Booking App",
-    seoTitle: "Gym App Design Concept for Android and iOS | MetaWebStudio",
+    seoTitle: "Gym App Design Concept for Android and iOS | Meta Web Studio",
     seoDesc:
-      "A concept Android and iOS app for gyms with memberships, class booking, workout plans, progress tracking and payments. Designed by MetaWebStudio.",
+      "A concept Android and iOS app for gyms with memberships, class booking, workout plans, progress tracking and payments. Designed by Meta Web Studio.",
     category: "Mobile Apps",
     summary: "A bold, motivating gym app for memberships, class booking, workout plans and progress tracking on Android and iOS.",
     description: `## The idea
@@ -630,7 +630,7 @@ The two work together. A site that is fast, well-structured and trusted does wel
   },
   {
     slug: "ecommerce-website-development-cost-india",
-    seoTitle: "eCommerce Website Development Cost in India | MetaWebStudio",
+    seoTitle: "eCommerce Website Cost in India (2026) | Meta Web Studio",
     seoDesc:
       "What does an eCommerce website cost in India? See what sets the price, what is included and how to get a clear quote. Stores from ₹60,000.",
     title: "eCommerce Website Development Cost in India (2026 Guide)",
@@ -640,7 +640,7 @@ The two work together. A site that is fast, well-structured and trusted does wel
     sections: [
       {
         heading: "",
-        body: "Planning an online store and wondering what it will cost? The honest answer is that the price depends on what you need the store to do. At MetaWebStudio, online stores start from around ₹60,000, and the final quote depends on the factors below.",
+        body: "Planning an online store and wondering what it will cost? The honest answer is that the price depends on what you need the store to do. At Meta Web Studio, online stores start from around ₹60,000, and the final quote depends on the factors below.",
       },
       {
         heading: "What decides the cost of an eCommerce website in India",

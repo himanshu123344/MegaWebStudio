@@ -43,7 +43,7 @@ export default function LoginForm() {
           <Lock className="w-5 h-5 text-white" aria-hidden />
         </div>
         <h1 className="text-2xl font-extrabold text-white">Admin Login</h1>
-        <p className="text-sm text-slate-400 mt-1.5">Sign in to manage MetaWebStudio</p>
+        <p className="text-sm text-slate-400 mt-1.5">Sign in to manage Meta Web Studio</p>
 
         <label className={`${labelCls} mt-6`} htmlFor="email">Email</label>
         <input

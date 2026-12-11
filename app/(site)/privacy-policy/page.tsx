@@ -4,9 +4,9 @@ import { getSiteSettings } from "@/lib/site";
 import LegalPage from "../LegalPage";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Privacy Policy | MetaWebStudio",
+  title: "Privacy Policy | Meta Web Studio",
   description:
-    "Read how MetaWebStudio collects, uses and protects your personal information when you use our website and services.",
+    "Read how Meta Web Studio collects, uses and protects your personal information when you use our website and services.",
   path: "/privacy-policy",
 });
 

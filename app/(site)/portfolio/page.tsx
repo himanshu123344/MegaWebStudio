@@ -8,9 +8,9 @@ import { container, PageHero } from "@/app/components/ui";
 import PortfolioGrid from "./PortfolioGrid";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Our Work: Websites, Apps & Brand Projects | MetaWebStudio",
+  title: "Our Work: Websites, Apps & Brand Projects | Meta Web Studio",
   description:
-    "See how MetaWebStudio designs and builds websites, apps and brands for fintech, retail, healthcare, mobility and B2B businesses.",
+    "See how Meta Web Studio designs and builds websites, apps and brands for fintech, retail, healthcare, mobility and B2B businesses.",
   path: "/portfolio",
 });
 

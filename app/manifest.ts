@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "MetaWebStudio — Web Design & Digital Marketing, Noida",
-    short_name: "MetaWebStudio",
+    name: "Meta Web Studio — Web Design & Digital Marketing, Noida",
+    short_name: "Meta Web Studio",
     description: "Website design, development, apps and digital marketing agency in Noida.",
     start_url: "/",
     display: "standalone",

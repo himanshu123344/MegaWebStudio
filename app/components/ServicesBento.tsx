@@ -36,7 +36,7 @@ export default function ServicesBento({ categories }: { categories: ExplorerCate
             {cover && (
               <CardImage
                 src={cover}
-                alt={`${c.title} services by MetaWebStudio`}
+                alt={`${c.title} services by Meta Web Studio`}
                 sizes={big ? "(min-width: 1024px) 50vw, 100vw" : "(min-width: 1024px) 25vw, 50vw"}
                 className="transition duration-700 group-hover:scale-105"
               />

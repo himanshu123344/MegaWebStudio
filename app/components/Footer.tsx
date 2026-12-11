@@ -28,6 +28,8 @@ const SOCIAL: Record<string, { label: string; path: string }> = {
   },
 };
 
+const SHOWN_SOCIALS = { facebook: true };
+
 const QUICK_LINKS: [string, string][] = [
   ["/", "Home"],
   ["/about", "About Us"],
@@ -42,7 +44,8 @@ const headCls = "font-display text-lg font-bold text-white mb-6";
 const linkCls = "text-[15px] text-slate-300 transition hover:text-white hover:translate-x-0.5 inline-block";
 
 export default function Footer({ settings, categories }: { settings: SiteSettingsData; categories: NavCategory[] }) {
-  const socials = Object.entries(settings.socialLinks).filter(([key, url]) => url && SOCIAL[key]);
+  // Only Facebook is shown for now; it appears once its URL is saved in Admin → Settings.
+  const socials = Object.entries(settings.socialLinks).filter(([key, url]) => url && key in SHOWN_SOCIALS);
   const tel = `tel:${settings.contactPhone.replace(/[^\d+]/g, "")}`;
 
   return (

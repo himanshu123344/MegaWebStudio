@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { CheckCircle2, Loader2 } from "lucide-react";
 import { BUDGET_OPTIONS } from "@/lib/inquiries";
 
@@ -8,8 +9,22 @@ const fieldCls =
   "w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-violet-500 focus:ring-4 focus:ring-violet-500/10 transition";
 const labelCls = "block text-sm font-semibold text-slate-700 mb-1.5";
 
-export default function ContactForm({ services, initialService }: { services: string[]; initialService: string }) {
-  // A link like /contact?service=Website%20Designing%20-%20Basic preselects that option.
+/** A link like /contact?service=Website%20Designing%20-%20Basic preselects that option. */
+function WithSearchParams({ services }: { services: string[] }) {
+  const service = useSearchParams().get("service")?.slice(0, 150) ?? "";
+  return <Form key={service} services={services} initialService={service} />;
+}
+
+// The page is static; the query string is only known in the browser, so the plain form renders until it is read.
+export default function ContactForm({ services }: { services: string[] }) {
+  return (
+    <Suspense fallback={<Form services={services} initialService="" />}>
+      <WithSearchParams services={services} />
+    </Suspense>
+  );
+}
+
+function Form({ services, initialService }: { services: string[]; initialService: string }) {
   const options = initialService && !services.includes(initialService) ? [initialService, ...services] : services;
   const empty = {
     name: "",
@@ -58,7 +73,7 @@ export default function ContactForm({ services, initialService }: { services: st
         <CheckCircle2 className="w-14 h-14 text-emerald-500 mx-auto" aria-hidden />
         <h2 className="font-display text-2xl font-bold text-slate-900">Inquiry Received!</h2>
         <p className="text-slate-600 max-w-md mx-auto">
-          Thank you for contacting MetaWebStudio. Our team will get back to you within 24 hours.
+          Thank you for contacting Meta Web Studio. Our team will get back to you within 24 hours.
         </p>
         <button
           type="button"

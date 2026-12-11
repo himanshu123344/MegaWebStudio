@@ -7,18 +7,16 @@ import { container, PageHero } from "@/app/components/ui";
 import ContactForm from "./ContactForm";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Contact MetaWebStudio | Get a Free Quote in Noida",
+  title: "Contact Meta Web Studio | Get a Free Quote in Noida",
   description:
-    "Talk to MetaWebStudio about your website, app or marketing project. Call, WhatsApp or send a message and get a reply within 24 hours.",
+    "Talk to Meta Web Studio about your website, app or marketing project. Call, WhatsApp or send a message and get a reply within 24 hours.",
   path: "/contact",
 });
 
-type Props = { searchParams: Promise<{ service?: string | string[] }> };
-
-export default async function ContactPage({ searchParams }: Props) {
-  const [{ service }, settings, categories] = await Promise.all([searchParams, getSiteSettings(), getCategories()]);
+// Static page (served straight from the CDN). A ?service= preselect is read in the browser by ContactForm.
+export default async function ContactPage() {
+  const [settings, categories] = await Promise.all([getSiteSettings(), getCategories()]);
   const services = categories.flatMap((c) => c.services.map((s) => s.title));
-  const requested = (Array.isArray(service) ? service[0] : service)?.slice(0, 150) ?? "";
   const wa = whatsappLink(settings.whatsappNumber);
 
   const items = [
@@ -86,7 +84,7 @@ export default async function ContactPage({ searchParams }: Props) {
 
           <div className="lg:col-span-7">
             <div className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-9 shadow-xl shadow-slate-200/60">
-              <ContactForm services={services} initialService={requested} />
+              <ContactForm services={services} />
             </div>
           </div>
         </div>

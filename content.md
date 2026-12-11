@@ -1,4 +1,4 @@
-# MetaWebStudio - Complete Website Content (All Pages)
+# Meta Web Studio - Complete Website Content (All Pages)
 
 Dec 9, 2026
 
@@ -8,7 +8,7 @@ Is doc me metawebstudio.in ke saare 41 pages ka unique content hai. Har page me 
 
 | Detail           | Jo maine use kiya                      | Action                                                        |
 | ---------------- | -------------------------------------- | ------------------------------------------------------------- |
-| Brand name       | MetaWebStudio                          | Site par ek hi naam rakho (abhi MegaWebStudio bhi dikhta hai) |
+| Brand name       | Meta Web Studio                          | Site par ek hi naam rakho (abhi MegaWebStudio bhi dikhta hai) |
 | Location         | Sector 63, Noida, Uttar Pradesh, India | Footer wala address                                           |
 | Phone / WhatsApp | +91 95402-26920                        | Site par jo number hai wahi                                   |
 | Email            | info@metawebstudio.in                 | Agar alag hai to replace karo                                 |
@@ -22,9 +22,9 @@ Zaroori baatein:
 
 ## 1. Home Page (/)
 
-**Meta Title:** Website Design & Digital Marketing Agency in Noida | MetaWebStudio
+**Meta Title:** Website Design & Digital Marketing Agency in Noida | Meta Web Studio
 
-**Meta Description:** MetaWebStudio is a Noida web design and digital marketing agency. We build fast websites, apps and SEO systems that bring in real leads. Get a free quote today.
+**Meta Description:** Meta Web Studio is a Noida web design and digital marketing agency. We build fast websites, apps and SEO systems that bring in real leads. Get a free quote today.
 
 **H1:** Website Design & Digital Marketing Agency in Noida
 
@@ -36,7 +36,7 @@ Zaroori baatein:
 
 ### What We Do (H2: Web, App and Marketing Services Under One Roof)
 
-Most businesses juggle a designer, a developer and a marketer who never talk to each other. At MetaWebStudio one team handles all of it, so your website, your ads and your SEO work towards the same goal: more customers.
+Most businesses juggle a designer, a developer and a marketer who never talk to each other. At Meta Web Studio one team handles all of it, so your website, your ads and your SEO work towards the same goal: more customers.
 
 - **Website Designing:** Clean, mobile-first designs for business sites, online stores and redesigns.
 - **Website Development:** WordPress, PHP, eCommerce and custom CRM software built to scale.
@@ -51,7 +51,7 @@ Most businesses juggle a designer, a developer and a marketer who never talk to 
 3. **Build & Launch:** We develop, test on real devices and launch with speed and security checks done.
 4. **Grow:** After launch we track results and improve rankings, leads and conversions every month.
 
-### Why MetaWebStudio (H2: Why Businesses Choose Us)
+### Why Meta Web Studio (H2: Why Businesses Choose Us)
 
 - **One accountable team:** No handoffs between agencies. One point of contact from brief to launch.
 - **Built for search from day one:** Clean code, fast loading, proper headings and schema are part of every build, not an add-on.
@@ -91,7 +91,7 @@ Tell us what you need and we will reply within 24 hours with a clear plan and qu
 
 ### 2.1 Services (/services)
 
-**Meta Title:** Web, App & Digital Marketing Services in Noida | MetaWebStudio
+**Meta Title:** Web, App & Digital Marketing Services in Noida | Meta Web Studio
 
 **Meta Description:** Explore 18 services across web design, development, graphics, mobile apps and digital marketing. One Noida team for your whole online presence.
 
@@ -111,13 +111,13 @@ Tell us what you need and we will reply within 24 hours with a clear plan and qu
 
 ### 2.2 About Us (/about)
 
-**Meta Title:** About MetaWebStudio | Web & Digital Marketing Team in Noida
+**Meta Title:** About Meta Web Studio | Web & Marketing Team in Noida
 
-**Meta Description:** Meet MetaWebStudio, a Noida team of designers, developers and marketers helping businesses in India and abroad grow online with honest, result-focused work.
+**Meta Description:** Meet Meta Web Studio, a Noida team of designers, developers and marketers helping businesses in India and abroad grow online with honest, result-focused work.
 
-**H1:** About MetaWebStudio
+**H1:** About Meta Web Studio
 
-**Our story:** MetaWebStudio started with a simple frustration: too many businesses pay for a good-looking website that nobody finds. We set up in Noida to fix that by putting design, development and marketing in one team, so every page we build is made to be found and to convert.
+**Our story:** Meta Web Studio started with a simple frustration: too many businesses pay for a good-looking website that nobody finds. We set up in Noida to fix that by putting design, development and marketing in one team, so every page we build is made to be found and to convert.
 
 **What we believe:**
 
@@ -135,7 +135,7 @@ Tell us what you need and we will reply within 24 hours with a clear plan and qu
 
 ### 2.3 Pricing (/pricing)
 
-**Meta Title:** Website Design & SEO Pricing in India | MetaWebStudio
+**Meta Title:** Website Design & SEO Pricing in India | Meta Web Studio
 
 **Meta Description:** Clear starting prices for website design, eCommerce, mobile apps, SEO and ads in INR and USD. Fixed quotes, no hidden charges. Get your custom quote.
 
@@ -167,11 +167,11 @@ Tell us what you need and we will reply within 24 hours with a clear plan and qu
 
 ### 2.4 Contact (/contact)
 
-**Meta Title:** Contact MetaWebStudio | Get a Free Quote in Noida
+**Meta Title:** Contact Meta Web Studio | Get a Free Quote in Noida
 
-**Meta Description:** Talk to MetaWebStudio about your website, app or marketing project. Call, WhatsApp or send a message and get a reply within 24 hours.
+**Meta Description:** Talk to Meta Web Studio about your website, app or marketing project. Call, WhatsApp or send a message and get a reply within 24 hours.
 
-**H1:** Contact MetaWebStudio
+**H1:** Contact Meta Web Studio
 
 **Intro:** Tell us about your project and we will reply within 24 hours with questions, ideas and a clear quote. No pressure, no jargon.
 
@@ -188,9 +188,9 @@ Tell us what you need and we will reply within 24 hours with a clear plan and qu
 
 ### 2.5 Blog (/blog)
 
-**Meta Title:** Web Design, SEO & AI Search Guides | MetaWebStudio Blog
+**Meta Title:** Web Design, SEO & AI Search Guides | Meta Web Studio Blog
 
-**Meta Description:** Practical guides on website design, SEO, AI search optimisation and choosing the right technology for your business, written by the MetaWebStudio team.
+**Meta Description:** Practical guides on website design, SEO, AI search optimisation and choosing the right technology for your business, written by the Meta Web Studio team.
 
 **H1:** Insights and Guides for Growing Online
 
@@ -202,7 +202,7 @@ Tell us what you need and we will reply within 24 hours with a clear plan and qu
 
 ### 3.1 Category page (/services/website-designing)
 
-**Meta Title:** Website Designing Company in Noida | MetaWebStudio
+**Meta Title:** Website Designing Company in Noida | Meta Web Studio
 
 **Meta Description:** Custom website design that looks sharp on every device and turns visitors into leads. Business sites, online stores and redesigns from our Noida studio.
 
@@ -220,9 +220,9 @@ Tell us what you need and we will reply within 24 hours with a clear plan and qu
 
 ### 3.2 Website Designing (/services/website-designing/website-designing)
 
-**Meta Title:** Custom Website Design for Business | MetaWebStudio Noida
+**Meta Title:** Custom Website Design for Business | Meta Web Studio Noida
 
-**Meta Description:** Get a custom business website designed around your customers. Fast, mobile-friendly and SEO-ready. Free consultation and fixed quote from MetaWebStudio.
+**Meta Description:** Get a custom business website designed around your customers. Fast, mobile-friendly and SEO-ready. Free consultation and fixed quote from Meta Web Studio.
 
 **H1:** Custom Website Design for Your Business
 
@@ -249,7 +249,7 @@ Templates make every business look the same. We design each website around your 
 
 ### 3.3 eCommerce Website Designing (/services/website-designing/ecommerce-website-designing)
 
-**Meta Title:** eCommerce Website Design Company in India | MetaWebStudio
+**Meta Title:** eCommerce Website Design Company in India | Meta Web Studio
 
 **Meta Description:** Online store designs built to sell. Easy product pages, simple checkout and mobile-first layouts for Shopify, WooCommerce and custom stores.
 
@@ -275,7 +275,7 @@ A good online store removes every reason to leave. We design product pages, cate
 
 ### 3.4 Website Redesigning (/services/website-designing/website-redesigning)
 
-**Meta Title:** Website Redesign Services in Noida | MetaWebStudio
+**Meta Title:** Website Redesign Services in Noida | Meta Web Studio
 
 **Meta Description:** Old website slow or outdated? Our redesign keeps your SEO, modernises your look and improves speed and conversions. Free website review included.
 
@@ -296,7 +296,7 @@ If your website looks dated, loads slowly or does not bring enquiries, a redesig
 
 ### 3.5 Mobile Responsive Designing (/services/website-designing/mobile-responsive-designing)
 
-**Meta Title:** Mobile Responsive Web Design | MetaWebStudio Noida
+**Meta Title:** Mobile Responsive Web Design | Meta Web Studio Noida
 
 **Meta Description:** Make your website perfect on every phone, tablet and desktop. Mobile-first design that loads fast and ranks better on Google. Get a free check.
 
@@ -320,7 +320,7 @@ Most of your visitors are on a phone. Google also judges your site mainly by its
 
 ### 4.1 Category page (/services/website-development)
 
-**Meta Title:** Website Development Company in Noida | MetaWebStudio
+**Meta Title:** Website Development Company in Noida | Meta Web Studio
 
 **Meta Description:** Secure, fast and scalable website development in WordPress, PHP and custom code. eCommerce, CRM and business web apps built by our Noida team.
 
@@ -338,7 +338,7 @@ Most of your visitors are on a phone. Google also judges your site mainly by its
 
 ### 4.2 WordPress Website Development (/services/website-development/wordpress-website-development)
 
-**Meta Title:** WordPress Development Company in Noida | MetaWebStudio
+**Meta Title:** WordPress Development Company in Noida | Meta Web Studio
 
 **Meta Description:** Custom WordPress websites, themes and plugins built for speed, security and SEO. Easy to edit and ready to grow. Request a free quote today.
 
@@ -365,7 +365,7 @@ WordPress powers a large share of the web because it is flexible and easy to man
 
 ### 4.3 PHP Website Development (/services/website-development/php-website-development)
 
-**Meta Title:** PHP Website Development Services in India | MetaWebStudio
+**Meta Title:** PHP Website Development Services in India | Meta Web Studio
 
 **Meta Description:** Custom PHP and Laravel website development for dynamic sites, portals and business tools. Secure, scalable and built to your exact requirements.
 
@@ -390,7 +390,7 @@ When your project needs custom logic that a ready-made CMS cannot handle, PHP gi
 
 ### 4.4 eCommerce Website Development (/services/website-development/ecommerce-website-development)
 
-**Meta Title:** eCommerce Website Development in India | MetaWebStudio
+**Meta Title:** eCommerce Website Development in India | Meta Web Studio
 
 **Meta Description:** Build a secure online store with payments, inventory and shipping integrated. WooCommerce, Shopify and custom eCommerce development from Noida.
 
@@ -415,7 +415,7 @@ An online store is more than product pages. It needs reliable payments, accurate
 
 ### 4.5 CRM Software Development (/services/website-development/crm-software-development)
 
-**Meta Title:** Custom CRM Software Development | MetaWebStudio Noida
+**Meta Title:** Custom CRM Software Development | Meta Web Studio Noida
 
 **Meta Description:** Custom CRM software built around your sales process. Track leads, follow-ups, documents and reports in one dashboard. Talk to our team today.
 
@@ -443,7 +443,7 @@ Ready-made CRMs often force you to change how you work. A custom CRM is built ar
 
 ### 5.1 Category page (/services/graphics-designing)
 
-**Meta Title:** Graphic Design Services in Noida | MetaWebStudio
+**Meta Title:** Graphic Design Services in Noida | Meta Web Studio
 
 **Meta Description:** Professional logo, brochure and social media design that makes your brand look credible and consistent. Fast delivery from our Noida design team.
 
@@ -459,7 +459,7 @@ Ready-made CRMs often force you to change how you work. A custom CRM is built ar
 
 ### 5.2 Logo Designing (/services/graphics-designing/logo-designing)
 
-**Meta Title:** Professional Logo Design Services | MetaWebStudio Noida
+**Meta Title:** Professional Logo Design Services | Meta Web Studio Noida
 
 **Meta Description:** Get a memorable, original logo with 3 concepts, revision rounds and all file formats. Built for web, print and social media.
 
@@ -483,7 +483,7 @@ A logo should be simple, memorable and clear at any size, from a favicon to a sh
 
 ### 5.3 PDF Brochure Design (/services/graphics-designing/pdf-brochure-design)
 
-**Meta Title:** PDF Brochure & Company Profile Design | MetaWebStudio
+**Meta Title:** PDF Brochure & Company Profile Design | Meta Web Studio
 
 **Meta Description:** Professionally designed PDF brochures and company profiles that explain your offer clearly and help close sales. Print-ready and email-friendly.
 
@@ -507,7 +507,7 @@ A well-designed brochure helps a prospect understand your offer without a long c
 
 ### 5.4 Social Media Post Design (/services/graphics-designing/social-media-post-design)
 
-**Meta Title:** Social Media Post Design Services | MetaWebStudio
+**Meta Title:** Social Media Post Design Services | Meta Web Studio
 
 **Meta Description:** Eye-catching Instagram, Facebook and LinkedIn post designs, carousels and stories that match your brand. Monthly packages available.
 
@@ -531,7 +531,7 @@ Scrolling is fast. Your post has about a second to earn attention. We create con
 
 ### 6.1 Category page (/services/mobile-app-development)
 
-**Meta Title:** Mobile App Development Company in Noida | MetaWebStudio
+**Meta Title:** Mobile App Development Company in Noida | Meta Web Studio
 
 **Meta Description:** Custom Android and iOS app development from idea to launch. Clean UI, secure code and full Play Store and App Store publishing support.
 
@@ -547,7 +547,7 @@ Scrolling is fast. Your post has about a second to earn attention. We create con
 
 ### 6.2 Android App Development (/services/mobile-app-development/android-app-development)
 
-**Meta Title:** Android App Development Services | MetaWebStudio Noida
+**Meta Title:** Android App Development Services | Meta Web Studio Noida
 
 **Meta Description:** Custom Android apps built with modern tools, tested on real devices and published on Google Play. Get a free app consultation and quote.
 
@@ -572,7 +572,7 @@ Android has the largest user base in India. We build Android apps that run smoot
 
 ### 6.3 iOS App Development (/services/mobile-app-development/ios-app-development)
 
-**Meta Title:** iOS App Development Services | MetaWebStudio Noida
+**Meta Title:** iOS App Development Services | Meta Web Studio Noida
 
 **Meta Description:** Polished iPhone and iPad apps built to Apple guidelines and published on the App Store. Talk to our team about your iOS app idea today.
 
@@ -597,7 +597,7 @@ iPhone users expect smooth, polished apps. We build iOS apps that follow Apple's
 
 ### 7.1 Category page (/services/digital-marketing)
 
-**Meta Title:** Digital Marketing Agency in Noida | MetaWebStudio
+**Meta Title:** Digital Marketing Agency in Noida | Meta Web Studio
 
 **Meta Description:** SEO, AI search optimisation, Google Ads, Meta Ads and social media marketing focused on leads and sales, not vanity metrics. Get a free growth plan.
 
@@ -613,7 +613,7 @@ iPhone users expect smooth, polished apps. We build iOS apps that follow Apple's
 
 ### 7.2 Search Engine Optimization (/services/digital-marketing/search-engine-optimization)
 
-**Meta Title:** SEO Services in Noida | MetaWebStudio
+**Meta Title:** SEO Services in Noida | Meta Web Studio
 
 **Meta Description:** Rank higher on Google with technical SEO, content and local SEO from a Noida team. Monthly reporting on rankings, traffic and leads.
 
@@ -637,9 +637,9 @@ When people search for what you sell, your business should appear. SEO makes tha
 
 ### 7.3 AI SEO and GEO Optimization (/services/digital-marketing/ai-seo-geo-optimization)
 
-**Meta Title:** AI SEO & GEO Services for AI Search | MetaWebStudio
+**Meta Title:** AI SEO & GEO Services for AI Search | Meta Web Studio
 
-**Meta Description:** Get your business recommended by ChatGPT, Google AI Overviews and Perplexity. Generative Engine Optimisation (GEO) services from MetaWebStudio.
+**Meta Description:** Get your business recommended by ChatGPT, Google AI Overviews and Perplexity. Generative Engine Optimisation (GEO) services from Meta Web Studio.
 
 **H1:** AI SEO and Generative Engine Optimisation (GEO)
 
@@ -659,7 +659,7 @@ More people now ask AI tools instead of searching Google. If your business is no
 
 ### 7.4 Google Ads / PPC (/services/digital-marketing/google-adwords-ppc)
 
-**Meta Title:** Google Ads Management Company in Noida | MetaWebStudio
+**Meta Title:** Google Ads Management Company in Noida | Meta Web Studio
 
 **Meta Description:** Get qualified leads fast with expert Google Ads management. Search, Display and Shopping campaigns with clear tracking and monthly reports.
 
@@ -684,7 +684,7 @@ Google Ads puts your business in front of people who are searching right now. Do
 
 ### 7.5 Social Media Marketing (/services/digital-marketing/social-media-marketing)
 
-**Meta Title:** Social Media Marketing Services in Noida | MetaWebStudio
+**Meta Title:** Social Media Marketing Services in Noida | Meta Web Studio
 
 **Meta Description:** Grow your brand on Instagram, Facebook and LinkedIn with a clear content plan, quality designs and community management. Monthly packages available.
 
@@ -707,7 +707,7 @@ Social media builds trust before a customer ever contacts you. We plan, design a
 
 ### 7.6 Meta Ads Lead Generation (/services/digital-marketing/meta-ads-lead-generation)
 
-**Meta Title:** Meta Ads Lead Generation Services | MetaWebStudio Noida
+**Meta Title:** Meta Ads Lead Generation Services | Meta Web Studio Noida
 
 **Meta Description:** Facebook and Instagram ad campaigns built to generate qualified leads at a controlled cost. Creatives, targeting and lead tracking handled for you.
 
@@ -885,13 +885,13 @@ For most small and mid-sized businesses, a well-built WordPress site is the best
 
 ## 9. Portfolio Case Studies
 
-**Portfolio index page (/portfolio)** — **Meta Title:** Our Work: Websites, Apps & Brand Projects | MetaWebStudio. **Meta Description:** See how MetaWebStudio designs and builds websites, apps and brands for fintech, retail, healthcare, mobility and B2B businesses. **H1:** Our Work. **Intro:** A selection of projects where design, development and marketing worked together. Each case shows the problem, what we built and the outcome.
+**Portfolio index page (/portfolio)** — **Meta Title:** Our Work: Websites, Apps & Brand Projects | Meta Web Studio. **Meta Description:** See how Meta Web Studio designs and builds websites, apps and brands for fintech, retail, healthcare, mobility and B2B businesses. **H1:** Our Work. **Intro:** A selection of projects where design, development and marketing worked together. Each case shows the problem, what we built and the outcome.
 
 Har case study me jahan \[X\] likha hai wahan apne asli numbers ya client details daalo. Agar project demo ya concept hai to page par "Concept project" likhna better hai.
 
 ### 9.1 SpendFlow: Fintech Web Platform (/portfolio/spendflow-fintech-web-platform)
 
-**Meta Title:** SpendFlow Fintech Web Platform Case Study | MetaWebStudio
+**Meta Title:** SpendFlow Fintech Web Platform Case Study | Meta Web Studio
 
 **Meta Description:** How we designed and built a clean expense-tracking web platform with dashboards, secure login and fast performance for a fintech brand.
 
@@ -919,7 +919,7 @@ Har case study me jahan \[X\] likha hai wahan apne asli numbers ya client detail
 
 ### 9.2 LuxeCart: Fashion Online Store (/portfolio/luxecart-fashion-store)
 
-**Meta Title:** LuxeCart Fashion eCommerce Store Case Study | MetaWebStudio
+**Meta Title:** LuxeCart Fashion eCommerce Case Study | Meta Web Studio
 
 **Meta Description:** A premium fashion online store with mobile-first design, smooth checkout and fast product browsing, built to turn visitors into buyers.
 
@@ -945,7 +945,7 @@ Har case study me jahan \[X\] likha hai wahan apne asli numbers ya client detail
 
 ### 9.3 MedCore Diagnostics: Patient Portal (/portfolio/medcore-diagnostics-portal)
 
-**Meta Title:** MedCore Diagnostics Portal Case Study | MetaWebStudio
+**Meta Title:** MedCore Diagnostics Portal Case Study | Meta Web Studio
 
 **Meta Description:** A diagnostics centre website and patient portal for test booking, report access and clear service information, built for trust and ease of use.
 
@@ -971,7 +971,7 @@ Har case study me jahan \[X\] likha hai wahan apne asli numbers ya client detail
 
 ### 9.4 SwiftRide: Mobility App (/portfolio/swiftride-mobility-app)
 
-**Meta Title:** SwiftRide Mobility App Case Study | MetaWebStudio
+**Meta Title:** SwiftRide Mobility App Case Study | Meta Web Studio
 
 **Meta Description:** How we designed and developed a ride-booking mobile app with live tracking, simple booking and secure payments for a mobility startup.
 
@@ -997,7 +997,7 @@ Har case study me jahan \[X\] likha hai wahan apne asli numbers ya client detail
 
 ### 9.5 Veloce: EV Brand Identity (/portfolio/veloce-ev-brand-identity)
 
-**Meta Title:** Veloce EV Brand Identity Case Study | MetaWebStudio
+**Meta Title:** Veloce EV Brand Identity Case Study | Meta Web Studio
 
 **Meta Description:** A modern brand identity for an electric vehicle company, including logo, colour system, typography and marketing materials.
 
@@ -1023,7 +1023,7 @@ Har case study me jahan \[X\] likha hai wahan apne asli numbers ya client detail
 
 ### 9.6 ScalePulse: B2B Growth Engine (/portfolio/scalepulse-b2b-growth-engine)
 
-**Meta Title:** ScalePulse B2B Lead Generation Case Study | MetaWebStudio
+**Meta Title:** ScalePulse B2B Lead Generation Case Study | Meta Web Studio
 
 **Meta Description:** How a combined website, SEO and Google Ads setup built a steady pipeline of B2B enquiries for a growth-focused company.
 
@@ -1053,15 +1053,15 @@ Ye general drafts hain. Live karne se pehle kisi lawyer se check karwa lena.
 
 ### 10.1 Privacy Policy (/privacy-policy)
 
-**Meta Title:** Privacy Policy | MetaWebStudio
+**Meta Title:** Privacy Policy | Meta Web Studio
 
-**Meta Description:** Read how MetaWebStudio collects, uses and protects your personal information when you use our website and services.
+**Meta Description:** Read how Meta Web Studio collects, uses and protects your personal information when you use our website and services.
 
 **H1:** Privacy Policy
 
 **Last updated:** December 2026
 
-**Who we are:** MetaWebStudio, Sector 63, Noida, Uttar Pradesh, India. Contact: info@metawebstudio.in.
+**Who we are:** Meta Web Studio, Sector 63, Noida, Uttar Pradesh, India. Contact: info@metawebstudio.in.
 
 **Information we collect:** Details you give us through forms, email, phone or WhatsApp, such as name, email, phone number, company and project details. We also collect basic usage data such as pages visited, device type and approximate location through analytics tools and cookies.
 
@@ -1079,9 +1079,9 @@ Ye general drafts hain. Live karne se pehle kisi lawyer se check karwa lena.
 
 ### 10.2 Terms of Service (/terms)
 
-**Meta Title:** Terms of Service | MetaWebStudio
+**Meta Title:** Terms of Service | Meta Web Studio
 
-**Meta Description:** The terms that apply when you use the MetaWebStudio website or hire us for web design, development or marketing services.
+**Meta Description:** The terms that apply when you use the Meta Web Studio website or hire us for web design, development or marketing services.
 
 **H1:** Terms of Service
 

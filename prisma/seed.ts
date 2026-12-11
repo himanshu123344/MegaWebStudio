@@ -92,7 +92,7 @@ async function main() {
   await prisma.adminUser.upsert({
     where: { email: adminEmail },
     update: { password: hashedPassword },
-    create: { email: adminEmail, password: hashedPassword, name: "MetaWebStudio Admin" },
+    create: { email: adminEmail, password: hashedPassword, name: "Meta Web Studio Admin" },
   });
 
   await prisma.siteSettings.upsert({
@@ -181,13 +181,13 @@ async function main() {
       ...post,
       sections: JSON.stringify(post.sections),
       coverImage: `/images/blog/${post.slug}.jpg`,
-      author: "MetaWebStudio Team",
+      author: "Meta Web Studio Team",
       authorRole: "Web & Digital Marketing, Noida",
     };
     await prisma.blogPost.upsert({ where: { slug: post.slug }, update: OVERWRITE ? data : {}, create: data });
   }
 
-  console.log(`✅ MetaWebStudio database seeded${OVERWRITE ? " (content overwritten)" : ""}.`);
+  console.log(`✅ Meta Web Studio database seeded${OVERWRITE ? " (content overwritten)" : ""}.`);
 }
 
 main()

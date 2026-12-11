@@ -17,7 +17,7 @@ const getProposal = cache(async (token: string) => {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = await getProposal((await params).token);
   return {
-    title: { absolute: p ? `Proposal ${p.number}: ${p.title} | MetaWebStudio` : "Proposal | MetaWebStudio" },
+    title: { absolute: p ? `Proposal ${p.number}: ${p.title} | Meta Web Studio` : "Proposal | Meta Web Studio" },
     robots: { index: false, follow: false },
   };
 }

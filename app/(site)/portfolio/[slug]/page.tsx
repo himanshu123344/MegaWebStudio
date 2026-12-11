@@ -34,8 +34,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!p) return {};
   const base = p.seoTitle || `${p.title} — Case Study`;
   return pageMetadata({
-    // A custom SEO title that already names the brand is used as-is (no " | MetaWebStudio" suffix).
-    title: base.includes("|") || `${base} | MetaWebStudio`.length > 60 ? base : `${base} | MetaWebStudio`,
+    // A custom SEO title that already names the brand is used as-is (no " | Meta Web Studio" suffix).
+    title: base.includes("|") || `${base} | Meta Web Studio`.length > 60 ? base : `${base} | Meta Web Studio`,
     description: p.seoDesc || p.summary,
     path: `/portfolio/${p.slug}`,
     image: p.imageUrl,
@@ -122,7 +122,7 @@ export default async function ProjectPage({ params }: Props) {
                 {project.concept ? (
                   <div>
                     <dt className="text-xs font-bold uppercase tracking-wider text-slate-500">Project type</dt>
-                    <dd className="mt-1 font-semibold text-slate-900">Concept design by MetaWebStudio</dd>
+                    <dd className="mt-1 font-semibold text-slate-900">Concept design by Meta Web Studio</dd>
                   </div>
                 ) : (
                   project.clientName && (

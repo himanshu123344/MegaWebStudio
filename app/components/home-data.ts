@@ -1,5 +1,5 @@
 /** Home page SEO copy (RichText format: blank line = new paragraph, [label](/path) = link). */
-export const HOME_PARTNER_COPY = `MetaWebStudio is a Noida-based agency that designs, builds and markets websites for growing businesses. Instead of hiring one team for design, another for development and a third for SEO and ads, you work with one accountable team from the first sketch to the first lead.
+export const HOME_PARTNER_COPY = `Meta Web Studio is a Noida-based agency that designs, builds and markets websites for growing businesses. Instead of hiring one team for design, another for development and a third for SEO and ads, you work with one accountable team from the first sketch to the first lead.
 
 We build [website designs](/services/website-designing) that load fast and are easy to use, [custom websites and web apps](/services/website-development) on WordPress, PHP and modern frameworks, [Android and iOS apps](/services/mobile-app-development), and [graphic design](/services/graphics-designing) for logos, brochures and social posts. Once you are live, our [digital marketing team](/services/digital-marketing) handles [SEO](/services/digital-marketing/search-engine-optimization), [Google Ads](/services/digital-marketing/google-adwords-ppc) and [Meta Ads](/services/digital-marketing/meta-ads-lead-generation) so your site keeps bringing enquiries.
 

@@ -10,7 +10,7 @@ import { container, PageHero } from "@/app/components/ui";
 import PricingTable, { type PricingGroup } from "./PricingTable";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Website Design & SEO Pricing in India | MetaWebStudio",
+  title: "Website Design & SEO Pricing in India | Meta Web Studio",
   description:
     "Clear starting prices for website design, eCommerce, mobile apps, SEO and ads in INR and USD. Fixed quotes, no hidden charges. Get your custom quote.",
   path: "/pricing",

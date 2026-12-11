@@ -8,9 +8,9 @@ import CtaBanner from "@/app/components/CtaBanner";
 import { btnLight, card, container, DarkBanner, eyebrow, eyebrowDark, h2 } from "@/app/components/ui";
 
 export const metadata: Metadata = pageMetadata({
-  title: "About MetaWebStudio | Web & Digital Marketing Team in Noida",
+  title: "About Meta Web Studio | Web & Marketing Team in Noida",
   description:
-    "Meet MetaWebStudio, a Noida team of designers, developers and marketers helping businesses in India and abroad grow online with honest, result-focused work.",
+    "Meet Meta Web Studio, a Noida team of designers, developers and marketers helping businesses in India and abroad grow online with honest, result-focused work.",
   path: "/about",
 });
 

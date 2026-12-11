@@ -7,9 +7,9 @@ import CtaBanner from "@/app/components/CtaBanner";
 import { container, PageHero } from "@/app/components/ui";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Our Services: Web, Apps, Design & Marketing | MetaWebStudio",
+  title: "Services: Web, Apps, Design & Marketing | Meta Web Studio",
   description:
-    "Explore MetaWebStudio services: website design and development, mobile apps, graphic design and digital marketing. One team, clear pricing.",
+    "Explore Meta Web Studio services: website design and development, mobile apps, graphic design and digital marketing. One team, clear pricing.",
   path: "/services",
 });
 

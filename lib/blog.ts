@@ -78,7 +78,7 @@ export function validateBlogInput(
       slug,
       title,
       category,
-      author: str(b.author, 120) || "MetaWebStudio Team",
+      author: str(b.author, 120) || "Meta Web Studio Team",
       authorRole: str(b.authorRole, 120) || "Digital Agency",
       readTime: str(b.readTime, 40) || estimateReadTime(sections, excerpt),
       excerpt,

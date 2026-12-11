@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!cat) return {};
   const content = CATEGORY_CONTENT[cat.slug];
   return pageMetadata({
-    title: content?.seoTitle || cat.seoTitle || `${cat.title} Services | MetaWebStudio`,
+    title: content?.seoTitle || cat.seoTitle || `${cat.title} Services | Meta Web Studio`,
     description: content?.seoDesc || cat.seoDesc || cat.shortDesc,
     path: `/services/${cat.slug}`,
   });

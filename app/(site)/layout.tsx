@@ -11,7 +11,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
   const [settings, categories] = await Promise.all([getSiteSettings(), getNavCategories()]);
   const sameAs = Object.values(settings.socialLinks).filter(Boolean);
   const AREAS = ["Noida", "Greater Noida", "Delhi", "Gurugram", "Ghaziabad", "Faridabad"];
-  const wa = whatsappLink(settings.whatsappNumber, "Hi MetaWebStudio, I'd like to discuss a project.");
+  const wa = whatsappLink(settings.whatsappNumber, "Hi Meta Web Studio, I'd like to discuss a project.");
 
   return (
     <>

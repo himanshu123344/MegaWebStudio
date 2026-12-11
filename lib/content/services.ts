@@ -45,7 +45,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
   "website-designing": {
     title: "Website Designing",
     shortDesc: "Clean, mobile-first designs for business sites, online stores and redesigns.",
-    seoTitle: "Website Designing Company in Noida | MetaWebStudio",
+    seoTitle: "Website Designing Company in Noida | Meta Web Studio",
     seoDesc:
       "Looking for the best website designing company in Noida? We design fast, mobile-friendly websites that turn visitors into enquiries. Free quote.",
     h1: "Website Designing Company in Noida for Businesses That Want Leads",
@@ -77,7 +77,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
       {
         question: "What is the cost of website designing in Noida?",
         answer:
-          "Business websites at MetaWebStudio start from around ₹25,000. Price depends on pages, custom design and features. Visit our [pricing page](/pricing) or request a free quote.",
+          "Business websites at Meta Web Studio start from around ₹25,000. Price depends on pages, custom design and features. Visit our [pricing page](/pricing) or request a free quote.",
       },
       {
         question: "Do you design websites for businesses in Greater Noida and Delhi NCR?",
@@ -104,7 +104,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
   "website-development": {
     title: "Website Development",
     shortDesc: "WordPress, PHP, eCommerce and custom CRM software built to scale.",
-    seoTitle: "Website Development Company in Noida | MetaWebStudio",
+    seoTitle: "Website Development Company in Noida | Meta Web Studio",
     seoDesc:
       "Custom website development in Noida: WordPress, PHP, eCommerce and CRM software. Fast, secure, SEO-ready builds with transparent pricing.",
     h1: "Website Development Company in Noida for Custom, Fast Websites",
@@ -151,7 +151,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
   "graphics-designing": {
     title: "Graphics Designing",
     shortDesc: "Logos, brochures and social media creatives that match your brand.",
-    seoTitle: "Graphic Design Company in Noida | MetaWebStudio",
+    seoTitle: "Graphic Design Company in Noida | Meta Web Studio",
     seoDesc:
       "Graphic design in Noida: logos, brochures and social media posts that match your brand. Clean, professional work delivered on time. Free quote.",
     h1: "Graphic Design Company in Noida for Logos, Brochures and Social Posts",
@@ -185,7 +185,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
   "mobile-app-development": {
     title: "Mobile App Development",
     shortDesc: "Android and iOS apps from idea to Play Store and App Store.",
-    seoTitle: "Mobile App Development Company in Noida | MetaWebStudio",
+    seoTitle: "Mobile App Development Company in Noida | Meta Web Studio",
     seoDesc:
       "Android and iOS app development in Noida. From idea and design to launch and support. Apps built for real business use. Free consultation.",
     h1: "Mobile App Development Company in Noida: Android and iOS",
@@ -215,7 +215,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
   "digital-marketing": {
     title: "Digital Marketing",
     shortDesc: "SEO, AI search optimisation, Google Ads, Meta Ads and social media.",
-    seoTitle: "Digital Marketing Agency in Noida | MetaWebStudio",
+    seoTitle: "Digital Marketing Agency in Noida | Meta Web Studio",
     seoDesc:
       "Digital marketing agency in Noida for SEO, AI SEO, Google Ads, Meta Ads and social media. Focused on leads, with clear monthly reporting.",
     h1: "Digital Marketing Agency in Noida Focused on Leads and Sales",
@@ -297,12 +297,12 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
   // (The old "website-designing" service page duplicated its category page. It now redirects there.)
   "ecommerce-website-designing": {
     title: "eCommerce Website Designing",
-    seoTitle: "eCommerce Website Design Services in India | MetaWebStudio",
+    seoTitle: "eCommerce Website Design Services in India | Meta Web Studio",
     seoDesc:
       "eCommerce website design services in India from a Noida agency. Clean product pages, smooth checkout, mobile-first layouts. Stores from ₹60,000.",
     h1: "eCommerce Website Design Services in India, from a Noida Agency",
     intro:
-      "An online store should make buying easy. As an eCommerce website design company in Noida serving brands across India, we design eCommerce websites with clear product pages, simple navigation, fast loading and a checkout that does not lose customers. Online stores at MetaWebStudio start from around ₹60,000.",
+      "An online store should make buying easy. As an eCommerce website design company in Noida serving brands across India, we design eCommerce websites with clear product pages, simple navigation, fast loading and a checkout that does not lose customers. Online stores at Meta Web Studio start from around ₹60,000.",
     sections: [
       {
         heading: "What we design",
@@ -352,7 +352,7 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
   },
   "website-redesigning": {
     title: "Website Redesigning",
-    seoTitle: "Website Redesign Services in Noida | MetaWebStudio",
+    seoTitle: "Website Redesign Services in Noida | Meta Web Studio",
     seoDesc:
       "Outdated website? Redesign for speed, trust and leads while keeping your SEO value. Noida agency, free quote.",
     h1: "Website Redesign Services in Noida",
@@ -403,7 +403,7 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
   },
   "mobile-responsive-designing": {
     title: "Mobile Responsive Designing",
-    seoTitle: "Mobile Responsive Website Design | MetaWebStudio",
+    seoTitle: "Mobile Responsive Website Design | Meta Web Studio",
     seoDesc: "Mobile-first website design that works on every phone, tablet and desktop. Built in Noida for better leads.",
     h1: "Mobile Responsive Website Design",
     intro:
@@ -452,7 +452,7 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
   // ---------------------------------------------------------------- Website Development
   "wordpress-website-development": {
     title: "WordPress Website Development",
-    seoTitle: "WordPress Website Development Noida | MetaWebStudio",
+    seoTitle: "WordPress Website Development Noida | Meta Web Studio",
     seoDesc:
       "WordPress website development in Noida. Custom themes, WooCommerce, speed and security. Easy to edit, built for SEO. Get a free quote.",
     h1: "WordPress Website Development Company in Noida",
@@ -501,7 +501,7 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
   },
   "php-website-development": {
     title: "PHP Website Development",
-    seoTitle: "PHP Website Development in Noida | MetaWebStudio",
+    seoTitle: "PHP Website Development in Noida | Meta Web Studio",
     seoDesc: "Custom PHP website development for business logic, portals and dashboards. Secure, fast and scalable.",
     h1: "PHP Website Development Company in Noida",
     intro:
@@ -549,12 +549,12 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
   },
   "ecommerce-website-development": {
     title: "eCommerce Website Development",
-    seoTitle: "eCommerce Website Development Company India | MetaWebStudio",
+    seoTitle: "eCommerce Development Company India | Meta Web Studio",
     seoDesc:
       "eCommerce website development company in India, based in Noida. WooCommerce stores with payments, shipping and inventory. Free quote.",
     h1: "eCommerce Website Development Company in India (Noida-Based)",
     intro:
-      "MetaWebStudio is an eCommerce website development company based in Noida, building online stores for brands across India, the USA, the UK and Europe. We build stores that load fast, make checkout simple and are ready for search from day one. Online stores start from around ₹60,000. The final price depends on your products, features and integrations, and we confirm it in a fixed quote before we start.",
+      "Meta Web Studio is an eCommerce website development company based in Noida, building online stores for brands across India, the USA, the UK and Europe. We build stores that load fast, make checkout simple and are ready for search from day one. Online stores start from around ₹60,000. The final price depends on your products, features and integrations, and we confirm it in a fixed quote before we start.",
     sections: [
       {
         heading: "eCommerce development services we offer",
@@ -597,7 +597,7 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
       {
         question: "How much does eCommerce website development cost in India?",
         answer:
-          "Online stores at MetaWebStudio start from around ₹60,000. Price depends on the number of products, custom features and integrations. Read our full guide to [eCommerce website development cost in India](/blog/ecommerce-website-development-cost-india).",
+          "Online stores at Meta Web Studio start from around ₹60,000. Price depends on the number of products, custom features and integrations. Read our full guide to [eCommerce website development cost in India](/blog/ecommerce-website-development-cost-india).",
       },
       {
         question: "Which platform do you build online stores on?",
@@ -623,7 +623,7 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
   },
   "crm-software-development": {
     title: "CRM Software Development",
-    seoTitle: "CRM Software Development in Noida | MetaWebStudio",
+    seoTitle: "CRM Software Development in Noida | Meta Web Studio",
     seoDesc: "Custom CRM software for leads, customers, teams and reports. Built around your process. Free consultation.",
     h1: "CRM Software Development Company in Noida",
     intro:
@@ -681,7 +681,7 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
   // ---------------------------------------------------------------- Graphics Designing
   "logo-designing": {
     title: "Logo Designing",
-    seoTitle: "Logo Design Company in Noida | MetaWebStudio",
+    seoTitle: "Logo Design Company in Noida | Meta Web Studio",
     seoDesc: "Professional logo design in Noida that gives your brand a clear, memorable identity. Free quote.",
     h1: "Logo Design Company in Noida",
     intro:
@@ -729,7 +729,7 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
   },
   "pdf-brochure-design": {
     title: "PDF Brochure Design",
-    seoTitle: "Brochure Design Services in Noida | MetaWebStudio",
+    seoTitle: "Brochure Design Services in Noida | Meta Web Studio",
     seoDesc: "PDF brochure and company profile design in Noida. Clean layouts for print and digital. Free quote.",
     h1: "Brochure and Company Profile Design in Noida",
     intro:
@@ -782,7 +782,7 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
   },
   "social-media-post-design": {
     title: "Social Media Post Design",
-    seoTitle: "Social Media Post Design Services | MetaWebStudio",
+    seoTitle: "Social Media Post Design Services | Meta Web Studio",
     seoDesc: "Branded social media post designs for Instagram, Facebook and LinkedIn. Consistent and scroll-stopping.",
     h1: "Social Media Post Design Services",
     intro:
@@ -834,7 +834,7 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
   // ---------------------------------------------------------------- Mobile App Development
   "android-app-development": {
     title: "Android App Development",
-    seoTitle: "Android App Development Company Noida | MetaWebStudio",
+    seoTitle: "Android App Development Company Noida | Meta Web Studio",
     seoDesc: "Android app development in Noida: design, build, test and launch on Google Play. Free consultation.",
     h1: "Android App Development Company in Noida",
     intro:
@@ -886,7 +886,7 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
   },
   "ios-app-development": {
     title: "iOS App Development",
-    seoTitle: "iOS App Development Company Noida | MetaWebStudio",
+    seoTitle: "iOS App Development Company Noida | Meta Web Studio",
     seoDesc: "iPhone and iPad app development in Noida with clean design and App Store launch support.",
     h1: "iOS App Development Company in Noida",
     intro:
@@ -934,7 +934,7 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
   // ---------------------------------------------------------------- Digital Marketing
   "search-engine-optimization": {
     title: "Search Engine Optimization (SEO)",
-    seoTitle: "SEO Services in Noida | MetaWebStudio",
+    seoTitle: "SEO Services in Noida | Meta Web Studio",
     seoDesc:
       "SEO services in Noida that bring customers from Google. Technical SEO, content, local SEO and monthly reporting. Honest timelines, no guarantees.",
     h1: "SEO Services That Bring Customers From Google",
@@ -994,7 +994,7 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
   },
   "ai-seo-geo-optimization": {
     title: "AI SEO & GEO Optimization",
-    seoTitle: "AI SEO & GEO Optimization Services | MetaWebStudio",
+    seoTitle: "AI SEO & GEO Optimization Services | Meta Web Studio",
     seoDesc:
       "AI SEO and GEO services to help your business appear in Google AI answers, ChatGPT and other AI search tools. Based in Noida, serving India and abroad.",
     h1: "AI SEO and GEO Optimization: Get Found in AI Search Answers",
@@ -1045,7 +1045,7 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
   },
   "google-adwords-ppc": {
     title: "Google Ads (PPC)",
-    seoTitle: "Google Ads Agency in Noida (PPC) | MetaWebStudio",
+    seoTitle: "Google Ads Agency in Noida (PPC) | Meta Web Studio",
     seoDesc:
       "Google Ads and PPC management in Noida. Search, display and remarketing campaigns focused on leads and low cost per enquiry. Clear reporting.",
     h1: "Google Ads Agency in Noida for Leads and Sales",
@@ -1103,7 +1103,7 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
   },
   "social-media-marketing": {
     title: "Social Media Marketing",
-    seoTitle: "Social Media Marketing Agency in Noida | MetaWebStudio",
+    seoTitle: "Social Media Marketing Agency in Noida | Meta Web Studio",
     seoDesc: "Social media marketing in Noida: content, posting, community and ads that build trust and leads.",
     h1: "Social Media Marketing Agency in Noida",
     intro:
@@ -1152,7 +1152,7 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
   },
   "meta-ads-lead-generation": {
     title: "Meta Ads Lead Generation",
-    seoTitle: "Meta Ads Agency in Noida | MetaWebStudio",
+    seoTitle: "Meta Ads Agency in Noida | Meta Web Studio",
     seoDesc:
       "Meta Ads lead generation on Facebook and Instagram. Creatives, targeting, lead forms and tracking by a Noida agency. Pay for results you can measure.",
     h1: "Meta Ads Lead Generation on Facebook and Instagram",

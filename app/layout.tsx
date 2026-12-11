@@ -13,21 +13,21 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Web Design & Digital Marketing Agency Noida | MetaWebStudio",
-    template: "%s | MetaWebStudio",
+    default: "Web Design & Digital Marketing Agency Noida | Meta Web Studio",
+    template: "%s | Meta Web Studio",
   },
   description: DESCRIPTION,
-  applicationName: "MetaWebStudio",
+  applicationName: "Meta Web Studio",
   openGraph: {
     type: "website",
-    siteName: "MetaWebStudio",
+    siteName: "Meta Web Studio",
     locale: "en_IN",
-    title: "Web Design & Digital Marketing Agency Noida | MetaWebStudio",
+    title: "Web Design & Digital Marketing Agency Noida | Meta Web Studio",
     description: DESCRIPTION,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Web Design & Digital Marketing Agency Noida | MetaWebStudio",
+    title: "Web Design & Digital Marketing Agency Noida | Meta Web Studio",
     description: DESCRIPTION,
   },
   robots: { index: true, follow: true },

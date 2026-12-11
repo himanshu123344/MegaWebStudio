@@ -27,7 +27,7 @@ const emptyForm = (): Form => ({
   title: "",
   slug: "",
   category: BLOG_CATEGORIES[0],
-  author: "MetaWebStudio Team",
+  author: "Meta Web Studio Team",
   authorRole: "Digital Agency",
   readTime: "",
   excerpt: "",

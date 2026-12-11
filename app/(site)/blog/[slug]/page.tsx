@@ -36,8 +36,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const title = post.seoTitle || post.title;
   const description = post.seoDesc || post.excerpt;
   return pageMetadata({
-    // Skip the " | MetaWebStudio" suffix when it would push the title past ~60 characters.
-    title: title.includes("|") || `${title} | MetaWebStudio`.length > 60 ? title : `${title} | MetaWebStudio`,
+    // Skip the " | Meta Web Studio" suffix when it would push the title past ~60 characters.
+    title: title.includes("|") || `${title} | Meta Web Studio`.length > 60 ? title : `${title} | Meta Web Studio`,
     description,
     path: `/blog/${post.slug}`,
     image: post.coverImage,

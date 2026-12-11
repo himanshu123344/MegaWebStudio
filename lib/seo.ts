@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 type PageSeo = {
-  /** Full title tag, used as-is (no " | MetaWebStudio" suffix is added). */
+  /** Full title tag, used as-is (no " | Meta Web Studio" suffix is added). */
   title: string;
   description: string;
   /** Path for the canonical URL and og:url, e.g. "/pricing". */
@@ -21,7 +21,7 @@ export function pageMetadata({ title, description, path, image, type = "website"
     alternates: { canonical: path },
     openGraph: {
       type,
-      siteName: "MetaWebStudio",
+      siteName: "Meta Web Studio",
       locale: "en_IN",
       url: path,
       title,

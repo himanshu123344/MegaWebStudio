@@ -37,7 +37,7 @@ function pageContent(service: ServiceRow): ServiceContent {
   if (c) return c;
   return {
     title: service.title,
-    seoTitle: service.seoTitle || `${service.title} | MetaWebStudio`,
+    seoTitle: service.seoTitle || `${service.title} | Meta Web Studio`,
     seoDesc: service.seoDesc || service.heroDesc,
     h1: service.heroTitle,
     intro: service.heroDesc,
