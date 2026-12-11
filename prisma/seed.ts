@@ -12,6 +12,7 @@ import { PrismaLibSql } from "@prisma/adapter-libsql";
 import bcrypt from "bcryptjs";
 import { CATEGORY_CONTENT, CATEGORY_PROCESS, SERVICE_CONTENT } from "../lib/content/services";
 import { BLOG_POSTS, CONCEPT_PROJECTS, PRICING_PLANS, PROJECTS, RETIRED_PROJECT_SLUGS, SITE_SETTINGS } from "./content";
+import { OWNER } from "../lib/owner";
 
 const OVERWRITE = process.argv.includes("--overwrite");
 
@@ -104,13 +105,13 @@ async function main() {
       headerCtaText: "Get a Free Quote",
       contactPhone: "+91 95402-26920",
       whatsappNumber: "919540226920",
-      address: "Sector 63, Noida, Uttar Pradesh, India",
+      address: "Noida, Uttar Pradesh, India",
       socialLinks: JSON.stringify({}),
       homeStats: JSON.stringify([
-        { label: "Projects Completed", value: "150+" },
-        { label: "Services Offered", value: "18+" },
-        { label: "Industries Served", value: "12+" },
-        { label: "Years of Experience", value: "6+" },
+        { label: "Industries Served", value: "8" },
+        { label: "Reply Time", value: "24h" },
+        { label: "Direct Contact, No Middleman", value: "1:1" },
+        { label: "Websites From", value: "₹25k" },
       ]),
     },
   });
@@ -170,7 +171,7 @@ async function main() {
   // Portfolio and blog are edited in the admin panel: only created when missing,
   // unless --overwrite is passed.
   await prisma.project.deleteMany({ where: { slug: { in: RETIRED_PROJECT_SLUGS } } });
-  const allProjects = [...PROJECTS.map((p) => ({ ...p, concept: false })), ...CONCEPT_PROJECTS.map((p) => ({ ...p, featured: false, concept: true }))];
+  const allProjects = [...PROJECTS.map((p) => ({ ...p, concept: true })), ...CONCEPT_PROJECTS.map((p) => ({ ...p, featured: false, concept: true }))];
   for (const [i, p] of allProjects.entries()) {
     const data = { ...p, technologies: JSON.stringify(p.technologies), order: i, imageUrl: `/images/projects/${p.slug}.jpg` };
     await prisma.project.upsert({ where: { slug: p.slug }, update: OVERWRITE ? data : {}, create: data });
@@ -181,8 +182,8 @@ async function main() {
       ...post,
       sections: JSON.stringify(post.sections),
       coverImage: `/images/blog/${post.slug}.jpg`,
-      author: "Meta Web Studio Team",
-      authorRole: "Web & Digital Marketing, Noida",
+      author: OWNER.name,
+      authorRole: OWNER.role,
     };
     await prisma.blogPost.upsert({ where: { slug: post.slug }, update: OVERWRITE ? data : {}, create: data });
   }

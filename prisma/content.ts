@@ -7,7 +7,7 @@ export const SITE_SETTINGS = {
   siteName: "Meta Web Studio",
   tagline: "Website design, development and digital marketing in Noida.",
   footerAbout:
-    "Meta Web Studio is a web design and digital marketing agency in Sector 63, Noida. We build fast websites, apps and SEO systems that bring in real leads for businesses across India, the USA, the UK and Europe.",
+    "Meta Web Studio is a one-person web design and development studio in Noida, run by Himanshu Verma. I build fast websites, apps and SEO systems that bring in real leads for businesses across India.",
   contactEmail: "info@metawebstudio.in",
   // No social profiles yet. Add real URLs in Admin → Settings once they exist.
   socialLinks: JSON.stringify({}),
@@ -120,21 +120,20 @@ export const PROJECTS = [
   {
     slug: "fintech-expense-dashboard",
     title: "Fintech Expense Dashboard: A Web Platform That Makes Money Simple",
-    seoTitle: "Fintech Expense Dashboard Case Study | Meta Web Studio",
+    seoTitle: "Fintech Expense Dashboard Concept | Meta Web Studio",
     seoDesc:
-      "How we designed and built a clean expense-tracking web platform with dashboards, secure login and fast performance for a fintech brand.",
+      "A clean expense-tracking web platform with dashboards, secure login and fast performance for a fintech brand. Concept design by Meta Web Studio.",
     category: "Website Design",
-    clientName: "Fintech startup",
     summary: "A clean expense-tracking web platform with dashboards, secure login and fast performance for a fintech brand.",
-    description: `## The challenge
+    description: `## The idea
 
 Fintech users want to feel safe and understand their numbers quickly. The brand needed a platform that made money tracking simple instead of intimidating.
 
-## Our solution
+## Our approach
 
 We designed a clear dashboard with simple charts, plain labels and a calm colour palette. We built secure login, category tracking and monthly summaries, with a fast front end and clean code.
 
-## What we delivered
+## What the concept includes
 
 - Brand-aligned UI design
 - User dashboard with spending summaries
@@ -149,21 +148,20 @@ We designed a clear dashboard with simple charts, plain labels and a calm colour
   {
     slug: "luxecart-fashion-store",
     title: "LuxeCart: A Fashion Store Designed to Convert",
-    seoTitle: "LuxeCart Fashion eCommerce Case Study | Meta Web Studio",
+    seoTitle: "LuxeCart Fashion eCommerce Concept | Meta Web Studio",
     seoDesc:
-      "A premium fashion online store with mobile-first design, smooth checkout and fast product browsing, built to turn visitors into buyers.",
+      "A premium fashion online store with mobile-first design, smooth checkout and fast product browsing. Concept design by Meta Web Studio.",
     category: "Ecommerce",
-    clientName: "LuxeCart",
     summary: "A premium fashion online store with mobile-first design, smooth checkout and fast product browsing.",
-    description: `## The challenge
+    description: `## The idea
 
 Fashion shoppers decide visually and on their phones. The store needed to look premium while loading fast and making checkout effortless.
 
-## Our solution
+## Our approach
 
 We created a clean, image-led layout with quick filters, large product photography, size guides and a short checkout with UPI and card payments. Images were compressed to keep pages fast.
 
-## What we delivered
+## What the concept includes
 
 - Image-led home and collection pages
 - Filters by size, colour and price
@@ -178,21 +176,20 @@ We created a clean, image-led layout with quick filters, large product photograp
   {
     slug: "medcore-diagnostics-portal",
     title: "MedCore Diagnostics: A Portal Patients Can Trust",
-    seoTitle: "MedCore Diagnostics Portal Case Study | Meta Web Studio",
+    seoTitle: "MedCore Diagnostics Portal Concept | Meta Web Studio",
     seoDesc:
-      "A diagnostics centre website and patient portal for test booking, report access and clear service information, built for trust and ease of use.",
+      "A diagnostics centre website and patient portal for test booking, report access and clear service information. Concept design by Meta Web Studio.",
     category: "WordPress",
-    clientName: "MedCore Diagnostics",
     summary: "A diagnostics centre website and patient portal for test booking, report access and clear service information.",
-    description: `## The challenge
+    description: `## The idea
 
 Patients wanted to book tests and download reports without calling or visiting. The centre also needed a website that felt professional and trustworthy.
 
-## Our solution
+## Our approach
 
 We built a calm, accessible design with clear test listings, online booking and a secure report download area. Large text, simple steps and a strong contact section made it easy for all ages.
 
-## What we delivered
+## What the concept includes
 
 - Test and package listing pages
 - Online booking form with confirmation
@@ -207,21 +204,20 @@ We built a calm, accessible design with clear test listings, online booking and 
   {
     slug: "swiftride-mobility-app",
     title: "SwiftRide: A Mobility App Built for Speed and Simplicity",
-    seoTitle: "SwiftRide Mobility App Case Study | Meta Web Studio",
+    seoTitle: "SwiftRide Mobility App Concept | Meta Web Studio",
     seoDesc:
-      "How we designed and developed a ride-booking mobile app with live tracking, simple booking and secure payments for a mobility startup.",
+      "A ride-booking mobile app with live tracking, simple booking and secure payments for a mobility startup. Concept design by Meta Web Studio.",
     category: "Mobile Apps",
-    clientName: "SwiftRide",
     summary: "A ride-booking mobile app with live tracking, simple booking and secure payments for a mobility startup.",
-    description: `## The challenge
+    description: `## The idea
 
 Ride booking must be quick and reliable. Users abandon an app that takes more than a few taps to book or that feels uncertain about the driver's arrival.
 
-## Our solution
+## Our approach
 
 We designed a three-step booking flow, live map tracking and clear fare display. The backend supports driver and rider accounts, notifications and payments.
 
-## What we delivered
+## What the concept includes
 
 - Rider and driver app interfaces
 - Live location tracking
@@ -236,21 +232,20 @@ We designed a three-step booking flow, live map tracking and clear fare display.
   {
     slug: "veloce-ev-brand-identity",
     title: "Veloce: A Brand Identity for an Electric Future",
-    seoTitle: "Veloce EV Brand Identity Case Study | Meta Web Studio",
+    seoTitle: "Veloce EV Brand Identity Concept | Meta Web Studio",
     seoDesc:
-      "A modern brand identity for an electric vehicle company, including logo, colour system, typography and marketing materials.",
+      "A modern brand identity for an electric vehicle company: logo, colour system, typography and marketing materials. Concept design by Meta Web Studio.",
     category: "Branding",
-    clientName: "Veloce EV",
     summary: "A modern brand identity for an electric vehicle company: logo, colour system, typography and marketing materials.",
-    description: `## The challenge
+    description: `## The idea
 
 The EV space is crowded. Veloce needed an identity that felt modern, trustworthy and distinct from other vehicle brands.
 
-## Our solution
+## Our approach
 
 We developed a logo with a sense of motion, a clean colour system built around energy and technology, and a type style that works from vehicle badges to digital screens.
 
-## What we delivered
+## What the concept includes
 
 - Logo suite and usage rules
 - Colour palette and typography
@@ -265,21 +260,20 @@ We developed a logo with a sense of motion, a clean colour system built around e
   {
     slug: "scalepulse-b2b-growth-engine",
     title: "ScalePulse: Building a B2B Lead Pipeline",
-    seoTitle: "ScalePulse B2B Lead Generation Case Study | Meta Web Studio",
+    seoTitle: "ScalePulse B2B Lead Generation Concept | Meta Web Studio",
     seoDesc:
-      "How a combined website, SEO and Google Ads setup built a steady pipeline of B2B enquiries for a growth-focused company.",
+      "A combined website, SEO and Google Ads setup that built a steady pipeline of B2B enquiries. Concept design by Meta Web Studio.",
     category: "Digital Marketing",
-    clientName: "ScalePulse",
     summary: "A combined website, SEO and Google Ads setup that built a steady pipeline of B2B enquiries.",
-    description: `## The challenge
+    description: `## The idea
 
 B2B buyers research for a long time before enquiring. ScalePulse needed a website and marketing system that earned trust and captured serious leads.
 
-## Our solution
+## Our approach
 
 We built a focused website with service and industry pages, added in-depth content for search, and ran Google Ads on high-intent keywords with proper conversion tracking and a lead follow-up routine.
 
-## What we delivered
+## What the concept includes
 
 - Service and industry landing pages
 - Technical SEO and content plan
@@ -293,7 +287,7 @@ We built a focused website with service and industry pages, added in-depth conte
   },
 ];
 
-// Concept projects: designs our team created to show our approach for common industries.
+// Concept projects: designs created by Meta Web Studio to show the approach for common industries.
 // They are always labelled "Concept design" on the site and never name a client or claim results.
 export const CONCEPT_PROJECTS = [
   {
@@ -522,7 +516,7 @@ The two work together. A site that is fast, well-structured and trusted does wel
       },
       {
         heading: "Final thought",
-        body: "GEO is not a trick. It rewards businesses that explain themselves clearly and are genuinely trusted. If you want an honest review of how your website looks to AI tools, our team can run a visibility check for you.\n\n[Get an AI search visibility check](/services/digital-marketing/ai-seo-geo-optimization)",
+        body: "GEO is not a trick. It rewards businesses that explain themselves clearly and are genuinely trusted. If you want an honest review of how your website looks to AI tools, I can run a visibility check for you.\n\n[Get an AI search visibility check](/services/digital-marketing/ai-seo-geo-optimization)",
       },
     ],
   },

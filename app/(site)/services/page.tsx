@@ -9,7 +9,7 @@ import { container, PageHero } from "@/app/components/ui";
 export const metadata: Metadata = pageMetadata({
   title: "Services: Web, Apps, Design & Marketing | Meta Web Studio",
   description:
-    "Explore Meta Web Studio services: website design and development, mobile apps, graphic design and digital marketing. One team, clear pricing.",
+    "Explore Meta Web Studio services: website design and development, mobile apps, graphic design and digital marketing. One developer, clear pricing.",
   path: "/services",
 });
 
@@ -22,7 +22,7 @@ export default async function AllServicesPage() {
       <PageHero
         kicker="What We Offer"
         title="Web Design, Development and Digital Marketing Services"
-        desc="A new website, a mobile app or a steady flow of leads from Google: we handle every stage. Choose a single service or bundle a few into one plan run by one team."
+        desc="A new website, a mobile app or a steady flow of leads from Google: I handle every stage. Choose a single service or bundle a few into one plan, all run by me."
       />
       <section className="py-16">
         <div className={container}>

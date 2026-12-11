@@ -16,7 +16,7 @@ export default async function PrivacyPolicyPage() {
   return (
     <LegalPage
       title="Privacy Policy"
-      updated="December 2026"
+      updated="11 December 2026"
       intro={`This policy explains what personal information ${siteName} collects, how we use it and the choices you have.`}
       sections={[
         { heading: "Who we are", body: [`${siteName}, ${address}. Contact: ${contactEmail}.`] },
@@ -38,8 +38,15 @@ export default async function PrivacyPolicyPage() {
           ],
         },
         {
-          heading: "Cookies",
-          body: ["We use cookies for analytics and to improve your experience. You can disable cookies in your browser settings."],
+          heading: "Cookies and tracking",
+          id: "cookies",
+          body: [
+            "When you first visit, a banner asks for your choice. Nothing that tracks you is loaded until you choose, and choosing \"Reject All\" keeps it that way.",
+            "Strictly necessary (always on): a small record of your cookie choice (stored in your browser's local storage and in a first-party cookie called mws_consent for up to 6 months), the Cloudflare Turnstile security check on the contact form, which protects it from spam bots, and a login cookie used only in the private admin area.",
+            "Analytics (only with your consent): Google Analytics, loaded through Google Tag Manager, to understand which pages are visited and how the site can be improved. Google may set cookies such as _ga for this.",
+            "Marketing (only with your consent): ad measurement tags such as Meta Pixel or Google Ads, used to see whether ads bring visitors to the site. These may set cookies such as _fbp or _gcl_au.",
+            "You can change or withdraw your choice at any time using \"Cookie Settings\" in the footer of every page. You can also delete cookies in your browser settings.",
+          ],
         },
         {
           heading: "Data security",

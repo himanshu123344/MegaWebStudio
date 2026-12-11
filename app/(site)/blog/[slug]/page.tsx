@@ -15,6 +15,7 @@ import CardImage from "@/app/components/CardImage";
 import CtaBanner from "@/app/components/CtaBanner";
 import RichText from "@/app/components/RichText";
 import { container } from "@/app/components/ui";
+import { OWNER } from "@/lib/owner";
 import { SOCIAL, SocialIcon, shownSocials } from "@/app/components/social";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -123,7 +124,7 @@ export default async function BlogPostPage({ params }: Props) {
           dateModified: post.updatedAt,
           author: /team/i.test(post.author)
             ? { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: post.author }
-            : { "@type": "Person", name: post.author, jobTitle: post.authorRole },
+            : { "@type": "Person", name: post.author, jobTitle: post.authorRole, ...(post.author === OWNER.name ? { url: `${SITE_URL}/about` } : {}) },
           publisher: { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: settings.siteName, url: SITE_URL, logo: { "@type": "ImageObject", url: `${SITE_URL}/icon.png` } },
           mainEntityOfPage: `${SITE_URL}/blog/${post.slug}`,
           ...(post.coverImage ? { image: post.coverImage.startsWith("/") ? `${SITE_URL}${post.coverImage}` : post.coverImage } : {}),

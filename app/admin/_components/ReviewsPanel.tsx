@@ -11,6 +11,7 @@ type Form = {
   name: string;
   role: string;
   company: string;
+  country: string;
   quote: string;
   rating: number;
   source: ReviewSource;
@@ -26,6 +27,7 @@ const emptyForm = (order = 0): Form => ({
   name: "",
   role: "",
   company: "",
+  country: "",
   quote: "",
   rating: 5,
   source: "GOOGLE",
@@ -76,6 +78,7 @@ export default function ReviewsPanel({ flash, onUnauthorized }: PanelProps) {
       name: t.name,
       role: t.role,
       company: t.company,
+      country: t.country,
       quote: t.quote,
       rating: t.rating,
       source: t.source,
@@ -167,6 +170,10 @@ export default function ReviewsPanel({ flash, onUnauthorized }: PanelProps) {
             <div>
               <label className={labelCls} htmlFor="r-company">Company</label>
               <input id="r-company" value={form.company} onChange={(e) => set("company", e.target.value)} placeholder="Smile Dental Clinic" className={inputCls} />
+            </div>
+            <div>
+              <label className={labelCls} htmlFor="r-country">Country</label>
+              <input id="r-country" maxLength={60} value={form.country} onChange={(e) => set("country", e.target.value)} placeholder="India" className={inputCls} />
             </div>
             <div>
               <label className={labelCls} htmlFor="r-highlight">Highlight (short result or service)</label>

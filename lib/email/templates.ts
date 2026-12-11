@@ -3,6 +3,7 @@
  * Gmail, Outlook, Apple Mail and phone apps. Every template returns { subject, html, text }.
  */
 import { fmtDate, inr, proposalTotals, type Proposal } from "../proposals";
+import { OWNER } from "../owner";
 
 export type Brand = {
   siteName: string;
@@ -15,7 +16,23 @@ export type Brand = {
 
 export type Email = { subject: string; html: string; text: string };
 
-type Inquiry = { name: string; email: string; phone: string; service: string; budget: string | null; message: string; source: string };
+type Inquiry = {
+  name: string;
+  email: string;
+  phone: string;
+  service: string;
+  budget: string | null;
+  message: string;
+  source: string;
+  createdAt?: Date | string;
+  pageUrl?: string;
+};
+
+/** The person who signs every email. Meta Web Studio is run by one person. */
+const OWNER_NAME = OWNER.name;
+
+const istTime = (d: Date | string) =>
+  new Date(d).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", dateStyle: "medium", timeStyle: "short" }) + " IST";
 
 const C = {
   ink: "#0f172a",
@@ -118,7 +135,7 @@ function layout(b: Brand, opts: { preheader: string; eyebrow: string; title: str
 <tr><td style="background:#ffffff;padding:32px;border-radius:0 0 20px 20px">
 ${opts.body}
   <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin-top:28px;border-top:1px solid ${C.line}"><tr><td style="padding-top:20px;font-family:${FONT};font-size:14px;line-height:1.6;color:${C.body}">
-    Warm regards,<br><strong style="color:${C.ink}">Team ${esc(b.siteName)}</strong><br>
+    Warm regards,<br><strong style="color:${C.ink}">${OWNER_NAME}</strong><br>${esc(b.siteName)}<br>
     <a href="tel:${esc(tel)}" style="color:${C.blue};text-decoration:none">${esc(b.phone)}</a> &nbsp;·&nbsp; <a href="mailto:${esc(b.email)}" style="color:${C.blue};text-decoration:none">${esc(b.email)}</a>
   </td></tr></table>
 </td></tr>
@@ -133,7 +150,7 @@ ${opts.body}
 </body></html>`;
 }
 
-const signature = (b: Brand) => `\n\nWarm regards,\nTeam ${b.siteName}\n${b.phone} · ${b.email}\n${b.siteUrl}`;
+const signature = (b: Brand) => `\n\nWarm regards,\n${OWNER_NAME}\n${b.siteName}\n${b.phone} · ${b.email}\n${b.siteUrl}`;
 
 // ---------------------------------------------------------------------------
 // 1. Auto-reply to the visitor who filled the contact form
@@ -148,31 +165,31 @@ export function inquiryAutoReply(inq: Inquiry, b: Brand): Email {
     // into a public form, so repeating free text would let the form be used to send spam.
   ];
   const nextSteps: [string, string][] = [
-    ["We review your request", "A senior team member reads your message and checks your current website or brand online."],
-    ["We get in touch within 24 hours", "Usually by phone or WhatsApp, Monday to Saturday, 10 AM to 7 PM."],
-    ["You get a clear, fixed quote", "After a short call we send a written proposal with scope, timeline and price. No obligation."],
+    ["I read your request", "I look at your message and, if you have one, your current website or brand online."],
+    ["I reply within 24 hours", "Usually by phone or WhatsApp, Monday to Saturday, 10 AM to 7 PM IST."],
+    ["You get a clear, fixed quote", "After a short call I send a written proposal with scope, timeline and price. No obligation."],
   ];
   const body = [
     p(`Hi ${esc(name)},`),
-    p(`Thank you for reaching out to ${esc(b.siteName)}. We have received your enquiry about <strong style="color:${C.ink}">${esc(inq.service)}</strong> and a real person will get back to you shortly.`),
+    p(`Thanks, I have received your message about <strong style="color:${C.ink}">${esc(inq.service)}</strong>. I will reply within 24 hours. You will hear from me directly, not from a sales team.`),
     h("What happens next"),
     steps(nextSteps),
     h("Your request"),
     detailsTable(details),
     `<div style="height:24px"></div>`,
-    p("Need a faster answer? Message us on WhatsApp and we will reply right away during working hours."),
-    b.whatsapp ? button("Chat on WhatsApp", b.whatsapp, "#16a34a") : button("Call us", `tel:${b.phone.replace(/[^\d+]/g, "")}`),
+    p("If it is urgent, message me on WhatsApp and I will reply as soon as I can during working hours. You can also simply reply to this email."),
+    b.whatsapp ? button("Message on WhatsApp", b.whatsapp, "#16a34a") : button("Call me", `tel:${b.phone.replace(/[^\d+]/g, "")}`),
     `<div style="height:8px"></div>`,
-    p(`While you wait, see <a href="${esc(b.siteUrl)}/portfolio" style="color:${C.blue}">our recent work</a> or <a href="${esc(b.siteUrl)}/pricing" style="color:${C.blue}">pricing</a>.`),
+    p(`Meanwhile you can look at <a href="${esc(b.siteUrl)}/portfolio" style="color:${C.blue}">my recent work</a> or <a href="${esc(b.siteUrl)}/pricing" style="color:${C.blue}">pricing</a>.`),
   ].join("\n");
 
   return {
-    subject: oneLine(`We've received your enquiry, ${name} | ${b.siteName}`),
-    html: layout(b, { preheader: `Thanks ${name}! We'll reply within 24 hours about your ${inq.service} enquiry.`, eyebrow: "Enquiry received", title: `Thanks, ${name}! We're on it.`, body }),
+    subject: oneLine(`Thanks ${name}, I've received your message | ${b.siteName}`),
+    html: layout(b, { preheader: `Thanks ${name}! I'll reply within 24 hours about your ${inq.service} enquiry.`, eyebrow: "Message received", title: `Thanks, ${name}! Your message reached me.`, body }),
     text: [
       `Hi ${name},`,
       "",
-      `Thank you for reaching out to ${b.siteName}. We have received your enquiry about ${inq.service} and will get back to you within 24 hours.`,
+      `Thanks, I have received your message about ${inq.service}. I will reply within 24 hours.`,
       "",
       "What happens next:",
       ...nextSteps.map(([t, d], i) => `${i + 1}. ${t} - ${d}`),
@@ -180,7 +197,8 @@ export function inquiryAutoReply(inq: Inquiry, b: Brand): Email {
       "Your request:",
       ...details.map(([k, v]) => `${k}: ${v}`),
       "",
-      b.whatsapp ? `Faster answer on WhatsApp: ${b.whatsapp}` : `Call us: ${b.phone}`,
+      b.whatsapp ? `Urgent? WhatsApp me: ${b.whatsapp}` : `Call me: ${b.phone}`,
+      "You can also reply to this email.",
     ].join("\n") + signature(b),
   };
 }
@@ -197,6 +215,8 @@ export function inquiryNotification(inq: Inquiry, b: Brand): Email {
     ["Service", inq.service],
     ["Budget", inq.budget || "—"],
     ["Source", inq.source],
+    ["Received", istTime(inq.createdAt ?? new Date())],
+    ...(inq.pageUrl ? ([["Page", inq.pageUrl]] as [string, string][]) : []),
   ];
   const body = [
     p(`<strong style="color:${C.ink}">${esc(inq.name)}</strong> just sent an enquiry from the website. ${inq.email ? "Reply to this email to answer them directly." : "They left no email, so call or WhatsApp them."}`),
@@ -221,7 +241,7 @@ export function proposalEmail(pr: Proposal, link: string, b: Brand): Email {
   const name = firstName(pr.clientName);
   const body = [
     p(`Hi ${esc(name)},`),
-    p(`Thank you for your time. As discussed, here is our proposal for <strong style="color:${C.ink}">${esc(pr.title)}</strong>. It covers the scope, timeline and a fixed price, with no hidden charges.`),
+    p(`Thank you for your time. As discussed, here is my proposal for <strong style="color:${C.ink}">${esc(pr.title)}</strong>. It covers the scope, timeline and a fixed price, with no hidden charges.`),
     proposalSummary(pr),
     `<div style="height:20px"></div>`,
     button("View your proposal", link),
@@ -230,7 +250,7 @@ export function proposalEmail(pr: Proposal, link: string, b: Brand): Email {
   return {
     subject: oneLine(`Your proposal: ${pr.title} | ${b.siteName}`),
     html: layout(b, { preheader: `Scope, timeline and a fixed price for ${pr.title}.`, eyebrow: `Proposal ${pr.number}`, title: `Your proposal is ready, ${name}`, body }),
-    text: [`Hi ${name},`, "", `Here is our proposal for ${pr.title}.`, "", `View it here: ${link}`, "", `Total: ${inr(proposalTotals(pr).total)} incl. GST`, pr.timeline ? `Timeline: ${pr.timeline}` : "", pr.validUntil ? `Valid until: ${fmtDate(pr.validUntil)}` : ""]
+    text: [`Hi ${name},`, "", `Here is my proposal for ${pr.title}.`, "", `View it here: ${link}`, "", `Total: ${inr(proposalTotals(pr).total)} incl. GST`, pr.timeline ? `Timeline: ${pr.timeline}` : "", pr.validUntil ? `Valid until: ${fmtDate(pr.validUntil)}` : ""]
       .filter((l) => l !== "")
       .join("\n") + signature(b),
   };
@@ -243,12 +263,12 @@ export function proposalFollowUp(pr: Proposal, link: string, b: Brand): Email {
   const name = firstName(pr.clientName);
   const body = [
     p(`Hi ${esc(name)},`),
-    p(`Just checking in on the proposal we sent for <strong style="color:${C.ink}">${esc(pr.title)}</strong>. Did you get a chance to look at it?`),
-    p("If you have questions about the scope, timeline or price, we are happy to adjust it or walk you through it on a quick 15-minute call."),
+    p(`Just checking in on the proposal I sent for <strong style="color:${C.ink}">${esc(pr.title)}</strong>. Did you get a chance to look at it?`),
+    p("If you have questions about the scope, timeline or price, I am happy to adjust it or walk you through it on a quick 15-minute call."),
     proposalSummary(pr),
     `<div style="height:20px"></div>`,
     button("Review the proposal", link),
-    b.whatsapp ? p(`Prefer chat? <a href="${esc(b.whatsapp)}" style="color:#16a34a;font-weight:700">Message us on WhatsApp</a>.`) : "",
+    b.whatsapp ? p(`Prefer chat? <a href="${esc(b.whatsapp)}" style="color:#16a34a;font-weight:700">Message me on WhatsApp</a>.`) : "",
     pr.validUntil ? p(`<span style="color:${C.muted};font-size:13px">The quoted price is held until ${esc(fmtDate(pr.validUntil))}.</span>`) : "",
   ].join("\n");
   return {
@@ -264,42 +284,42 @@ export function proposalFollowUp(pr: Proposal, link: string, b: Brand): Email {
 export function projectWelcome(pr: Proposal, link: string, b: Brand): Email {
   const name = firstName(pr.clientName);
   const plan: [string, string][] = [
-    ["Kick-off call (this week)", "We confirm goals, pages and priorities, and set up a shared folder for your files."],
+    ["Kick-off call (this week)", "I confirm goals, pages and priorities, and set up a shared folder for your files."],
     ["Design", "You review the designs and give feedback. Two rounds of revisions are included."],
-    ["Build and content", "We develop the site, add your content and set up SEO, forms and analytics."],
-    ["Launch and training", "We go live, check speed and security, and show your team how to update the site."],
+    ["Build and content", "I develop the site, add your content and set up SEO, forms and analytics."],
+    ["Launch and training", "I take the site live, check speed and security, and show you how to update it."],
   ];
   const needs = [
     "Logo files (SVG or high-resolution PNG) and brand colours",
-    "Page text, or a go-ahead for us to draft it",
+    "Page text, or a go-ahead for me to draft it",
     "Photos of your team, office, products or work",
     "Domain and hosting login, or permission to buy them in your name",
     "One point of contact for feedback, replying within 2 working days",
   ];
   const body = [
     p(`Hi ${esc(name)},`),
-    p(`Welcome aboard! We are excited to start work on <strong style="color:${C.ink}">${esc(pr.title)}</strong>. Here is how the next few weeks will look${pr.timeline ? ` (estimated timeline: ${esc(pr.timeline)})` : ""}.`),
+    p(`Welcome aboard! I am excited to start work on <strong style="color:${C.ink}">${esc(pr.title)}</strong>. Here is how the next few weeks will look${pr.timeline ? ` (estimated timeline: ${esc(pr.timeline)})` : ""}.`),
     h("Your project plan"),
     steps(plan),
-    h("What we need from you"),
+    h("What I need from you"),
     checklist(needs),
     `<div style="height:12px"></div>`,
-    p("The sooner we receive these, the sooner your project goes live. You can reply to this email with files or share a Google Drive link."),
+    p("The sooner I receive these, the sooner your project goes live. You can reply to this email with files or share a Google Drive link."),
     b.whatsapp ? button("Send files on WhatsApp", b.whatsapp, "#16a34a") : "",
     p(`Your proposal and agreed scope are always available <a href="${esc(link)}" style="color:${C.blue}">here</a>.`),
   ].join("\n");
   return {
     subject: oneLine(`Welcome to ${b.siteName}, ${name}! Next steps for ${pr.title}`),
-    html: layout(b, { preheader: `Your project plan and the few things we need from you to get started.`, eyebrow: "Project confirmed", title: `Welcome aboard, ${name}!`, body }),
+    html: layout(b, { preheader: `Your project plan and the few things I need from you to get started.`, eyebrow: "Project confirmed", title: `Welcome aboard, ${name}!`, body }),
     text: [
       `Hi ${name},`,
       "",
-      `Welcome aboard! We are excited to start work on ${pr.title}.`,
+      `Welcome aboard! I am excited to start work on ${pr.title}.`,
       "",
       "Your project plan:",
       ...plan.map(([t, d], i) => `${i + 1}. ${t} - ${d}`),
       "",
-      "What we need from you:",
+      "What I need from you:",
       ...needs.map((n) => `- ${n}`),
       "",
       `Proposal: ${link}`,

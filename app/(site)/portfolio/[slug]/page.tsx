@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const p = await getProject(slug);
   if (!p) return {};
-  const base = p.seoTitle || `${p.title} — Case Study`;
+  const base = p.seoTitle || `${p.title} — ${p.concept ? "Concept" : "Case Study"}`;
   return pageMetadata({
     // A custom SEO title that already names the brand is used as-is (no " | Meta Web Studio" suffix).
     title: base.includes("|") || `${base} | Meta Web Studio`.length > 60 ? base : `${base} | Meta Web Studio`,
@@ -103,10 +103,39 @@ export default async function ProjectPage({ params }: Props) {
                 <div className="mb-8 flex gap-3 rounded-2xl border border-cyan-200 bg-cyan-50 p-5 text-sm text-cyan-900 leading-relaxed">
                   <Lightbulb className="w-5 h-5 shrink-0 text-cyan-600" aria-hidden />
                   <p>
-                    <strong>Concept project.</strong> Our team designed this to show how we would approach a project for this kind of
-                    business. It is not a client project. Want something like it for your business?{" "}
-                    <Link href="/contact" className="font-semibold underline underline-offset-2">Talk to us</Link>.
+                    <strong>Concept project.</strong> Designed by {settings.siteName} to show how a project for this kind of business could
+                    be approached. It is not a client project. Want something like it for your business?{" "}
+                    <Link href="/contact" className="font-semibold underline underline-offset-2">Get in touch</Link>.
                   </p>
+                </div>
+              )}
+              {project.results.length > 0 && (
+                <section className="mb-12" aria-labelledby="results-title">
+                  <h2 id="results-title" className="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">Results</h2>
+                  <dl className="mt-5 grid grid-cols-2 sm:grid-cols-3 gap-4">
+                    {project.results.map((r) => (
+                      <div key={`${r.value}-${r.label}`} className="flex flex-col-reverse rounded-2xl border border-violet-100 bg-aurora-soft p-5">
+                        <dt className="mt-1 text-sm leading-snug text-slate-600">{r.label}</dt>
+                        <dd className="font-display text-3xl font-extrabold text-gradient">{r.value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </section>
+              )}
+              {(project.problem || project.solution) && (
+                <div className="mb-12 grid gap-5 sm:grid-cols-2">
+                  {project.problem && (
+                    <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                      <h2 className="font-display text-lg font-bold text-slate-900">The Problem</h2>
+                      <p className="mt-2 text-slate-600 leading-relaxed whitespace-pre-line">{project.problem}</p>
+                    </section>
+                  )}
+                  {project.solution && (
+                    <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                      <h2 className="font-display text-lg font-bold text-slate-900">The Solution</h2>
+                      <p className="mt-2 text-slate-600 leading-relaxed whitespace-pre-line">{project.solution}</p>
+                    </section>
+                  )}
                 </div>
               )}
               {!project.description.trimStart().startsWith("## ") && (

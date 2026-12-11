@@ -8,7 +8,7 @@ const SOURCE = "Newsletter";
 
 // Public: footer newsletter sign-up. Saved as an inquiry (source "Newsletter") so it shows up in Admin → Inquiries.
 export async function POST(req: NextRequest) {
-  if (!rateLimit(`newsletter:${clientIp(req)}`, 5, 10 * 60_000)) {
+  if (!(await rateLimit(`newsletter:${clientIp(req)}`, 5, 10 * 60_000))) {
     return NextResponse.json({ error: "Too many attempts. Please try again in a few minutes." }, { status: 429 });
   }
 

@@ -14,7 +14,7 @@ export async function POST(req: NextRequest) {
   if (configError) return NextResponse.json({ error: configError }, { status: 500 });
 
   const key = `login:${clientIp(req)}`;
-  if (!rateLimit(key, 5, 60_000)) {
+  if (!(await rateLimit(key, 5, 60_000))) {
     return NextResponse.json({ error: "Too many attempts. Try again in a minute." }, { status: 429 });
   }
 
@@ -31,7 +31,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Incorrect email or password." }, { status: 401 });
   }
 
-  resetRateLimit(key);
+  await resetRateLimit(key);
   const res = NextResponse.json({ ok: true, admin: { email: admin.email, name: admin.name } });
   res.cookies.set(COOKIE_NAME, createSessionToken(admin.id), sessionCookieOptions);
   return res;

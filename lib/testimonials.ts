@@ -3,6 +3,8 @@ import { isSafeUrl, str } from "./json";
 
 export const REVIEW_SOURCES = {
   GOOGLE: "Google review",
+  UPWORK: "Upwork",
+  FIVERR: "Fiverr",
   CLUTCH: "Clutch",
   LINKEDIN: "LinkedIn",
   JUSTDIAL: "Justdial",
@@ -42,6 +44,7 @@ export type TestimonialInput = {
   name: string;
   role: string;
   company: string;
+  country: string;
   quote: string;
   rating: number;
   source: ReviewSource;
@@ -79,6 +82,7 @@ export function validateTestimonialInput(
       name,
       role: str(b.role, 80),
       company: str(b.company, 80),
+      country: str(b.country, 60),
       quote,
       rating: Number.isFinite(rating) ? Math.min(5, Math.max(1, rating)) : 5,
       source: isSource(b.source) ? b.source : "DIRECT",

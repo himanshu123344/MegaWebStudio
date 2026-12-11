@@ -40,6 +40,11 @@ export default function ProjectCard({ project, index, priority = false }: { proj
           </Link>
         </h3>
         <p className="mt-2.5 text-sm text-slate-600 leading-relaxed">{project.summary}</p>
+        {!project.concept && project.results[0] && (
+          <p className="mt-2.5 text-sm font-bold text-violet-700">
+            {project.results[0].value} <span className="font-medium text-slate-600">{project.results[0].label}</span>
+          </p>
+        )}
         {project.technologies.length > 0 && (
           <ul className="flex flex-wrap gap-1.5 mt-4">
             {project.technologies.slice(0, 4).map((t) => (
@@ -51,8 +56,8 @@ export default function ProjectCard({ project, index, priority = false }: { proj
         )}
       </div>
       <div className="border-t border-slate-100 px-6 py-4">
-        <Link href={href} className="inline-flex items-center gap-1 text-sm font-semibold text-violet-600 hover:text-violet-700" aria-label={`Read case study: ${project.title}`}>
-          View Case Study <ArrowRight className="w-3.5 h-3.5" aria-hidden />
+        <Link href={href} className="inline-flex items-center gap-1 text-sm font-semibold text-violet-600 hover:text-violet-700" aria-label={`${project.concept ? "View concept" : "Read case study"}: ${project.title}`}>
+          {project.concept ? "View Concept" : "View Case Study"} <ArrowRight className="w-3.5 h-3.5" aria-hidden />
         </Link>
       </div>
     </article>

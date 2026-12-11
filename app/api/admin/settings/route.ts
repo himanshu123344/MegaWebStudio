@@ -1,11 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/admin-auth";
-import { getSiteSettings, type SocialLinks, type Stat } from "@/lib/site";
+import { getSiteSettings, SOCIAL_KEYS, type SocialLinks, type Stat } from "@/lib/site";
 import { str } from "@/lib/json";
 import { revalidateSite } from "@/lib/revalidate";
 
-const SOCIAL_KEYS = ["linkedin", "instagram", "facebook", "twitter", "youtube"] as const;
 
 export async function GET() {
   const denied = await requireAdmin();

@@ -3,6 +3,7 @@ import { Mail, MapPin, Phone } from "lucide-react";
 import type { NavCategory, SiteSettingsData } from "@/lib/site";
 import Logo from "./Logo";
 import NewsletterForm from "./NewsletterForm";
+import CookieSettingsButton from "./CookieSettingsButton";
 import { SOCIAL, SocialIcon, shownSocials } from "./social";
 
 const QUICK_LINKS: [string, string][] = [
@@ -114,7 +115,7 @@ export default function Footer({ settings, categories }: { settings: SiteSetting
                 </li>
                 <li className="border-t border-white/10 pt-5">
                   <p className="flex items-center gap-2 text-sm text-slate-400">
-                    <MapPin className="h-4 w-4 text-violet-400" aria-hidden /> Office
+                    <MapPin className="h-4 w-4 text-violet-400" aria-hidden /> Location
                   </p>
                   <address className="mt-1 not-italic text-[15px] text-slate-200">{settings.address}</address>
                 </li>
@@ -141,6 +142,9 @@ export default function Footer({ settings, categories }: { settings: SiteSetting
                 <a href="/sitemap.xml" className="hover:text-white transition">
                   Sitemap
                 </a>
+              </li>
+              <li>
+                <CookieSettingsButton className="hover:text-white transition" />
               </li>
             </ul>
           </div>

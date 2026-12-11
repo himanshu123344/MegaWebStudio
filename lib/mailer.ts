@@ -20,6 +20,8 @@ type InquiryMail = {
   budget: string | null;
   message: string;
   source: string;
+  createdAt?: Date | string;
+  pageUrl?: string;
 };
 
 /** True when SMTP login details are present. */

@@ -5,7 +5,9 @@ import WhatsAppButton from "@/app/components/WhatsAppButton";
 import GoogleTagManager from "@/app/components/GoogleTagManager";
 import TopBar from "@/app/components/TopBar";
 import SmoothScroll from "@/app/components/SmoothScroll";
+import CookieConsent from "@/app/components/CookieConsent";
 import { getNavCategories, getSiteSettings, SITE_URL, whatsappLink } from "@/lib/site";
+import { OWNER } from "@/lib/owner";
 
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
   const [settings, categories] = await Promise.all([getSiteSettings(), getNavCategories()]);
@@ -36,10 +38,10 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
             address: /noida/i.test(settings.address)
               ? {
                   "@type": "PostalAddress",
-                  streetAddress: settings.address.split(",")[0].trim(),
+                  // Only a real street part goes in; "Noida, Uttar Pradesh, India" is just the city.
+                  ...(/^noida\b/i.test(settings.address.trim()) ? {} : { streetAddress: settings.address.split(",")[0].trim() }),
                   addressLocality: "Noida",
                   addressRegion: "Uttar Pradesh",
-                  ...(/sector\s*63\b/i.test(settings.address) ? { postalCode: "201301" } : {}),
                   addressCountry: "IN",
                 }
               : { "@type": "PostalAddress", streetAddress: settings.address, addressCountry: "IN" },
@@ -70,6 +72,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
                 })),
               })),
             },
+            founder: { "@type": "Person", name: OWNER.name, jobTitle: OWNER.role, ...(sameAs.length ? { sameAs } : {}) },
             ...(sameAs.length ? { sameAs } : {}),
           },
           {
@@ -102,6 +105,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       </main>
       <Footer settings={settings} categories={categories} />
       {wa && <WhatsAppButton href={wa} />}
+      <CookieConsent />
     </>
   );
 }

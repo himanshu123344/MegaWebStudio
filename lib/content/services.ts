@@ -50,7 +50,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
       "Looking for the best website designing company in Noida? We design fast, mobile-friendly websites that turn visitors into enquiries. Free quote.",
     h1: "Website Designing Company in Noida for Businesses That Want Leads",
     intro:
-      "A good website does three things: it loads fast, it ranks on Google and it turns visitors into enquiries. As a website designing company in Noida, we design sites around those three goals, not around trends. Every layout is built mobile-first, planned for search, and tested before launch. We also serve clients in Greater Noida, Delhi NCR and abroad.",
+      "A good website does three things: it loads fast, it ranks on Google and it turns visitors into enquiries. As a website designing company in Noida, we design sites around those three goals, not around trends. Every layout is built mobile-first, planned for search, and tested before launch. I also serve clients in Greater Noida and Delhi NCR.",
     sections: [
       {
         heading: "What our website designing service includes",
@@ -66,7 +66,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
       },
       {
         heading: "Why businesses choose us as their website design company in Noida",
-        body: "One team handles design and build, so nothing gets lost between a designer and a developer. You get a fixed price and scope before we start. After launch, our [SEO team](/services/digital-marketing/search-engine-optimization) can help your new site get found, and our [development team](/services/website-development) can add features as you grow. See what we have built in our [portfolio](/portfolio).\n\nPlanning a new site? Our [high-converting website design checklist](/blog/high-converting-website-design-checklist) shows what every page needs before launch.",
+        body: "One person handles design and build, so nothing gets lost between a designer and a developer. You get a fixed price and scope before we start. After launch, my [SEO service](/services/digital-marketing/search-engine-optimization) can help your new site get found, and my [development service](/services/website-development) can add features as you grow. See what we have built in our [portfolio](/portfolio).\n\nPlanning a new site? Our [high-converting website design checklist](/blog/high-converting-website-design-checklist) shows what every page needs before launch.",
       },
       {
         heading: "Timeline",
@@ -91,7 +91,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
       {
         question: "Can you redesign my existing website without losing my Google rankings?",
         answer:
-          "Yes. We keep important URLs, set proper redirects and preserve useful content. See our [website redesigning service](/services/website-designing/website-redesigning).",
+          "Yes. We keep important URLs, set proper redirects and preserve useful content. See my [website redesigning service](/services/website-designing/website-redesigning).",
       },
       {
         question: "Do I need to provide content?",
@@ -117,7 +117,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
       },
       {
         heading: "How we build",
-        body: "We start with your goals and a clear scope. Then we design, develop and test in stages, so you see progress and can give feedback early. Pages are built for speed, clean code and basic SEO from the start. Not sure between WordPress and a custom framework? Read our guide on [WordPress vs Next.js for business](/blog/wordpress-vs-nextjs-for-business). Want a design-first approach? See our [website designing](/services/website-designing) service.",
+        body: "We start with your goals and a clear scope. Then we design, develop and test in stages, so you see progress and can give feedback early. Pages are built for speed, clean code and basic SEO from the start. Not sure between WordPress and a custom framework? Read our guide on [WordPress vs Next.js for business](/blog/wordpress-vs-nextjs-for-business). Want a design-first approach? See my [website designing](/services/website-designing) service.",
       },
       {
         heading: "Our standards",
@@ -133,7 +133,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
       {
         question: "Do you build online stores?",
         answer:
-          "Yes. See our [eCommerce website development](/services/website-development/ecommerce-website-development) service for payment gateway, shipping and inventory setups.",
+          "Yes. See my [eCommerce website development](/services/website-development/ecommerce-website-development) service for payment gateway, shipping and inventory setups.",
       },
       {
         question: "Can you build a custom CRM for my business?",
@@ -143,7 +143,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
       {
         question: "Will the website be SEO-ready?",
         answer:
-          "We build with clean code, fast loading, proper headings and meta tags. For ongoing growth, add our [SEO service](/services/digital-marketing/search-engine-optimization).",
+          "We build with clean code, fast loading, proper headings and meta tags. For ongoing growth, add my [SEO service](/services/digital-marketing/search-engine-optimization).",
       },
     ],
     cta: "Discuss Your Project",
@@ -171,7 +171,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
       {
         question: "How many logo concepts do I get?",
         answer:
-          "You get 3 original logo concepts, then revisions on the concept you choose. See our [logo designing](/services/graphics-designing/logo-designing) service for the full process.",
+          "You get 3 original logo concepts, then revisions on the concept you choose. See my [logo designing](/services/graphics-designing/logo-designing) service for the full process.",
       },
       {
         question: "Do I get the source files?",
@@ -194,7 +194,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
     sections: [
       {
         heading: "Our app services",
-        body: "[Android app development](/services/mobile-app-development/android-app-development) and [iOS app development](/services/mobile-app-development/ios-app-development), UI/UX design, backend and API integration, testing and store submission, and post-launch support. For a companion website or admin panel, see [website development](/services/website-development). To get users, add [digital marketing](/services/digital-marketing). See our [SwiftRide mobility app case study](/portfolio/swiftride-mobility-app).",
+        body: "[Android app development](/services/mobile-app-development/android-app-development) and [iOS app development](/services/mobile-app-development/ios-app-development), UI/UX design, backend and API integration, testing and store submission, and post-launch support. For a companion website or admin panel, see [website development](/services/website-development). To get users, add [digital marketing](/services/digital-marketing). See my [SwiftRide mobility app concept design](/portfolio/swiftride-mobility-app).",
       },
       {
         heading: "Our approach",
@@ -228,7 +228,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
       },
       {
         heading: "Marketing that starts with a good website",
-        body: "Marketing works best when the website behind it converts. If yours needs work, our [website designing](/services/website-designing) and [development](/services/website-development) teams can fix it first, so ad spend and SEO effort are not wasted.\n\nSee how this comes together in our [ScalePulse B2B growth case study](/portfolio/scalepulse-b2b-growth-engine), and read our [AI SEO and GEO guide](/blog/ai-seo-geo-optimization-guide) to see where search is heading.",
+        body: "Marketing works best when the website behind it converts. If yours needs work, our [website designing](/services/website-designing) and [development](/services/website-development) work can fix it first, so ad spend and SEO effort are not wasted.\n\nSee how this comes together in my [ScalePulse B2B growth concept design](/portfolio/scalepulse-b2b-growth-engine), and read our [AI SEO and GEO guide](/blog/ai-seo-geo-optimization-guide) to see where search is heading.",
       },
       {
         heading: "How we report",
@@ -306,7 +306,7 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
     sections: [
       {
         heading: "What we design",
-        body: "Home, category and product page layouts, cart and checkout flow, trust elements (reviews, returns, secure payments) and mobile-first screens, since most shoppers buy on phones. When your design is ready, our [eCommerce website development](/services/website-development/ecommerce-website-development) team builds it on the platform that suits you. See an example in our [LuxeCart fashion store case study](/portfolio/luxecart-fashion-store).",
+        body: "Home, category and product page layouts, cart and checkout flow, trust elements (reviews, returns, secure payments) and mobile-first screens, since most shoppers buy on phones. When your design is ready, my [eCommerce website development](/services/website-development/ecommerce-website-development) work builds it on the platform that suits you. See an example in my [LuxeCart fashion store concept design](/portfolio/luxecart-fashion-store).",
         items: [
           "Home page with clear offers and best sellers",
           "Category pages with filters and sorting",
@@ -375,7 +375,7 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
       },
       {
         heading: "Part of a complete website service",
-        body: "A redesign is one of our [website designing services](/services/website-designing). We make every redesign [mobile responsive](/services/website-designing/mobile-responsive-designing), and after relaunch our [SEO team](/services/digital-marketing/search-engine-optimization) can help the new site climb further. Use our [website design checklist](/blog/high-converting-website-design-checklist) to see what to improve first.",
+        body: "A redesign is one of our [website designing services](/services/website-designing). We make every redesign [mobile responsive](/services/website-designing/mobile-responsive-designing), and after relaunch my [SEO service](/services/digital-marketing/search-engine-optimization) can help the new site climb further. Use our [website design checklist](/blog/high-converting-website-design-checklist) to see what to improve first.",
       },
     ],
     benefits: [
@@ -422,7 +422,7 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
       { heading: "How we test", body: "On real Android and iPhone devices and in common browsers, not only in a desktop preview." },
       {
         heading: "When responsive fixes are not enough",
-        body: "If the site is old or slow at its core, a full [website redesign](/services/website-designing/website-redesigning) is often cheaper than patching it. Every website from our [website designing](/services/website-designing) team is mobile-first from day one, and a fast mobile site gives our [SEO work](/services/digital-marketing/search-engine-optimization) a strong base.",
+        body: "If the site is old or slow at its core, a full [website redesign](/services/website-designing/website-redesigning) is often cheaper than patching it. Every website from my [website designing](/services/website-designing) work is mobile-first from day one, and a fast mobile site gives our [SEO work](/services/digital-marketing/search-engine-optimization) a strong base.",
       },
     ],
     benefits: [
@@ -554,7 +554,7 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
       "eCommerce website development company in India, based in Noida. WooCommerce stores with payments, shipping and inventory. Free quote.",
     h1: "eCommerce Website Development Company in India (Noida-Based)",
     intro:
-      "Meta Web Studio is an eCommerce website development company based in Noida, building online stores for brands across India, the USA, the UK and Europe. We build stores that load fast, make checkout simple and are ready for search from day one. Online stores start from around ₹60,000. The final price depends on your products, features and integrations, and we confirm it in a fixed quote before we start.",
+      "Meta Web Studio is an eCommerce website development company based in Noida, building online stores for brands across India. We build stores that load fast, make checkout simple and are ready for search from day one. Online stores start from around ₹60,000. The final price depends on your products, features and integrations, and we confirm it in a fixed quote before we start.",
     sections: [
       {
         heading: "eCommerce development services we offer",
@@ -570,7 +570,7 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
       },
       {
         heading: "From store design to sales growth",
-        body: "A store sells when it is easy to use and easy to find. Our [eCommerce website designing](/services/website-designing/ecommerce-website-designing) team plans product pages and checkout for conversions. After launch, our [SEO team](/services/digital-marketing/search-engine-optimization) helps shoppers find you on Google and our [Meta Ads team](/services/digital-marketing/meta-ads-lead-generation) brings traffic from Facebook and Instagram. See a real example in our [LuxeCart fashion store case study](/portfolio/luxecart-fashion-store).",
+        body: "A store sells when it is easy to use and easy to find. My [eCommerce website designing](/services/website-designing/ecommerce-website-designing) work plans product pages and checkout for conversions. After launch, my [SEO service](/services/digital-marketing/search-engine-optimization) helps shoppers find you on Google and my [Meta Ads service](/services/digital-marketing/meta-ads-lead-generation) brings traffic from Facebook and Instagram. See an example in my [LuxeCart fashion store concept design](/portfolio/luxecart-fashion-store).",
       },
       {
         heading: "How we build your online store",
@@ -612,7 +612,7 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
       {
         question: "Are you an eCommerce development company near me in Delhi NCR?",
         answer:
-          "We are based in Sector 63, Noida and work with clients across Delhi NCR, India and abroad, over calls, WhatsApp and video meetings.",
+          "I am based in Noida and work with clients across Delhi NCR and India, over calls, WhatsApp and video meetings.",
       },
       {
         question: "Can you add new features to my store later?",
@@ -817,7 +817,7 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
       {
         question: "Do you also write captions?",
         answer:
-          "Captions and hashtags are part of our [social media marketing](/services/digital-marketing/social-media-marketing) service.",
+          "Captions and hashtags are part of my [social media marketing](/services/digital-marketing/social-media-marketing) service.",
       },
       {
         question: "Which sizes do you design for?",
@@ -858,7 +858,7 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
       { heading: "After launch", body: "Bug fixes, OS updates and new features under a support plan." },
       {
         heading: "Android, iPhone or both",
-        body: "Many businesses launch on Android first, then add [iOS app development](/services/mobile-app-development/ios-app-development). See all our [mobile app development services](/services/mobile-app-development), our [SwiftRide mobility app case study](/portfolio/swiftride-mobility-app), and how [digital marketing](/services/digital-marketing) can bring your first users.",
+        body: "Many businesses launch on Android first, then add [iOS app development](/services/mobile-app-development/ios-app-development). See all our [mobile app development services](/services/mobile-app-development), my [SwiftRide mobility app concept design](/portfolio/swiftride-mobility-app), and how [digital marketing](/services/digital-marketing) can bring your first users.",
       },
     ],
     benefits: [
@@ -958,7 +958,7 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
       },
       {
         heading: "SEO plus the rest of your marketing",
-        body: "SEO works best with a fast, well-built site. Our [website development](/services/website-development) team can fix technical problems, and our [AI SEO and GEO service](/services/digital-marketing/ai-seo-geo-optimization) helps you appear in AI-generated answers too. For quicker leads while SEO builds, add [Google Ads](/services/digital-marketing/google-adwords-ppc). See all our [digital marketing services](/services/digital-marketing).",
+        body: "SEO works best with a fast, well-built site. My [website development](/services/website-development) work can fix technical problems, and my [AI SEO and GEO service](/services/digital-marketing/ai-seo-geo-optimization) helps you appear in AI-generated answers too. For quicker leads while SEO builds, add [Google Ads](/services/digital-marketing/google-adwords-ppc). See all our [digital marketing services](/services/digital-marketing).",
       },
       {
         heading: "Realistic timeline",
@@ -996,7 +996,7 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
     title: "AI SEO & GEO Optimization",
     seoTitle: "AI SEO & GEO Optimization Services | Meta Web Studio",
     seoDesc:
-      "AI SEO and GEO services to help your business appear in Google AI answers, ChatGPT and other AI search tools. Based in Noida, serving India and abroad.",
+      "AI SEO and GEO services to help your business appear in Google AI answers, ChatGPT and other AI search tools. Based in Noida, serving all of India.",
     h1: "AI SEO and GEO Optimization: Get Found in AI Search Answers",
     intro:
       "More people now get answers from AI tools and AI summaries in search results. Generative Engine Optimization (GEO) helps your business get mentioned and cited in those answers. We combine classic SEO with AI-ready content so you show up in both places.",
@@ -1014,7 +1014,7 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
       },
       {
         heading: "Who this is for",
-        body: "Service businesses, clinics, agencies, eCommerce brands and B2B companies that want to be recommended when people ask AI tools for providers like them. Read our [AI SEO and GEO guide](/blog/ai-seo-geo-optimization-guide) for a deeper look.\n\nSchema and site speed often need developer work, which our [website development](/services/website-development) team handles. See all our [digital marketing services](/services/digital-marketing).",
+        body: "Service businesses, clinics, agencies, eCommerce brands and B2B companies that want to be recommended when people ask AI tools for providers like them. Read our [AI SEO and GEO guide](/blog/ai-seo-geo-optimization-guide) for a deeper look.\n\nSchema and site speed often need developer work, which my [website development](/services/website-development) work handles. See all our [digital marketing services](/services/digital-marketing).",
       },
     ],
     benefits: [
@@ -1054,7 +1054,7 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
     sections: [
       {
         heading: "What we manage",
-        body: "Account setup and tracking, keyword and audience research, ad copy, landing page recommendations, bid and budget optimization, negative keywords and remarketing. Landing pages matter as much as ads, so our [website designing team](/services/website-designing) can build pages that convert.",
+        body: "Account setup and tracking, keyword and audience research, ad copy, landing page recommendations, bid and budget optimization, negative keywords and remarketing. Landing pages matter as much as ads, so my [website designing service](/services/website-designing) can build pages that convert.",
         items: [
           "Search campaigns for high-intent keywords",
           "Display and remarketing to win back visitors",
@@ -1092,7 +1092,7 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
       },
       {
         question: "Do you handle landing pages too?",
-        answer: "Yes, through our [website designing service](/services/website-designing).",
+        answer: "Yes, through my [website designing service](/services/website-designing).",
       },
       {
         question: "Who owns the Google Ads account?",
@@ -1123,7 +1123,7 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
       { heading: "Platforms", body: "Instagram, Facebook, LinkedIn and YouTube." },
       {
         heading: "Organic and paid together",
-        body: "Organic posts build trust, while [Meta Ads lead generation](/services/digital-marketing/meta-ads-lead-generation) brings enquiries faster. Our [social media post design](/services/graphics-designing/social-media-post-design) team keeps every creative on-brand. See all our [digital marketing services](/services/digital-marketing).",
+        body: "Organic posts build trust, while [Meta Ads lead generation](/services/digital-marketing/meta-ads-lead-generation) brings enquiries faster. My [social media post design](/services/graphics-designing/social-media-post-design) work keeps every creative on-brand. See all our [digital marketing services](/services/digital-marketing).",
       },
     ],
     benefits: [
@@ -1141,7 +1141,7 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
       {
         question: "Is paid advertising included?",
         answer:
-          "Organic management is separate from paid ads. See our [Meta Ads lead generation](/services/digital-marketing/meta-ads-lead-generation) service for paid campaigns.",
+          "Organic management is separate from paid ads. See my [Meta Ads lead generation](/services/digital-marketing/meta-ads-lead-generation) service for paid campaigns.",
       },
       {
         question: "How much does social media management cost?",
@@ -1161,7 +1161,7 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
     sections: [
       {
         heading: "What we do",
-        body: "Audience research, ad creatives and copy, lead forms and landing pages, Pixel and conversion tracking, retargeting and weekly optimization. Need fresh creatives? Our [graphic design team](/services/graphics-designing/social-media-post-design) makes ad images and social posts. For free organic reach as well, see [social media marketing](/services/digital-marketing/social-media-marketing).",
+        body: "Audience research, ad creatives and copy, lead forms and landing pages, Pixel and conversion tracking, retargeting and weekly optimization. Need fresh creatives? My [graphic design service](/services/graphics-designing/social-media-post-design) makes ad images and social posts. For free organic reach as well, see [social media marketing](/services/digital-marketing/social-media-marketing).",
         items: [
           "Audience research and targeting",
           "Ad creative design and copy",
@@ -1173,7 +1173,7 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
       },
       {
         heading: "Best for",
-        body: "Clinics, spas, real estate, education, coaching, local services and eCommerce brands. Want search traffic as well? See [Google Ads](/services/digital-marketing/google-adwords-ppc), our [ScalePulse B2B growth case study](/portfolio/scalepulse-b2b-growth-engine) and all our [digital marketing services](/services/digital-marketing).",
+        body: "Clinics, spas, real estate, education, coaching, local services and eCommerce brands. Want search traffic as well? See [Google Ads](/services/digital-marketing/google-adwords-ppc), my [ScalePulse B2B growth concept design](/portfolio/scalepulse-b2b-growth-engine) and all our [digital marketing services](/services/digital-marketing).",
       },
     ],
     benefits: [

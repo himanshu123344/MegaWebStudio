@@ -64,7 +64,7 @@ export default async function ProposalPage({ params }: Props) {
                   {first}
                   <span className="text-blue-400">{last}</span>
                 </p>
-                <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.25em] text-slate-400">Digital Growth Agency</p>
+                <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.25em] text-slate-400">Web Design & Development Studio</p>
               </div>
               <div className="text-right text-sm text-slate-300">
                 <p className="font-bold text-white">Proposal {p.number}</p>

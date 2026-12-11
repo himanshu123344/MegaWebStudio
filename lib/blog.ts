@@ -1,4 +1,5 @@
 import type { BlogPost as BlogPostRow } from "@prisma/client";
+import { OWNER } from "./owner";
 import { isSafeUrl, parseJson, slugify, str } from "./json";
 
 export type BlogSection = { heading: string; body: string };
@@ -78,8 +79,8 @@ export function validateBlogInput(
       slug,
       title,
       category,
-      author: str(b.author, 120) || "Meta Web Studio Team",
-      authorRole: str(b.authorRole, 120) || "Digital Agency",
+      author: str(b.author, 120) || OWNER.name,
+      authorRole: str(b.authorRole, 120) || OWNER.role,
       readTime: str(b.readTime, 40) || estimateReadTime(sections, excerpt),
       excerpt,
       coverImage: coverImage || null,

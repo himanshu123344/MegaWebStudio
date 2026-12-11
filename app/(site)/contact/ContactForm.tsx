@@ -1,13 +1,71 @@
 "use client";
 
-import { Suspense, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { CheckCircle2, Loader2 } from "lucide-react";
 import { BUDGET_OPTIONS } from "@/lib/inquiries";
+import { TURNSTILE_SITE_KEY } from "@/lib/turnstile";
 
 const fieldCls =
   "w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-violet-500 focus:ring-4 focus:ring-violet-500/10 transition";
 const labelCls = "block text-sm font-semibold text-slate-700 mb-1.5";
+
+type TurnstileApi = {
+  render: (el: HTMLElement, opts: Record<string, unknown>) => string;
+  remove: (id: string) => void;
+};
+declare global {
+  interface Window {
+    turnstile?: TurnstileApi;
+  }
+}
+
+const TURNSTILE_SRC = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+
+/** Cloudflare Turnstile widget. Renders nothing until NEXT_PUBLIC_TURNSTILE_SITE_KEY is set. */
+function Turnstile({ onToken }: { onToken: (token: string) => void }) {
+  const box = useRef<HTMLDivElement>(null);
+  const cb = useRef(onToken);
+  useEffect(() => {
+    cb.current = onToken;
+  });
+
+  useEffect(() => {
+    if (!TURNSTILE_SITE_KEY || !box.current) return;
+    let id: string | undefined;
+    let cancelled = false;
+    const render = () => {
+      if (cancelled || !box.current || !window.turnstile) return;
+      id = window.turnstile.render(box.current, {
+        sitekey: TURNSTILE_SITE_KEY,
+        size: "flexible",
+        theme: "light",
+        callback: (t: string) => cb.current(t),
+        "expired-callback": () => cb.current(""),
+        "error-callback": () => cb.current(""),
+      });
+    };
+    if (window.turnstile) {
+      render();
+    } else {
+      let script = document.querySelector<HTMLScriptElement>(`script[src="${TURNSTILE_SRC}"]`);
+      if (!script) {
+        script = document.createElement("script");
+        script.src = TURNSTILE_SRC;
+        script.async = true;
+        document.head.appendChild(script);
+      }
+      script.addEventListener("load", render);
+    }
+    return () => {
+      cancelled = true;
+      if (id && window.turnstile) window.turnstile.remove(id);
+    };
+  }, []);
+
+  if (!TURNSTILE_SITE_KEY) return null;
+  return <div ref={box} className="min-h-[65px]" aria-label="Security check" />;
+}
 
 /** A link like /contact?service=Website%20Designing%20-%20Basic preselects that option. */
 function WithSearchParams({ services }: { services: string[] }) {
@@ -39,31 +97,53 @@ function Form({ services, initialService }: { services: string[]; initialService
   const [form, setForm] = useState(empty);
   const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
   const [error, setError] = useState("");
+  const [token, setToken] = useState("");
+  const [attempt, setAttempt] = useState(0); // remounts the Turnstile widget: its tokens are single-use
+  const openedAt = useRef(0);
+  useEffect(() => {
+    openedAt.current = Date.now();
+  }, []);
 
   const set = (key: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
     setForm((f) => ({ ...f, [key]: e.target.value }));
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (status === "sending") return;
+    if (TURNSTILE_SITE_KEY && !token) {
+      setError("Please complete the security check below the form.");
+      return;
+    }
     setStatus("sending");
     setError("");
     try {
       const res = await fetch("/api/inquiries", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...form, source: "Contact Page" }),
+        body: JSON.stringify({
+          ...form,
+          source: "Contact Page",
+          page: window.location.href,
+          elapsed: Date.now() - openedAt.current,
+          turnstileToken: token,
+        }),
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
-        setError(data.error || "Something went wrong. Please try again.");
+        setError(data.error || "Something went wrong. Please try again, or call or WhatsApp me directly.");
         setStatus("idle");
+        setToken("");
+        setAttempt((n) => n + 1);
         return;
       }
       setStatus("sent");
       setForm(empty);
+      setToken("");
     } catch {
       setError("Network error. Please check your connection and try again.");
       setStatus("idle");
+      setToken("");
+      setAttempt((n) => n + 1);
     }
   };
 
@@ -71,13 +151,17 @@ function Form({ services, initialService }: { services: string[]; initialService
     return (
       <div className="py-12 text-center space-y-4" role="status">
         <CheckCircle2 className="w-14 h-14 text-emerald-500 mx-auto" aria-hidden />
-        <h2 className="font-display text-2xl font-bold text-slate-900">Inquiry Received!</h2>
+        <h2 className="font-display text-2xl font-bold text-slate-900">Thanks, your message reached me!</h2>
         <p className="text-slate-600 max-w-md mx-auto">
-          Thank you for contacting Meta Web Studio. Our team will get back to you within 24 hours.
+          I will reply within 24 hours. If you added your email, a confirmation is on its way (check the spam folder just in case).
         </p>
         <button
           type="button"
-          onClick={() => setStatus("idle")}
+          onClick={() => {
+            openedAt.current = Date.now();
+            setAttempt((n) => n + 1);
+            setStatus("idle");
+          }}
           className="px-6 py-3 rounded-xl bg-slate-900 text-white text-sm font-bold hover:bg-slate-800 transition"
         >
           Send Another Message
@@ -162,6 +246,8 @@ function Form({ services, initialService }: { services: string[]; initialService
         />
       </div>
 
+      <Turnstile key={attempt} onToken={setToken} />
+
       <button
         disabled={status === "sending"}
         type="submit"
@@ -171,7 +257,7 @@ function Form({ services, initialService }: { services: string[]; initialService
         {status === "sending" ? "Sending..." : "Get My Free Quote"}
       </button>
       <p className="text-xs text-slate-500 text-center">
-        Only name and phone are required. We reply within 24 hours and never share your details.
+        Only name and phone are required. I reply within 24 hours and never share your details.
       </p>
     </form>
   );

@@ -8,6 +8,9 @@ import { api, cardCls, inputCls, labelCls, primaryBtn, UnauthorizedError } from 
 
 const SOCIALS = [
   ["linkedin", "LinkedIn"],
+  ["upwork", "Upwork profile"],
+  ["fiverr", "Fiverr profile"],
+  ["behance", "Behance"],
   ["instagram", "Instagram"],
   ["facebook", "Facebook"],
   ["twitter", "X (Twitter)"],

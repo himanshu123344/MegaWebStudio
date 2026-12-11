@@ -3,52 +3,85 @@ import { sendInquiryEmails } from "@/lib/mailer";
 import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/admin-auth";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
-import { str } from "@/lib/json";
+import { verifyTurnstile } from "@/lib/turnstile";
 import { INQUIRY_STATUSES } from "@/lib/inquiries";
+import { SITE_URL } from "@/lib/site";
 
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const EMAIL_RE = /^[A-Za-z0-9._%+'-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/;
+const MIN_FILL_MS = 3000; // real people need more than 3 seconds to fill the form
+
+/** Single-line text: no control characters or line breaks (blocks email header injection), trimmed and capped. */
+function line(v: unknown, max: number) {
+  return typeof v === "string" ? v.replace(/[\u0000-\u001f\u007f]+/g, " ").replace(/\s{2,}/g, " ").trim().slice(0, max) : "";
+}
+/** Multi-line text: keeps line breaks, drops other control characters. */
+function text(v: unknown, max: number) {
+  return typeof v === "string"
+    ? v.replace(/\r\n?/g, "\n").replace(/[\u0000-\u0009\u000b-\u001f\u007f]+/g, "").replace(/\n{4,}/g, "\n\n\n").trim().slice(0, max)
+    : "";
+}
+/** Only keep a page URL that belongs to this site. */
+function pageUrl(v: unknown) {
+  const s = line(v, 500);
+  try {
+    const u = new URL(s, SITE_URL);
+    return u.origin === new URL(SITE_URL).origin ? u.href : "";
+  } catch {
+    return "";
+  }
+}
+
+const fail = (error: string, status = 400) => NextResponse.json({ error }, { status });
 
 // Public: contact / quote form submission
 export async function POST(req: NextRequest) {
-  if (!rateLimit(`inquiry:${clientIp(req)}`, 5, 10 * 60_000)) {
-    return NextResponse.json(
-      { error: "Too many submissions. Please try again in a few minutes." },
-      { status: 429 }
-    );
+  const ip = clientIp(req);
+  if (!(await rateLimit(`inquiry:${ip}`, 5, 10 * 60_000))) {
+    return fail("Too many submissions. Please try again in a few minutes.", 429);
   }
 
   const body = await req.json().catch(() => null);
-  if (!body || typeof body !== "object") {
-    return NextResponse.json({ error: "Invalid request." }, { status: 400 });
-  }
+  if (!body || typeof body !== "object") return fail("Invalid request.");
 
   // Honeypot: real users never fill this hidden field. Pretend success for bots.
-  if (str(body.website)) return NextResponse.json({ ok: true }, { status: 201 });
+  if (line(body.website, 200)) return NextResponse.json({ ok: true }, { status: 201 });
 
-  const name = str(body.name, 120);
-  const email = str(body.email, 200).toLowerCase();
-  const phone = str(body.phone, 40);
-  const service = str(body.service, 150);
-  const budget = str(body.budget, 100);
-  const message = str(body.message, 5000);
-  const source = str(body.source, 60) || "Contact Page";
+  // Timing check: the form sends how long it was open before submitting.
+  const elapsed = Number(body.elapsed);
+  if (!Number.isFinite(elapsed) || elapsed < MIN_FILL_MS) {
+    return fail("That was a little too quick. Please wait a moment and submit again.");
+  }
 
-  if (name.length < 2) return NextResponse.json({ error: "Please enter your name." }, { status: 400 });
+  if (!(await verifyTurnstile(line(body.turnstileToken, 2048), ip))) {
+    return fail("Please complete the security check and try again.");
+  }
+
+  const name = line(body.name, 120);
+  const email = line(body.email, 200).toLowerCase();
+  const phone = line(body.phone, 40);
+  const service = line(body.service, 150);
+  const budget = line(body.budget, 100);
+  const message = text(body.message, 5000);
+  const source = line(body.source, 60) || "Contact Page";
+
+  if (name.length < 2 || !/\p{L}/u.test(name)) return fail("Please enter your name.");
+  if (/https?:\/\/|www\./i.test(name)) return fail("Please enter your name without links.");
   // Email is optional (many visitors prefer a call or WhatsApp), but must be valid when given.
-  if (email && !EMAIL_RE.test(email)) return NextResponse.json({ error: "Please check your email address." }, { status: 400 });
-  if (phone.replace(/\D/g, "").length < 7)
-    return NextResponse.json({ error: "Please enter a valid phone number." }, { status: 400 });
-  if (!service) return NextResponse.json({ error: "Please choose a service." }, { status: 400 });
+  if (email && !EMAIL_RE.test(email)) return fail("Please check your email address.");
+  const digits = phone.replace(/\D/g, "");
+  if (!/^[+\d\s().-]+$/.test(phone) || digits.length < 7 || digits.length > 15) return fail("Please enter a valid phone number.");
+  if (!service) return fail("Please choose a service.");
 
   const inquiry = await prisma.inquiry.create({
     data: { name, email, phone, service, budget: budget || null, message, source },
   });
 
-  // Email the team and the visitor before responding: on serverless hosts (Netlify/Vercel) work scheduled after
-  // the response can be cut off. The mailer has short timeouts and never throws, so a mail problem
-  // can't block or fail the visitor's submission — the inquiry is already saved.
+  // Email the owner and the visitor before responding (work after the response can be cut off on serverless hosts).
   // Capped so a slow mail server can never push the request past the host's function time limit.
-  await Promise.race([sendInquiryEmails(inquiry), new Promise((resolve) => setTimeout(resolve, 6000))]);
+  await Promise.race([
+    sendInquiryEmails({ ...inquiry, pageUrl: pageUrl(body.page) }),
+    new Promise((resolve) => setTimeout(resolve, 6000)),
+  ]);
 
   return NextResponse.json({ ok: true }, { status: 201 });
 }

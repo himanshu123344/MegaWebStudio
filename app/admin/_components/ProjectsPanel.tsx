@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { ArrowLeft, Briefcase, Eye, Loader2, Pencil, Plus, Star, Trash2 } from "lucide-react";
-import { PROJECT_CATEGORIES, type Project } from "@/lib/projects";
+import { missingCaseStudyFields, PROJECT_CATEGORIES, type Project } from "@/lib/projects";
 import { slugify } from "@/lib/json";
 import type { PanelProps } from "./AdminDashboard";
 import { api, cardCls, iconBtn, inputCls, labelCls, primaryBtn, UnauthorizedError } from "./ui";
@@ -17,6 +17,9 @@ type Form = {
   technologies: string;
   imageUrl: string;
   liveUrl: string;
+  problem: string;
+  solution: string;
+  results: string; // one per line: "+65% | organic traffic in 6 months"
   featured: boolean;
   concept: boolean;
   order: number;
@@ -32,6 +35,9 @@ const emptyForm = (order = 0): Form => ({
   technologies: "",
   imageUrl: "",
   liveUrl: "",
+  problem: "",
+  solution: "",
+  results: "",
   featured: true,
   concept: false,
   order,
@@ -82,6 +88,9 @@ export default function ProjectsPanel({ flash, onUnauthorized }: PanelProps) {
       technologies: p.technologies.join(", "),
       imageUrl: p.imageUrl ?? "",
       liveUrl: p.liveUrl ?? "",
+      problem: p.problem,
+      solution: p.solution,
+      results: p.results.map((r) => `${r.value} | ${r.label}`).join("\n"),
       featured: p.featured,
       concept: p.concept,
       order: p.order,
@@ -156,6 +165,11 @@ export default function ProjectsPanel({ flash, onUnauthorized }: PanelProps) {
                     <span className="text-[11px] text-slate-500">#{p.order}</span>
                     <span className="text-[11px] font-bold text-[#7C9BFF]">{p.category}</span>
                     {p.concept && <span className="text-[11px] font-bold text-cyan-300">Concept</span>}
+                    {missingCaseStudyFields(p).length > 0 && (
+                      <span className="text-[11px] font-bold text-amber-400" title="Fill these with real details">
+                        Needs: {missingCaseStudyFields(p).join(" ")}
+                      </span>
+                    )}
                     {p.featured && (
                       <span className="inline-flex items-center gap-1 text-[11px] font-bold text-amber-400">
                         <Star className="w-3 h-3" aria-hidden /> Featured
@@ -228,7 +242,7 @@ export default function ProjectsPanel({ flash, onUnauthorized }: PanelProps) {
         </div>
         <div>
           <label className={labelCls} htmlFor="p-client">Client name</label>
-          <input id="p-client" value={form.clientName} onChange={(e) => set("clientName", e.target.value)} className={inputCls} />
+          <input id="p-client" value={form.clientName} onChange={(e) => set("clientName", e.target.value)} placeholder="[CLIENT NAME]" className={inputCls} />
         </div>
         <div>
           <label className={labelCls} htmlFor="p-order">Display order</label>
@@ -248,11 +262,27 @@ export default function ProjectsPanel({ flash, onUnauthorized }: PanelProps) {
         </div>
         <div>
           <label className={labelCls} htmlFor="p-img">Image URL</label>
-          <input id="p-img" value={form.imageUrl} onChange={(e) => set("imageUrl", e.target.value)} placeholder="https://..." className={inputCls} />
+          <input id="p-img" value={form.imageUrl} onChange={(e) => set("imageUrl", e.target.value)} placeholder="[LIVE LINK] https://..." className={inputCls} />
         </div>
         <div>
           <label className={labelCls} htmlFor="p-live">Live site URL</label>
-          <input id="p-live" value={form.liveUrl} onChange={(e) => set("liveUrl", e.target.value)} placeholder="https://..." className={inputCls} />
+          <input id="p-live" value={form.liveUrl} onChange={(e) => set("liveUrl", e.target.value)} placeholder="[LIVE LINK] https://..." className={inputCls} />
+        </div>
+        <div className="sm:col-span-2 rounded-xl border border-white/10 bg-white/[0.03] p-4 text-xs text-slate-400 leading-relaxed">
+          <strong className="text-slate-200">Case study.</strong> Fill these only with real details. Empty fields are simply hidden on the site, so
+          nothing made-up is ever shown.
+        </div>
+        <div className="sm:col-span-2">
+          <label className={labelCls} htmlFor="p-problem">The problem (what the client needed)</label>
+          <textarea id="p-problem" rows={3} value={form.problem} onChange={(e) => set("problem", e.target.value)} placeholder="[PROBLEM] e.g. Old site was slow on mobile and brought no enquiries." className={`${inputCls} resize-y`} />
+        </div>
+        <div className="sm:col-span-2">
+          <label className={labelCls} htmlFor="p-solution">The solution (what you built)</label>
+          <textarea id="p-solution" rows={3} value={form.solution} onChange={(e) => set("solution", e.target.value)} placeholder="[SOLUTION] e.g. New WordPress site with WhatsApp enquiry buttons and local SEO." className={`${inputCls} resize-y`} />
+        </div>
+        <div className="sm:col-span-2">
+          <label className={labelCls} htmlFor="p-results">Results, one per line as <code>number | what it measures</code> (real, measured numbers only)</label>
+          <textarea id="p-results" rows={3} value={form.results} onChange={(e) => set("results", e.target.value)} placeholder={"[RESULT] e.g. +65% | organic traffic in 6 months\n2.1s | mobile load time"} className={`${inputCls} resize-y font-mono`} />
         </div>
         <label className="sm:col-span-2 flex items-center gap-3 text-sm text-slate-200 cursor-pointer">
           <input type="checkbox" checked={form.featured} onChange={(e) => set("featured", e.target.checked)} className="w-4 h-4 accent-[#3B6EF5]" />
@@ -260,7 +290,7 @@ export default function ProjectsPanel({ flash, onUnauthorized }: PanelProps) {
         </label>
         <label className="sm:col-span-2 flex items-center gap-3 text-sm text-slate-200 cursor-pointer">
           <input type="checkbox" checked={form.concept} onChange={(e) => set("concept", e.target.checked)} className="w-4 h-4 accent-[#3B6EF5]" />
-          Concept design (our own sample work, not a client project; shows a &ldquo;Concept design&rdquo; label)
+          Concept design (own sample work, not a client project; shows a &ldquo;Concept design&rdquo; label)
         </label>
       </div>
 

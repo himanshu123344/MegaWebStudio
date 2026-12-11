@@ -6,7 +6,8 @@ import { sortServices } from "./service-meta";
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/+$/, "");
 
 export type Stat = { label: string; value: string };
-export type SocialLinks = Partial<Record<"linkedin" | "instagram" | "facebook" | "twitter" | "youtube", string>>;
+export const SOCIAL_KEYS = ["linkedin", "upwork", "fiverr", "behance", "instagram", "facebook", "twitter", "youtube"] as const;
+export type SocialLinks = Partial<Record<(typeof SOCIAL_KEYS)[number], string>>;
 
 export type SiteSettingsData = {
   siteName: string;
@@ -26,17 +27,17 @@ export const DEFAULT_SETTINGS: SiteSettingsData = {
   tagline: "Website design, development and digital marketing in Noida.",
   headerCtaText: "Get a Quote",
   footerAbout:
-    "Meta Web Studio is a web design and digital marketing agency in Sector 63, Noida. We build fast websites, apps and SEO systems that bring in real leads for businesses across India, the USA, the UK and Europe.",
+    "Meta Web Studio is a one-person web design and development studio in Noida, run by Himanshu Verma. I build fast websites, apps and SEO systems that bring in real leads for businesses across India.",
   contactEmail: "info@metawebstudio.in",
   contactPhone: "+91 95402-26920",
   whatsappNumber: "919540226920",
-  address: "Sector 63, Noida, Uttar Pradesh, India",
+  address: "Noida, Uttar Pradesh, India",
   socialLinks: {},
   homeStats: [
-    { label: "Projects Completed", value: "150+" },
-    { label: "Services Offered", value: "18+" },
-    { label: "Industries Served", value: "12+" },
-    { label: "Years of Experience", value: "6+" },
+    { label: "Industries Served", value: "8" },
+    { label: "Reply Time", value: "24h" },
+    { label: "Direct Contact, No Middleman", value: "1:1" },
+    { label: "Websites From", value: "₹25k" },
   ],
 };
 

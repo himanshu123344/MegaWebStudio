@@ -20,9 +20,9 @@ export default async function ContactPage() {
   const wa = whatsappLink(settings.whatsappNumber);
 
   const items = [
-    { Icon: Phone, label: "Call Us", value: settings.contactPhone, href: `tel:${settings.contactPhone.replace(/[^\d+]/g, "")}`, color: "text-violet-600 bg-violet-50" },
-    ...(wa ? [{ Icon: WhatsAppIcon, label: "WhatsApp", value: "Chat with our team", href: wa, external: true, color: "text-emerald-600 bg-emerald-50" }] : []),
-    { Icon: Mail, label: "Email Us", value: settings.contactEmail, href: `mailto:${settings.contactEmail}`, color: "text-violet-600 bg-violet-50" },
+    { Icon: Phone, label: "Call Me", value: settings.contactPhone, href: `tel:${settings.contactPhone.replace(/[^\d+]/g, "")}`, color: "text-violet-600 bg-violet-50" },
+    ...(wa ? [{ Icon: WhatsAppIcon, label: "WhatsApp", value: "Chat with me directly", href: wa, external: true, color: "text-emerald-600 bg-emerald-50" }] : []),
+    { Icon: Mail, label: "Email Me", value: settings.contactEmail, href: `mailto:${settings.contactEmail}`, color: "text-violet-600 bg-violet-50" },
   ];
 
   return (
@@ -56,7 +56,7 @@ export default async function ContactPage() {
                 <MapPin className="w-5 h-5" aria-hidden />
               </span>
               <span>
-                <span className="block text-sm text-slate-500">Office Address</span>
+                <span className="block text-sm text-slate-500">Location</span>
                 <address className="not-italic font-semibold text-slate-900">{settings.address}</address>
               </span>
             </div>

@@ -38,16 +38,17 @@ import RichText from "@/app/components/RichText";
 import { HOME_FAQS, HOME_PARTNER_COPY } from "@/app/components/home-data";
 import { card, container, SectionHeading } from "@/app/components/ui";
 import { prisma } from "@/lib/prisma";
-import { getCategories, getSiteSettings, whatsappLink } from "@/lib/site";
+import { getCategories, getSiteSettings, SITE_URL, whatsappLink } from "@/lib/site";
+import { shownSocials } from "@/app/components/social";
 import { PROJECT_GRADIENTS, toProject, type Project } from "@/lib/projects";
 import { toBlogPost } from "@/lib/blog";
 import { toTestimonial } from "@/lib/testimonials";
 import { toExplorerCategories } from "@/lib/service-meta";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Web Design & Digital Marketing Agency Noida | Meta Web Studio",
+  title: "Web Designer & Developer in Noida | Meta Web Studio",
   description:
-    "Noida agency for website design, development, mobile apps and SEO. 150+ projects delivered. Transparent pricing from ₹25,000. Get a free quote.",
+    "Website design, development, apps and SEO by Himanshu Verma, a web developer in Noida. You work with me directly. Websites from ₹25,000. Free quote.",
   path: "/",
 });
 
@@ -55,7 +56,7 @@ const PROCESS = [
   {
     step: "01",
     title: "Understand the Business",
-    desc: "We learn how you earn, who buys from you and who you compete with, before a single screen is designed.",
+    desc: "I learn how you earn, who buys from you and who you compete with, before a single screen is designed.",
     Icon: Compass,
   },
   {
@@ -67,19 +68,19 @@ const PROCESS = [
   {
     step: "03",
     title: "Develop & Test",
-    desc: "We code the site, try it on real phones and browsers, then tune speed and security before go-live.",
+    desc: "I code the site, try it on real phones and browsers, then tune speed and security before go-live.",
     Icon: Code2,
   },
   {
     step: "04",
     title: "Launch & Keep Improving",
-    desc: "After launch we watch the numbers and keep lifting rankings, enquiries and sales, month after month.",
+    desc: "After launch I watch the numbers and keep lifting rankings, enquiries and sales, month after month.",
     Icon: Rocket,
   },
 ];
 
 const WHY = [
-  { title: "One team, one contact", desc: "You speak with the same people from kickoff to launch. Your project never bounces between agencies.", Icon: Layers },
+  { title: "One person, start to finish", desc: "You speak with me from kickoff to launch. Your project never bounces between people or agencies.", Icon: Layers },
   {
     title: "Search-friendly by default",
     desc: "Lean code, quick pages, tidy headings and structured data come with every build. They are never sold as extras.",
@@ -87,12 +88,15 @@ const WHY = [
   },
   {
     title: "Prepared for AI answers",
-    desc: "We organise your content so Google, ChatGPT and similar assistants can read it and mention your business.",
+    desc: "I organise your content so Google, ChatGPT and similar assistants can read it and mention your business.",
     Icon: Sparkles,
   },
   { title: "No surprise bills", desc: "Scope, price and timeline are agreed in writing before any work begins.", Icon: ShieldCheck },
-  { title: "We stay after go-live", desc: "Updates, fixes and monthly reports are there whenever you need them.", Icon: Headphones },
+  { title: "I stay after go-live", desc: "Updates, fixes and monthly reports are there whenever you need them.", Icon: Headphones },
 ];
+
+// Desktop columns for the stats band, so 1–4 stats always fill the row.
+const STAT_COLS: Record<number, string> = { 1: "lg:grid-cols-1", 2: "lg:grid-cols-2", 3: "lg:grid-cols-3", 4: "lg:grid-cols-4" };
 
 const INDUSTRIES = [
   { name: "Healthcare & Clinics", desc: "Online appointments, doctor pages and near-me search visibility.", Icon: HeartPulse, tint: "from-rose-500 to-pink-500" },
@@ -123,6 +127,16 @@ function FeaturedProjectLarge({ p }: { p: Project }) {
         {p.concept && <span className="ml-2 inline-block rounded-full bg-cyan-400/20 backdrop-blur px-3 py-1 text-xs font-bold text-cyan-200">Concept design</span>}
         <h3 className="mt-4 text-3xl sm:text-4xl font-bold leading-tight max-w-xl">{p.title}</h3>
         <p className="mt-3 max-w-xl text-slate-300 leading-relaxed">{p.summary}</p>
+        {!p.concept && p.results.length > 0 && (
+          <dl className="mt-5 flex flex-wrap gap-6">
+            {p.results.slice(0, 3).map((r) => (
+              <div key={r.label} className="flex flex-col-reverse">
+                <dt className="text-xs text-slate-300">{r.label}</dt>
+                <dd className="font-display text-2xl font-extrabold">{r.value}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
         <div className="mt-6 flex flex-wrap items-center gap-2">
           {p.technologies.slice(0, 4).map((t) => (
             <span key={t} className="rounded-md bg-white/10 px-2.5 py-1 text-xs text-white/90">
@@ -160,6 +174,11 @@ function FeaturedProjectSmall({ p, index }: { p: Project; index: number }) {
           </p>
           <h3 className="mt-2 text-lg font-bold text-slate-900 leading-snug group-hover:text-violet-700 transition">{p.title}</h3>
           <p className="mt-2 text-sm text-slate-600 leading-relaxed line-clamp-3">{p.summary}</p>
+          {!p.concept && p.results[0] && (
+            <p className="mt-2 text-sm font-bold text-violet-700">
+              {p.results[0].value} <span className="font-medium text-slate-600">{p.results[0].label}</span>
+            </p>
+          )}
         </div>
         <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-violet-700">
           See the Project <ArrowRight className="w-3.5 h-3.5" aria-hidden />
@@ -179,11 +198,15 @@ export default async function HomePage() {
   ]);
 
   const projects = projectRows.map(toProject);
+  // The results heading only appears once real, measured numbers are filled in for a featured project.
+  const hasResults = projects.some((p) => !p.concept && p.results.length > 0);
   const posts = postRows.map(toBlogPost);
   const reviews = reviewRows.map(toTestimonial);
   const explorer = toExplorerCategories(categories);
   const wa = whatsappLink(settings.whatsappNumber, "Hi Meta Web Studio, I'd like to discuss a project.");
-  const [statA, , , statD] = settings.homeStats;
+  const stats = settings.homeStats;
+  const statA = stats[0];
+  const statD = stats.length > 1 ? stats[stats.length - 1] : undefined;
 
   return (
     <>
@@ -211,15 +234,15 @@ export default async function HomePage() {
                 Websites · Apps · SEO · Paid Ads
               </span>
               <h1 className="mt-7 font-display text-[2.5rem] sm:text-[3.6rem] font-extrabold tracking-tight text-slate-900 leading-[1.05]">
-                Website Design &amp;{" "}
+                Web Designer &amp;{" "}
                 <span className="text-gradient">
-                  Digital Marketing Agency
+                  Developer
                 </span>{" "}
                 in Noida
               </h1>
               <p className="mt-6 text-lg text-slate-600 leading-relaxed max-w-xl animate-fade-up [animation-delay:120ms]">
-                From the first sketch to the first sale, we plan, design and grow websites that open quickly, show up on Google and give
-                visitors a clear reason to call you. Design, code, apps and marketing all sit with one team.
+                From the first sketch to the first sale, I plan, design and grow websites that open quickly, show up on Google and give
+                visitors a clear reason to call you. Design, code, apps and marketing are all handled by me, one person, start to finish.
               </p>
               <div className="mt-9 flex flex-wrap gap-3.5 animate-fade-up [animation-delay:220ms]">
                 <Link
@@ -250,7 +273,7 @@ export default async function HomePage() {
               </ul>
               <p className="mt-6 flex items-start gap-2 text-sm text-slate-500 max-w-xl animate-fade-up [animation-delay:400ms]">
                 <MapPin className="w-4 h-4 text-violet-600 shrink-0 mt-0.5" aria-hidden />
-                Our studio is in Sector 63, Noida. Clients work with us from all over India and abroad, including the USA, UK and Europe.
+                I work from Noida with clients across India, over calls, WhatsApp and video meetings.
               </p>
             </div>
 
@@ -264,7 +287,7 @@ export default async function HomePage() {
                 <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] border-4 border-white shadow-2xl shadow-slate-900/20">
                   <Image
                     src="/images/projects/scalepulse-b2b-growth-engine.jpg"
-                    alt="Planning a client website at Meta Web Studio"
+                    alt="Planning a website layout on a whiteboard"
                     fill
                     preload
                     fetchPriority="high"
@@ -274,7 +297,7 @@ export default async function HomePage() {
                 </div>
               </div>
               <div className="absolute bottom-10 left-0 aspect-[4/3] w-[46%] overflow-hidden rounded-3xl border-[6px] border-white shadow-2xl shadow-slate-900/25 animate-float-slow motion-loop">
-                <Image src="/images/services/website-designing.jpg" alt="Website design work on screen at Meta Web Studio, Noida" fill sizes="(min-width: 1024px) 22vw, 45vw" className="object-cover" />
+                <Image src="/images/services/website-designing.jpg" alt="Website design work on a desktop screen" fill sizes="(min-width: 1024px) 22vw, 45vw" className="object-cover" />
               </div>
               {statA && (
                 <div className="absolute top-8 left-[4%] flex items-center gap-3 rounded-2xl border border-white/60 bg-white/90 backdrop-blur px-4 py-3 shadow-xl shadow-slate-900/10 animate-float motion-loop">
@@ -318,8 +341,8 @@ export default async function HomePage() {
 
       {/* STATS BAND */}
       <section className="bg-gradient-to-r from-indigo-700 via-violet-700 to-fuchsia-600" aria-label="Key numbers">
-        <div className={`${container} grid grid-cols-2 lg:grid-cols-4`}>
-          {settings.homeStats.map((st, i) => (
+        <div className={`${container} grid grid-cols-2 ${STAT_COLS[stats.length] ?? "lg:grid-cols-4"}`}>
+          {stats.map((st, i) => (
             <div
               key={st.label}
               className={`py-10 px-4 text-center ${i % 2 === 1 ? "border-l border-white/15" : ""} ${i >= 2 ? "border-t border-white/15 lg:border-t-0" : ""} ${
@@ -339,7 +362,7 @@ export default async function HomePage() {
           <SectionHeading
             kicker="Services"
             title="Everything You Need to Win Customers Online"
-            desc="Hiring a separate designer, developer and marketer usually means three timelines and three sets of excuses. Here one team owns the whole job, so your site, your search rankings and your ads all push in the same direction: more paying customers."
+            desc="Hiring a separate designer, developer and marketer usually means three timelines and three sets of excuses. Here one person owns the whole job, so your site, your search rankings and your ads all push in the same direction: more paying customers."
             action={
               <Link href="/services" className="inline-flex items-center gap-1.5 text-sm font-bold text-violet-700 hover:text-violet-900 shrink-0">
                 Explore Every Service <ArrowRight className="w-4 h-4" aria-hidden />
@@ -350,7 +373,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* SEO INTRO — who we are, with links into every service area */}
+      {/* SEO INTRO — who I am, with links into every service area */}
       <section className="pb-24" aria-labelledby="partner-title">
         <div className={container}>
           <div className="grid lg:grid-cols-12 gap-10 rounded-3xl border border-violet-100 bg-aurora-soft p-8 sm:p-12">
@@ -369,10 +392,13 @@ export default async function HomePage() {
             <SectionHeading
               kicker="Selected Projects"
               title={
-                <>
-                  Work That Moves the
-                  <br className="hidden sm:block" /> Numbers That Matter
-                </>
+                hasResults ? (
+                  <>
+                    Real Numbers, <span className="text-gradient">Real Results</span>
+                  </>
+                ) : (
+                  "Recent Projects"
+                )
               }
               action={
                 <Link href="/portfolio" className="inline-flex items-center gap-1.5 text-sm font-bold text-violet-700 hover:text-violet-900 shrink-0">
@@ -395,7 +421,33 @@ export default async function HomePage() {
       )}
 
       {/* CLIENT REVIEWS — only published reviews; hidden when there are none */}
-      <TestimonialsSection reviews={reviews} />
+      <TestimonialsSection reviews={reviews} profiles={shownSocials(settings.socialLinks)} />
+      {reviews.length > 0 && (
+        // Review markup only exists when real, published reviews exist.
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@type": "ProfessionalService",
+            "@id": `${SITE_URL}/#organization`,
+            name: settings.siteName,
+            url: SITE_URL,
+            aggregateRating: {
+              "@type": "AggregateRating",
+              ratingValue: (reviews.reduce((n, r) => n + r.rating, 0) / reviews.length).toFixed(1),
+              reviewCount: reviews.length,
+              bestRating: 5,
+              worstRating: 1,
+            },
+            review: reviews.map((r) => ({
+              "@type": "Review",
+              author: { "@type": "Person", name: r.name },
+              reviewRating: { "@type": "Rating", ratingValue: r.rating, bestRating: 5, worstRating: 1 },
+              reviewBody: r.quote,
+              datePublished: r.createdAt.slice(0, 10),
+            })),
+          }}
+        />
+      )}
 
       {/* PROCESS — dark panel with step cards */}
       <section className="px-3 py-10 sm:px-5" aria-labelledby="process-title">
@@ -456,7 +508,7 @@ export default async function HomePage() {
       {/* WHY + INDUSTRIES */}
       <section className="py-24 bg-aurora-soft">
         <div className={container}>
-          <SectionHeading center kicker={`Why ${settings.siteName}`} title="Reasons Clients Stay With Us" />
+          <SectionHeading center kicker={`Why ${settings.siteName}`} title="Why Clients Keep Working With Me" />
           <div className="flex flex-wrap justify-center gap-5 *:w-full sm:*:w-[calc(50%-0.625rem)] lg:*:w-[calc(33.333%-0.834rem)]">
             {WHY.map(({ title, desc, Icon }) => (
               <div key={title} className={`${card} p-7`}>
@@ -482,7 +534,7 @@ export default async function HomePage() {
                   Shaped around how <span className="text-gradient">your customers</span> buy
                 </h2>
                 <p className="mt-4 text-slate-300 leading-relaxed">
-                  Buyers in every sector decide in their own way. We plan pages, features and campaigns around that decision, not around a
+                  Buyers in every sector decide in their own way. I plan pages, features and campaigns around that decision, not around a
                   generic template.
                 </p>
                 <Link

@@ -4,7 +4,7 @@ import { initials, REVIEW_SOURCES, type ReviewSource, type Testimonial } from "@
 
 type CardData = Pick<
   Testimonial,
-  "name" | "role" | "company" | "quote" | "rating" | "source" | "sourceUrl" | "highlight" | "avatarUrl" | "featured"
+  "name" | "role" | "company" | "country" | "quote" | "rating" | "source" | "sourceUrl" | "highlight" | "avatarUrl" | "featured"
 >;
 
 function GoogleG({ className = "w-3.5 h-3.5" }: { className?: string }) {
@@ -28,6 +28,18 @@ export function SourceIcon({ source }: { source: ReviewSource }) {
       return (
         <span className="w-3.5 h-3.5 rounded-[3px] bg-[#0A66C2] text-[8px] font-black leading-none text-white grid place-items-center" aria-hidden>
           in
+        </span>
+      );
+    case "UPWORK":
+      return (
+        <span className="w-3.5 h-3.5 rounded-[3px] bg-[#14A800] text-[7px] font-black leading-none text-white grid place-items-center" aria-hidden>
+          Up
+        </span>
+      );
+    case "FIVERR":
+      return (
+        <span className="w-3.5 h-3.5 rounded-full bg-[#1DBF73] text-[8px] font-black leading-none text-white grid place-items-center" aria-hidden>
+          fi
         </span>
       );
     case "JUSTDIAL":
@@ -56,7 +68,7 @@ export function Stars({ value, className = "w-4 h-4" }: { value: number; classNa
 }
 
 export function TestimonialCard({ t }: { t: CardData }) {
-  const meta = [t.role, t.company].filter(Boolean).join(", ");
+  const meta = [[t.role, t.company].filter(Boolean).join(", "), t.country].filter(Boolean).join(" · ");
   return (
     <figure
       className={`group relative flex flex-col h-full rounded-3xl border p-6 sm:p-7 transition-all duration-300 hover:-translate-y-1 ${
@@ -136,7 +148,14 @@ function fillerClass(reviews: Pick<Testimonial, "featured">[]) {
     .join(" ");
 }
 
-export default function TestimonialsSection({ reviews }: { reviews: Testimonial[] }) {
+const VERIFIED_LABEL: Record<string, string> = { upwork: "Upwork", fiverr: "Fiverr", linkedin: "LinkedIn" };
+
+/**
+ * Homepage reviews. Renders nothing until at least one real review is published in Admin → Reviews.
+ * `profiles` are the owner's public profile links (Upwork, Fiverr, LinkedIn) from Admin → Settings.
+ */
+export default function TestimonialsSection({ reviews, profiles = [] }: { reviews: Testimonial[]; profiles?: [string, string][] }) {
+  const verified = profiles.filter(([k]) => k in VERIFIED_LABEL);
   if (reviews.length === 0) return null;
   const avg = reviews.reduce((s, r) => s + r.rating, 0) / reviews.length;
   const sources = [...new Set(reviews.map((r) => r.source))];
@@ -163,11 +182,11 @@ export default function TestimonialsSection({ reviews }: { reviews: Testimonial[
             Client reviews
           </span>
           <h2 id="reviews-title" className="mt-6 text-4xl sm:text-5xl font-extrabold tracking-tight leading-[1.1]">
-            What Our Clients Say{" "}
-            <span className="text-gradient">About Working With Us</span>
+            What Clients Say{" "}
+            <span className="text-gradient">About Working With Me</span>
           </h2>
           <p className="mt-5 text-lg text-slate-300">
-            Honest feedback from business owners we have built websites, apps and marketing for.
+            Honest feedback from business owners I have built websites, apps and marketing for.
           </p>
         </div>
 
@@ -195,6 +214,23 @@ export default function TestimonialsSection({ reviews }: { reviews: Testimonial[
           </div>
         </div>
 
+        {verified.length > 0 && (
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-3 text-sm text-slate-300">
+            <span className="font-semibold">Verified on:</span>
+            {verified.map(([key, url]) => (
+              <a
+                key={key}
+                href={url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.05] px-3.5 py-1.5 font-semibold text-white hover:bg-white/10 transition"
+              >
+                <BadgeCheck className="w-4 h-4 text-emerald-400" aria-hidden /> {VERIFIED_LABEL[key]}
+              </a>
+            ))}
+          </div>
+        )}
+
         <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3 grid-flow-dense">
           {reviews.map((t) => (
             <div key={t.id} className={t.featured ? "md:col-span-2" : ""}>
@@ -205,9 +241,9 @@ export default function TestimonialsSection({ reviews }: { reviews: Testimonial[
             <div className={cta}>
               <div className="relative h-full overflow-hidden rounded-3xl border border-fuchsia-400/20 bg-gradient-to-br from-violet-500/10 via-fuchsia-600/10 to-orange-500/10 p-7 flex flex-col justify-center">
                 <div className="pointer-events-none absolute -right-16 -top-16 w-48 h-48 rounded-full bg-fuchsia-400/15 blur-3xl" aria-hidden />
-                <h3 className="relative text-2xl font-extrabold leading-snug">Your business could be our next success story</h3>
+                <h3 className="relative text-2xl font-extrabold leading-snug">Your business could be my next project</h3>
                 <p className="relative mt-3 text-slate-300">
-                  Tell us what you need. You get a clear plan and a fixed quote within 24 hours.
+                  Tell me what you need. You get a clear plan and a fixed quote within 24 hours.
                 </p>
                 <Link
                   href="/contact"

@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Meta Web Studio — Web Design & Digital Marketing, Noida",
     short_name: "Meta Web Studio",
-    description: "Website design, development, apps and digital marketing agency in Noida.",
+    description: "Website design, development, apps and SEO by a web developer in Noida.",
     start_url: "/",
     display: "standalone",
     background_color: "#ffffff",

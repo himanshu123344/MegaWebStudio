@@ -7,7 +7,7 @@ import { str } from "@/lib/json";
 
 // Public: the client accepts a proposal from its link. The unguessable token is the credential.
 export async function POST(req: NextRequest) {
-  if (!rateLimit(`accept:${clientIp(req)}`, 10, 10 * 60_000)) {
+  if (!(await rateLimit(`accept:${clientIp(req)}`, 10, 10 * 60_000))) {
     return NextResponse.json({ error: "Too many attempts. Please try again later." }, { status: 429 });
   }
   const body = await req.json().catch(() => null);

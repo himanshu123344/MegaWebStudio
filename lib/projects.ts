@@ -1,8 +1,12 @@
 import type { Project as ProjectRow } from "@prisma/client";
 import { isSafeUrl, parseJson, slugify, str } from "./json";
 
-export type Project = Omit<ProjectRow, "technologies" | "createdAt" | "updatedAt"> & {
+/** A measured outcome, e.g. { value: "+65%", label: "organic traffic in 6 months" }. Real numbers only. */
+export type ProjectResult = { value: string; label: string };
+
+export type Project = Omit<ProjectRow, "technologies" | "results" | "createdAt" | "updatedAt"> & {
   technologies: string[];
+  results: ProjectResult[];
   createdAt: string;
   updatedAt: string;
 };
@@ -13,6 +17,7 @@ export function toProject(row: ProjectRow): Project {
   return {
     ...row,
     technologies: parseJson<string[]>(row.technologies, []),
+    results: parseJson<ProjectResult[]>(row.results, []).filter((r) => r && r.value && r.label),
     createdAt: row.createdAt.toISOString(),
     updatedAt: row.updatedAt.toISOString(),
   };
@@ -28,10 +33,42 @@ export type ProjectInput = {
   technologies: string;
   imageUrl: string | null;
   liveUrl: string | null;
+  problem: string;
+  solution: string;
+  results: string; // JSON
   featured: boolean;
   concept: boolean;
   order: number;
 };
+
+/** Accepts an array of { value, label } or text with one result per line: "+65% | organic traffic in 6 months". */
+export function parseResults(raw: unknown): ProjectResult[] {
+  const rows: unknown[] = Array.isArray(raw) ? raw : typeof raw === "string" ? raw.split(/\r?\n/) : [];
+  return rows
+    .map((r) => {
+      if (typeof r === "string") {
+        const [value, ...rest] = r.split("|");
+        return { value: str(value, 24), label: str(rest.join("|"), 80) };
+      }
+      const o = (r ?? {}) as Record<string, unknown>;
+      return { value: str(o.value, 24), label: str(o.label, 80) };
+    })
+    .filter((r) => r.value && r.label)
+    .slice(0, 6);
+}
+
+/** Case-study fields still empty on a client project (shown in the admin so nothing is invented). */
+export function missingCaseStudyFields(p: Pick<Project, "concept" | "clientName" | "problem" | "solution" | "results" | "liveUrl" | "imageUrl">) {
+  if (p.concept) return [];
+  return [
+    !p.clientName && "[CLIENT NAME]",
+    !p.problem && "[PROBLEM]",
+    !p.solution && "[SOLUTION]",
+    p.results.length === 0 && "[RESULT]",
+    !p.liveUrl && "[LIVE LINK]",
+    !p.imageUrl && "[SCREENSHOT]",
+  ].filter(Boolean) as string[];
+}
 
 export function validateProjectInput(
   body: unknown
@@ -70,6 +107,9 @@ export function validateProjectInput(
       technologies: JSON.stringify(technologies),
       imageUrl: imageUrl || null,
       liveUrl: liveUrl || null,
+      problem: str(b.problem, 3000),
+      solution: str(b.solution, 5000),
+      results: JSON.stringify(parseResults(b.results)),
       featured: b.featured === true,
       concept: b.concept === true,
       order: Number.isFinite(order) ? Math.trunc(order) : 0,

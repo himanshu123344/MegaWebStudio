@@ -105,6 +105,9 @@ model Project {
   technologies String   // JSON string
   imageUrl     String?
   liveUrl      String?
+  problem      String   @default("") // case study: the client's problem
+  solution     String   @default("") // case study: what was built
+  results      String   @default("[]") // JSON: [{ value, label }] real, measured results only
   featured     Boolean  @default(false)
   concept      Boolean  @default(false) // our own concept design, labelled on the site
   order        Int      @default(0)
@@ -179,9 +182,10 @@ model Testimonial {
   name      String
   role      String   @default("")
   company   String   @default("")
+  country   String   @default("")
   quote     String
   rating    Int      @default(5)
-  source    String   @default("DIRECT") // GOOGLE | CLUTCH | LINKEDIN | JUSTDIAL | DIRECT
+  source    String   @default("DIRECT") // GOOGLE | UPWORK | FIVERR | LINKEDIN | CLUTCH | JUSTDIAL | DIRECT
   sourceUrl String?
   highlight String   @default("")
   avatarUrl String?
@@ -192,4 +196,11 @@ model Testimonial {
   updatedAt DateTime @default(now()) @updatedAt
 
   @@index([published, order])
+}
+
+/** Fixed-window request counter shared by all server instances (in-memory limits don't survive serverless). */
+model RateLimit {
+  key         String @id
+  count       Int    @default(0)
+  windowStart Int    // unix seconds
 }

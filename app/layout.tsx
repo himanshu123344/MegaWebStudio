@@ -8,12 +8,12 @@ const body = DM_Sans({ subsets: ["latin"], display: "swap", variable: "--font-bo
 const display = Sora({ subsets: ["latin"], display: "swap", variable: "--font-heading" });
 
 const DESCRIPTION =
-  "Noida agency for website design, development, mobile apps and SEO. 150+ projects delivered. Transparent pricing from ₹25,000. Get a free quote.";
+  "Website design, development, apps and SEO by Himanshu Verma, a web developer in Noida. You work with me directly. Websites from ₹25,000. Free quote.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Web Design & Digital Marketing Agency Noida | Meta Web Studio",
+    default: "Web Designer & Developer in Noida | Meta Web Studio",
     template: "%s | Meta Web Studio",
   },
   description: DESCRIPTION,
@@ -22,12 +22,12 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "Meta Web Studio",
     locale: "en_IN",
-    title: "Web Design & Digital Marketing Agency Noida | Meta Web Studio",
+    title: "Web Designer & Developer in Noida | Meta Web Studio",
     description: DESCRIPTION,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Web Design & Digital Marketing Agency Noida | Meta Web Studio",
+    title: "Web Designer & Developer in Noida | Meta Web Studio",
     description: DESCRIPTION,
   },
   robots: { index: true, follow: true },
