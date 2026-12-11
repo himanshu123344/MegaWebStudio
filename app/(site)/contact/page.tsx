@@ -22,7 +22,7 @@ export default async function ContactPage({ searchParams }: Props) {
   const wa = whatsappLink(settings.whatsappNumber);
 
   const items = [
-    { Icon: Phone, label: "Call Us", value: settings.contactPhone, href: `tel:${settings.contactPhone.replace(/[^\d+]/g, "")}`, color: "text-blue-600 bg-blue-50" },
+    { Icon: Phone, label: "Call Us", value: settings.contactPhone, href: `tel:${settings.contactPhone.replace(/[^\d+]/g, "")}`, color: "text-violet-600 bg-violet-50" },
     ...(wa ? [{ Icon: WhatsAppIcon, label: "WhatsApp", value: "Chat with our team", href: wa, external: true, color: "text-emerald-600 bg-emerald-50" }] : []),
     { Icon: Mail, label: "Email Us", value: settings.contactEmail, href: `mailto:${settings.contactEmail}`, color: "text-violet-600 bg-violet-50" },
   ];
@@ -30,9 +30,9 @@ export default async function ContactPage({ searchParams }: Props) {
   return (
     <>
       <PageHero
-        kicker="Contact Us"
+        kicker="Get in Touch"
         title={`Contact ${settings.siteName}`}
-        desc="Tell us about your project and we will reply within 24 hours with questions, ideas and a clear quote. No pressure, no jargon."
+        desc="Share a little about your project. Within 24 hours we come back with questions, ideas and a clear price. No pressure and no jargon."
       />
       <section className="py-16">
         <div className={`${container} grid lg:grid-cols-12 gap-10`}>
@@ -74,7 +74,7 @@ export default async function ContactPage({ searchParams }: Props) {
             <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
               <h2 className="font-bold text-slate-900">What happens next</h2>
               <ol className="mt-4 space-y-3">
-                {["We read your message.", "We call or message you to understand the goal.", "You receive a fixed quote and timeline."].map((step, i) => (
+                {["We read your message carefully.", "We call or message to understand your goal.", "You get a fixed price and timeline in writing."].map((step, i) => (
                   <li key={step} className="flex items-start gap-3 text-sm text-slate-600">
                     <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-slate-900 text-xs font-bold text-white">{i + 1}</span>
                     <span className="pt-0.5">{step}</span>

@@ -8,6 +8,8 @@ import {
   Briefcase,
   Building2,
   CheckCircle2,
+  Code2,
+  Compass,
   Flower2,
   GraduationCap,
   Headphones,
@@ -15,6 +17,8 @@ import {
   Landmark,
   Layers,
   MapPin,
+  PenTool,
+  Rocket,
   ShieldCheck,
   ShoppingBag,
   Sparkles,
@@ -48,37 +52,57 @@ export const metadata: Metadata = pageMetadata({
 });
 
 const PROCESS = [
-  { step: "01", title: "Discover", desc: "We study your business, customers and competitors before opening any design tool." },
-  { step: "02", title: "Plan & Design", desc: "You get a clear sitemap, wireframes and a visual design to approve." },
-  { step: "03", title: "Build & Launch", desc: "We develop, test on real devices and launch with speed and security checks done." },
-  { step: "04", title: "Grow", desc: "After launch we track results and improve rankings, leads and conversions every month." },
+  {
+    step: "01",
+    title: "Understand the Business",
+    desc: "We learn how you earn, who buys from you and who you compete with, before a single screen is designed.",
+    Icon: Compass,
+  },
+  {
+    step: "02",
+    title: "Map the Pages & Design",
+    desc: "You sign off a page plan, wireframes and the visual look, so the build holds no surprises.",
+    Icon: PenTool,
+  },
+  {
+    step: "03",
+    title: "Develop & Test",
+    desc: "We code the site, try it on real phones and browsers, then tune speed and security before go-live.",
+    Icon: Code2,
+  },
+  {
+    step: "04",
+    title: "Launch & Keep Improving",
+    desc: "After launch we watch the numbers and keep lifting rankings, enquiries and sales, month after month.",
+    Icon: Rocket,
+  },
 ];
 
 const WHY = [
-  { title: "One accountable team", desc: "No handoffs between agencies. One point of contact from brief to launch.", Icon: Layers },
+  { title: "One team, one contact", desc: "You speak with the same people from kickoff to launch. Your project never bounces between agencies.", Icon: Layers },
   {
-    title: "Built for search from day one",
-    desc: "Clean code, fast loading, proper headings and schema are part of every build, not an add-on.",
+    title: "Search-friendly by default",
+    desc: "Lean code, quick pages, tidy headings and structured data come with every build. They are never sold as extras.",
     Icon: Zap,
   },
   {
-    title: "Ready for AI search",
-    desc: "Your content is structured so Google, ChatGPT and other AI tools can understand and recommend you.",
+    title: "Prepared for AI answers",
+    desc: "We organise your content so Google, ChatGPT and similar assistants can read it and mention your business.",
     Icon: Sparkles,
   },
-  { title: "Transparent pricing", desc: "You know the cost and timeline before we start.", Icon: ShieldCheck },
-  { title: "Support after launch", desc: "Fixes, updates and monthly reports are available when you need them.", Icon: Headphones },
+  { title: "No surprise bills", desc: "Scope, price and timeline are agreed in writing before any work begins.", Icon: ShieldCheck },
+  { title: "We stay after go-live", desc: "Updates, fixes and monthly reports are there whenever you need them.", Icon: Headphones },
 ];
 
 const INDUSTRIES = [
-  { name: "Healthcare & Clinics", desc: "Appointment booking, doctor profiles and local SEO.", Icon: HeartPulse, tint: "from-rose-500 to-pink-500" },
-  { name: "Real Estate", desc: "Property listings, enquiry forms and lead ads.", Icon: Building2, tint: "from-amber-500 to-orange-500" },
-  { name: "Education", desc: "Course pages, admissions and student portals.", Icon: GraduationCap, tint: "from-sky-500 to-blue-600" },
-  { name: "eCommerce & Fashion", desc: "Online stores, UPI checkout and catalogue ads.", Icon: ShoppingBag, tint: "from-violet-500 to-purple-600" },
-  { name: "Fintech", desc: "Secure dashboards, onboarding and trust-first design.", Icon: Landmark, tint: "from-emerald-500 to-teal-600" },
-  { name: "Logistics", desc: "Quote forms, tracking pages and B2B lead flows.", Icon: Truck, tint: "from-cyan-500 to-sky-600" },
-  { name: "Spas & Salons", desc: "Service menus, online booking and Instagram growth.", Icon: Flower2, tint: "from-fuchsia-500 to-pink-600" },
-  { name: "Professional Services", desc: "Credible sites for CA, legal and consulting firms.", Icon: Briefcase, tint: "from-indigo-500 to-blue-700" },
+  { name: "Healthcare & Clinics", desc: "Online appointments, doctor pages and near-me search visibility.", Icon: HeartPulse, tint: "from-rose-500 to-pink-500" },
+  { name: "Real Estate", desc: "Project microsites, enquiry capture and site-visit campaigns.", Icon: Building2, tint: "from-amber-500 to-orange-500" },
+  { name: "Education", desc: "Course listings, admission forms and student login areas.", Icon: GraduationCap, tint: "from-sky-500 to-indigo-600" },
+  { name: "eCommerce & Fashion", desc: "Shops with UPI checkout and product catalogue ads.", Icon: ShoppingBag, tint: "from-violet-500 to-purple-600" },
+  { name: "Fintech", desc: "Clear dashboards, smooth sign-ups and design that earns trust.", Icon: Landmark, tint: "from-emerald-500 to-teal-600" },
+  { name: "Logistics", desc: "Rate request forms, shipment tracking and B2B enquiries.", Icon: Truck, tint: "from-cyan-500 to-sky-600" },
+  { name: "Spas & Salons", desc: "Treatment menus, slot booking and Instagram reach.", Icon: Flower2, tint: "from-fuchsia-500 to-pink-600" },
+  { name: "Professional Services", desc: "Polished sites for CAs, lawyers and consultants.", Icon: Briefcase, tint: "from-indigo-500 to-violet-700" },
 ];
 
 /** Large featured case study card (image with text overlay). */
@@ -106,7 +130,7 @@ function FeaturedProjectLarge({ p }: { p: Project }) {
             </span>
           ))}
           <span className="ml-auto inline-flex items-center gap-1.5 text-sm font-bold">
-            View Case Study <ArrowUpRight className="w-4 h-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
+            See the Project <ArrowUpRight className="w-4 h-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
           </span>
         </div>
       </div>
@@ -130,15 +154,15 @@ function FeaturedProjectSmall({ p, index }: { p: Project; index: number }) {
       </div>
       <div className="col-span-3 flex flex-col justify-between p-6">
         <div>
-          <p className="text-[11px] font-bold uppercase tracking-wider text-blue-600">
+          <p className="text-[11px] font-bold uppercase tracking-wider text-violet-600">
             {p.category}
             {p.concept && <span className="ml-2 text-cyan-600">· Concept</span>}
           </p>
-          <h3 className="mt-2 text-lg font-bold text-slate-900 leading-snug group-hover:text-blue-600 transition">{p.title}</h3>
+          <h3 className="mt-2 text-lg font-bold text-slate-900 leading-snug group-hover:text-violet-700 transition">{p.title}</h3>
           <p className="mt-2 text-sm text-slate-600 leading-relaxed line-clamp-3">{p.summary}</p>
         </div>
-        <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-blue-600">
-          View Case Study <ArrowRight className="w-3.5 h-3.5" aria-hidden />
+        <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-violet-700">
+          See the Project <ArrowRight className="w-3.5 h-3.5" aria-hidden />
         </span>
       </div>
     </Link>
@@ -172,10 +196,10 @@ export default async function HomePage() {
       />
 
       {/* HERO — copy + animated photo collage */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-slate-50 via-white to-white">
+      <section className="relative overflow-hidden bg-aurora">
         <div className="absolute inset-0 bg-hero-grid" aria-hidden />
-        <div className="absolute -top-32 right-[-8%] h-[520px] w-[520px] rounded-full bg-blue-200/50 blur-3xl animate-blob motion-loop" aria-hidden />
-        <div className="absolute top-48 -left-40 h-[440px] w-[440px] rounded-full bg-violet-200/45 blur-3xl animate-blob motion-loop [animation-delay:-7s]" aria-hidden />
+        <div className="absolute -top-32 right-[-8%] h-[520px] w-[520px] rounded-full bg-violet-200/50 blur-3xl animate-blob motion-loop" aria-hidden />
+        <div className="absolute top-48 -left-40 h-[440px] w-[440px] rounded-full bg-pink-200/45 blur-3xl animate-blob motion-loop [animation-delay:-7s]" aria-hidden />
         <div className={`${container} relative pt-12 pb-20 lg:pt-20 lg:pb-28`}>
           <div className="grid lg:grid-cols-[1.05fr_1fr] gap-14 lg:gap-12 items-center">
             <div>
@@ -184,26 +208,26 @@ export default async function HomePage() {
                   <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75 animate-ping motion-loop" />
                   <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500" />
                 </span>
-                Design · Development · Apps · Marketing
+                Websites · Apps · SEO · Paid Ads
               </span>
               <h1 className="mt-7 font-display text-[2.5rem] sm:text-[3.6rem] font-extrabold tracking-tight text-slate-900 leading-[1.05]">
                 Website Design &amp;{" "}
-                <span className="bg-gradient-to-r from-blue-600 via-violet-600 to-blue-600 bg-[length:200%_auto] bg-clip-text text-transparent animate-gradient-x motion-loop">
+                <span className="text-gradient">
                   Digital Marketing Agency
                 </span>{" "}
                 in Noida
               </h1>
               <p className="mt-6 text-lg text-slate-600 leading-relaxed max-w-xl animate-fade-up [animation-delay:120ms]">
-                We design, build and market websites that load fast, rank on Google and turn visitors into enquiries. One team for design,
-                development, apps and growth.
+                From the first sketch to the first sale, we plan, design and grow websites that open quickly, show up on Google and give
+                visitors a clear reason to call you. Design, code, apps and marketing all sit with one team.
               </p>
               <div className="mt-9 flex flex-wrap gap-3.5 animate-fade-up [animation-delay:220ms]">
                 <Link
                   href="/contact"
-                  className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 px-7 py-3.5 font-bold text-white shadow-xl shadow-blue-600/30 transition hover:-translate-y-0.5 hover:shadow-blue-600/40"
+                  className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-500 px-7 py-3.5 font-bold text-white shadow-xl shadow-violet-600/30 transition hover:-translate-y-0.5 hover:shadow-fuchsia-600/40"
                 >
                   <span className="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/35 to-transparent animate-shine motion-loop" aria-hidden />
-                  <span className="relative">Get a Free Quote</span>
+                  <span className="relative">Plan My Project</span>
                   <ArrowRight className="relative w-4 h-4 transition-transform group-hover:translate-x-1" aria-hidden />
                 </Link>
                 {wa && (
@@ -213,20 +237,20 @@ export default async function HomePage() {
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-7 py-3.5 font-bold text-slate-900 shadow-sm transition hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-md"
                   >
-                    <WhatsAppIcon className="w-5 h-5 text-[#25D366]" /> Chat on WhatsApp
+                    <WhatsAppIcon className="w-5 h-5 text-[#25D366]" /> Message on WhatsApp
                   </a>
                 )}
               </div>
               <ul className="mt-9 flex flex-wrap gap-x-6 gap-y-2.5 text-[15px] font-medium text-slate-700 animate-fade-up [animation-delay:320ms]">
-                {["Fixed-price quotes", "Fast, SEO-ready builds", "Support after launch"].map((t) => (
+                {["Price agreed upfront", "Mobile-first, quick pages", "Help after go-live"].map((t) => (
                   <li key={t} className="flex items-center gap-2">
                     <CheckCircle2 className="w-[18px] h-[18px] text-emerald-500" aria-hidden /> {t}
                   </li>
                 ))}
               </ul>
               <p className="mt-6 flex items-start gap-2 text-sm text-slate-500 max-w-xl animate-fade-up [animation-delay:400ms]">
-                <MapPin className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" aria-hidden />
-                Based in Sector 63, Noida. Working with businesses across India, the USA, the UK and Europe.
+                <MapPin className="w-4 h-4 text-violet-600 shrink-0 mt-0.5" aria-hidden />
+                Our studio is in Sector 63, Noida. Clients work with us from all over India and abroad, including the USA, UK and Europe.
               </p>
             </div>
 
@@ -234,13 +258,13 @@ export default async function HomePage() {
             <div className="relative mx-auto w-full max-w-xl lg:max-w-none animate-rise">
               <div className="relative ml-auto w-[82%]">
                 <div
-                  className="absolute -inset-3 rounded-[2.4rem] bg-[conic-gradient(from_0deg,#2563eb,#7c3aed,#06b6d4,#2563eb)] opacity-60 blur-xl animate-spin-slow motion-loop"
+                  className="absolute -inset-3 rounded-[2.4rem] bg-[conic-gradient(from_0deg,#6366f1,#a855f7,#ec4899,#fb923c,#6366f1)] opacity-60 blur-xl animate-spin-slow motion-loop"
                   aria-hidden
                 />
                 <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] border-4 border-white shadow-2xl shadow-slate-900/20">
                   <Image
                     src="/images/projects/scalepulse-b2b-growth-engine.jpg"
-                    alt="Our team planning a client project"
+                    alt="Planning a client website at MetaWebStudio"
                     fill
                     preload
                     fetchPriority="high"
@@ -264,9 +288,9 @@ export default async function HomePage() {
                 </div>
               )}
               {statD && (
-                <div className="absolute -bottom-4 right-6 rounded-2xl bg-slate-900 px-5 py-4 text-white shadow-xl shadow-slate-900/30 animate-float motion-loop [animation-delay:-3s]">
+                <div className="absolute -bottom-4 right-6 rounded-2xl bg-gradient-to-br from-indigo-600 via-violet-600 to-fuchsia-500 px-5 py-4 text-white shadow-xl shadow-violet-900/30 animate-float motion-loop [animation-delay:-3s]">
                   <span className="block font-display text-2xl font-extrabold leading-none">{statD.value}</span>
-                  <span className="block text-xs text-slate-300 mt-1">{statD.label}</span>
+                  <span className="block text-xs text-white/80 mt-1">{statD.label}</span>
                 </div>
               )}
             </div>
@@ -284,7 +308,7 @@ export default async function HomePage() {
               {categories.flatMap((c) => c.services).map((s) => (
                 <li key={`${copy}-${s.id}`} className="flex items-center gap-6 px-6 text-sm font-semibold text-slate-500 whitespace-nowrap">
                   {s.title}
-                  <Sparkles className="w-3.5 h-3.5 text-blue-500" />
+                  <Sparkles className="w-3.5 h-3.5 text-fuchsia-500" />
                 </li>
               ))}
             </ul>
@@ -293,17 +317,17 @@ export default async function HomePage() {
       </div>
 
       {/* STATS BAND */}
-      <section className="bg-slate-900" aria-label="Key numbers">
+      <section className="bg-gradient-to-r from-indigo-700 via-violet-700 to-fuchsia-600" aria-label="Key numbers">
         <div className={`${container} grid grid-cols-2 lg:grid-cols-4`}>
           {settings.homeStats.map((st, i) => (
             <div
               key={st.label}
-              className={`py-10 px-4 text-center ${i % 2 === 1 ? "border-l border-white/10" : ""} ${i >= 2 ? "border-t border-white/10 lg:border-t-0" : ""} ${
-                i === 2 ? "lg:border-l lg:border-white/10" : ""
+              className={`py-10 px-4 text-center ${i % 2 === 1 ? "border-l border-white/15" : ""} ${i >= 2 ? "border-t border-white/15 lg:border-t-0" : ""} ${
+                i === 2 ? "lg:border-l lg:border-white/15" : ""
               }`}
             >
               <p className="font-display text-4xl sm:text-5xl font-extrabold text-white">{st.value}</p>
-              <p className="mt-2 text-sm text-slate-400">{st.label}</p>
+              <p className="mt-2 text-sm text-white/75">{st.label}</p>
             </div>
           ))}
         </div>
@@ -313,12 +337,12 @@ export default async function HomePage() {
       <section className="py-24">
         <div className={container}>
           <SectionHeading
-            kicker="What We Do"
-            title="Web, App and Marketing Services Under One Roof"
-            desc="Most businesses juggle a designer, a developer and a marketer who never talk to each other. At MetaWebStudio one team handles all of it, so your website, your ads and your SEO work towards the same goal: more customers."
+            kicker="Services"
+            title="Everything You Need to Win Customers Online"
+            desc="Hiring a separate designer, developer and marketer usually means three timelines and three sets of excuses. Here one team owns the whole job, so your site, your search rankings and your ads all push in the same direction: more paying customers."
             action={
-              <Link href="/services" className="inline-flex items-center gap-1.5 text-sm font-bold text-blue-600 hover:text-blue-700 shrink-0">
-                View All Services <ArrowRight className="w-4 h-4" aria-hidden />
+              <Link href="/services" className="inline-flex items-center gap-1.5 text-sm font-bold text-violet-700 hover:text-violet-900 shrink-0">
+                Explore Every Service <ArrowRight className="w-4 h-4" aria-hidden />
               </Link>
             }
           />
@@ -329,7 +353,7 @@ export default async function HomePage() {
       {/* SEO INTRO — who we are, with links into every service area */}
       <section className="pb-24" aria-labelledby="partner-title">
         <div className={container}>
-          <div className="grid lg:grid-cols-12 gap-10 rounded-3xl border border-slate-200 bg-slate-50 p-8 sm:p-12">
+          <div className="grid lg:grid-cols-12 gap-10 rounded-3xl border border-violet-100 bg-aurora-soft p-8 sm:p-12">
             <h2 id="partner-title" className="lg:col-span-4 font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 leading-tight">
               Your Web Design and Digital Marketing Partner in Noida
             </h2>
@@ -340,19 +364,19 @@ export default async function HomePage() {
 
       {/* WORK — bento */}
       {projects.length > 0 && (
-        <section className="py-24 bg-slate-50 border-y border-slate-200">
+        <section className="py-24 bg-aurora-soft">
           <div className={container}>
             <SectionHeading
-              kicker="Featured Work"
+              kicker="Selected Projects"
               title={
                 <>
-                  Built for Real Business Results,
-                  <br className="hidden sm:block" /> Not Vanity Metrics
+                  Work That Moves the
+                  <br className="hidden sm:block" /> Numbers That Matter
                 </>
               }
               action={
-                <Link href="/portfolio" className="inline-flex items-center gap-1.5 text-sm font-bold text-blue-600 hover:text-blue-700 shrink-0">
-                  View Full Portfolio <ArrowRight className="w-4 h-4" aria-hidden />
+                <Link href="/portfolio" className="inline-flex items-center gap-1.5 text-sm font-bold text-violet-700 hover:text-violet-900 shrink-0">
+                  Browse All Work <ArrowRight className="w-4 h-4" aria-hidden />
                 </Link>
               }
             />
@@ -373,38 +397,71 @@ export default async function HomePage() {
       {/* CLIENT REVIEWS — only published reviews; hidden when there are none */}
       <TestimonialsSection reviews={reviews} />
 
-      {/* PROCESS — timeline */}
-      <section className="py-24">
-        <div className={container}>
-          <SectionHeading center kicker="How We Work" title="A Simple 4-Step Process" desc="You always know what happens next, and what it costs." />
-          <div className="relative">
-          <div className="absolute left-7 top-7 bottom-7 w-px bg-gradient-to-b from-blue-600 via-violet-500 to-emerald-500 lg:left-[12.5%] lg:right-[12.5%] lg:top-7 lg:bottom-auto lg:h-px lg:w-auto lg:bg-gradient-to-r" aria-hidden />
-          <ol className="relative grid gap-10 lg:grid-cols-4 lg:gap-6">
-            {PROCESS.map((p) => (
-              <li key={p.step} className="relative flex gap-5 lg:flex-col lg:items-center lg:text-center">
-                <span className="relative z-10 flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-slate-900 font-display text-lg font-extrabold text-white shadow-lg shadow-slate-900/20 ring-8 ring-white">
-                  {p.step}
-                </span>
-                <div className="lg:mt-6">
-                  <h3 className="text-lg font-bold text-slate-900">{p.title}</h3>
-                  <p className="mt-2 text-sm text-slate-600 leading-relaxed lg:max-w-[16rem] lg:mx-auto">{p.desc}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
+      {/* PROCESS — dark panel with step cards */}
+      <section className="px-3 py-10 sm:px-5" aria-labelledby="process-title">
+        <div className="relative overflow-hidden rounded-[2rem] bg-night text-white">
+          <div className="absolute inset-0 bg-dot-grid" aria-hidden />
+          <div className="absolute inset-x-0 top-0 h-64 bg-gradient-to-b from-white/[0.06] to-transparent" aria-hidden />
+          <div className={`${container} relative py-20 sm:py-24`}>
+            <div className="text-center max-w-3xl mx-auto">
+              <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.25em] text-white">
+                <span className="h-1.5 w-1.5 rounded-full bg-violet-400" aria-hidden /> How a Project Runs
+              </p>
+              <h2 id="process-title" className="mt-4 font-display text-4xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+                From First Call to <span className="text-gradient">Launch Day</span>
+              </h2>
+              <p className="mt-5 text-slate-300 leading-relaxed">
+                A clear routine, so you always know what is happening now, what comes next and what it costs.
+              </p>
+            </div>
+
+            <ol className="relative mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              <span className="absolute left-0 right-0 top-[22px] hidden h-px bg-white/10 lg:block" aria-hidden />
+              {PROCESS.map(({ step, title, desc, Icon }) => (
+                <li key={step} className="relative">
+                  <span className="relative inline-flex items-center gap-2.5 rounded-xl bg-[#1e2540] px-4 py-2.5 text-sm font-semibold uppercase tracking-[0.2em] text-white ring-1 ring-white/10">
+                    <span className="h-1.5 w-1.5 rounded-full bg-violet-400" aria-hidden />
+                    Step {step}
+                  </span>
+                  <div className="group mt-8 h-[calc(100%-4.75rem)] rounded-3xl bg-white/[0.05] p-7 ring-1 ring-white/10 backdrop-blur transition duration-300 hover:-translate-y-1 hover:bg-white/[0.08]">
+                    <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-500/25 to-fuchsia-500/20 ring-1 ring-white/10 transition group-hover:scale-105">
+                      <Icon className="h-7 w-7 text-violet-200" strokeWidth={1.6} aria-hidden />
+                    </span>
+                    <h3 className="mt-8 font-display text-xl font-bold">{title}</h3>
+                    <p className="mt-3 text-[15px] text-slate-300 leading-relaxed">{desc}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+
+            <div className="mt-14 flex flex-col items-center justify-center gap-5 sm:flex-row">
+              <div className="flex -space-x-3" aria-hidden>
+                {[Compass, PenTool, Code2, Rocket].map((Icon, i) => (
+                  <span
+                    key={i}
+                    className="flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 via-violet-500 to-fuchsia-500 ring-4 ring-[#0d1226]"
+                  >
+                    <Icon className="h-5 w-5 text-white" aria-hidden />
+                  </span>
+                ))}
+              </div>
+              <p className="max-w-sm text-center text-slate-200 sm:text-left">
+                Every stage ends with a written update and your approval, so nothing moves forward on guesswork.
+              </p>
+            </div>
           </div>
         </div>
       </section>
 
       {/* WHY + INDUSTRIES */}
-      <section className="py-24 bg-slate-50 border-y border-slate-200">
+      <section className="py-24 bg-aurora-soft">
         <div className={container}>
-          <SectionHeading center kicker={`Why ${settings.siteName}`} title="Why Businesses Choose Us" />
+          <SectionHeading center kicker={`Why ${settings.siteName}`} title="Reasons Clients Stay With Us" />
           <div className="flex flex-wrap justify-center gap-5 *:w-full sm:*:w-[calc(50%-0.625rem)] lg:*:w-[calc(33.333%-0.834rem)]">
             {WHY.map(({ title, desc, Icon }) => (
               <div key={title} className={`${card} p-7`}>
-                <span className="w-11 h-11 rounded-xl bg-blue-50 flex items-center justify-center">
-                  <Icon className="w-5 h-5 text-blue-600" aria-hidden />
+                <span className="w-11 h-11 rounded-xl bg-gradient-to-br from-indigo-500 via-violet-500 to-fuchsia-500 flex items-center justify-center shadow-md shadow-violet-500/25">
+                  <Icon className="w-5 h-5 text-white" aria-hidden />
                 </span>
                 <h3 className="mt-5 text-lg font-bold text-slate-900">{title}</h3>
                 <p className="mt-2 text-sm text-slate-600 leading-relaxed">{desc}</p>
@@ -412,33 +469,34 @@ export default async function HomePage() {
             ))}
           </div>
 
-          <div className="relative mt-16 overflow-hidden rounded-[2rem] bg-slate-950 p-8 sm:p-12 text-white">
+          <div className="relative mt-16 overflow-hidden rounded-[2rem] bg-night p-8 sm:p-12 text-white">
             <div className="absolute inset-0 bg-hero-grid opacity-[0.15] invert" aria-hidden />
-            <div className="absolute -top-24 -left-24 h-80 w-80 rounded-full bg-blue-600/30 blur-3xl animate-blob motion-loop" aria-hidden />
-            <div className="absolute -bottom-28 right-0 h-80 w-80 rounded-full bg-violet-600/25 blur-3xl animate-blob motion-loop [animation-delay:-8s]" aria-hidden />
+            <div className="absolute -top-24 -left-24 h-80 w-80 rounded-full bg-violet-600/30 blur-3xl animate-blob motion-loop" aria-hidden />
+            <div className="absolute -bottom-28 right-0 h-80 w-80 rounded-full bg-fuchsia-600/20 blur-3xl animate-blob motion-loop [animation-delay:-8s]" aria-hidden />
             <div className="relative grid gap-10 lg:grid-cols-[0.8fr_1.6fr] lg:gap-14 items-center">
               <div>
-                <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-bold uppercase tracking-[0.2em] text-blue-300">
+                <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-bold uppercase tracking-[0.2em] text-violet-300">
                   <Layers className="w-3.5 h-3.5" aria-hidden /> Industries
                 </span>
                 <h2 className="mt-5 font-display text-3xl sm:text-4xl font-extrabold leading-tight">
-                  Built for the way <span className="bg-gradient-to-r from-blue-400 to-violet-400 bg-clip-text text-transparent">your industry</span> sells
+                  Shaped around how <span className="text-gradient">your customers</span> buy
                 </h2>
                 <p className="mt-4 text-slate-300 leading-relaxed">
-                  Every industry wins customers differently. We plan the pages, features and campaigns around how your buyers actually decide.
+                  Buyers in every sector decide in their own way. We plan pages, features and campaigns around that decision, not around a
+                  generic template.
                 </p>
                 <Link
                   href="/contact"
-                  className="group mt-8 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold text-slate-900 transition hover:-translate-y-0.5 hover:bg-blue-50"
+                  className="group mt-8 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold text-slate-900 transition hover:-translate-y-0.5 hover:bg-violet-50"
                 >
-                  Discuss Your Project <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" aria-hidden />
+                  Talk About Your Industry <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" aria-hidden />
                 </Link>
               </div>
               <ul className="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-3.5" role="list">
                 {INDUSTRIES.map(({ name, desc, Icon, tint }) => (
                   <li
                     key={name}
-                    className="group relative rounded-2xl border border-white/10 bg-white/[0.04] p-4 sm:p-5 backdrop-blur transition duration-300 hover:-translate-y-1 hover:border-white/25 hover:bg-white/[0.08]"
+                    className="group relative rounded-2xl border border-white/15 bg-white/[0.04] p-4 sm:p-5 backdrop-blur transition duration-300 hover:-translate-y-1 hover:border-white/25 hover:bg-white/[0.08]"
                   >
                     <span
                       className={`flex w-11 h-11 items-center justify-center rounded-xl bg-gradient-to-br ${tint} shadow-lg shadow-black/20 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6`}
@@ -460,11 +518,11 @@ export default async function HomePage() {
         <section className="py-24">
           <div className={container}>
             <SectionHeading
-              kicker="Latest Insights"
-              title="Guides From Our Blog"
+              kicker="From the Blog"
+              title="Practical Reads for Business Owners"
               action={
-                <Link href="/blog" className="inline-flex items-center gap-1.5 text-sm font-bold text-blue-600 hover:text-blue-700 shrink-0">
-                  Read All Articles <ArrowRight className="w-4 h-4" aria-hidden />
+                <Link href="/blog" className="inline-flex items-center gap-1.5 text-sm font-bold text-violet-700 hover:text-violet-900 shrink-0">
+                  See Every Article <ArrowRight className="w-4 h-4" aria-hidden />
                 </Link>
               }
             />
@@ -478,17 +536,17 @@ export default async function HomePage() {
       )}
 
       {/* FAQ */}
-      <section className="py-24 bg-slate-50 border-y border-slate-200">
+      <section className="py-24 bg-aurora-soft">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionHeading center kicker="FAQ" title="Frequently Asked Questions" desc="Straight answers on cost, timelines, SEO, editing and support." />
+          <SectionHeading center kicker="Questions" title="Frequently Asked Questions" desc="Quick answers about pricing, timelines, SEO, updates and support." />
           <FaqAccordion items={HOME_FAQS} />
         </div>
       </section>
 
       <CtaBanner
-        title="Ready to Grow Your Business Online?"
-        desc={`Tell us what you need and we will reply within 24 hours with a clear plan and quote. Call or WhatsApp ${settings.contactPhone}, or send us a message.`}
-        cta="Start Your Project"
+        title="Let's Build Something That Brings in Customers"
+        desc={`Share a few lines about your business and you will hear back within 24 hours with a plan and a price. Prefer to talk? Call or WhatsApp ${settings.contactPhone}.`}
+        cta="Plan My Project"
         whatsapp={wa}
       />
     </>

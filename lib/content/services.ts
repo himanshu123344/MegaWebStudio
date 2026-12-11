@@ -218,7 +218,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
     seoTitle: "Digital Marketing Agency in Noida | MetaWebStudio",
     seoDesc:
       "Digital marketing agency in Noida for SEO, AI SEO, Google Ads, Meta Ads and social media. Focused on leads, with clear monthly reporting.",
-    h1: "Digital Marketing Agency in Noida Focused on Leads, Not Vanity Metrics",
+    h1: "Digital Marketing Agency in Noida Focused on Leads and Sales",
     intro:
       "We are a digital marketing agency in Noida that measures success in enquiries and sales, not just clicks and likes. We combine search, paid ads and social media so each channel supports the others, and we report in plain language every month.",
     sections: [
@@ -281,7 +281,7 @@ export const CATEGORY_PROCESS: Record<string, ProcessStep[]> = {
     { step: "04", title: "Store Launch", desc: "Play Store and App Store publishing, then bug fixes and updates." },
   ],
   "digital-marketing": [
-    { step: "01", title: "Audit & Tracking", desc: "Website, competitor and analytics review, with lead tracking set up first." },
+    { step: "01", title: "Review & Measure", desc: "We look at your website, competitors and analytics, and set up enquiry tracking before anything else." },
     { step: "02", title: "Plan", desc: "Keywords, audiences, budget and content calendar tied to your goals." },
     { step: "03", title: "Launch & Optimise", desc: "Campaigns and content go live and improve every week based on results." },
     { step: "04", title: "Monthly Report", desc: "Leads, cost per lead and next steps in plain language." },

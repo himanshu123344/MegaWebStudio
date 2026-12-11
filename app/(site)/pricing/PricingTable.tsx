@@ -25,7 +25,7 @@ export default function PricingTable({ groups }: { groups: PricingGroup[] }) {
               onClick={() => setActiveCat(g.category)}
               aria-pressed={activeCat === g.category}
               className={`px-4 py-2.5 rounded-xl text-sm font-semibold border whitespace-nowrap transition ${
-                activeCat === g.category ? "bg-slate-900 text-white border-slate-900 shadow-md" : "bg-white text-slate-700 border-slate-200 hover:border-slate-300"
+                activeCat === g.category ? "bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-500 text-white border-transparent shadow-md shadow-violet-600/25" : "bg-white text-slate-700 border-slate-200 hover:border-slate-300"
               }`}
             >
               {g.category}
@@ -52,24 +52,24 @@ export default function PricingTable({ groups }: { groups: PricingGroup[] }) {
           <div
             key={plan.id}
             className={`relative w-full md:w-[calc(33.333%-1rem)] rounded-3xl p-8 flex flex-col ${
-              plan.popular ? "bg-slate-900 text-white shadow-2xl shadow-slate-900/25 md:-translate-y-3" : "bg-white border border-slate-200 shadow-sm"
+              plan.popular ? "bg-night text-white shadow-2xl shadow-violet-900/25 md:-translate-y-3" : "bg-white border border-slate-200 shadow-sm"
             }`}
           >
             {plan.popular && (
-              <span className="absolute -top-3.5 left-8 rounded-full bg-blue-600 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-white">
+              <span className="absolute -top-3.5 left-8 rounded-full bg-gradient-to-r from-violet-600 to-fuchsia-500 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-white">
                 Most Popular
               </span>
             )}
             <h2 className={`font-display text-xl font-bold ${plan.popular ? "text-white" : "text-slate-900"}`}>{plan.tier}</h2>
             <p className={`mt-2 text-sm leading-relaxed ${plan.popular ? "text-slate-300" : "text-slate-600"}`}>{plan.desc}</p>
-            <p className={`mt-6 text-xs font-bold uppercase tracking-wider ${plan.popular ? "text-blue-300" : "text-slate-500"}`}>Starting at</p>
+            <p className={`mt-6 text-xs font-bold uppercase tracking-wider ${plan.popular ? "text-violet-300" : "text-slate-500"}`}>Starting at</p>
             <p className={`mt-1 font-display text-4xl font-extrabold ${plan.popular ? "text-white" : "text-slate-900"}`}>
               {currency === "INR" ? plan.inr : plan.usd}
             </p>
             <ul className={`mt-7 space-y-3.5 flex-1 border-t pt-7 ${plan.popular ? "border-white/10" : "border-slate-100"}`}>
               {plan.features.map((feat) => (
                 <li key={feat} className={`flex items-start gap-3 text-sm ${plan.popular ? "text-slate-200" : "text-slate-700"}`}>
-                  <Check className={`w-4 h-4 shrink-0 mt-0.5 ${plan.popular ? "text-blue-400" : "text-blue-600"}`} aria-hidden />
+                  <Check className={`w-4 h-4 shrink-0 mt-0.5 ${plan.popular ? "text-violet-400" : "text-violet-600"}`} aria-hidden />
                   {feat}
                 </li>
               ))}
@@ -77,7 +77,7 @@ export default function PricingTable({ groups }: { groups: PricingGroup[] }) {
             <Link
               href={`/contact?service=${encodeURIComponent(plan.tier)}`}
               className={`mt-8 w-full py-3.5 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition ${
-                plan.popular ? "bg-blue-600 text-white hover:bg-blue-500" : "bg-slate-900 text-white hover:bg-slate-800"
+                plan.popular ? "bg-gradient-to-r from-indigo-500 via-violet-500 to-fuchsia-500 text-white hover:brightness-110" : "bg-slate-900 text-white hover:bg-slate-800"
               }`}
             >
               Get a Quote <ArrowRight className="w-4 h-4" aria-hidden />

@@ -20,9 +20,9 @@ export default async function AllServicesPage() {
   return (
     <>
       <PageHero
-        kicker="Our Services"
+        kicker="What We Offer"
         title="Web Design, Development and Digital Marketing Services"
-        desc="Whether you need a new website, a mobile app or more leads from Google, we cover the full journey. Pick one service or combine several into a single plan managed by one team."
+        desc="A new website, a mobile app or a steady flow of leads from Google: we handle every stage. Choose a single service or bundle a few into one plan run by one team."
       />
       <section className="py-16">
         <div className={container}>
@@ -30,8 +30,8 @@ export default async function AllServicesPage() {
         </div>
       </section>
       <CtaBanner
-        title="Not sure which service fits?"
-        desc="Tell us your goal in a short message and we will recommend the simplest path to reach it."
+        title="Can't decide where to begin?"
+        desc="Describe your goal in a couple of lines and we will suggest the simplest way to get there."
         cta="Ask Us"
         whatsapp={whatsappLink(settings.whatsappNumber)}
       />

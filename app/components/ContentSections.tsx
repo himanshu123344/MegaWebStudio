@@ -40,7 +40,7 @@ export default function ContentSections({ sections }: { sections: ContentSection
             <ul className="mt-5 grid gap-3 sm:grid-cols-2">
               {s.items.map((item, i) => (
                 <li key={i} className="flex gap-3 rounded-xl border border-slate-200 bg-white p-4 text-slate-700 leading-relaxed">
-                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-blue-600" aria-hidden />
+                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-violet-600" aria-hidden />
                   <span>
                     <Item item={item} />
                   </span>

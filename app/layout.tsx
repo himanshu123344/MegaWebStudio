@@ -1,10 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import { DM_Sans, Sora } from "next/font/google";
 import "./globals.css";
 import { SITE_URL } from "@/lib/site";
 
-const inter = Inter({ subsets: ["latin"], display: "swap", variable: "--font-inter" });
-const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], display: "swap", variable: "--font-jakarta" });
+// Body text: DM Sans (clean and very readable). Headings: Sora (geometric, bold).
+const body = DM_Sans({ subsets: ["latin"], display: "swap", variable: "--font-body" });
+const display = Sora({ subsets: ["latin"], display: "swap", variable: "--font-heading" });
 
 const DESCRIPTION =
   "Noida agency for website design, development, mobile apps and SEO. 150+ projects delivered. Transparent pricing from ₹25,000. Get a free quote.";
@@ -41,7 +42,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-IN" data-scroll-behavior="smooth" className={`${inter.variable} ${jakarta.variable}`}>
+    <html lang="en-IN" data-scroll-behavior="smooth" className={`${body.variable} ${display.variable}`}>
       <body className="min-h-screen bg-white text-slate-900 antialiased">{children}</body>
     </html>
   );

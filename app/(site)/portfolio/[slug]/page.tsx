@@ -74,7 +74,7 @@ export default async function ProjectPage({ params }: Props) {
           />
           <div className="mt-8 max-w-4xl">
             <div className="flex flex-wrap gap-2">
-              <span className="inline-flex rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-sm font-semibold text-blue-200 backdrop-blur">{project.category}</span>
+              <span className="inline-flex rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-sm font-semibold text-violet-200 backdrop-blur">{project.category}</span>
               {project.concept && (
                 <span className="inline-flex rounded-full border border-cyan-300/30 bg-cyan-400/15 px-4 py-1.5 text-sm font-semibold text-cyan-200 backdrop-blur">
                   Concept design

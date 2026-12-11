@@ -24,20 +24,20 @@ export default async function PortfolioPage() {
   return (
     <>
       <PageHero
-        kicker="Portfolio"
+        kicker="Recent Projects"
         title="Our Work"
-        desc="A selection of projects where design, development and marketing worked together. Each case shows the problem, what we built and the outcome."
+        desc="A look at projects where design, code and marketing came together. Each one walks through the challenge, what we built and how it turned out."
       />
       <section className="py-16">
         <div className={container}>
           {projects.length === 0 ? (
-            <p className="p-10 rounded-2xl border border-slate-200 bg-slate-50 text-center text-slate-500">Case studies are being added. Check back soon.</p>
+            <p className="p-10 rounded-2xl border border-slate-200 bg-slate-50 text-center text-slate-500">More projects are being added. Please check back soon.</p>
           ) : (
             <PortfolioGrid projects={projects} />
           )}
         </div>
       </section>
-      <CtaBanner title="Planning a similar project?" cta="Get a Free Quote" whatsapp={whatsappLink(settings.whatsappNumber)} />
+      <CtaBanner title="Have something similar in mind?" cta="Plan My Project" whatsapp={whatsappLink(settings.whatsappNumber)} />
     </>
   );
 }

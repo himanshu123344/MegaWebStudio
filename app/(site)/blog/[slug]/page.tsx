@@ -85,7 +85,7 @@ export default async function BlogPostPage({ params }: Props) {
                 { name: post.title, href: `/blog/${post.slug}` },
               ]}
             />
-            <p className="mt-8 text-xs font-bold uppercase tracking-[0.2em] text-blue-300">{post.category}</p>
+            <p className="mt-8 text-xs font-bold uppercase tracking-[0.2em] text-violet-300">{post.category}</p>
             <h1 className="mt-4 font-display text-4xl sm:text-5xl font-extrabold tracking-tight text-white leading-[1.1]">{post.title}</h1>
             <p className="mt-5 text-lg text-slate-300 leading-relaxed">{post.excerpt}</p>
             <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-slate-400">
@@ -117,7 +117,7 @@ export default async function BlogPostPage({ params }: Props) {
               </section>
             ))}
             <RelatedServices links={blogLinks(post.slug, post.category)} topic="this" />
-            <Link href="/blog" className="inline-flex items-center gap-2 text-sm font-semibold text-slate-500 hover:text-blue-600">
+            <Link href="/blog" className="inline-flex items-center gap-2 text-sm font-semibold text-slate-500 hover:text-violet-600">
               <ArrowLeft className="w-4 h-4" aria-hidden /> All articles
             </Link>
           </div>

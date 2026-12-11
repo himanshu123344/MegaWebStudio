@@ -23,7 +23,7 @@ export function inline(text: string): ReactNode {
     const link = part.match(/^\[([^\]]+)\]\(([^)\s]+)\)$/);
     if (link) {
       const [, label, href] = link;
-      const cls = "font-semibold text-blue-600 underline decoration-blue-200 underline-offset-4 hover:decoration-blue-600";
+      const cls = "font-semibold text-violet-600 underline decoration-violet-200 underline-offset-4 hover:decoration-violet-600";
       if (href.startsWith("/")) return <Link key={i} href={href} className={cls}>{label}</Link>;
       if (/^https?:\/\//i.test(href))
         return <a key={i} href={href} target="_blank" rel="noopener noreferrer" className={cls}>{label}</a>;
@@ -63,7 +63,7 @@ export default function RichText({ text, className = "" }: { text: string; class
             <ul key={i} className="space-y-2.5 pl-1">
               {lines.map((l, j) => (
                 <li key={j} className="flex gap-3">
-                  <span className="mt-[0.7em] h-1.5 w-1.5 shrink-0 rounded-full bg-blue-600" aria-hidden />
+                  <span className="mt-[0.7em] h-1.5 w-1.5 shrink-0 rounded-full bg-violet-600" aria-hidden />
                   <span>{inline(l.slice(2))}</span>
                 </li>
               ))}

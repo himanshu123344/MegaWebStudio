@@ -4,20 +4,11 @@ import JsonLd from "@/app/components/JsonLd";
 import WhatsAppButton from "@/app/components/WhatsAppButton";
 import GoogleTagManager from "@/app/components/GoogleTagManager";
 import TopBar from "@/app/components/TopBar";
-import { prisma } from "@/lib/prisma";
+import SmoothScroll from "@/app/components/SmoothScroll";
 import { getNavCategories, getSiteSettings, SITE_URL, whatsappLink } from "@/lib/site";
 
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
-  const [settings, categories, posts] = await Promise.all([
-    getSiteSettings(),
-    getNavCategories(),
-    prisma.blogPost.findMany({
-      where: { published: true },
-      orderBy: { createdAt: "desc" },
-      take: 3,
-      select: { slug: true, title: true },
-    }),
-  ]);
+  const [settings, categories] = await Promise.all([getSiteSettings(), getNavCategories()]);
   const sameAs = Object.values(settings.socialLinks).filter(Boolean);
   const AREAS = ["Noida", "Greater Noida", "Delhi", "Gurugram", "Ghaziabad", "Faridabad"];
   const wa = whatsappLink(settings.whatsappNumber, "Hi MetaWebStudio, I'd like to discuss a project.");
@@ -25,6 +16,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
   return (
     <>
       <GoogleTagManager />
+      <SmoothScroll />
       <JsonLd
         data={[
           {
@@ -108,7 +100,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       <main id="main" className="min-h-[60vh]">
         {children}
       </main>
-      <Footer settings={settings} categories={categories} posts={posts} />
+      <Footer settings={settings} categories={categories} />
       {wa && <WhatsAppButton href={wa} />}
     </>
   );

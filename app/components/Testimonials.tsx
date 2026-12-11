@@ -37,7 +37,7 @@ export function SourceIcon({ source }: { source: ReviewSource }) {
         </span>
       );
     default:
-      return <MessageSquareQuote className="w-3.5 h-3.5 text-cyan-300" aria-hidden />;
+      return <MessageSquareQuote className="w-3.5 h-3.5 text-violet-300" aria-hidden />;
   }
 }
 
@@ -159,12 +159,12 @@ export default function TestimonialsSection({ reviews }: { reviews: Testimonial[
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto">
-          <span className="inline-block rounded-full border border-cyan-400/30 bg-cyan-400/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-cyan-300">
+          <span className="inline-block rounded-full border border-violet-400/30 bg-violet-400/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-violet-300">
             Client reviews
           </span>
           <h2 id="reviews-title" className="mt-6 text-4xl sm:text-5xl font-extrabold tracking-tight leading-[1.1]">
             What Our Clients Say{" "}
-            <span className="bg-gradient-to-r from-sky-400 via-blue-500 to-violet-500 bg-clip-text text-transparent">About Working With Us</span>
+            <span className="text-gradient">About Working With Us</span>
           </h2>
           <p className="mt-5 text-lg text-slate-300">
             Honest feedback from business owners we have built websites, apps and marketing for.
@@ -174,7 +174,7 @@ export default function TestimonialsSection({ reviews }: { reviews: Testimonial[
         <div className="mt-8 flex justify-center">
           <div className="inline-flex flex-wrap items-center justify-center gap-x-6 gap-y-3 rounded-3xl lg:rounded-full border border-white/10 bg-white/[0.04] px-6 py-3.5 backdrop-blur">
             <div className="flex items-center gap-3">
-              <span className="text-3xl font-extrabold bg-gradient-to-r from-sky-400 to-violet-400 bg-clip-text text-transparent">
+              <span className="text-3xl font-extrabold text-gradient">
                 {avg.toFixed(1)}
               </span>
               <div className="text-left">
@@ -203,15 +203,15 @@ export default function TestimonialsSection({ reviews }: { reviews: Testimonial[
           ))}
           {cta && (
             <div className={cta}>
-              <div className="relative h-full overflow-hidden rounded-3xl border border-cyan-400/20 bg-gradient-to-br from-cyan-500/10 via-blue-600/10 to-violet-600/15 p-7 flex flex-col justify-center">
-                <div className="pointer-events-none absolute -right-16 -top-16 w-48 h-48 rounded-full bg-cyan-400/15 blur-3xl" aria-hidden />
+              <div className="relative h-full overflow-hidden rounded-3xl border border-fuchsia-400/20 bg-gradient-to-br from-violet-500/10 via-fuchsia-600/10 to-orange-500/10 p-7 flex flex-col justify-center">
+                <div className="pointer-events-none absolute -right-16 -top-16 w-48 h-48 rounded-full bg-fuchsia-400/15 blur-3xl" aria-hidden />
                 <h3 className="relative text-2xl font-extrabold leading-snug">Your business could be our next success story</h3>
                 <p className="relative mt-3 text-slate-300">
                   Tell us what you need. You get a clear plan and a fixed quote within 24 hours.
                 </p>
                 <Link
                   href="/contact"
-                  className="relative mt-6 inline-flex self-start items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-slate-900 hover:bg-cyan-50 transition-colors"
+                  className="relative mt-6 inline-flex self-start items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-slate-900 hover:bg-violet-50 transition-colors"
                 >
                   Get a free quote <ArrowRight className="w-4 h-4" aria-hidden />
                 </Link>

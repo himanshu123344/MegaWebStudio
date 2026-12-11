@@ -5,7 +5,7 @@ import { CheckCircle2, Loader2 } from "lucide-react";
 import { BUDGET_OPTIONS } from "@/lib/inquiries";
 
 const fieldCls =
-  "w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition";
+  "w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-violet-500 focus:ring-4 focus:ring-violet-500/10 transition";
 const labelCls = "block text-sm font-semibold text-slate-700 mb-1.5";
 
 export default function ContactForm({ services, initialService }: { services: string[]; initialService: string }) {

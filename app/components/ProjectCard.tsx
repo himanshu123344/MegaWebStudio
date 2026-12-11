@@ -4,7 +4,7 @@ import { PROJECT_GRADIENTS, type Project } from "@/lib/projects";
 import CardImage from "./CardImage";
 
 const TAG_COLORS = [
-  "bg-blue-50 text-blue-700",
+  "bg-violet-50 text-violet-700",
   "bg-violet-50 text-violet-700",
   "bg-emerald-50 text-emerald-700",
   "bg-amber-50 text-amber-700",
@@ -35,7 +35,7 @@ export default function ProjectCard({ project, index, priority = false }: { proj
           )}
         </div>
         <h3 className="mt-4 text-xl font-bold text-slate-900 leading-snug">
-          <Link href={href} className="hover:text-blue-600 transition">
+          <Link href={href} className="hover:text-violet-600 transition">
             {project.title}
           </Link>
         </h3>
@@ -51,7 +51,7 @@ export default function ProjectCard({ project, index, priority = false }: { proj
         )}
       </div>
       <div className="border-t border-slate-100 px-6 py-4">
-        <Link href={href} className="inline-flex items-center gap-1 text-sm font-semibold text-blue-600 hover:text-blue-700" aria-label={`Read case study: ${project.title}`}>
+        <Link href={href} className="inline-flex items-center gap-1 text-sm font-semibold text-violet-600 hover:text-violet-700" aria-label={`Read case study: ${project.title}`}>
           View Case Study <ArrowRight className="w-3.5 h-3.5" aria-hidden />
         </Link>
       </div>

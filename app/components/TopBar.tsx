@@ -22,24 +22,24 @@ export default function TopBar({
         <div className="flex items-center gap-5 min-w-0">
           {phone && (
             <a href={tel} className="flex items-center gap-1.5 hover:text-white transition whitespace-nowrap">
-              <Phone className="w-3.5 h-3.5 text-blue-400" aria-hidden />
+              <Phone className="w-3.5 h-3.5 text-violet-400" aria-hidden />
               {phone}
             </a>
           )}
           {email && (
             <a href={`mailto:${email}`} className="hidden sm:flex items-center gap-1.5 hover:text-white transition whitespace-nowrap">
-              <Mail className="w-3.5 h-3.5 text-blue-400" aria-hidden />
+              <Mail className="w-3.5 h-3.5 text-violet-400" aria-hidden />
               {email}
             </a>
           )}
           {area && (
             <span className="hidden lg:flex items-center gap-1.5 whitespace-nowrap">
-              <MapPin className="w-3.5 h-3.5 text-blue-400" aria-hidden />
+              <MapPin className="w-3.5 h-3.5 text-violet-400" aria-hidden />
               {area}
             </span>
           )}
           <span className="hidden xl:flex items-center gap-1.5 whitespace-nowrap">
-            <Clock className="w-3.5 h-3.5 text-blue-400" aria-hidden />
+            <Clock className="w-3.5 h-3.5 text-violet-400" aria-hidden />
             Mon–Sat, 10 AM – 7 PM
           </span>
         </div>

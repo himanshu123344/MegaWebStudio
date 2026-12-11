@@ -17,8 +17,8 @@ export const metadata: Metadata = pageMetadata({
 });
 
 const PRICING_FAQS = [
-  { q: "Do you take advance payment?", a: "Yes, typically 40 to 50 percent to start and the rest in milestones." },
-  { q: "Can I pay in USD?", a: "Yes, international clients can pay in USD via bank transfer or PayPal." },
+  { q: "Do you take advance payment?", a: "Yes, usually 40 to 50 percent upfront, with the balance split across agreed milestones." },
+  { q: "Can I pay in USD?", a: "Yes. Clients outside India can pay in USD by bank transfer or PayPal." },
   {
     q: "Is there a refund?",
     a: "Work already completed is not refundable, but we agree on clear milestones so you only pay as the project moves forward.",
@@ -77,8 +77,8 @@ export default async function PricingPage() {
       />
       <PageHero
         kicker="Pricing"
-        title="Transparent Pricing for Websites, Apps and Marketing"
-        desc="Every project is different, so final pricing depends on scope. These starting prices show what to expect. You always get a fixed written quote before we begin."
+        title="Clear, Upfront Pricing for Websites, Apps and Marketing"
+        desc="Every project has its own scope, so the final figure depends on what you need. These starting prices give you a fair idea, and you always get a fixed written quote before work begins."
       />
       <section className="py-16">
         <div className={container}>
@@ -94,13 +94,13 @@ export default async function PricingPage() {
       </section>
       <section className="py-16 bg-slate-50 border-y border-slate-200">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-center font-display text-3xl font-extrabold tracking-tight text-slate-900 mb-10">Pricing Questions</h2>
+          <h2 className="text-center font-display text-3xl font-extrabold tracking-tight text-slate-900 mb-10">Questions About Pricing</h2>
           <FaqAccordion items={PRICING_FAQS} />
         </div>
       </section>
       <CtaBanner
-        title="Need a quote for your project?"
-        desc="Share what you need and we will send a fixed written quote and timeline within 24 hours."
+        title="Want an exact price?"
+        desc="Tell us what you need and get a written quote and timeline within 24 hours."
         cta="Get My Custom Quote"
         whatsapp={whatsappLink(settings.whatsappNumber)}
       />

@@ -49,16 +49,16 @@ export default function ServicesBento({ categories }: { categories: ExplorerCate
                 <Link
                   href={`/services/${c.slug}`}
                   aria-label={`Explore ${c.title}`}
-                  className="w-10 h-10 rounded-full bg-white text-slate-900 flex items-center justify-center transition group-hover:bg-blue-600 group-hover:text-white group-hover:rotate-45"
+                  className="w-10 h-10 rounded-full bg-white text-slate-900 flex items-center justify-center transition group-hover:bg-violet-600 group-hover:text-white group-hover:rotate-45"
                 >
                   <ArrowUpRight className="w-5 h-5" aria-hidden />
                 </Link>
               </div>
 
               <div>
-                <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue-300">{c.services.length} Services</p>
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-violet-300">{c.services.length} Services</p>
                 <h3 className={`mt-2 font-bold leading-tight ${big ? "text-3xl sm:text-4xl" : "text-2xl"}`}>
-                  <Link href={`/services/${c.slug}`} className="hover:text-blue-200 transition">
+                  <Link href={`/services/${c.slug}`} className="hover:text-violet-200 transition">
                     {c.title}
                   </Link>
                 </h3>

@@ -18,14 +18,14 @@ export default async function BlogPage() {
   return (
     <>
       <PageHero
-        kicker="Blog"
-        title="Insights and Guides for Growing Online"
-        desc="Short, practical articles on web design, SEO and digital marketing. No fluff, just what works for small and growing businesses."
+        kicker="The Blog"
+        title="Ideas and Guides to Grow Online"
+        desc="Short, useful articles on web design, SEO and digital marketing, written for small and growing businesses. Only what actually works."
       />
       <section className="py-16">
         <div className={container}>
           {posts.length === 0 ? (
-            <p className="p-10 rounded-2xl border border-slate-200 bg-slate-50 text-center text-slate-500">New articles are on the way. Check back soon.</p>
+            <p className="p-10 rounded-2xl border border-slate-200 bg-slate-50 text-center text-slate-500">Fresh articles are coming soon.</p>
           ) : (
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
               {posts.map((post) => (

@@ -33,7 +33,7 @@ export default function Breadcrumbs({ items, dark = false }: { items: Crumb[]; d
                   </span>
                 ) : (
                   <>
-                    <Link href={c.href} className={dark ? "hover:text-white" : "hover:text-blue-600"}>
+                    <Link href={c.href} className={dark ? "hover:text-white" : "hover:text-violet-600"}>
                       {c.name}
                     </Link>
                     <ChevronRight className={`w-3.5 h-3.5 ${dark ? "text-slate-600" : "text-slate-400"}`} aria-hidden />

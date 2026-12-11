@@ -20,7 +20,7 @@ import { btnGhostDark, btnLight, card, container, DarkBanner, eyebrow, h2 } from
 type Props = { params: Promise<{ categorySlug: string; serviceSlug: string }> };
 type Faq = { question: string; answer: string };
 
-const STEP_COLORS = ["text-blue-600", "text-indigo-600", "text-violet-600", "text-emerald-600"];
+const STEP_COLORS = ["text-violet-600", "text-indigo-600", "text-violet-600", "text-emerald-600"];
 
 async function getService(slug: string) {
   return prisma.service.findUnique({
@@ -121,7 +121,7 @@ export default async function ServicePage({ params }: Props) {
           />
           <div className="mt-10 grid lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-7">
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-sm font-semibold text-blue-200 backdrop-blur">
+              <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-sm font-semibold text-violet-200 backdrop-blur">
                 {serviceTag(service.slug, service.category.title)}
               </span>
               <h1 className="mt-6 font-display text-4xl sm:text-5xl font-extrabold tracking-tight text-white leading-[1.1]">{content.h1}</h1>
@@ -131,7 +131,7 @@ export default async function ServicePage({ params }: Props) {
                   {content.cta} <ArrowRight className="w-4 h-4" aria-hidden />
                 </Link>
                 <a href={`tel:${settings.contactPhone.replace(/[^\d+]/g, "")}`} className={btnGhostDark}>
-                  <Phone className="w-4 h-4 text-blue-300" aria-hidden /> {settings.contactPhone}
+                  <Phone className="w-4 h-4 text-violet-300" aria-hidden /> {settings.contactPhone}
                 </a>
               </div>
             </div>

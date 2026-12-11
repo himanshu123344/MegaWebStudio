@@ -12,7 +12,7 @@ export default function Logo({ siteName, dark = false }: { siteName: string; dar
     <Link href="/" className="flex items-center gap-3" aria-label={`${siteName} home`}>
       <span
         className={`w-10 h-10 rounded-xl flex items-center justify-center shadow-md ${
-          dark ? "bg-blue-600 shadow-blue-600/30" : "bg-slate-900 shadow-slate-900/20"
+          dark ? "bg-gradient-to-br from-indigo-500 via-violet-500 to-fuchsia-500 shadow-fuchsia-600/30" : "bg-gradient-to-br from-indigo-600 via-violet-600 to-fuchsia-500 shadow-violet-600/25"
         }`}
       >
         <svg viewBox="0 0 32 32" className="w-5 h-5 text-white" fill="none" aria-hidden>
@@ -23,10 +23,10 @@ export default function Logo({ siteName, dark = false }: { siteName: string; dar
       <span className="flex flex-col leading-none">
         <span className={`font-display text-xl font-extrabold tracking-tight ${dark ? "text-white" : "text-slate-900"}`}>
           {first}
-          <span className={dark ? "text-blue-400" : "text-blue-600"}>{last}</span>
+          <span className="text-gradient">{last}</span>
         </span>
         <span className={`text-[10px] font-semibold uppercase tracking-[0.2em] mt-1 ${dark ? "text-slate-400" : "text-slate-500"}`}>
-          Digital Growth Agency
+          Web · Apps · Marketing
         </span>
       </span>
     </Link>
