@@ -6,7 +6,7 @@ import { SITE_URL } from "@/lib/site";
 type Crumb = { name: string; href: string };
 
 /** Visible breadcrumb trail + BreadcrumbList structured data. The last item is the current page. */
-export default function Breadcrumbs({ items, dark = false }: { items: Crumb[]; dark?: boolean }) {
+export default function Breadcrumbs({ items, dark = false, center = false }: { items: Crumb[]; dark?: boolean; center?: boolean }) {
   return (
     <>
       <JsonLd
@@ -22,7 +22,7 @@ export default function Breadcrumbs({ items, dark = false }: { items: Crumb[]; d
         }}
       />
       <nav aria-label="Breadcrumb">
-        <ol className={`flex flex-wrap items-center gap-2 text-sm ${dark ? "text-slate-400" : "text-slate-500"}`}>
+        <ol className={`flex flex-wrap items-center gap-2 text-sm ${center ? "justify-center" : ""} ${dark ? "text-slate-400" : "text-slate-500"}`}>
           {items.map((c, i) => {
             const last = i === items.length - 1;
             return (
