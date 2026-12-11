@@ -177,7 +177,7 @@ export default function InquiriesPanel({ flash, onUnauthorized, onCreateProposal
                     <div className="space-y-4">
                       <dl className="grid grid-cols-[110px_1fr] gap-y-2 text-sm">
                         <dt className="text-slate-500">Email</dt>
-                        <dd className="text-white break-all">{r.email}</dd>
+                        <dd className="text-white break-all">{r.email || "—"}</dd>
                         <dt className="text-slate-500">Phone</dt>
                         <dd className="text-white">{r.phone}</dd>
                         <dt className="text-slate-500">Budget</dt>
@@ -188,13 +188,15 @@ export default function InquiriesPanel({ flash, onUnauthorized, onCreateProposal
                       <div>
                         <div className="text-xs font-bold text-slate-400 mb-1.5">Message</div>
                         <p className="text-sm text-slate-200 whitespace-pre-line rounded-xl bg-white/[0.03] border border-white/10 p-4">
-                          {r.message}
+                          {r.message || "No message added."}
                         </p>
                       </div>
                       <div className="flex flex-wrap gap-2">
-                        <a href={`mailto:${r.email}?subject=${encodeURIComponent(`Re: Your ${r.service} inquiry`)}`} className={ghostBtn}>
-                          <Mail className="w-3.5 h-3.5" aria-hidden /> Email
-                        </a>
+                        {r.email && (
+                          <a href={`mailto:${r.email}?subject=${encodeURIComponent(`Re: Your ${r.service} inquiry`)}`} className={ghostBtn}>
+                            <Mail className="w-3.5 h-3.5" aria-hidden /> Email
+                          </a>
+                        )}
                         <a href={`tel:${r.phone.replace(/\s/g, "")}`} className={ghostBtn}>
                           <Phone className="w-3.5 h-3.5" aria-hidden /> Call
                         </a>

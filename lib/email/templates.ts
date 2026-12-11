@@ -192,17 +192,17 @@ export function inquiryNotification(inq: Inquiry, b: Brand): Email {
   const wa = inq.phone.replace(/\D/g, "");
   const rows: [string, string][] = [
     ["Name", inq.name],
-    ["Email", inq.email],
+    ["Email", inq.email || "Not given (call or WhatsApp)"],
     ["Phone", inq.phone],
     ["Service", inq.service],
     ["Budget", inq.budget || "—"],
     ["Source", inq.source],
   ];
   const body = [
-    p(`<strong style="color:${C.ink}">${esc(inq.name)}</strong> just sent an enquiry from the website. Reply to this email to answer them directly.`),
+    p(`<strong style="color:${C.ink}">${esc(inq.name)}</strong> just sent an enquiry from the website. ${inq.email ? "Reply to this email to answer them directly." : "They left no email, so call or WhatsApp them."}`),
     detailsTable(rows),
     h("Message"),
-    `<div style="padding:16px;border-radius:12px;background:${C.soft};font-family:${FONT};font-size:14px;line-height:1.65;color:${C.ink}">${nl2br(inq.message)}</div>`,
+    `<div style="padding:16px;border-radius:12px;background:${C.soft};font-family:${FONT};font-size:14px;line-height:1.65;color:${C.ink}">${nl2br(inq.message || "No message added. Call them to understand the requirement.")}</div>`,
     `<div style="height:20px"></div>`,
     button("Open in admin panel", `${b.siteUrl}/admin?tab=inquiries`),
     wa.length >= 7 ? p(`Quick reply: <a href="https://wa.me/${wa}" style="color:#16a34a;font-weight:700">WhatsApp ${esc(inq.name)}</a> · <a href="tel:${esc(inq.phone.replace(/[^\d+]/g, ""))}" style="color:${C.blue};font-weight:700">Call</a>`) : "",
@@ -210,7 +210,7 @@ export function inquiryNotification(inq: Inquiry, b: Brand): Email {
   return {
     subject: oneLine(`New inquiry: ${inq.service} — ${inq.name}`),
     html: layout(b, { preheader: `${inq.name} · ${inq.service} · ${inq.phone}`, eyebrow: "New website inquiry", title: `${inq.service}`, body }),
-    text: [`New inquiry from ${inq.name}`, "", ...rows.map(([k, v]) => `${k}: ${v}`), "", "Message:", inq.message, "", `Manage: ${b.siteUrl}/admin?tab=inquiries`].join("\n"),
+    text: [`New inquiry from ${inq.name}`, "", ...rows.map(([k, v]) => `${k}: ${v}`), "", "Message:", inq.message || "(none)", "", `Manage: ${b.siteUrl}/admin?tab=inquiries`].join("\n"),
   };
 }
 

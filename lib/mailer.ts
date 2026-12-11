@@ -112,14 +112,14 @@ export async function sendInquiryEmails(inq: InquiryMail) {
     return;
   }
   const brand = await getBrand();
-  const jobs: Promise<unknown>[] = [
-    send(inq.email, inquiryAutoReply(inq, brand), { fromName: brand.siteName, replyTo: replyToAddress(brand) }),
-  ];
+  const jobs: Promise<unknown>[] = inq.email
+    ? [send(inq.email, inquiryAutoReply(inq, brand), { fromName: brand.siteName, replyTo: replyToAddress(brand) })]
+    : [];
   if (process.env.NOTIFY_EMAIL) {
     jobs.push(
       send(process.env.NOTIFY_EMAIL, inquiryNotification(inq, brand), {
         fromName: `${brand.siteName} Website`,
-        replyTo: { name: inq.name, address: inq.email },
+        ...(inq.email ? { replyTo: { name: inq.name, address: inq.email } } : {}),
       })
     );
   } else {

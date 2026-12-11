@@ -34,12 +34,11 @@ export async function POST(req: NextRequest) {
   const source = str(body.source, 60) || "Contact Page";
 
   if (name.length < 2) return NextResponse.json({ error: "Please enter your name." }, { status: 400 });
-  if (!EMAIL_RE.test(email)) return NextResponse.json({ error: "Please enter a valid email address." }, { status: 400 });
+  // Email is optional (many visitors prefer a call or WhatsApp), but must be valid when given.
+  if (email && !EMAIL_RE.test(email)) return NextResponse.json({ error: "Please check your email address." }, { status: 400 });
   if (phone.replace(/\D/g, "").length < 7)
     return NextResponse.json({ error: "Please enter a valid phone number." }, { status: 400 });
   if (!service) return NextResponse.json({ error: "Please choose a service." }, { status: 400 });
-  if (message.length < 10)
-    return NextResponse.json({ error: "Please tell us a little more about your project (at least 10 characters)." }, { status: 400 });
 
   const inquiry = await prisma.inquiry.create({
     data: { name, email, phone, service, budget: budget || null, message, source },
@@ -48,7 +47,8 @@ export async function POST(req: NextRequest) {
   // Email the team and the visitor before responding: on serverless hosts (Netlify/Vercel) work scheduled after
   // the response can be cut off. The mailer has short timeouts and never throws, so a mail problem
   // can't block or fail the visitor's submission — the inquiry is already saved.
-  await sendInquiryEmails(inquiry);
+  // Capped so a slow mail server can never push the request past the host's function time limit.
+  await Promise.race([sendInquiryEmails(inquiry), new Promise((resolve) => setTimeout(resolve, 6000))]);
 
   return NextResponse.json({ ok: true }, { status: 201 });
 }

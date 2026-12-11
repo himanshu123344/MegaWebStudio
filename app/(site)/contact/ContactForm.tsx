@@ -30,7 +30,7 @@ function Form({ services, initialService }: { services: string[]; initialService
     name: "",
     email: "",
     phone: "",
-    service: initialService || options[0] || "",
+    service: initialService,
     budget: BUDGET_OPTIONS[1],
     message: "",
     website: "", // honeypot
@@ -90,7 +90,7 @@ function Form({ services, initialService }: { services: string[]; initialService
     <form onSubmit={handleSubmit} className="space-y-5 relative">
       <div>
         <h2 className="font-display text-2xl font-bold text-slate-900">Request a Free Quote</h2>
-        <p className="mt-1 text-sm text-slate-500">Takes less than a minute. We reply within 24 hours.</p>
+        <p className="mt-1 text-sm text-slate-500">Takes about 30 seconds. No obligation.</p>
       </div>
       {error && (
         <p role="alert" className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-sm">
@@ -106,33 +106,40 @@ function Form({ services, initialService }: { services: string[]; initialService
 
       <div className="grid sm:grid-cols-2 gap-4">
         <div>
-          <label htmlFor="name" className={labelCls}>Full Name *</label>
+          <label htmlFor="name" className={labelCls}>Your Name *</label>
           <input id="name" required minLength={2} maxLength={120} autoComplete="name" value={form.name} onChange={set("name")} placeholder="Rahul Sharma" className={fieldCls} />
         </div>
         <div>
-          <label htmlFor="email" className={labelCls}>Email Address *</label>
-          <input id="email" required type="email" autoComplete="email" value={form.email} onChange={set("email")} placeholder="rahul@company.com" className={fieldCls} />
+          <label htmlFor="phone" className={labelCls}>Phone / WhatsApp *</label>
+          <input id="phone" required type="tel" inputMode="tel" autoComplete="tel" value={form.phone} onChange={set("phone")} placeholder="+91 98765 43210" className={fieldCls} />
         </div>
       </div>
 
       <div className="grid sm:grid-cols-2 gap-4">
         <div>
-          <label htmlFor="phone" className={labelCls}>Phone / WhatsApp *</label>
-          <input id="phone" required type="tel" autoComplete="tel" value={form.phone} onChange={set("phone")} placeholder="+91 98765 43210" className={fieldCls} />
-        </div>
-        <div>
-          <label htmlFor="service" className={labelCls}>Service Required *</label>
+          <label htmlFor="service" className={labelCls}>What do you need? *</label>
           <select id="service" required value={form.service} onChange={set("service")} className={fieldCls}>
+            <option value="" disabled>
+              Select a service
+            </option>
             {options.map((s) => (
               <option key={s}>{s}</option>
             ))}
             <option>Other / Not sure</option>
           </select>
         </div>
+        <div>
+          <label htmlFor="email" className={labelCls}>
+            Email <span className="font-normal text-slate-400">(optional)</span>
+          </label>
+          <input id="email" type="email" autoComplete="email" value={form.email} onChange={set("email")} placeholder="rahul@company.com" className={fieldCls} />
+        </div>
       </div>
 
       <div>
-        <label htmlFor="budget" className={labelCls}>Estimated Budget Range</label>
+        <label htmlFor="budget" className={labelCls}>
+          Budget <span className="font-normal text-slate-400">(optional)</span>
+        </label>
         <select id="budget" value={form.budget} onChange={set("budget")} className={fieldCls}>
           {BUDGET_OPTIONS.map((b) => (
             <option key={b}>{b}</option>
@@ -141,16 +148,16 @@ function Form({ services, initialService }: { services: string[]; initialService
       </div>
 
       <div>
-        <label htmlFor="message" className={labelCls}>Project Description *</label>
+        <label htmlFor="message" className={labelCls}>
+          Anything we should know? <span className="font-normal text-slate-400">(optional)</span>
+        </label>
         <textarea
           id="message"
-          required
-          minLength={10}
           maxLength={5000}
-          rows={5}
+          rows={4}
           value={form.message}
           onChange={set("message")}
-          placeholder="Tell us about your project goals, features, and timeline..."
+          placeholder="A line or two about your business or idea is enough."
           className={`${fieldCls} resize-y`}
         />
       </div>
@@ -158,13 +165,13 @@ function Form({ services, initialService }: { services: string[]; initialService
       <button
         disabled={status === "sending"}
         type="submit"
-        className="w-full bg-slate-900 text-white py-4 rounded-xl font-bold text-sm shadow-lg shadow-slate-900/15 hover:bg-slate-800 transition disabled:opacity-60 flex items-center justify-center gap-2"
+        className="w-full bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-500 text-white py-4 rounded-xl font-bold text-[15px] shadow-lg shadow-violet-600/25 hover:brightness-110 transition disabled:opacity-60 flex items-center justify-center gap-2"
       >
         {status === "sending" && <Loader2 className="w-4 h-4 animate-spin" aria-hidden />}
-        {status === "sending" ? "Submitting..." : "Submit Project Inquiry"}
+        {status === "sending" ? "Sending..." : "Get My Free Quote"}
       </button>
       <p className="text-xs text-slate-500 text-center">
-        By submitting, you agree to our privacy policy. We never share your details.
+        Only name and phone are required. We reply within 24 hours and never share your details.
       </p>
     </form>
   );
