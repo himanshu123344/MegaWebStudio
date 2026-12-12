@@ -113,7 +113,7 @@ export default function ChatPanel({
         )}
         <div className="min-w-0 flex-1">
           <p className="font-display font-bold leading-tight">{view === "quote" ? "Get a free quote" : "Ask about your project"}</p>
-          <p className="text-xs text-slate-300 mt-0.5">{view === "quote" ? "Himanshu replies within 24 hours" : "AI assistant, can make mistakes"}</p>
+          <p className="text-xs text-slate-300 mt-0.5">{view === "quote" ? "You get a reply within 24 hours" : "AI assistant, can make mistakes"}</p>
         </div>
         <button type="button" onClick={onClose} aria-label="Close chat" className="p-2 -mr-2 rounded-lg hover:bg-white/10 cursor-pointer">
           <X className="w-5 h-5" aria-hidden />

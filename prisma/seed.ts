@@ -12,7 +12,7 @@ import { PrismaLibSql } from "@prisma/adapter-libsql";
 import bcrypt from "bcryptjs";
 import { CATEGORY_CONTENT, CATEGORY_PROCESS, SERVICE_CONTENT } from "../lib/content/services";
 import { BLOG_POSTS, CONCEPT_PROJECTS, PRICING_PLANS, PROJECTS, RETIRED_PROJECT_SLUGS, SITE_SETTINGS } from "./content";
-import { OWNER } from "../lib/owner";
+import { DEFAULT_AUTHOR } from "../lib/owner";
 
 const OVERWRITE = process.argv.includes("--overwrite");
 
@@ -182,8 +182,8 @@ async function main() {
       ...post,
       sections: JSON.stringify(post.sections),
       coverImage: `/images/blog/${post.slug}.jpg`,
-      author: OWNER.name,
-      authorRole: OWNER.role,
+      author: DEFAULT_AUTHOR.name,
+      authorRole: DEFAULT_AUTHOR.role,
     };
     await prisma.blogPost.upsert({ where: { slug: post.slug }, update: OVERWRITE ? data : {}, create: data });
   }

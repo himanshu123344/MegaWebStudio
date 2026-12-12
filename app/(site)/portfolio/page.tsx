@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import { prisma } from "@/lib/prisma";
 import { toProject } from "@/lib/projects";
-import { getSiteSettings, whatsappLink } from "@/lib/site";
+import { getSiteSettings, whatsappHref } from "@/lib/site";
 import CtaBanner from "@/app/components/CtaBanner";
 import { container, PageHero } from "@/app/components/ui";
 import PortfolioGrid from "./PortfolioGrid";
@@ -37,7 +37,7 @@ export default async function PortfolioPage() {
           )}
         </div>
       </section>
-      <CtaBanner title="Have something similar in mind?" cta="Plan My Project" whatsapp={whatsappLink(settings.whatsappNumber)} />
+      <CtaBanner title="Have something similar in mind?" cta="Plan My Project" whatsapp={whatsappHref(settings.whatsappNumber)} />
     </>
   );
 }

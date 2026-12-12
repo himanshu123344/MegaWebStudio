@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
-import { getCategories, getSiteSettings, whatsappLink } from "@/lib/site";
+import { getCategories, getSiteSettings, whatsappHref } from "@/lib/site";
 import { toExplorerCategories } from "@/lib/service-meta";
 import ServicesExplorer from "@/app/components/ServicesExplorer";
 import CtaBanner from "@/app/components/CtaBanner";
@@ -33,7 +33,7 @@ export default async function AllServicesPage() {
         title="Can't decide where to begin?"
         desc="Describe your goal in a couple of lines and we will suggest the simplest way to get there."
         cta="Ask Us"
-        whatsapp={whatsappLink(settings.whatsappNumber)}
+        whatsapp={whatsappHref(settings.whatsappNumber)}
       />
     </>
   );

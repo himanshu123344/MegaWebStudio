@@ -14,6 +14,7 @@
     "db:seed": "prisma db seed",
     "db:seed:overwrite": "tsx prisma/seed.ts --overwrite",
     "db:studio": "prisma studio",
+    "db:backup:remote": "node scripts/backup-remote.mjs",
     "db:migrate:remote": "node scripts/migrate-remote.mjs"
   },
   "dependencies": {

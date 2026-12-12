@@ -1,7 +1,6 @@
 import { HOME_FAQS, PRICING_FAQS } from "@/app/components/home-data";
 import { CATEGORY_CONTENT, SERVICE_CONTENT, type ContentSection } from "./content/services";
 import { parseJson } from "./json";
-import { OWNER } from "./owner";
 import { prisma } from "./prisma";
 import { getCategories, getSiteSettings, SITE_URL } from "./site";
 import { sortServices } from "./service-meta";
@@ -26,10 +25,10 @@ type Data = Awaited<ReturnType<typeof load>>;
 function intro({ settings }: Data) {
   return `# ${settings.siteName}
 
-> ${settings.siteName} is a one-person web studio run by ${OWNER.name}. It offers website design and development, eCommerce stores, mobile apps, graphic design, SEO and paid ads for small and growing businesses.
+> ${settings.siteName} is an independent, one-person web studio. It offers website design and development, eCommerce stores, mobile apps, graphic design, SEO and paid ads for small and growing businesses.
 
-- Work is done directly by ${OWNER.name}, with no agency team or middleman.
-- Clients are served remotely across India over calls, WhatsApp and video meetings.
+- Work is done directly by the developer you speak to, with no agency team or middleman.
+- Projects are taken up for businesses in India, and enquiries from the UK are welcome. Calls, reviews and updates happen online.
 - Contact: ${settings.contactPhone}, ${settings.contactEmail}. Enquiries get a reply within 24 hours.
 - Hours: Monday to Saturday, 10 AM to 7 PM IST.
 - Languages: English and Hindi.
@@ -57,7 +56,7 @@ ${[
   link("Services", "/services", "Every service in one place"),
   link("Pricing", "/pricing", "Starting prices in INR and USD, and what each plan includes"),
   link("Portfolio", "/portfolio", "Project and concept designs"),
-  link("About", "/about", `Who ${OWNER.name} is and how the work is done`),
+  link("About", "/about", "Who does the work and how"),
   link("Contact", "/contact", "Quote form, phone, WhatsApp and email"),
   link("Full site content in one file", "/llms-full.txt", "Service details, prices, questions and articles as Markdown"),
 ].join("\n")}

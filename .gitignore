@@ -45,4 +45,5 @@ next-env.d.ts
 
 # local SQLite databases
 *.db
+/backups
 *.db-journal

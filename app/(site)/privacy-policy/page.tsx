@@ -21,7 +21,7 @@ export default async function PrivacyPolicyPage() {
       updated="12 December 2026"
       intro={`This policy explains what personal information ${siteName} collects, how we use it and the choices you have.`}
       sections={[
-        { heading: "Who we are", body: [`${siteName}, run by Himanshu Verma. Contact: ${contactEmail}.`] },
+        { heading: "Who we are", body: [`${siteName}, an independent web studio. Contact: ${contactEmail}.`] },
         {
           heading: "Information we collect",
           body: [

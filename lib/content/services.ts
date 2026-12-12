@@ -104,7 +104,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
   "website-development": {
     title: "Website Development",
     shortDesc: "WordPress, PHP, eCommerce and custom CRM software built to scale.",
-    seoTitle: "Website Development Company in India | Meta Web Studio",
+    seoTitle: "Website Development Services in India | Meta Web Studio",
     seoDesc:
       "Custom website development in India: WordPress, PHP, eCommerce and CRM software. Fast, secure, SEO-ready builds with transparent pricing.",
     h1: "Website Development Company in India for Custom, Fast Websites",

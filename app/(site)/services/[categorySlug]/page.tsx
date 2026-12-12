@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { pageMetadata, plainText } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
-import { BUSINESS_ID, getSiteSettings, SITE_URL, whatsappLink } from "@/lib/site";
+import { BUSINESS_ID, getSiteSettings, SITE_URL, whatsappHref } from "@/lib/site";
 import { toExplorerCategories } from "@/lib/service-meta";
 import { CATEGORY_CONTENT } from "@/lib/content/services";
 import Breadcrumbs from "@/app/components/Breadcrumbs";
@@ -136,7 +136,7 @@ export default async function CategoryPage({ params }: Props) {
         desc={`Tell us your goal and we will reply within 24 hours with a clear plan and a fixed quote. Call or WhatsApp ${settings.contactPhone}.`}
         cta={content?.cta}
         href={contactHref}
-        whatsapp={whatsappLink(settings.whatsappNumber)}
+        whatsapp={whatsappHref(settings.whatsappNumber)}
       />
     </>
   );

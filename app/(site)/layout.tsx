@@ -9,12 +9,12 @@ import OfferBar from "@/app/components/OfferBar";
 import TopBar from "@/app/components/TopBar";
 import SmoothScroll from "@/app/components/SmoothScroll";
 import CookieConsent from "@/app/components/CookieConsent";
-import { BUSINESS_ID, getNavCategories, getSiteSettings, SITE_URL, whatsappLink } from "@/lib/site";
+import { BUSINESS_ID, getNavCategories, getSiteSettings, SITE_URL, whatsappHref } from "@/lib/site";
 import { chatProvider } from "@/lib/chat-provider";
 
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
   const [settings, categories] = await Promise.all([getSiteSettings(), getNavCategories()]);
-  const wa = whatsappLink(settings.whatsappNumber, "Hi Meta Web Studio, I'd like to discuss a project.");
+  const wa = whatsappHref(settings.whatsappNumber);
 
   return (
     <>

@@ -3,16 +3,16 @@ import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, BadgeCheck, CheckCircle2, Handshake, UserRound, Video, Wrench } from "lucide-react";
-import { getCategories, getSiteSettings, whatsappLink } from "@/lib/site";
+import { getCategories, getSiteSettings, whatsappHref } from "@/lib/site";
 import { OWNER } from "@/lib/owner";
 import CtaBanner from "@/app/components/CtaBanner";
 import { SOCIAL, SocialIcon, shownSocials } from "@/app/components/social";
 import { btnLight, card, container, DarkBanner, eyebrow, eyebrowDark, h2 } from "@/app/components/ui";
 
 export const metadata: Metadata = pageMetadata({
-  title: "About Meta Web Studio | Himanshu Verma, Web Developer",
+  title: "About Meta Web Studio | Independent Web Studio",
   description:
-    "Meta Web Studio is run by Himanshu Verma, a freelance web developer. WordPress, WooCommerce, Figma to WordPress, custom plugins and SEO, with no middleman.",
+    "Meta Web Studio is an independent, one-person web studio. WordPress, WooCommerce, Figma to WordPress, custom plugins and SEO, with no middleman.",
   path: "/about",
 });
 
@@ -44,7 +44,7 @@ export default async function AboutPage() {
               About {settings.siteName}
             </h1>
             <p className="mt-6 text-lg text-slate-300 leading-relaxed">
-              {settings.siteName} is a one-person web studio run by {OWNER.name}. I design and build websites, online stores and
+              {settings.siteName} is an independent, one-person web studio. I design and build websites, online stores and
               web apps, and take care of their SEO, so every page is made to be found and to bring in enquiries. When you work with{" "}
               {settings.siteName}, you work directly with me.
             </p>
@@ -59,7 +59,7 @@ export default async function AboutPage() {
               {OWNER.photo ? (
                 <Image
                   src={OWNER.photo}
-                  alt={`${OWNER.name}, ${OWNER.role}`}
+                  alt={`${OWNER.role} at ${settings.siteName}`}
                   width={96}
                   height={96}
                   className="h-24 w-24 rounded-2xl object-cover ring-2 ring-white/20"
@@ -70,11 +70,11 @@ export default async function AboutPage() {
                   className="flex h-24 w-24 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-500 via-violet-500 to-fuchsia-500 font-display text-3xl font-extrabold text-white"
                   aria-hidden
                 >
-                  {initials(OWNER.name)}
+                  {initials(settings.siteName)}
                 </span>
               )}
               <div>
-                <p className="font-display text-2xl font-bold text-white">{OWNER.name}</p>
+                <p className="font-display text-2xl font-bold text-white">{settings.siteName}</p>
                 <p className="mt-1 text-sm text-slate-300">{OWNER.role}</p>
               </div>
             </div>
@@ -109,7 +109,7 @@ export default async function AboutPage() {
       <section className="py-20">
         <div className={`${container} grid gap-10 lg:grid-cols-12`}>
           <div className="lg:col-span-7">
-            <p className={eyebrow}>Meet {OWNER.name.split(" ")[0]}</p>
+            <p className={eyebrow}>Meet the Developer</p>
             <h2 className={`${h2} mt-3`}>The Person Behind {settings.siteName}</h2>
             {OWNER.background && <p className="mt-5 text-lg text-slate-600 leading-relaxed whitespace-pre-line">{OWNER.background}</p>}
             <p className="mt-5 text-lg text-slate-600 leading-relaxed">
@@ -206,7 +206,7 @@ export default async function AboutPage() {
         title="Wondering if we are a good match?"
         desc="Grab a free 20-minute call. I will hear your goals, share what I would do and give you an honest idea of the cost."
         cta="Schedule a Call"
-        whatsapp={whatsappLink(settings.whatsappNumber)}
+        whatsapp={whatsappHref(settings.whatsappNumber)}
       />
     </>
   );

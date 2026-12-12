@@ -8,7 +8,7 @@ import { container, PageHero } from "@/app/components/ui";
 export const metadata: Metadata = pageMetadata({
   title: "Web Design, SEO & AI Search Guides | Meta Web Studio Blog",
   description:
-    "Practical guides on website design, SEO, AI search optimisation and choosing the right technology for your business, written by Himanshu Verma of Meta Web Studio.",
+    "Practical guides on website design, SEO, AI search optimisation and choosing the right technology for your business, from Meta Web Studio.",
   path: "/blog",
 });
 

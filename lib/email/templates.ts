@@ -3,7 +3,6 @@
  * Gmail, Outlook, Apple Mail and phone apps. Every template returns { subject, html, text }.
  */
 import { fmtDate, inr, proposalTotals, type Proposal } from "../proposals";
-import { OWNER } from "../owner";
 
 export type Brand = {
   siteName: string;
@@ -28,7 +27,6 @@ type Inquiry = {
 };
 
 /** The person who signs every email. Meta Web Studio is run by one person. */
-const OWNER_NAME = OWNER.name;
 
 const istTime = (d: Date | string) =>
   new Date(d).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", dateStyle: "medium", timeStyle: "short" }) + " IST";
@@ -134,7 +132,7 @@ function layout(b: Brand, opts: { preheader: string; eyebrow: string; title: str
 <tr><td style="background:#ffffff;padding:32px;border-radius:0 0 20px 20px">
 ${opts.body}
   <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin-top:28px;border-top:1px solid ${C.line}"><tr><td style="padding-top:20px;font-family:${FONT};font-size:14px;line-height:1.6;color:${C.body}">
-    Warm regards,<br><strong style="color:${C.ink}">${OWNER_NAME}</strong><br>${esc(b.siteName)}<br>
+    Warm regards,<br><strong style="color:${C.ink}">${esc(b.siteName)}</strong><br>
     <a href="tel:${esc(tel)}" style="color:${C.blue};text-decoration:none">${esc(b.phone)}</a> &nbsp;·&nbsp; <a href="mailto:${esc(b.email)}" style="color:${C.blue};text-decoration:none">${esc(b.email)}</a>
   </td></tr></table>
 </td></tr>
@@ -149,7 +147,7 @@ ${opts.body}
 </body></html>`;
 }
 
-const signature = (b: Brand) => `\n\nWarm regards,\n${OWNER_NAME}\n${b.siteName}\n${b.phone} · ${b.email}\n${b.siteUrl}`;
+const signature = (b: Brand) => `\n\nWarm regards,\n${b.siteName}\n${b.phone} · ${b.email}\n${b.siteUrl}`;
 
 // ---------------------------------------------------------------------------
 // 1. Auto-reply to the visitor who filled the contact form

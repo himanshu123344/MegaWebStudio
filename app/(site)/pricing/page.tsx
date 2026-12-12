@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { pageMetadata, plainText } from "@/lib/seo";
 import { prisma } from "@/lib/prisma";
 import { parseJson } from "@/lib/json";
-import { BUSINESS_ID, getSiteSettings, SITE_URL, whatsappLink } from "@/lib/site";
+import { BUSINESS_ID, getSiteSettings, SITE_URL, whatsappHref } from "@/lib/site";
 import JsonLd from "@/app/components/JsonLd";
 import CtaBanner from "@/app/components/CtaBanner";
 import { FaqAccordion } from "@/app/components/HomeInteractive";
@@ -94,7 +94,7 @@ export default async function PricingPage() {
         title="Want an exact price?"
         desc="Tell us what you need and get a written quote and timeline within 24 hours."
         cta="Get My Custom Quote"
-        whatsapp={whatsappLink(settings.whatsappNumber)}
+        whatsapp={whatsappHref(settings.whatsappNumber)}
       />
     </>
   );

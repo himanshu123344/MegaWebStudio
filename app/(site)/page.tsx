@@ -12,7 +12,6 @@ import {
   Compass,
   Flower2,
   GraduationCap,
-  Headphones,
   HeartPulse,
   Landmark,
   Layers,
@@ -20,7 +19,7 @@ import {
   Rocket,
   ShieldCheck,
   ShoppingBag,
-  Sparkles,
+  Smartphone,
   TrendingUp,
   Truck,
   Zap,
@@ -32,14 +31,13 @@ import BlogCard from "@/app/components/BlogCard";
 import CardImage from "@/app/components/CardImage";
 import CtaBanner from "@/app/components/CtaBanner";
 import JsonLd from "@/app/components/JsonLd";
-import WhatsAppIcon from "@/app/components/WhatsAppIcon";
 import TestimonialsSection from "@/app/components/Testimonials";
 import RichText from "@/app/components/RichText";
 import { HOME_FAQS, HOME_PARTNER_COPY } from "@/app/components/home-data";
 import { card, container, SectionHeading } from "@/app/components/ui";
 import { prisma } from "@/lib/prisma";
 import { businessSchema } from "@/lib/business-schema";
-import { getCategories, getNavCategories, getSiteSettings, whatsappLink } from "@/lib/site";
+import { getCategories, getNavCategories, getSiteSettings, whatsappHref } from "@/lib/site";
 import { shownSocials } from "@/app/components/social";
 import { PROJECT_GRADIENTS, toProject, type Project } from "@/lib/projects";
 import { toBlogPost } from "@/lib/blog";
@@ -47,53 +45,40 @@ import { toTestimonial } from "@/lib/testimonials";
 import { toExplorerCategories } from "@/lib/service-meta";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Web Designer & Developer in India | Meta Web Studio",
+  title: "Website Development Company for Business | Meta Web Studio",
   description:
-    "Website design, development, apps and SEO by Himanshu Verma, a freelance web developer. You work with me directly. Websites from ₹25,000. Free quote.",
+    "Looking for a website development company? Meta Web Studio builds business websites, WordPress and eCommerce stores, with SEO. Get a free quote.",
   path: "/",
 });
 
 const PROCESS = [
-  {
-    step: "01",
-    title: "Understand the Business",
-    desc: "I learn how you earn, who buys from you and who you compete with, before a single screen is designed.",
-    Icon: Compass,
-  },
-  {
-    step: "02",
-    title: "Map the Pages & Design",
-    desc: "You sign off a page plan, wireframes and the visual look, so the build holds no surprises.",
-    Icon: PenTool,
-  },
-  {
-    step: "03",
-    title: "Develop & Test",
-    desc: "I code the site, try it on real phones and browsers, then tune speed and security before go-live.",
-    Icon: Code2,
-  },
-  {
-    step: "04",
-    title: "Launch & Keep Improving",
-    desc: "After launch I watch the numbers and keep lifting rankings, enquiries and sales, month after month.",
-    Icon: Rocket,
-  },
+  { step: "01", title: "Discuss", desc: "Share your business, goals and examples of websites you like.", Icon: Compass },
+  { step: "02", title: "Plan and quote", desc: "Pages, features and price are agreed before work begins.", Icon: PenTool },
+  { step: "03", title: "Design and develop", desc: "You review the design, then it is built and tested on different screen sizes.", Icon: Code2 },
+  { step: "04", title: "Launch", desc: "The website goes live and the contact forms are checked.", Icon: Rocket },
 ];
 
 const WHY = [
-  { title: "One person, start to finish", desc: "You speak with me from kickoff to launch. Your project never bounces between people or agencies.", Icon: Layers },
   {
-    title: "Search-friendly by default",
+    title: "Direct communication with the person building your website",
+    desc: "You speak with me from kickoff to launch. Your project never bounces between people or agencies.",
+    Icon: Layers,
+  },
+  {
+    title: "Mobile-responsive design as standard",
+    desc: "Every layout is built mobile-first, planned for search, and tested before launch.",
+    Icon: Smartphone,
+  },
+  {
+    title: "SEO-friendly page structure from the start",
     desc: "Lean code, quick pages, tidy headings and structured data come with every build. They are never sold as extras.",
     Icon: Zap,
   },
   {
-    title: "Prepared for AI answers",
-    desc: "I organise your content so Google, ChatGPT and similar assistants can read it and mention your business.",
-    Icon: Sparkles,
+    title: "A quote based on your actual requirements",
+    desc: "Scope, price and timeline are agreed in writing before any work begins.",
+    Icon: ShieldCheck,
   },
-  { title: "No surprise bills", desc: "Scope, price and timeline are agreed in writing before any work begins.", Icon: ShieldCheck },
-  { title: "I stay after go-live", desc: "Updates, fixes and monthly reports are there whenever you need them.", Icon: Headphones },
 ];
 
 // Desktop columns for the stats band, so 1–4 stats always fill the row.
@@ -205,7 +190,7 @@ export default async function HomePage() {
   const posts = postRows.map(toBlogPost);
   const reviews = reviewRows.map(toTestimonial);
   const explorer = toExplorerCategories(categories);
-  const wa = whatsappLink(settings.whatsappNumber, "Hi Meta Web Studio, I'd like to discuss a project.");
+  const wa = whatsappHref(settings.whatsappNumber);
   const stats = settings.homeStats;
   const statA = stats[0];
   const statD = stats.length > 1 ? stats[stats.length - 1] : undefined;
@@ -236,16 +221,12 @@ export default async function HomePage() {
                 </span>
                 Websites · Apps · SEO · Paid Ads
               </span>
-              <h1 className="mt-7 font-display text-[2.5rem] sm:text-[3.6rem] font-extrabold tracking-tight text-slate-900 leading-[1.05]">
-                Web Designer &amp;{" "}
-                <span className="text-gradient">
-                  Developer
-                </span>{" "}
-                in India
+              <h1 className="mt-7 font-display text-[2.25rem] sm:text-[2.85rem] font-extrabold tracking-tight text-slate-900 leading-[1.05]">
+                Looking for a Website Development Company? Work Directly With <span className="text-gradient">Your Developer</span>
               </h1>
               <p className="mt-6 text-lg text-slate-600 leading-relaxed max-w-xl animate-fade-up [animation-delay:120ms]">
-                From the first sketch to the first sale, I plan, design and grow websites that open quickly, show up on Google and give
-                visitors a clear reason to call you. Design, code, apps and marketing are all handled by me, one person, start to finish.
+                Meta Web Studio builds fast, mobile-friendly websites for growing businesses. If you are comparing a website development
+                company or a website designing company, here you speak to the person who actually builds your site.
               </p>
               <div className="mt-9 flex flex-wrap gap-3.5 animate-fade-up [animation-delay:220ms]">
                 <Link
@@ -253,19 +234,15 @@ export default async function HomePage() {
                   className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-500 px-7 py-3.5 font-bold text-white shadow-xl shadow-violet-600/30 transition hover:-translate-y-0.5 hover:shadow-fuchsia-600/40"
                 >
                   <span className="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/35 to-transparent animate-shine motion-loop" aria-hidden />
-                  <span className="relative">Plan My Project</span>
+                  <span className="relative">Get a Free Quote</span>
                   <ArrowRight className="relative w-4 h-4 transition-transform group-hover:translate-x-1" aria-hidden />
                 </Link>
-                {wa && (
-                  <a
-                    href={wa}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-7 py-3.5 font-bold text-slate-900 shadow-sm transition hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-md"
-                  >
-                    <WhatsAppIcon className="w-5 h-5 text-[#25D366]" /> Message on WhatsApp
-                  </a>
-                )}
+                <Link
+                  href="/pricing"
+                  className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-7 py-3.5 font-bold text-slate-900 shadow-sm transition hover:-translate-y-0.5 hover:border-violet-300 hover:shadow-md"
+                >
+                  See Prices
+                </Link>
               </div>
               <ul className="mt-9 flex flex-wrap gap-x-6 gap-y-2.5 text-[15px] font-medium text-slate-700 animate-fade-up [animation-delay:320ms]">
                 {["Price agreed upfront", "Mobile-first, quick pages", "Help after go-live"].map((t) => (
@@ -275,7 +252,8 @@ export default async function HomePage() {
                 ))}
               </ul>
               <p className="mt-6 flex items-start gap-2 text-sm text-slate-500 max-w-xl animate-fade-up [animation-delay:400ms]">
-                I work with clients across India, over calls, WhatsApp and video meetings.
+                Meta Web Studio takes up projects for businesses in India and is open to enquiries from the UK. Calls, reviews and updates can
+                all happen online.
               </p>
             </div>
 
@@ -333,7 +311,7 @@ export default async function HomePage() {
               {categories.flatMap((c) => c.services).map((s) => (
                 <li key={`${copy}-${s.id}`} className="flex items-center gap-6 px-6 text-sm font-semibold text-slate-500 whitespace-nowrap">
                   {s.title}
-                  <Sparkles className="w-3.5 h-3.5 text-fuchsia-500" />
+                  <span className="text-fuchsia-500">✦</span>
                 </li>
               ))}
             </ul>
@@ -371,8 +349,7 @@ export default async function HomePage() {
         <div className={container}>
           <SectionHeading
             kicker="Services"
-            title="Everything You Need to Win Customers Online"
-            desc="Hiring a separate designer, developer and marketer usually means three timelines and three sets of excuses. Here one person owns the whole job, so your site, your search rankings and your ads all push in the same direction: more paying customers."
+            title="Website design and development services"
             action={
               <Link href="/services" className="inline-flex items-center gap-1.5 text-sm font-bold text-violet-700 hover:text-violet-900 shrink-0">
                 Explore Every Service <ArrowRight className="w-4 h-4" aria-hidden />
@@ -388,7 +365,7 @@ export default async function HomePage() {
         <div className={container}>
           <div className="grid lg:grid-cols-12 gap-10 rounded-3xl border border-violet-100 bg-aurora-soft p-8 sm:p-12">
             <h2 id="partner-title" className="lg:col-span-4 font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 leading-tight">
-              Your Web Design and Digital Marketing Partner
+              A web design company experience, without the layers
             </h2>
             <RichText text={HOME_PARTNER_COPY} className="lg:col-span-8 text-lg text-slate-600 leading-relaxed" />
           </div>
@@ -441,10 +418,10 @@ export default async function HomePage() {
           <div className={`${container} relative py-20 sm:py-24`}>
             <div className="text-center max-w-3xl mx-auto">
               <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.25em] text-white">
-                <span className="h-1.5 w-1.5 rounded-full bg-violet-400" aria-hidden /> How a Project Runs
+                <span className="h-1.5 w-1.5 rounded-full bg-violet-400" aria-hidden /> Process
               </p>
               <h2 id="process-title" className="mt-4 font-display text-4xl sm:text-5xl font-extrabold tracking-tight leading-tight">
-                From First Call to <span className="text-gradient">Launch Day</span>
+                How your website <span className="text-gradient">gets built</span>
               </h2>
               <p className="mt-5 text-slate-300 leading-relaxed">
                 A clear routine, so you always know what is happening now, what comes next and what it costs.
@@ -492,8 +469,8 @@ export default async function HomePage() {
       {/* WHY + INDUSTRIES */}
       <section className="py-24 bg-aurora-soft">
         <div className={container}>
-          <SectionHeading center kicker={`Why ${settings.siteName}`} title="Why Clients Keep Working With Me" />
-          <div className="flex flex-wrap justify-center gap-5 *:w-full sm:*:w-[calc(50%-0.625rem)] lg:*:w-[calc(33.333%-0.834rem)]">
+          <SectionHeading center kicker="Why Me" title={`Why choose ${settings.siteName}`} />
+          <div className="flex flex-wrap justify-center gap-5 *:w-full sm:*:w-[calc(50%-0.625rem)] xl:*:w-[calc(25%-0.9375rem)]">
             {WHY.map(({ title, desc, Icon }) => (
               <div key={title} className={`${card} p-7`}>
                 <span className="w-11 h-11 rounded-xl bg-gradient-to-br from-indigo-500 via-violet-500 to-fuchsia-500 flex items-center justify-center shadow-md shadow-violet-500/25">
@@ -515,11 +492,11 @@ export default async function HomePage() {
                   <Layers className="w-3.5 h-3.5" aria-hidden /> Industries
                 </span>
                 <h2 className="mt-5 font-display text-3xl sm:text-4xl font-extrabold leading-tight">
-                  Shaped around how <span className="text-gradient">your customers</span> buy
+                  Websites for <span className="text-gradient">your type of business</span>
                 </h2>
                 <p className="mt-4 text-slate-300 leading-relaxed">
-                  Buyers in every sector decide in their own way. I plan pages, features and campaigns around that decision, not around a
-                  generic template.
+                  Every industry has different customers and questions. Websites can be planned for clinics and healthcare, real estate,
+                  education, eCommerce and fashion, fintech, logistics, spas and salons, and professionals such as CAs, lawyers and consultants.
                 </p>
                 <Link
                   href="/contact"
@@ -580,9 +557,9 @@ export default async function HomePage() {
       </section>
 
       <CtaBanner
-        title="Let's Build Something That Brings in Customers"
-        desc={`Share a few lines about your business and you will hear back within 24 hours with a plan and a price. Prefer to talk? Call or WhatsApp ${settings.contactPhone}.`}
-        cta="Plan My Project"
+        title="Ready to start your website?"
+        desc="Tell me what your business needs and get a free quote."
+        cta="Get a Free Quote"
         whatsapp={wa}
       />
     </>

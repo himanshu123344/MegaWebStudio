@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { ArrowRight, CheckCircle2, Phone } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { parseJson } from "@/lib/json";
-import { BUSINESS_ID, getSiteSettings, SITE_URL, whatsappLink } from "@/lib/site";
+import { BUSINESS_ID, getSiteSettings, SITE_URL, whatsappHref } from "@/lib/site";
 import { serviceTag, toExplorerCategories } from "@/lib/service-meta";
 import { CATEGORY_PROCESS, hasOwnProcess, SERVICE_CONTENT, type ServiceContent } from "@/lib/content/services";
 import Breadcrumbs from "@/app/components/Breadcrumbs";
@@ -231,7 +231,7 @@ export default async function ServicePage({ params }: Props) {
         desc={`Tell us your goal and we will reply within 24 hours with a clear plan and a fixed quote. Call or WhatsApp ${settings.contactPhone}.`}
         cta={content.cta}
         href={contactHref}
-        whatsapp={whatsappLink(settings.whatsappNumber)}
+        whatsapp={whatsappHref(settings.whatsappNumber)}
       />
     </>
   );

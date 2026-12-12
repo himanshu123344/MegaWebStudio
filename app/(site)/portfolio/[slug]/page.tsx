@@ -8,7 +8,7 @@ import { cache } from "react";
 import { ArrowRight, ExternalLink, Lightbulb } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { PROJECT_GRADIENTS, toProject } from "@/lib/projects";
-import { BUSINESS_ID, getSiteSettings, SITE_URL, whatsappLink } from "@/lib/site";
+import { BUSINESS_ID, getSiteSettings, SITE_URL, whatsappHref } from "@/lib/site";
 import Breadcrumbs from "@/app/components/Breadcrumbs";
 import JsonLd from "@/app/components/JsonLd";
 import CardImage from "@/app/components/CardImage";
@@ -191,7 +191,7 @@ export default async function ProjectPage({ params }: Props) {
         </div>
       </section>
 
-      <CtaBanner whatsapp={whatsappLink(settings.whatsappNumber)} />
+      <CtaBanner whatsapp={whatsappHref(settings.whatsappNumber)} />
     </>
   );
 }

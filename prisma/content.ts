@@ -7,7 +7,7 @@ export const SITE_SETTINGS = {
   siteName: "Meta Web Studio",
   tagline: "Website design, development and digital marketing for growing businesses.",
   footerAbout:
-    "Meta Web Studio is a one-person web design and development studio run by Himanshu Verma. I build fast websites, apps and SEO systems that bring in real leads for businesses across India.",
+    "Meta Web Studio is a one-person web design and development studio. I build fast websites, apps and SEO systems that bring in real leads for businesses across India.",
   contactEmail: "info@metawebstudio.in",
   // No social profiles yet. Add real URLs in Admin → Settings once they exist.
   socialLinks: JSON.stringify({}),

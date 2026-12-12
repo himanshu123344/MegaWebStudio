@@ -1,4 +1,3 @@
-import { OWNER } from "./owner";
 import { BUSINESS_ID, SITE_URL, type NavCategory, type SiteSettingsData } from "./site";
 import type { Testimonial } from "./testimonials";
 
@@ -50,7 +49,6 @@ export function businessSchema(settings: SiteSettingsData, categories: NavCatego
         })),
       })),
     },
-    founder: { "@type": "Person", name: OWNER.name, jobTitle: OWNER.role, ...(sameAs.length ? { sameAs } : {}) },
     ...(sameAs.length ? { sameAs } : {}),
     // Review markup only exists when real, published reviews exist.
     ...(reviews.length

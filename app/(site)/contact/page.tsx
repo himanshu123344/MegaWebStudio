@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import { Clock, Mail, Phone } from "lucide-react";
 import WhatsAppIcon from "@/app/components/WhatsAppIcon";
-import { getCategories, getSiteSettings, whatsappLink } from "@/lib/site";
+import { getCategories, getSiteSettings, whatsappHref } from "@/lib/site";
 import { container, PageHero } from "@/app/components/ui";
 import ContactForm from "./ContactForm";
 
@@ -17,7 +17,7 @@ export const metadata: Metadata = pageMetadata({
 export default async function ContactPage() {
   const [settings, categories] = await Promise.all([getSiteSettings(), getCategories()]);
   const services = categories.flatMap((c) => c.services.map((s) => s.title));
-  const wa = whatsappLink(settings.whatsappNumber);
+  const wa = whatsappHref(settings.whatsappNumber);
 
   const items = [
     { Icon: Phone, label: "Call Me", value: settings.contactPhone, href: `tel:${settings.contactPhone.replace(/[^\d+]/g, "")}`, color: "text-violet-600 bg-violet-50" },

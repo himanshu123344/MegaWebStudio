@@ -1,6 +1,7 @@
 "use client";
 
-import { CalendarClock, CheckCircle2, Gift, Phone } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, CalendarClock, CheckCircle2, Gift, Phone } from "lucide-react";
 import ContactForm from "@/app/(site)/contact/ContactForm";
 import { offerEndsText, type Offer } from "@/lib/offer";
 import { container } from "./ui";
@@ -41,11 +42,15 @@ export default function HomeEnquiry({
           ) : (
             <>
               <h2 id="enquiry-title" className="font-display text-4xl sm:text-5xl font-extrabold tracking-tight leading-[1.1] text-balance">
-                Tell me what you need, get a fixed price
+                Website pricing
               </h2>
               <p className="mt-5 text-lg text-slate-300 leading-relaxed max-w-xl">
-                Fill in the short form and I will get back to you within 24 hours with a plan and a price in writing.
+                Business websites start from about ₹25,000 and online stores from about ₹60,000. The final price depends on pages, features and
+                content.
               </p>
+              <Link href="/pricing" className="mt-4 inline-flex items-center gap-1.5 font-bold text-violet-300 hover:text-white transition">
+                View Pricing <ArrowRight className="w-4 h-4" aria-hidden />
+              </Link>
               <ul className="mt-7 space-y-3 text-slate-200">
                 {["You talk directly to the person who builds it", "Price and timeline agreed before work starts", "No obligation to go ahead"].map((t) => (
                   <li key={t} className="flex items-start gap-3">

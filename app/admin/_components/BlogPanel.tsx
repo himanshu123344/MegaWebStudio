@@ -6,7 +6,7 @@ import type { BlogPost, BlogSection } from "@/lib/blog";
 import { BLOG_CATEGORIES, estimateReadTime } from "@/lib/blog";
 import { slugify } from "@/lib/json";
 import type { PanelProps } from "./AdminDashboard";
-import { OWNER } from "@/lib/owner";
+import { DEFAULT_AUTHOR } from "@/lib/owner";
 import { api, cardCls, ghostBtn, iconBtn, inputCls, labelCls, primaryBtn, UnauthorizedError } from "./ui";
 
 type Form = {
@@ -28,8 +28,8 @@ const emptyForm = (): Form => ({
   title: "",
   slug: "",
   category: BLOG_CATEGORIES[0],
-  author: OWNER.name,
-  authorRole: OWNER.role,
+  author: DEFAULT_AUTHOR.name,
+  authorRole: DEFAULT_AUTHOR.role,
   readTime: "",
   excerpt: "",
   coverImage: "",
