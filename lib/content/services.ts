@@ -215,42 +215,54 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
   "digital-marketing": {
     title: "Digital Marketing",
     shortDesc: "SEO, AI search optimisation, Google Ads, Meta Ads and social media.",
-    seoTitle: "Digital Marketing Agency in India | Meta Web Studio",
-    seoDesc:
-      "Digital marketing agency in India for SEO, AI SEO, Google Ads, Meta Ads and social media. Focused on leads, with clear monthly reporting.",
-    h1: "Digital Marketing Agency in India Focused on Leads and Sales",
+    seoTitle: "Digital Marketing Services for Business | Meta Web Studio",
+    seoDesc: "Digital marketing services: SEO, AI SEO, Google Ads, Meta Ads and social media marketing tied to your goals. Get a quote.",
+    h1: "Digital Marketing Services Focused on Enquiries",
     intro:
-      "We are a digital marketing agency in India that measures success in enquiries and sales, not just clicks and likes. We combine search, paid ads and social media so each channel supports the others, and we report in plain language every month.",
+      "Marketing works when the right people find you and know what to do next. The channel mix depends on your business, budget and how soon you need leads.",
     sections: [
       {
-        heading: "Our digital marketing services",
-        body: "[SEO](/services/digital-marketing/search-engine-optimization) to rank on Google for customer-intent searches. [AI SEO and GEO](/services/digital-marketing/ai-seo-geo-optimization) to appear in AI-generated answers. [Google Ads](/services/digital-marketing/google-adwords-ppc) for immediate, high-intent traffic. [Meta Ads lead generation](/services/digital-marketing/meta-ads-lead-generation) on Facebook and Instagram. [Social media marketing](/services/digital-marketing/social-media-marketing) to build trust and keep your audience engaged.",
+        heading: "What's included",
+        items: [
+          "[SEO](/services/digital-marketing/search-engine-optimization) to rank on Google for customer-intent searches",
+          "[AI SEO and GEO](/services/digital-marketing/ai-seo-geo-optimization) to help you appear in AI-generated answers",
+          "[Google Ads](/services/digital-marketing/google-adwords-ppc) for immediate, high-intent traffic",
+          "[Meta Ads lead generation](/services/digital-marketing/meta-ads-lead-generation) on Facebook and Instagram",
+          "[Social media marketing](/services/digital-marketing/social-media-marketing) to build trust and keep your audience engaged",
+        ],
+      },
+      {
+        heading: "Which channel first?",
+        body: "Ads can bring visits quickly but stop when spend stops. SEO takes longer and builds over time. Many businesses begin with a small ad budget while improving their website.",
       },
       {
         heading: "Marketing that starts with a good website",
-        body: "Marketing works best when the website behind it converts. If yours needs work, our [website designing](/services/website-designing) and [development](/services/website-development) work can fix it first, so ad spend and SEO effort are not wasted.\n\nSee how this comes together in my [ScalePulse B2B growth concept design](/portfolio/scalepulse-b2b-growth-engine), and read our [AI SEO and GEO guide](/blog/ai-seo-geo-optimization-guide) to see where search is heading.",
+        body: "Marketing works best when the website behind it converts. If yours needs work, my [website designing](/services/website-designing) and [development](/services/website-development) work can fix it first, so ad spend and SEO effort are not wasted.\n\nSee how this comes together in my [ScalePulse B2B growth concept design](/portfolio/scalepulse-b2b-growth-engine), and read my [AI SEO and GEO guide](/blog/ai-seo-geo-optimization-guide) to see where search is heading.",
       },
       {
-        heading: "How we report",
-        body: "Every month you get a plain-language report showing leads, cost per lead and what we will improve next. No confusing charts of numbers that do not matter.",
+        heading: "How I report",
+        body: "Every month you get a plain-language report showing leads, cost per lead and what I will improve next. No confusing charts of numbers that do not matter.",
       },
     ],
     faqs: [
       {
         question: "Which digital marketing service should I start with?",
         answer:
-          "If you need leads quickly, start with [Google Ads](/services/digital-marketing/google-adwords-ppc) or [Meta Ads](/services/digital-marketing/meta-ads-lead-generation). For long-term, lower-cost traffic, start with [SEO](/services/digital-marketing/search-engine-optimization). Many clients combine both.",
+          "If you need leads quickly, start with [Google Ads](/services/digital-marketing/google-adwords-ppc) or [Meta Ads](/services/digital-marketing/meta-ads-lead-generation). For long-term, lower-cost traffic, start with [SEO](/services/digital-marketing/search-engine-optimization). Many businesses combine both.",
       },
+      { question: "How much should I spend on ads?", answer: "Start with an amount you can test, then adjust using lead quality." },
+      { question: "Are ad charges included in fees?", answer: "Ad spend is paid to the platform and is separate from service fees." },
+      { question: "Can you guarantee leads?", answer: "No. Results are tracked and campaigns improved." },
       {
         question: "How long does SEO take to show results?",
         answer: "SEO usually takes a few months to build momentum, depending on competition and site health. Paid ads can produce enquiries faster.",
       },
       {
         question: "Do you guarantee rankings?",
-        answer: "No. Anyone who guarantees rankings is overpromising. We commit to clear work, transparent reporting and steady improvement.",
+        answer: "No. Anyone who guarantees rankings is overpromising. I commit to clear work, transparent reporting and steady improvement.",
       },
     ],
-    cta: "Get a Free Growth Plan",
+    cta: "Get a Free Quote",
   },
 };
 
@@ -452,16 +464,20 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
   // ---------------------------------------------------------------- Website Development
   "wordpress-website-development": {
     title: "WordPress Website Development",
-    seoTitle: "WordPress Website Development in India | Meta Web Studio",
+    seoTitle: "WordPress Website Development Company | Meta Web Studio",
     seoDesc:
-      "WordPress website development in India. Custom themes, WooCommerce, speed and security. Easy to edit, built for SEO. Get a free quote.",
-    h1: "WordPress Website Development Company in India",
+      "Looking for a WordPress development company? Get an editable, mobile-friendly WordPress website with direct developer support.",
+    h1: "WordPress Website Development for Easy-to-Manage Sites",
     intro:
-      "WordPress powers a large share of business websites because it is flexible and easy to manage. We build custom WordPress websites that look the way you want, load quickly and let you update content without a developer.",
+      "If you are comparing a WordPress development company with a direct developer, here you discuss your site with the person building it. WordPress lets you update text, images and posts without code.",
     sections: [
       {
-        heading: "What we build with WordPress",
-        body: "Company websites, service sites, blogs, landing pages, membership and booking features, and WooCommerce stores. We also handle migrations, speed tuning and security hardening. Need a store? See [eCommerce website development](/services/website-development/ecommerce-website-development). Unsure whether WordPress is right? Read [WordPress vs Next.js for business](/blog/wordpress-vs-nextjs-for-business).",
+        heading: "What's included",
+        items: ["Custom design", "Elementor setup", "Plugin setup for forms, SEO and speed", "Handover guidance for editing"],
+      },
+      {
+        heading: "What I build with WordPress",
+        body: "Company websites, service sites, blogs, landing pages, membership and booking features, and WooCommerce stores. I also handle migrations, speed tuning and security hardening. Need a store? See [eCommerce website development](/services/website-development/ecommerce-website-development). Unsure whether WordPress is right? Read [WordPress vs Next.js for business](/blog/wordpress-vs-nextjs-for-business).",
         items: [
           "Custom WordPress websites with Elementor or custom themes",
           "Custom plugin development for features you cannot get off the shelf",
@@ -473,11 +489,11 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
       },
       {
         heading: "Why WordPress",
-        body: "You control your content, there is no per-month platform fee, and thousands of integrations are available.",
+        body: "WordPress powers a large share of business websites because it is flexible and easy to manage. You control your content, there is no per-month platform fee, and thousands of integrations are available.",
       },
       {
-        heading: "Our difference",
-        body: "We keep plugin count low, optimise images and caching, and structure every page for SEO so the site stays fast as it grows. It is one of our [website development services](/services/website-development).",
+        heading: "Keeping WordPress fast and tidy",
+        body: "Too many plugins and heavy themes slow a site down. Only what the site needs is installed, images and caching are optimised, and updates are planned carefully. Every page is structured for SEO, so the site stays fast as it grows. This is one of my [website development services](/services/website-development).",
       },
     ],
     benefits: [
@@ -488,16 +504,23 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
     ],
     faqs: [
       {
+        question: "Can I edit the website myself?",
+        answer: "Yes. That is one of the main reasons to choose WordPress, and I provide a short training video.",
+      },
+      {
+        question: "Can you move my old site to WordPress?",
+        answer: "Yes, with a plan for content and redirects, so your URLs and content are preserved.",
+      },
+      { question: "Do you build WooCommerce stores?", answer: "Yes. WooCommerce is a common way to add a store to WordPress." },
+      {
         question: "Is WordPress good for SEO?",
         answer:
-          "Yes, when built properly with clean code, fast hosting and good structure. Learn more about our [SEO services](/services/digital-marketing/search-engine-optimization).",
+          "Yes, when built properly with clean code, fast hosting and good structure. Learn more about my [SEO services](/services/digital-marketing/search-engine-optimization).",
       },
-      { question: "Can you move my existing site to WordPress?", answer: "Yes, we handle migration with URL and content preservation." },
       { question: "Do you build custom plugins?", answer: "Yes, for features that off-the-shelf plugins do not cover." },
       { question: "Can you convert my Figma design to WordPress?", answer: "Yes, pixel-accurate and fully responsive." },
-      { question: "Will I be able to edit the site?", answer: "Yes, and we provide a short training video." },
     ],
-    cta: "Get a WordPress Quote",
+    cta: "Get a Free Quote",
   },
   "php-website-development": {
     title: "PHP Website Development",

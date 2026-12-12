@@ -133,7 +133,7 @@ export default async function CategoryPage({ params }: Props) {
 
       <CtaBanner
         title={`Need ${category.title}? Let's talk.`}
-        desc={`Tell us your goal and we will reply within 24 hours with a clear plan and a fixed quote. Call or WhatsApp ${settings.contactPhone}.`}
+        desc={`Tell me your goal and I will reply within 24 hours with a clear plan and a fixed quote. Call or WhatsApp ${settings.contactPhone}.`}
         cta={content?.cta}
         href={contactHref}
         whatsapp={whatsappHref(settings.whatsappNumber)}

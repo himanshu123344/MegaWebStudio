@@ -183,8 +183,8 @@ export default async function ServicePage({ params }: Props) {
       {processSteps.length > 0 && (
         <section className="py-20 bg-slate-50 border-y border-slate-200">
           <div className={container}>
-            <p className={eyebrow}>Our Process</p>
-            <h2 className={`${h2} mt-3 mb-10`}>How We Deliver</h2>
+            <p className={eyebrow}>My Process</p>
+            <h2 className={`${h2} mt-3 mb-10`}>How I Deliver</h2>
             <ol className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
               {processSteps.map((p, i) => (
                 <li key={p.step} className={`${card} p-7`}>
@@ -228,7 +228,7 @@ export default async function ServicePage({ params }: Props) {
 
       <CtaBanner
         title={`Ready to Start Your ${title} Project?`}
-        desc={`Tell us your goal and we will reply within 24 hours with a clear plan and a fixed quote. Call or WhatsApp ${settings.contactPhone}.`}
+        desc={`Tell me your goal and I will reply within 24 hours with a clear plan and a fixed quote. Call or WhatsApp ${settings.contactPhone}.`}
         cta={content.cta}
         href={contactHref}
         whatsapp={whatsappHref(settings.whatsappNumber)}
