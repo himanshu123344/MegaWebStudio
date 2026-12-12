@@ -7,7 +7,7 @@ export type RelatedLink = { label: string; href: string };
 const S = {
   webDesign: { label: "website designing services", href: "/services/website-designing" },
   redesign: { label: "redesign your website", href: "/services/website-designing/website-redesigning" },
-  webDev: { label: "website development company", href: "/services/website-development" },
+  webDev: { label: "website development services", href: "/services/website-development" },
   wordpress: { label: "WordPress website development", href: "/services/website-development/wordpress-website-development" },
   ecomDesign: { label: "eCommerce website designing", href: "/services/website-designing/ecommerce-website-designing" },
   ecomDev: { label: "eCommerce website development", href: "/services/website-development/ecommerce-website-development" },

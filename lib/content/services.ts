@@ -106,29 +106,48 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
     shortDesc: "WordPress, PHP, eCommerce and custom CRM software built to scale.",
     seoTitle: "Website Development Services in India | Meta Web Studio",
     seoDesc:
-      "Custom website development in India: WordPress, PHP, eCommerce and CRM software. Fast, secure, SEO-ready builds with transparent pricing.",
-    h1: "Website Development Company in India for Custom, Fast Websites",
+      "Website development services in India: WordPress, PHP, eCommerce and CRM development for growing businesses. Get a free quote.",
+    h1: "Website Development Services for Growing Businesses",
     intro:
-      "We are a website development company in India that builds websites and business software that are fast, secure and ready for search. Whether you need a simple company site, an online store or an internal CRM, we choose the technology that fits your goal and budget instead of forcing one stack on every project.",
+      "Development turns a design into a working website: pages that load, forms that send, and features your team and customers can use.",
     sections: [
       {
-        heading: "Our website development services",
+        heading: "What's included",
         body: "[WordPress website development](/services/website-development/wordpress-website-development) for sites you can edit yourself. [PHP website development](/services/website-development/php-website-development) for custom logic. [eCommerce website development](/services/website-development/ecommerce-website-development) for online stores. [CRM software development](/services/website-development/crm-software-development) for managing leads, customers and teams.",
+        items: [
+          "Business websites and landing pages",
+          "Content management so you can edit pages",
+          "Contact and enquiry forms",
+          "Basic on-page SEO setup",
+        ],
       },
       {
-        heading: "How we build",
-        body: "We start with your goals and a clear scope. Then we design, develop and test in stages, so you see progress and can give feedback early. Pages are built for speed, clean code and basic SEO from the start. Not sure between WordPress and a custom framework? Read our guide on [WordPress vs Next.js for business](/blog/wordpress-vs-nextjs-for-business). Want a design-first approach? See my [website designing](/services/website-designing) service.",
+        heading: "Choosing the right technology",
+        body: "WordPress suits sites you want to edit often. PHP suits custom features. An online store needs cart and payment handling. The choice follows your requirements, not the other way round.",
       },
       {
-        heading: "Our standards",
+        heading: "How I build",
+        body: "I start with your goals and a clear scope. Then I design, develop and test in stages, so you see progress and can give feedback early. Pages are built for speed, clean code and basic SEO from the start. Not sure between WordPress and a custom framework? Read my guide on [WordPress vs Next.js for business](/blog/wordpress-vs-nextjs-for-business). Want a design-first approach? See my [website designing](/services/website-designing) service.",
+      },
+      {
+        heading: "My standards",
         body: "Clean, documented code. Speed and security checks before launch. SEO-friendly structure. Full ownership of code and data handed over to you.",
       },
     ],
     faqs: [
       {
+        question: "How much does a business website cost?",
+        answer: "Business websites start from about ₹25,000. Pages and features change the final price.",
+      },
+      {
+        question: "Who writes the content?",
+        answer: "You share business details and the content is structured around them. Ask for writing help if you need it.",
+      },
+      { question: "Can you work on an existing website?", answer: "Yes. The current code and platform are reviewed first." },
+      {
         question: "Which technology should I choose for my website?",
         answer:
-          "It depends on your needs. WordPress suits most business sites and is easy to edit. Custom frameworks suit complex web apps. We recommend what fits after understanding your goals. This [WordPress vs Next.js guide](/blog/wordpress-vs-nextjs-for-business) explains the difference.",
+          "It depends on your needs. WordPress suits most business sites and is easy to edit. Custom frameworks suit complex web apps. I recommend what fits after understanding your goals. This [WordPress vs Next.js guide](/blog/wordpress-vs-nextjs-for-business) explains the difference.",
       },
       {
         question: "Do you build online stores?",
@@ -138,15 +157,15 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
       {
         question: "Can you build a custom CRM for my business?",
         answer:
-          "Yes. Our [CRM software development](/services/website-development/crm-software-development) covers lead tracking, customer records, reports and user roles.",
+          "Yes. My [CRM software development](/services/website-development/crm-software-development) covers lead tracking, customer records, reports and user roles.",
       },
       {
         question: "Will the website be SEO-ready?",
         answer:
-          "We build with clean code, fast loading, proper headings and meta tags. For ongoing growth, add my [SEO service](/services/digital-marketing/search-engine-optimization).",
+          "I build with clean code, fast loading, proper headings and meta tags. For ongoing growth, add my [SEO service](/services/digital-marketing/search-engine-optimization).",
       },
     ],
-    cta: "Discuss Your Project",
+    cta: "Get a Free Quote",
   },
   "graphics-designing": {
     title: "Graphics Designing",
@@ -572,31 +591,35 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
   },
   "ecommerce-website-development": {
     title: "eCommerce Website Development",
-    seoTitle: "eCommerce Development Company India | Meta Web Studio",
+    seoTitle: "eCommerce Website Development Company | Meta Web Studio",
     seoDesc:
-      "eCommerce website development company in India. WooCommerce stores with payments, shipping and inventory. Free quote.",
-    h1: "eCommerce Website Development Company in India",
+      "Need an eCommerce website development company? Online stores with catalogue, cart, payments and order management. Get a quote.",
+    h1: "eCommerce Website Development for Your Online Store",
     intro:
-      "Meta Web Studio is an eCommerce website development company building online stores for brands across India. We build stores that load fast, make checkout simple and are ready for search from day one. Online stores start from around ₹60,000. The final price depends on your products, features and integrations, and we confirm it in a fixed quote before we start.",
+      "Whether you are searching for an eCommerce website development company or a developer you can speak to directly, the goal is the same: a store that takes orders reliably.",
     sections: [
       {
-        heading: "eCommerce development services we offer",
+        heading: "What's included",
         body: "**Custom eCommerce development** for features that off-the-shelf themes cannot do. **WooCommerce stores** on [WordPress](/services/website-development/wordpress-website-development) that you can manage yourself. **Payment and UPI setup** with Indian payment gateways. **Shipping and inventory integrations**, order management and customer accounts. **Admin and reporting tools**, including a custom [CRM](/services/website-development/crm-software-development) when you need to track leads and repeat customers.",
         items: [
-          "Product catalogue with variants, filters and search",
-          "Payment gateways: Razorpay, PayU, Stripe, PayPal, UPI and cash on delivery",
+          "Product catalogue and categories, with variants, filters and search",
+          "Cart, checkout and payment gateways: Razorpay, PayU, Stripe, PayPal, UPI and cash on delivery",
           "Shipping and courier integration",
-          "Inventory and order management",
+          "Order, stock and inventory management",
           "Coupons, discounts and abandoned cart emails",
           "GST invoices and tax settings",
         ],
+      },
+      {
+        heading: "Plan the store before building it",
+        body: "Product count, variants, delivery areas, payment options and returns all affect the build. Listing them early keeps the quote and timeline realistic.",
       },
       {
         heading: "From store design to sales growth",
         body: "A store sells when it is easy to use and easy to find. My [eCommerce website designing](/services/website-designing/ecommerce-website-designing) work plans product pages and checkout for conversions. After launch, my [SEO service](/services/digital-marketing/search-engine-optimization) helps shoppers find you on Google and my [Meta Ads service](/services/digital-marketing/meta-ads-lead-generation) brings traffic from Facebook and Instagram. See an example in my [LuxeCart fashion store concept design](/portfolio/luxecart-fashion-store).",
       },
       {
-        heading: "How we build your online store",
+        heading: "How I build your online store",
         ordered: true,
         items: [
           { title: "Plan", desc: "Goals, products, payment and shipping needs." },
@@ -607,12 +630,12 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
       },
       {
         heading: "Which platform should I choose?",
-        body: "WooCommerce suits businesses that want full control and no platform fee. Shopify suits teams that want a simple managed setup. Custom builds suit unique business models. We recommend after understanding your catalogue and budget.",
+        body: "WooCommerce suits businesses that want full control and no platform fee. Shopify suits teams that want a simple managed setup. Custom builds suit unique business models. I recommend after understanding your catalogue and budget.",
       },
     ],
     benefits: [
       "Start selling online with a reliable store",
-      "Fewer failed payments and abandoned carts",
+      "A simple checkout with the payment options your customers use",
       "Less manual work for orders, shipping and invoices",
       "A store that can grow with your catalogue",
     ],
@@ -620,29 +643,34 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
       {
         question: "How much does eCommerce website development cost in India?",
         answer:
-          "Online stores at Meta Web Studio start from around ₹60,000. Price depends on the number of products, custom features and integrations. Read our full guide to [eCommerce website development cost in India](/blog/ecommerce-website-development-cost-india).",
+          "Stores start from about ₹60,000. The number of products, custom features and integrations change the price, and you get a fixed quote before work starts. Read my full guide to [eCommerce website development cost in India](/blog/ecommerce-website-development-cost-india) or see the [pricing](/pricing).",
+      },
+      { question: "Can I add products myself?", answer: "Yes, through the store's admin panel." },
+      {
+        question: "Which payment methods can be added?",
+        answer:
+          "UPI, cards, net banking and cash on delivery. Online payments are usually handled through a payment gateway, subject to its approval.",
       },
       {
         question: "Which platform do you build online stores on?",
         answer:
-          "Commonly WooCommerce on WordPress or Shopify, and a custom build for unique business models. We choose based on your catalogue, budget and how you want to manage the store.",
+          "Commonly WooCommerce on WordPress or Shopify, and a custom build for unique business models. I choose based on your catalogue, budget and how you want to manage the store.",
       },
       {
         question: "How long does it take to build an online store?",
         answer:
-          "Usually 6 to 12 weeks, depending on catalogue size, custom features and how quickly content is ready. We confirm the timeline in writing.",
+          "Usually 6 to 12 weeks, depending on catalogue size, custom features and how quickly content is ready. I confirm the timeline in writing.",
       },
       {
         question: "Are you an eCommerce development company near me?",
-        answer:
-          "I work with clients across India, over calls, WhatsApp and video meetings.",
+        answer: "I work with clients across India, over calls, WhatsApp and video meetings.",
       },
       {
         question: "Can you add new features to my store later?",
-        answer: "Yes. We offer ongoing support and can add features as your business grows.",
+        answer: "Yes. I offer ongoing support and can add features as your business grows.",
       },
     ],
-    cta: "Start My Online Store",
+    cta: "Get a Free Quote",
   },
   "crm-software-development": {
     title: "CRM Software Development",
@@ -957,35 +985,35 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
   // ---------------------------------------------------------------- Digital Marketing
   "search-engine-optimization": {
     title: "Search Engine Optimization (SEO)",
-    seoTitle: "SEO Services in India | Meta Web Studio",
+    seoTitle: "SEO Services for Small Business | Meta Web Studio",
     seoDesc:
-      "SEO services in India that bring customers from Google. Technical SEO, content, local SEO and monthly reporting. Honest timelines, no guarantees.",
-    h1: "SEO Services That Bring Customers From Google",
+      "SEO services for small businesses: technical fixes, on-page SEO, content and local search. No ranking promises, clear work. Get a quote.",
+    h1: "SEO Services to Help Customers Find You",
     intro:
-      "SEO services for businesses across India. When people search for what you sell, your business should appear. SEO makes that happen through a better website, better content and stronger signals that Google can trust you.",
+      "Search engine optimisation makes your website easier to crawl, understand and choose. When people search for what you sell, your business should appear.",
     sections: [
       {
-        heading: "What our SEO services include",
-        body: "**Technical SEO:** site speed, crawlability, indexing, mobile usability, schema markup and fixing errors that block rankings.\n\n**On-page SEO:** keyword research, titles, headings, meta descriptions, internal links and content improvements for each page.\n\n**Content SEO:** service pages, blog posts and FAQs written around what your customers search.\n\n**Local SEO:** Google Business Profile, local citations and consistent name, address and phone details, which matter a lot for \"near me\" and city-name searches.\n\n**Reporting:** a clear monthly report on rankings, traffic and enquiries.",
+        heading: "What's included",
+        body: "**Website and technical audit:** site speed, crawlability, indexing, mobile usability, schema markup and fixing errors that block rankings.\n\n**Keyword research and on-page SEO:** page mapping, titles, headings, meta descriptions, internal links and content improvements for each page.\n\n**Content SEO:** service pages, blog posts and FAQs written around what your customers search.\n\n**Local SEO:** Google Business Profile, local citations and consistent name, address and phone details, which matter a lot for \"near me\" and city-name searches.\n\n**Link building:** links from other websites that help search engines trust your site.\n\n**Reporting:** a clear monthly report on rankings, traffic and enquiries.",
       },
       {
-        heading: "Our SEO process",
+        heading: "What the first months look like",
+        body: "Problems that block indexing are fixed first. Key pages are improved next, followed by content. Search Console data then guides what to change.\n\nSEO is a long-term channel. It usually takes months, depending on competition and your site's current state. Read my [AI SEO and GEO guide](/blog/ai-seo-geo-optimization-guide) to see how search is changing.",
+      },
+      {
+        heading: "My SEO process",
         ordered: true,
         items: [
-          { title: "Audit", desc: "We check your site for technical and content issues." },
-          { title: "Keyword plan", desc: "We pick terms that match buying intent, not just high volume." },
-          { title: "Fix and optimize", desc: "We implement changes page by page." },
-          { title: "Publish and link", desc: "We add content and strengthen [internal linking](/blog/high-converting-website-design-checklist)." },
-          { title: "Track and improve", desc: "We review results monthly and adjust." },
+          { title: "Audit", desc: "I check your site for technical and content issues." },
+          { title: "Keyword plan", desc: "I pick terms that match buying intent, not just high volume." },
+          { title: "Fix and optimize", desc: "I implement changes page by page." },
+          { title: "Publish and link", desc: "I add content and strengthen [internal linking](/blog/high-converting-website-design-checklist)." },
+          { title: "Track and improve", desc: "I review results monthly and adjust." },
         ],
       },
       {
         heading: "SEO plus the rest of your marketing",
-        body: "SEO works best with a fast, well-built site. My [website development](/services/website-development) work can fix technical problems, and my [AI SEO and GEO service](/services/digital-marketing/ai-seo-geo-optimization) helps you appear in AI-generated answers too. For quicker leads while SEO builds, add [Google Ads](/services/digital-marketing/google-adwords-ppc). See all our [digital marketing services](/services/digital-marketing).",
-      },
-      {
-        heading: "Realistic timeline",
-        body: "SEO is a long-term channel. Most sites see early movement in 3 months and stronger results in 6 to 9 months, depending on competition. We do not guarantee a number one rank because no one honestly can. Read our [AI SEO and GEO guide](/blog/ai-seo-geo-optimization-guide) to see how search is changing.",
+        body: "SEO works best with a fast, well-built site. My [website development](/services/website-development) work can fix technical problems, and a planned [website redesign](/services/website-designing/website-redesigning) can protect the rankings you already have. My [AI SEO and GEO service](/services/digital-marketing/ai-seo-geo-optimization) helps you appear in AI-generated answers too. For quicker leads while SEO builds, add [Google Ads](/services/digital-marketing/google-adwords-ppc). See all my [digital marketing services](/services/digital-marketing).",
       },
     ],
     benefits: [
@@ -998,22 +1026,26 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
       {
         question: "How much do SEO services cost?",
         answer:
-          "SEO is priced monthly, depending on your industry, competition and the number of pages to work on. Plans start from around ₹15,000 per month. After a free audit we share a clear scope and price.",
+          "SEO is priced monthly, depending on your industry, competition and the number of pages to work on. Plans start from around ₹15,000 per month. After a free audit I share a clear scope and price.",
       },
       {
-        question: "Can you guarantee first-page rankings?",
-        answer: "No honest agency can guarantee rankings. We focus on the work that moves rankings and share monthly progress.",
+        question: "How long does SEO take?",
+        answer: "It usually takes months, depending on competition and your site's current state.",
       },
       {
-        question: "How long before I see results?",
-        answer: "Usually a few months, depending on competition and the starting state of your site.",
+        question: "Can you guarantee first position?",
+        answer: "No one can honestly guarantee it. I focus on the work that moves rankings and share monthly progress.",
+      },
+      {
+        question: "Do you handle eCommerce SEO?",
+        answer: "Yes. Category pages, product pages and technical issues can all be worked on.",
       },
       {
         question: "Do you offer local SEO?",
-        answer: "Yes. We set up and optimize your Google Business Profile and local signals so nearby customers find you.",
+        answer: "Yes. I set up and optimize your Google Business Profile and local signals so nearby customers find you.",
       },
     ],
-    cta: "Get a Free SEO Audit",
+    cta: "Get a Free Quote",
   },
   "ai-seo-geo-optimization": {
     title: "AI SEO & GEO Optimization",
@@ -1233,5 +1265,5 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
 
 /** The section list for a service page uses its own process when it has one. */
 export function hasOwnProcess(content: ServiceContent) {
-  return content.sections.some((s) => /process|how we build/i.test(s.heading));
+  return content.sections.some((s) => /process|how (we|i) build/i.test(s.heading));
 }
