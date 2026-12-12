@@ -204,9 +204,7 @@ export default async function ProposalPage({ params }: Props) {
         </div>
 
         <footer className="border-t border-slate-200 bg-slate-50 px-6 py-6 sm:px-12 text-sm text-slate-600 flex flex-wrap justify-between gap-3">
-          <span>
-            {settings.siteName} · {settings.address}
-          </span>
+          <span>{settings.siteName}</span>
           <span>
             {settings.contactPhone} · {settings.contactEmail}
           </span>

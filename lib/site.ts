@@ -20,7 +20,6 @@ export type SiteSettingsData = {
   contactEmail: string;
   contactPhone: string;
   whatsappNumber: string;
-  address: string;
   socialLinks: SocialLinks;
   homeStats: Stat[];
   offer: Offer;
@@ -28,14 +27,13 @@ export type SiteSettingsData = {
 
 export const DEFAULT_SETTINGS: SiteSettingsData = {
   siteName: "Meta Web Studio",
-  tagline: "Website design, development and digital marketing in Noida.",
+  tagline: "Website design, development and digital marketing for growing businesses.",
   headerCtaText: "Get a Quote",
   footerAbout:
-    "Meta Web Studio is a one-person web design and development studio in Noida, run by Himanshu Verma. I build fast websites, apps and SEO systems that bring in real leads for businesses across India.",
+    "Meta Web Studio is a one-person web design and development studio run by Himanshu Verma. I build fast websites, apps and SEO systems that bring in real leads for businesses across India.",
   contactEmail: "info@metawebstudio.in",
   contactPhone: "+91 95402-26920",
   whatsappNumber: "919540226920",
-  address: "Noida, Uttar Pradesh, India",
   socialLinks: {},
   homeStats: [
     { label: "Industries Served", value: "8" },
@@ -71,7 +69,6 @@ export const getSiteSettings = cache(async (): Promise<SiteSettingsData> => {
     contactEmail: row.contactEmail,
     contactPhone: row.contactPhone,
     whatsappNumber: row.whatsappNumber,
-    address: row.address,
     socialLinks: realProfiles(parseJson<SocialLinks>(row.socialLinks, {})),
     homeStats: parseJson<Stat[]>(row.homeStats, DEFAULT_SETTINGS.homeStats),
     offer: parseOffer(row.offer),

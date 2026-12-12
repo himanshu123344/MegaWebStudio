@@ -45,12 +45,12 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
   "website-designing": {
     title: "Website Designing",
     shortDesc: "Clean, mobile-first designs for business sites, online stores and redesigns.",
-    seoTitle: "Website Designing Company in Noida | Meta Web Studio",
+    seoTitle: "Website Designing Company in India | Meta Web Studio",
     seoDesc:
-      "Looking for the best website designing company in Noida? We design fast, mobile-friendly websites that turn visitors into enquiries. Free quote.",
-    h1: "Website Designing Company in Noida for Businesses That Want Leads",
+      "Looking for the best website designing company in India? We design fast, mobile-friendly websites that turn visitors into enquiries. Free quote.",
+    h1: "Website Designing Company in India for Businesses That Want Leads",
     intro:
-      "A good website does three things: it loads fast, it ranks on Google and it turns visitors into enquiries. As a website designing company in Noida, we design sites around those three goals, not around trends. Every layout is built mobile-first, planned for search, and tested before launch. I also serve clients in Greater Noida and Delhi NCR.",
+      "A good website does three things: it loads fast, it ranks on Google and it turns visitors into enquiries. As a website designing company in India, we design sites around those three goals, not around trends. Every layout is built mobile-first, planned for search, and tested before launch. I work with clients across India.",
     sections: [
       {
         heading: "What our website designing service includes",
@@ -65,7 +65,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
         ],
       },
       {
-        heading: "Why businesses choose us as their website design company in Noida",
+        heading: "Why businesses choose us as their website design company in India",
         body: "One person handles design and build, so nothing gets lost between a designer and a developer. You get a fixed price and scope before we start. After launch, my [SEO service](/services/digital-marketing/search-engine-optimization) can help your new site get found, and my [development service](/services/website-development) can add features as you grow. See what we have built in our [portfolio](/portfolio).\n\nPlanning a new site? Our [high-converting website design checklist](/blog/high-converting-website-design-checklist) shows what every page needs before launch.",
       },
       {
@@ -75,13 +75,13 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
     ],
     faqs: [
       {
-        question: "What is the cost of website designing in Noida?",
+        question: "What is the cost of website designing in India?",
         answer:
           "Business websites at Meta Web Studio start from around ₹25,000. Price depends on pages, custom design and features. Visit our [pricing page](/pricing) or request a free quote.",
       },
       {
-        question: "Do you design websites for businesses in Greater Noida and Delhi NCR?",
-        answer: "Yes. We work with clients across Noida, Greater Noida, Delhi NCR and internationally, mostly over calls and WhatsApp.",
+        question: "Do you design websites for businesses across India?",
+        answer: "Yes. We work with clients across India, mostly over calls and WhatsApp.",
       },
       {
         question: "Will my website work on mobile?",
@@ -104,12 +104,12 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
   "website-development": {
     title: "Website Development",
     shortDesc: "WordPress, PHP, eCommerce and custom CRM software built to scale.",
-    seoTitle: "Website Development Company in Noida | Meta Web Studio",
+    seoTitle: "Website Development Company in India | Meta Web Studio",
     seoDesc:
-      "Custom website development in Noida: WordPress, PHP, eCommerce and CRM software. Fast, secure, SEO-ready builds with transparent pricing.",
-    h1: "Website Development Company in Noida for Custom, Fast Websites",
+      "Custom website development in India: WordPress, PHP, eCommerce and CRM software. Fast, secure, SEO-ready builds with transparent pricing.",
+    h1: "Website Development Company in India for Custom, Fast Websites",
     intro:
-      "We are a website development company in Noida that builds websites and business software that are fast, secure and ready for search. Whether you need a simple company site, an online store or an internal CRM, we choose the technology that fits your goal and budget instead of forcing one stack on every project.",
+      "We are a website development company in India that builds websites and business software that are fast, secure and ready for search. Whether you need a simple company site, an online store or an internal CRM, we choose the technology that fits your goal and budget instead of forcing one stack on every project.",
     sections: [
       {
         heading: "Our website development services",
@@ -151,10 +151,10 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
   "graphics-designing": {
     title: "Graphics Designing",
     shortDesc: "Logos, brochures and social media creatives that match your brand.",
-    seoTitle: "Graphic Design Company in Noida | Meta Web Studio",
+    seoTitle: "Graphic Design Company in India | Meta Web Studio",
     seoDesc:
-      "Graphic design in Noida: logos, brochures and social media posts that match your brand. Clean, professional work delivered on time. Free quote.",
-    h1: "Graphic Design Company in Noida for Logos, Brochures and Social Posts",
+      "Graphic design in India: logos, brochures and social media posts that match your brand. Clean, professional work delivered on time. Free quote.",
+    h1: "Graphic Design Company in India for Logos, Brochures and Social Posts",
     intro:
       "Good design makes a business look trustworthy. We create logos, brochures and social media graphics that match your brand and work across web and print.",
     sections: [
@@ -185,10 +185,10 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
   "mobile-app-development": {
     title: "Mobile App Development",
     shortDesc: "Android and iOS apps from idea to Play Store and App Store.",
-    seoTitle: "Mobile App Development Company in Noida | Meta Web Studio",
+    seoTitle: "Mobile App Development Company in India | Meta Web Studio",
     seoDesc:
-      "Android and iOS app development in Noida. From idea and design to launch and support. Apps built for real business use. Free consultation.",
-    h1: "Mobile App Development Company in Noida: Android and iOS",
+      "Android and iOS app development in India. From idea and design to launch and support. Apps built for real business use. Free consultation.",
+    h1: "Mobile App Development Company in India: Android and iOS",
     intro:
       "We design and build mobile apps for businesses that want to serve customers, run operations or launch a product. From a first idea to the app store release, we keep the scope clear and the process visible.",
     sections: [
@@ -215,12 +215,12 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
   "digital-marketing": {
     title: "Digital Marketing",
     shortDesc: "SEO, AI search optimisation, Google Ads, Meta Ads and social media.",
-    seoTitle: "Digital Marketing Agency in Noida | Meta Web Studio",
+    seoTitle: "Digital Marketing Agency in India | Meta Web Studio",
     seoDesc:
-      "Digital marketing agency in Noida for SEO, AI SEO, Google Ads, Meta Ads and social media. Focused on leads, with clear monthly reporting.",
-    h1: "Digital Marketing Agency in Noida Focused on Leads and Sales",
+      "Digital marketing agency in India for SEO, AI SEO, Google Ads, Meta Ads and social media. Focused on leads, with clear monthly reporting.",
+    h1: "Digital Marketing Agency in India Focused on Leads and Sales",
     intro:
-      "We are a digital marketing agency in Noida that measures success in enquiries and sales, not just clicks and likes. We combine search, paid ads and social media so each channel supports the others, and we report in plain language every month.",
+      "We are a digital marketing agency in India that measures success in enquiries and sales, not just clicks and likes. We combine search, paid ads and social media so each channel supports the others, and we report in plain language every month.",
     sections: [
       {
         heading: "Our digital marketing services",
@@ -299,10 +299,10 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
     title: "eCommerce Website Designing",
     seoTitle: "eCommerce Website Design Services in India | Meta Web Studio",
     seoDesc:
-      "eCommerce website design services in India from a Noida agency. Clean product pages, smooth checkout, mobile-first layouts. Stores from ₹60,000.",
-    h1: "eCommerce Website Design Services in India, from a Noida Agency",
+      "eCommerce website design services in India. Clean product pages, smooth checkout, mobile-first layouts. Stores from ₹60,000.",
+    h1: "eCommerce Website Design Services in India",
     intro:
-      "An online store should make buying easy. As an eCommerce website design company in Noida serving brands across India, we design eCommerce websites with clear product pages, simple navigation, fast loading and a checkout that does not lose customers. Online stores at Meta Web Studio start from around ₹60,000.",
+      "An online store should make buying easy. As an eCommerce website design company serving brands across India, we design eCommerce websites with clear product pages, simple navigation, fast loading and a checkout that does not lose customers. Online stores at Meta Web Studio start from around ₹60,000.",
     sections: [
       {
         heading: "What we design",
@@ -352,10 +352,10 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
   },
   "website-redesigning": {
     title: "Website Redesigning",
-    seoTitle: "Website Redesign Services in Noida | Meta Web Studio",
+    seoTitle: "Website Redesign Services in India | Meta Web Studio",
     seoDesc:
-      "Outdated website? Redesign for speed, trust and leads while keeping your SEO value. Noida agency, free quote.",
-    h1: "Website Redesign Services in Noida",
+      "Outdated website? Redesign for speed, trust and leads while keeping your SEO value. Free quote.",
+    h1: "Website Redesign Services in India",
     intro:
       "If your website looks dated, loads slowly or does not bring enquiries, a redesign can fix that without starting from zero. We keep what works, fix what does not and protect the search rankings you have already earned.",
     sections: [
@@ -404,7 +404,7 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
   "mobile-responsive-designing": {
     title: "Mobile Responsive Designing",
     seoTitle: "Mobile Responsive Website Design | Meta Web Studio",
-    seoDesc: "Mobile-first website design that works on every phone, tablet and desktop. Built in Noida for better leads.",
+    seoDesc: "Mobile-first website design that works on every phone, tablet and desktop. Built to bring better leads.",
     h1: "Mobile Responsive Website Design",
     intro:
       "Most of your visitors are on a phone. Google also judges your site mainly by its mobile version. A website that is hard to read or tap on a small screen loses customers and rankings.",
@@ -452,10 +452,10 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
   // ---------------------------------------------------------------- Website Development
   "wordpress-website-development": {
     title: "WordPress Website Development",
-    seoTitle: "WordPress Website Development Noida | Meta Web Studio",
+    seoTitle: "WordPress Website Development in India | Meta Web Studio",
     seoDesc:
-      "WordPress website development in Noida. Custom themes, WooCommerce, speed and security. Easy to edit, built for SEO. Get a free quote.",
-    h1: "WordPress Website Development Company in Noida",
+      "WordPress website development in India. Custom themes, WooCommerce, speed and security. Easy to edit, built for SEO. Get a free quote.",
+    h1: "WordPress Website Development Company in India",
     intro:
       "WordPress powers a large share of business websites because it is flexible and easy to manage. We build custom WordPress websites that look the way you want, load quickly and let you update content without a developer.",
     sections: [
@@ -501,9 +501,9 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
   },
   "php-website-development": {
     title: "PHP Website Development",
-    seoTitle: "PHP Website Development in Noida | Meta Web Studio",
+    seoTitle: "PHP Website Development in India | Meta Web Studio",
     seoDesc: "Custom PHP website development for business logic, portals and dashboards. Secure, fast and scalable.",
-    h1: "PHP Website Development Company in Noida",
+    h1: "PHP Website Development Company in India",
     intro:
       "When your project needs custom logic that a ready-made CMS cannot handle, PHP gives you full control. We build dynamic websites, portals and business tools that are secure, well-structured and easy to extend.",
     sections: [
@@ -551,10 +551,10 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
     title: "eCommerce Website Development",
     seoTitle: "eCommerce Development Company India | Meta Web Studio",
     seoDesc:
-      "eCommerce website development company in India, based in Noida. WooCommerce stores with payments, shipping and inventory. Free quote.",
-    h1: "eCommerce Website Development Company in India (Noida-Based)",
+      "eCommerce website development company in India. WooCommerce stores with payments, shipping and inventory. Free quote.",
+    h1: "eCommerce Website Development Company in India",
     intro:
-      "Meta Web Studio is an eCommerce website development company based in Noida, building online stores for brands across India. We build stores that load fast, make checkout simple and are ready for search from day one. Online stores start from around ₹60,000. The final price depends on your products, features and integrations, and we confirm it in a fixed quote before we start.",
+      "Meta Web Studio is an eCommerce website development company building online stores for brands across India. We build stores that load fast, make checkout simple and are ready for search from day one. Online stores start from around ₹60,000. The final price depends on your products, features and integrations, and we confirm it in a fixed quote before we start.",
     sections: [
       {
         heading: "eCommerce development services we offer",
@@ -610,9 +610,9 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
           "Usually 6 to 12 weeks, depending on catalogue size, custom features and how quickly content is ready. We confirm the timeline in writing.",
       },
       {
-        question: "Are you an eCommerce development company near me in Delhi NCR?",
+        question: "Are you an eCommerce development company near me?",
         answer:
-          "I am based in Noida and work with clients across Delhi NCR and India, over calls, WhatsApp and video meetings.",
+          "I work with clients across India, over calls, WhatsApp and video meetings.",
       },
       {
         question: "Can you add new features to my store later?",
@@ -623,9 +623,9 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
   },
   "crm-software-development": {
     title: "CRM Software Development",
-    seoTitle: "CRM Software Development in Noida | Meta Web Studio",
+    seoTitle: "CRM Software Development in India | Meta Web Studio",
     seoDesc: "Custom CRM software for leads, customers, teams and reports. Built around your process. Free consultation.",
-    h1: "CRM Software Development Company in Noida",
+    h1: "CRM Software Development Company in India",
     intro:
       "Ready-made CRMs often force you to change how you work. A custom CRM is built around your exact process: how leads arrive, who follows up, what documents you collect and how you report.",
     sections: [
@@ -681,9 +681,9 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
   // ---------------------------------------------------------------- Graphics Designing
   "logo-designing": {
     title: "Logo Designing",
-    seoTitle: "Logo Design Company in Noida | Meta Web Studio",
-    seoDesc: "Professional logo design in Noida that gives your brand a clear, memorable identity. Free quote.",
-    h1: "Logo Design Company in Noida",
+    seoTitle: "Logo Design Company in India | Meta Web Studio",
+    seoDesc: "Professional logo design in India that gives your brand a clear, memorable identity. Free quote.",
+    h1: "Logo Design Company in India",
     intro:
       "A logo should be simple, memorable and clear at any size, from a favicon to a shop signboard. We design original logos based on your business, audience and personality, not stock templates.",
     sections: [
@@ -729,9 +729,9 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
   },
   "pdf-brochure-design": {
     title: "PDF Brochure Design",
-    seoTitle: "Brochure Design Services in Noida | Meta Web Studio",
-    seoDesc: "PDF brochure and company profile design in Noida. Clean layouts for print and digital. Free quote.",
-    h1: "Brochure and Company Profile Design in Noida",
+    seoTitle: "Brochure Design Services in India | Meta Web Studio",
+    seoDesc: "PDF brochure and company profile design in India. Clean layouts for print and digital. Free quote.",
+    h1: "Brochure and Company Profile Design in India",
     intro:
       "A well-designed brochure helps a prospect understand your offer without a long call. We design clean, easy-to-read PDFs that you can email, share on WhatsApp or print for meetings.",
     sections: [
@@ -834,9 +834,9 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
   // ---------------------------------------------------------------- Mobile App Development
   "android-app-development": {
     title: "Android App Development",
-    seoTitle: "Android App Development Company Noida | Meta Web Studio",
-    seoDesc: "Android app development in Noida: design, build, test and launch on Google Play. Free consultation.",
-    h1: "Android App Development Company in Noida",
+    seoTitle: "Android App Development Company in India | Meta Web Studio",
+    seoDesc: "Android app development in India: design, build, test and launch on Google Play. Free consultation.",
+    h1: "Android App Development Company in India",
     intro:
       "Android has the largest user base in India. We build Android apps that run smoothly on a wide range of phones and screen sizes.",
     sections: [
@@ -886,9 +886,9 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
   },
   "ios-app-development": {
     title: "iOS App Development",
-    seoTitle: "iOS App Development Company Noida | Meta Web Studio",
-    seoDesc: "iPhone and iPad app development in Noida with clean design and App Store launch support.",
-    h1: "iOS App Development Company in Noida",
+    seoTitle: "iOS App Development Company in India | Meta Web Studio",
+    seoDesc: "iPhone and iPad app development in India with clean design and App Store launch support.",
+    h1: "iOS App Development Company in India",
     intro:
       "iPhone users expect smooth, polished apps. We build iOS apps that follow Apple's design guidelines, feel natural to use and pass App Store review without delays.",
     sections: [
@@ -934,16 +934,16 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
   // ---------------------------------------------------------------- Digital Marketing
   "search-engine-optimization": {
     title: "Search Engine Optimization (SEO)",
-    seoTitle: "SEO Services in Noida | Meta Web Studio",
+    seoTitle: "SEO Services in India | Meta Web Studio",
     seoDesc:
-      "SEO services in Noida that bring customers from Google. Technical SEO, content, local SEO and monthly reporting. Honest timelines, no guarantees.",
+      "SEO services in India that bring customers from Google. Technical SEO, content, local SEO and monthly reporting. Honest timelines, no guarantees.",
     h1: "SEO Services That Bring Customers From Google",
     intro:
-      "SEO company in Noida for local and international businesses. When people search for what you sell, your business should appear. SEO makes that happen through a better website, better content and stronger signals that Google can trust you.",
+      "SEO services for businesses across India. When people search for what you sell, your business should appear. SEO makes that happen through a better website, better content and stronger signals that Google can trust you.",
     sections: [
       {
-        heading: "What our SEO services in Noida include",
-        body: "**Technical SEO:** site speed, crawlability, indexing, mobile usability, schema markup and fixing errors that block rankings.\n\n**On-page SEO:** keyword research, titles, headings, meta descriptions, internal links and content improvements for each page.\n\n**Content SEO:** service pages, blog posts and FAQs written around what your customers search.\n\n**Local SEO:** Google Business Profile, local citations and consistent name, address and phone details, which matter a lot for \"near me\" and \"in Noida\" searches.\n\n**Reporting:** a clear monthly report on rankings, traffic and enquiries.",
+        heading: "What our SEO services include",
+        body: "**Technical SEO:** site speed, crawlability, indexing, mobile usability, schema markup and fixing errors that block rankings.\n\n**On-page SEO:** keyword research, titles, headings, meta descriptions, internal links and content improvements for each page.\n\n**Content SEO:** service pages, blog posts and FAQs written around what your customers search.\n\n**Local SEO:** Google Business Profile, local citations and consistent name, address and phone details, which matter a lot for \"near me\" and city-name searches.\n\n**Reporting:** a clear monthly report on rankings, traffic and enquiries.",
       },
       {
         heading: "Our SEO process",
@@ -986,7 +986,7 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
         answer: "Usually a few months, depending on competition and the starting state of your site.",
       },
       {
-        question: "Do you offer local SEO in Noida?",
+        question: "Do you offer local SEO?",
         answer: "Yes. We set up and optimize your Google Business Profile and local signals so nearby customers find you.",
       },
     ],
@@ -996,7 +996,7 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
     title: "AI SEO & GEO Optimization",
     seoTitle: "AI SEO & GEO Optimization Services | Meta Web Studio",
     seoDesc:
-      "AI SEO and GEO services to help your business appear in Google AI answers, ChatGPT and other AI search tools. Based in Noida, serving all of India.",
+      "AI SEO and GEO services to help your business appear in Google AI answers, ChatGPT and other AI search tools. Serving all of India.",
     h1: "AI SEO and GEO Optimization: Get Found in AI Search Answers",
     intro:
       "More people now get answers from AI tools and AI summaries in search results. Generative Engine Optimization (GEO) helps your business get mentioned and cited in those answers. We combine classic SEO with AI-ready content so you show up in both places.",
@@ -1045,10 +1045,10 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
   },
   "google-adwords-ppc": {
     title: "Google Ads (PPC)",
-    seoTitle: "Google Ads Agency in Noida (PPC) | Meta Web Studio",
+    seoTitle: "Google Ads Agency in India (PPC) | Meta Web Studio",
     seoDesc:
-      "Google Ads and PPC management in Noida. Search, display and remarketing campaigns focused on leads and low cost per enquiry. Clear reporting.",
-    h1: "Google Ads Agency in Noida for Leads and Sales",
+      "Google Ads and PPC management in India. Search, display and remarketing campaigns focused on leads and low cost per enquiry. Clear reporting.",
+    h1: "Google Ads Agency in India for Leads and Sales",
     intro:
       "Google Ads puts your business in front of people who are already searching for what you offer. We plan, launch and optimize campaigns around cost per enquiry, not clicks, and we send simple reports so you always know what your budget is doing.",
     sections: [
@@ -1103,9 +1103,9 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
   },
   "social-media-marketing": {
     title: "Social Media Marketing",
-    seoTitle: "Social Media Marketing Agency in Noida | Meta Web Studio",
-    seoDesc: "Social media marketing in Noida: content, posting, community and ads that build trust and leads.",
-    h1: "Social Media Marketing Agency in Noida",
+    seoTitle: "Social Media Marketing Agency in India | Meta Web Studio",
+    seoDesc: "Social media marketing in India: content, posting, community and ads that build trust and leads.",
+    h1: "Social Media Marketing Agency in India",
     intro:
       "Social media builds trust before a customer ever contacts you. We plan, design and publish content that fits your brand and your audience, and we track what actually brings enquiries.",
     sections: [
@@ -1152,9 +1152,9 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
   },
   "meta-ads-lead-generation": {
     title: "Meta Ads Lead Generation",
-    seoTitle: "Meta Ads Agency in Noida | Meta Web Studio",
+    seoTitle: "Meta Ads Agency in India | Meta Web Studio",
     seoDesc:
-      "Meta Ads lead generation on Facebook and Instagram. Creatives, targeting, lead forms and tracking by a Noida agency. Pay for results you can measure.",
+      "Meta Ads lead generation on Facebook and Instagram. Creatives, targeting, lead forms and tracking. Pay for results you can measure.",
     h1: "Meta Ads Lead Generation on Facebook and Instagram",
     intro:
       "Facebook and Instagram let you reach the right people by location, interest and behavior. We build Meta Ads campaigns that collect real enquiries through lead forms, WhatsApp or your website, and we track every lead back to the ad that produced it.",

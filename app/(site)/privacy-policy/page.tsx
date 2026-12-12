@@ -12,7 +12,7 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default async function PrivacyPolicyPage() {
-  const { siteName, contactEmail, address } = await getSiteSettings();
+  const { siteName, contactEmail } = await getSiteSettings();
   const chat = chatProvider();
 
   return (
@@ -21,7 +21,7 @@ export default async function PrivacyPolicyPage() {
       updated="12 December 2026"
       intro={`This policy explains what personal information ${siteName} collects, how we use it and the choices you have.`}
       sections={[
-        { heading: "Who we are", body: [`${siteName}, ${address}. Contact: ${contactEmail}.`] },
+        { heading: "Who we are", body: [`${siteName}, run by Himanshu Verma. Contact: ${contactEmail}.`] },
         {
           heading: "Information we collect",
           body: [

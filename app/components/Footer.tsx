@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Mail, MapPin, Phone } from "lucide-react";
+import { Mail, Phone } from "lucide-react";
 import type { NavCategory, SiteSettingsData } from "@/lib/site";
 import Logo from "./Logo";
 import NewsletterForm from "./NewsletterForm";
@@ -112,12 +112,6 @@ export default function Footer({ settings, categories }: { settings: SiteSetting
                   <a href={`mailto:${settings.contactEmail}`} className="mt-1 block font-display text-lg font-bold text-white break-all hover:text-violet-200 transition">
                     {settings.contactEmail}
                   </a>
-                </li>
-                <li className="border-t border-white/10 pt-5">
-                  <p className="flex items-center gap-2 text-sm text-slate-400">
-                    <MapPin className="h-4 w-4 text-violet-400" aria-hidden /> Location
-                  </p>
-                  <address className="mt-1 not-italic text-[15px] text-slate-200">{settings.address}</address>
                 </li>
               </ul>
             </div>

@@ -59,7 +59,7 @@ export default async function TermsPage() {
         },
         {
           heading: "Governing law",
-          body: ["These terms are governed by the laws of India, with courts in Gautam Buddha Nagar, Uttar Pradesh having jurisdiction."],
+          body: ["These terms are governed by the laws of India, and Indian courts have jurisdiction."],
         },
         { heading: "Contact", body: [contactEmail] },
       ]}

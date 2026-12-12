@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
-import { Clock, Mail, MapPin, Phone } from "lucide-react";
+import { Clock, Mail, Phone } from "lucide-react";
 import WhatsAppIcon from "@/app/components/WhatsAppIcon";
 import { getCategories, getSiteSettings, whatsappLink } from "@/lib/site";
 import { container, PageHero } from "@/app/components/ui";
 import ContactForm from "./ContactForm";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Contact Meta Web Studio | Get a Free Quote in Noida",
+  title: "Contact Meta Web Studio | Get a Free Quote",
   description:
     "Talk to Meta Web Studio about your website, app or marketing project. Call, WhatsApp or send a message and get a reply within 24 hours.",
   path: "/contact",
@@ -51,15 +51,6 @@ export default async function ContactPage() {
                 </span>
               </a>
             ))}
-            <div className="flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-              <span className="w-12 h-12 rounded-xl flex items-center justify-center text-amber-600 bg-amber-50">
-                <MapPin className="w-5 h-5" aria-hidden />
-              </span>
-              <span>
-                <span className="block text-sm text-slate-500">Location</span>
-                <address className="not-italic font-semibold text-slate-900">{settings.address}</address>
-              </span>
-            </div>
             <div className="flex items-center gap-4 rounded-2xl border border-slate-200 bg-slate-50 p-5">
               <span className="w-12 h-12 rounded-xl flex items-center justify-center text-slate-600 bg-white border border-slate-200">
                 <Clock className="w-5 h-5" aria-hidden />

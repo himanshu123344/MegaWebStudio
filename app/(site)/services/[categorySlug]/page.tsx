@@ -64,7 +64,7 @@ export default async function CategoryPage({ params }: Props) {
               description: content?.seoDesc || category.shortDesc,
               url,
               provider: { "@id": BUSINESS_ID },
-              areaServed: ["Noida", "Greater Noida", "Delhi NCR", "India"],
+              areaServed: { "@type": "Country", name: "India" },
             },
             ...(faqs.length
               ? [

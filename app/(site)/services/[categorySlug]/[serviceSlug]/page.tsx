@@ -90,7 +90,7 @@ export default async function ServicePage({ params }: Props) {
             name: title,
             description: content.seoDesc,
             url: new URL(service.canonicalUrl || `/services/${service.category.slug}/${service.slug}`, SITE_URL).href,
-            areaServed: [...["Noida", "Delhi", "Gurugram", "Ghaziabad"].map((name) => ({ "@type": "City", name })), { "@type": "Country", name: "India" }],
+            areaServed: { "@type": "Country", name: "India" },
             // Reference only, no "@type": the full business node is on the home page.
             provider: { "@id": BUSINESS_ID },
           },

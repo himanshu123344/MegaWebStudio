@@ -11,7 +11,6 @@ export type Brand = {
   email: string;
   phone: string;
   whatsapp: string | null; // wa.me link
-  address: string;
 };
 
 export type Email = { subject: string; html: string; text: string };
@@ -142,7 +141,7 @@ ${opts.body}
 
 <tr><td align="center" style="padding:24px 16px;font-family:${FONT};font-size:12px;line-height:1.7;color:${C.muted}">
   ${b.whatsapp ? `<a href="${esc(b.whatsapp)}" style="color:#16a34a;font-weight:700;text-decoration:none">Chat on WhatsApp</a> &nbsp;·&nbsp; ` : ""}<a href="${esc(b.siteUrl)}" style="color:${C.muted};text-decoration:none">${esc(b.siteUrl.replace(/^https?:\/\//, ""))}</a><br>
-  ${esc(b.siteName)} · ${esc(b.address)}<br>
+  ${esc(b.siteName)}<br>
   You are receiving this email because of your enquiry or project with ${esc(b.siteName)}.
 </td></tr>
 

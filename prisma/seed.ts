@@ -105,7 +105,7 @@ async function main() {
       headerCtaText: "Get a Free Quote",
       contactPhone: "+91 95402-26920",
       whatsappNumber: "919540226920",
-      address: "Noida, Uttar Pradesh, India",
+      address: "", // not used: the site shows no address
       socialLinks: JSON.stringify({}),
       homeStats: JSON.stringify([
         { label: "Industries Served", value: "8" },

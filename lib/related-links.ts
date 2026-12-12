@@ -5,18 +5,18 @@
 export type RelatedLink = { label: string; href: string };
 
 const S = {
-  webDesign: { label: "website designing company in Noida", href: "/services/website-designing" },
+  webDesign: { label: "website designing services", href: "/services/website-designing" },
   redesign: { label: "redesign your website", href: "/services/website-designing/website-redesigning" },
   webDev: { label: "website development company", href: "/services/website-development" },
   wordpress: { label: "WordPress website development", href: "/services/website-development/wordpress-website-development" },
   ecomDesign: { label: "eCommerce website designing", href: "/services/website-designing/ecommerce-website-designing" },
   ecomDev: { label: "eCommerce website development", href: "/services/website-development/ecommerce-website-development" },
   crm: { label: "custom web portal and CRM development", href: "/services/website-development/crm-software-development" },
-  apps: { label: "mobile app development company in Noida", href: "/services/mobile-app-development" },
+  apps: { label: "mobile app development services", href: "/services/mobile-app-development" },
   logo: { label: "logo and brand identity design", href: "/services/graphics-designing/logo-designing" },
   graphics: { label: "graphic design services", href: "/services/graphics-designing" },
   marketing: { label: "digital marketing services", href: "/services/digital-marketing" },
-  seo: { label: "SEO services in Noida", href: "/services/digital-marketing/search-engine-optimization" },
+  seo: { label: "SEO services", href: "/services/digital-marketing/search-engine-optimization" },
   geo: { label: "AI SEO and GEO service", href: "/services/digital-marketing/ai-seo-geo-optimization" },
   metaAds: { label: "Meta Ads lead generation", href: "/services/digital-marketing/meta-ads-lead-generation" },
   pricing: { label: "pricing", href: "/pricing" },

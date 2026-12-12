@@ -25,7 +25,6 @@ const TEXT_FIELDS: { key: keyof SiteSettingsData; label: string; wide?: boolean;
   { key: "contactEmail", label: "Contact email" },
   { key: "contactPhone", label: "Contact phone" },
   { key: "whatsappNumber", label: "WhatsApp number", hint: "Digits with country code, e.g. 919876543210. Leave empty to hide the WhatsApp button." },
-  { key: "address", label: "Office address" },
 ];
 
 export default function SettingsPanel({ flash, onUnauthorized }: PanelProps) {

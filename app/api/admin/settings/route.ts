@@ -26,7 +26,6 @@ export async function PUT(req: NextRequest) {
     contactEmail: str(b.contactEmail, 200),
     contactPhone: str(b.contactPhone, 40),
     whatsappNumber: str(b.whatsappNumber, 20).replace(/\D/g, ""),
-    address: str(b.address, 300),
   };
   const missing = Object.entries(required).find(([k, v]) => !v && k !== "whatsappNumber");
   if (missing) return NextResponse.json({ error: `"${missing[0]}" is required.` }, { status: 400 });
@@ -59,7 +58,7 @@ export async function PUT(req: NextRequest) {
     // An admin tab opened before offers existed sends none: keep the saved one.
     ...(b.offer ? { offer: JSON.stringify(offer) } : {}),
   };
-  await prisma.siteSettings.upsert({ where: { id: "default" }, update: data, create: { id: "default", ...data } });
+  await prisma.siteSettings.upsert({ where: { id: "default" }, update: data, create: { id: "default", address: "", ...data } });
   revalidateSite();
   return NextResponse.json({ ok: true });
 }

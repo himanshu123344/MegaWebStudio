@@ -5,9 +5,9 @@
 
 export const SITE_SETTINGS = {
   siteName: "Meta Web Studio",
-  tagline: "Website design, development and digital marketing in Noida.",
+  tagline: "Website design, development and digital marketing for growing businesses.",
   footerAbout:
-    "Meta Web Studio is a one-person web design and development studio in Noida, run by Himanshu Verma. I build fast websites, apps and SEO systems that bring in real leads for businesses across India.",
+    "Meta Web Studio is a one-person web design and development studio run by Himanshu Verma. I build fast websites, apps and SEO systems that bring in real leads for businesses across India.",
   contactEmail: "info@metawebstudio.in",
   // No social profiles yet. Add real URLs in Admin → Settings once they exist.
   socialLinks: JSON.stringify({}),
@@ -304,7 +304,7 @@ Most patients choose a dentist on their phone, often after searching "dentist ne
 
 ## Our approach
 
-We designed a light, clean layout with soft blues and real-feeling photography. The booking button stays visible on every page, and the booking form asks only for name, phone, treatment and a preferred time. Each treatment has its own page so it can rank on Google for searches like "root canal in Noida".
+We designed a light, clean layout with soft blues and real-feeling photography. The booking button stays visible on every page, and the booking form asks only for name, phone, treatment and a preferred time. Each treatment has its own page so it can rank on Google for searches like "root canal near me".
 
 ## What the design includes
 
@@ -412,7 +412,7 @@ We designed the site on WordPress with a simple admin, so new batches, notices a
     summary: "A clean, credible website for a chartered accountancy firm with clear service pages for GST, tax, audit and company registration.",
     description: `## The idea
 
-Business owners looking for a CA want someone reliable and easy to reach. They search for specific needs like "GST registration" or "company registration in Noida", so each service needs a clear page of its own.
+Business owners looking for a CA want someone reliable and easy to reach. They search for specific needs like "GST registration" or "company registration online", so each service needs a clear page of its own.
 
 ## Our approach
 
@@ -495,7 +495,7 @@ The two work together. A site that is fast, well-structured and trusted does wel
       },
       {
         heading: "7 steps to improve your AI search visibility",
-        body: `1. **Say clearly what you do.** Put a plain sentence on your home page such as "We are a web design agency in Noida that builds websites for clinics and local businesses." AI tools prefer clear statements over clever slogans.
+        body: `1. **Say clearly what you do.** Put a plain sentence on your home page such as "We are a web design studio that builds websites for clinics and local businesses." AI tools prefer clear statements over clever slogans.
 2. **Answer real questions.** Write pages and FAQs that answer what customers ask, in short direct paragraphs. Put the answer first, then the detail.
 3. **Use headings and lists.** Structured content is easier for machines to extract. One topic per page and meaningful H2 and H3 headings help.
 4. **Add schema markup.** Organization, LocalBusiness, Service and FAQPage schema give AI and search engines facts in a format they can read directly.
@@ -505,7 +505,7 @@ The two work together. A site that is fast, well-structured and trusted does wel
       },
       {
         heading: "How to check where you stand",
-        body: 'Ask ChatGPT, Gemini and Perplexity the questions your customers would ask, such as "best web design company in Noida". Note whether you appear, what is said about you and which competitors are named. Repeat monthly.',
+        body: 'Ask ChatGPT, Gemini and Perplexity the questions your customers would ask, such as "best web design company for clinics". Note whether you appear, what is said about you and which competitors are named. Repeat monthly.',
       },
       {
         heading: "Common mistakes",

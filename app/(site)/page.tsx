@@ -16,7 +16,6 @@ import {
   HeartPulse,
   Landmark,
   Layers,
-  MapPin,
   PenTool,
   Rocket,
   ShieldCheck,
@@ -48,9 +47,9 @@ import { toTestimonial } from "@/lib/testimonials";
 import { toExplorerCategories } from "@/lib/service-meta";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Web Designer & Developer in Noida | Meta Web Studio",
+  title: "Web Designer & Developer in India | Meta Web Studio",
   description:
-    "Website design, development, apps and SEO by Himanshu Verma, a web developer in Noida. You work with me directly. Websites from ₹25,000. Free quote.",
+    "Website design, development, apps and SEO by Himanshu Verma, a freelance web developer. You work with me directly. Websites from ₹25,000. Free quote.",
   path: "/",
 });
 
@@ -242,7 +241,7 @@ export default async function HomePage() {
                 <span className="text-gradient">
                   Developer
                 </span>{" "}
-                in Noida
+                in India
               </h1>
               <p className="mt-6 text-lg text-slate-600 leading-relaxed max-w-xl animate-fade-up [animation-delay:120ms]">
                 From the first sketch to the first sale, I plan, design and grow websites that open quickly, show up on Google and give
@@ -276,8 +275,7 @@ export default async function HomePage() {
                 ))}
               </ul>
               <p className="mt-6 flex items-start gap-2 text-sm text-slate-500 max-w-xl animate-fade-up [animation-delay:400ms]">
-                <MapPin className="w-4 h-4 text-violet-600 shrink-0 mt-0.5" aria-hidden />
-                I work from Noida with clients across India, over calls, WhatsApp and video meetings.
+                I work with clients across India, over calls, WhatsApp and video meetings.
               </p>
             </div>
 
@@ -390,7 +388,7 @@ export default async function HomePage() {
         <div className={container}>
           <div className="grid lg:grid-cols-12 gap-10 rounded-3xl border border-violet-100 bg-aurora-soft p-8 sm:p-12">
             <h2 id="partner-title" className="lg:col-span-4 font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 leading-tight">
-              Your Web Design and Digital Marketing Partner in Noida
+              Your Web Design and Digital Marketing Partner
             </h2>
             <RichText text={HOME_PARTNER_COPY} className="lg:col-span-8 text-lg text-slate-600 leading-relaxed" />
           </div>

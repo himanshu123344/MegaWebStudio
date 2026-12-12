@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, BadgeCheck, CheckCircle2, Handshake, MapPin, UserRound, Wrench } from "lucide-react";
+import { ArrowRight, BadgeCheck, CheckCircle2, Handshake, UserRound, Video, Wrench } from "lucide-react";
 import { getCategories, getSiteSettings, whatsappLink } from "@/lib/site";
 import { OWNER } from "@/lib/owner";
 import CtaBanner from "@/app/components/CtaBanner";
@@ -10,9 +10,9 @@ import { SOCIAL, SocialIcon, shownSocials } from "@/app/components/social";
 import { btnLight, card, container, DarkBanner, eyebrow, eyebrowDark, h2 } from "@/app/components/ui";
 
 export const metadata: Metadata = pageMetadata({
-  title: "About Meta Web Studio | Himanshu Verma, Web Developer Noida",
+  title: "About Meta Web Studio | Himanshu Verma, Web Developer",
   description:
-    "Meta Web Studio is run by Himanshu Verma, a Noida web developer. WordPress, WooCommerce, Figma to WordPress, custom plugins and SEO, with no middleman.",
+    "Meta Web Studio is run by Himanshu Verma, a freelance web developer. WordPress, WooCommerce, Figma to WordPress, custom plugins and SEO, with no middleman.",
   path: "/about",
 });
 
@@ -44,7 +44,7 @@ export default async function AboutPage() {
               About {settings.siteName}
             </h1>
             <p className="mt-6 text-lg text-slate-300 leading-relaxed">
-              {settings.siteName} is a one-person web studio in Noida, run by {OWNER.name}. I design and build websites, online stores and
+              {settings.siteName} is a one-person web studio run by {OWNER.name}. I design and build websites, online stores and
               web apps, and take care of their SEO, so every page is made to be found and to bring in enquiries. When you work with{" "}
               {settings.siteName}, you work directly with me.
             </p>
@@ -176,11 +176,11 @@ export default async function AboutPage() {
 
           <div className="mt-6 flex flex-col sm:flex-row sm:items-center gap-5 rounded-2xl border border-slate-200 bg-slate-50 p-8">
             <span className="w-12 h-12 shrink-0 rounded-xl flex items-center justify-center text-amber-600 bg-white border border-slate-200">
-              <MapPin className="w-6 h-6" aria-hidden />
+              <Video className="w-6 h-6" aria-hidden />
             </span>
             <div>
-              <h2 className="text-xl font-bold text-slate-900">Where to find me</h2>
-              <p className="mt-1.5 text-slate-600 leading-relaxed">{settings.address}. I work with clients remotely by phone, WhatsApp and video call.</p>
+              <h2 className="text-xl font-bold text-slate-900">Clients across India</h2>
+              <p className="mt-1.5 text-slate-600 leading-relaxed">I work remotely by phone, WhatsApp and video call, so it does not matter which city you are in.</p>
             </div>
           </div>
         </div>

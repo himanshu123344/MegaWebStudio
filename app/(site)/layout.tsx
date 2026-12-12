@@ -39,7 +39,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
         Skip to content
       </a>
       <OfferBar offer={settings.offer} />
-      <TopBar phone={settings.contactPhone} email={settings.contactEmail} address={settings.address} whatsapp={wa} />
+      <TopBar phone={settings.contactPhone} email={settings.contactEmail} whatsapp={wa} />
       <Navbar
         categories={categories}
         siteName={settings.siteName}

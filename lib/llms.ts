@@ -26,10 +26,10 @@ type Data = Awaited<ReturnType<typeof load>>;
 function intro({ settings }: Data) {
   return `# ${settings.siteName}
 
-> ${settings.siteName} is a one-person web studio in Noida, India, run by ${OWNER.name}. It offers website design and development, eCommerce stores, mobile apps, graphic design, SEO and paid ads for small and growing businesses.
+> ${settings.siteName} is a one-person web studio run by ${OWNER.name}. It offers website design and development, eCommerce stores, mobile apps, graphic design, SEO and paid ads for small and growing businesses.
 
 - Work is done directly by ${OWNER.name}, with no agency team or middleman.
-- Location: ${settings.address}. Clients are served across India over calls, WhatsApp and video meetings.
+- Clients are served remotely across India over calls, WhatsApp and video meetings.
 - Contact: ${settings.contactPhone}, ${settings.contactEmail}. Enquiries get a reply within 24 hours.
 - Hours: Monday to Saturday, 10 AM to 7 PM IST.
 - Languages: English and Hindi.

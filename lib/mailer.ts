@@ -62,7 +62,6 @@ export async function getBrand(): Promise<Brand> {
     email: s.contactEmail,
     phone: s.contactPhone,
     whatsapp: whatsappLink(s.whatsappNumber, `Hi ${s.siteName}, `),
-    address: s.address,
   };
 }
 
