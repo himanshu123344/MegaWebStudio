@@ -16,7 +16,7 @@ export default async function PrivacyPolicyPage() {
   return (
     <LegalPage
       title="Privacy Policy"
-      updated="11 December 2026"
+      updated="12 December 2026"
       intro={`This policy explains what personal information ${siteName} collects, how we use it and the choices you have.`}
       sections={[
         { heading: "Who we are", body: [`${siteName}, ${address}. Contact: ${contactEmail}.`] },
@@ -46,6 +46,14 @@ export default async function PrivacyPolicyPage() {
             "Analytics (only with your consent): Google Analytics, loaded through Google Tag Manager, to understand which pages are visited and how the site can be improved. Google may set cookies such as _ga for this.",
             "Marketing (only with your consent): ad measurement tags such as Meta Pixel or Google Ads, used to see whether ads bring visitors to the site. These may set cookies such as _fbp or _gcl_au.",
             "You can change or withdraw your choice at any time using \"Cookie Settings\" in the footer of every page. You can also delete cookies in your browser settings.",
+          ],
+        },
+        {
+          heading: "Chat assistant",
+          id: "chat",
+          body: [
+            "The chat on this site is answered by an AI model, not a person. What you type is sent to Anthropic, the company that runs the model, to write the reply. Please do not share passwords, payment details or other sensitive information in it.",
+            "Chats are not saved on this website. If you send the quote form from the chat window, the chat is included with your enquiry so the request is clear.",
           ],
         },
         {

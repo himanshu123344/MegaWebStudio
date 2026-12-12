@@ -4,11 +4,13 @@ import JsonLd from "@/app/components/JsonLd";
 import WhatsAppButton from "@/app/components/WhatsAppButton";
 import GoogleTagManager from "@/app/components/GoogleTagManager";
 import MetaPixel from "@/app/components/MetaPixel";
+import ChatWidget from "@/app/components/ChatWidget";
 import OfferBar from "@/app/components/OfferBar";
 import TopBar from "@/app/components/TopBar";
 import SmoothScroll from "@/app/components/SmoothScroll";
 import CookieConsent from "@/app/components/CookieConsent";
 import { BUSINESS_ID, getNavCategories, getSiteSettings, SITE_URL, whatsappLink } from "@/lib/site";
+import { chatEnabled } from "@/lib/claude";
 
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
   const [settings, categories] = await Promise.all([getSiteSettings(), getNavCategories()]);
@@ -49,7 +51,9 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
         {children}
       </main>
       <Footer settings={settings} categories={categories} />
-      {wa && <WhatsAppButton href={wa} />}
+      {/* Appears once ANTHROPIC_API_KEY is set */}
+      {chatEnabled() && <ChatWidget services={categories.flatMap((c) => c.services.map((s) => s.title))} phone={settings.contactPhone} />}
+      {wa && <WhatsAppButton href={wa} raised={chatEnabled()} />}
       <CookieConsent />
     </>
   );

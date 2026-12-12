@@ -73,6 +73,8 @@ type FormOptions = {
   source?: string; // shown in Admin > Inquiries and in the notification email
   title?: string;
   submitLabel?: string;
+  message?: string; // sent as the message when the form has no message field (the chat transcript)
+  idPrefix?: string; // keeps field ids unique when two forms are on one page
 };
 
 /** A link like /contact?service=Website%20Designing%20-%20Basic preselects that option. */
@@ -97,7 +99,10 @@ function Form({
   source = "Contact Page",
   title = "Request a Free Quote",
   submitLabel = "Get My Free Quote",
+  message,
+  idPrefix = "",
 }: FormOptions & { initialService: string }) {
+  const id = (field: string) => `${idPrefix}${field}`;
   const options = initialService && !services.includes(initialService) ? [initialService, ...services] : services;
   const empty = {
     name: "",
@@ -139,6 +144,7 @@ function Form({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...form,
+          message: form.message || message || "",
           source,
           page: window.location.href,
           elapsed: Date.now() - openedAt.current,
@@ -201,25 +207,25 @@ function Form({
 
       {/* Honeypot — hidden from people, bots tend to fill it */}
       <div aria-hidden className="absolute -left-[9999px] w-px h-px overflow-hidden">
-        <label htmlFor="website">Website</label>
-        <input id="website" tabIndex={-1} autoComplete="off" value={form.website} onChange={set("website")} />
+        <label htmlFor={id("website")}>Website</label>
+        <input id={id("website")} tabIndex={-1} autoComplete="off" value={form.website} onChange={set("website")} />
       </div>
 
       <div className="grid sm:grid-cols-2 gap-4">
         <div>
-          <label htmlFor="name" className={labelCls}>Your Name *</label>
-          <input id="name" required minLength={2} maxLength={120} autoComplete="name" value={form.name} onChange={set("name")} placeholder="Rahul Sharma" className={fieldCls} />
+          <label htmlFor={id("name")} className={labelCls}>Your Name *</label>
+          <input id={id("name")} required minLength={2} maxLength={120} autoComplete="name" value={form.name} onChange={set("name")} placeholder="Rahul Sharma" className={fieldCls} />
         </div>
         <div>
-          <label htmlFor="phone" className={labelCls}>Phone / WhatsApp *</label>
-          <input id="phone" required type="tel" inputMode="tel" autoComplete="tel" value={form.phone} onChange={set("phone")} placeholder="+91 98765 43210" className={fieldCls} />
+          <label htmlFor={id("phone")} className={labelCls}>Phone / WhatsApp *</label>
+          <input id={id("phone")} required type="tel" inputMode="tel" autoComplete="tel" value={form.phone} onChange={set("phone")} placeholder="+91 98765 43210" className={fieldCls} />
         </div>
       </div>
 
       <div className="grid sm:grid-cols-2 gap-4">
         <div>
-          <label htmlFor="service" className={labelCls}>What do you need? *</label>
-          <select id="service" required value={form.service} onChange={set("service")} className={fieldCls}>
+          <label htmlFor={id("service")} className={labelCls}>What do you need? *</label>
+          <select id={id("service")} required value={form.service} onChange={set("service")} className={fieldCls}>
             <option value="" disabled>
               Select a service
             </option>
@@ -230,19 +236,19 @@ function Form({
           </select>
         </div>
         <div>
-          <label htmlFor="email" className={labelCls}>
+          <label htmlFor={id("email")} className={labelCls}>
             Email <span className="font-normal text-slate-400">(optional)</span>
           </label>
-          <input id="email" type="email" autoComplete="email" value={form.email} onChange={set("email")} placeholder="rahul@company.com" className={fieldCls} />
+          <input id={id("email")} type="email" autoComplete="email" value={form.email} onChange={set("email")} placeholder="rahul@company.com" className={fieldCls} />
         </div>
       </div>
 
       {!compact && (
       <div>
-        <label htmlFor="budget" className={labelCls}>
+        <label htmlFor={id("budget")} className={labelCls}>
           Budget <span className="font-normal text-slate-400">(optional)</span>
         </label>
-        <select id="budget" value={form.budget} onChange={set("budget")} className={fieldCls}>
+        <select id={id("budget")} value={form.budget} onChange={set("budget")} className={fieldCls}>
           {BUDGET_OPTIONS.map((b) => (
             <option key={b}>{b}</option>
           ))}
@@ -252,11 +258,11 @@ function Form({
 
       {!compact && (
       <div>
-        <label htmlFor="message" className={labelCls}>
+        <label htmlFor={id("message")} className={labelCls}>
           Anything I should know? <span className="font-normal text-slate-400">(optional)</span>
         </label>
         <textarea
-          id="message"
+          id={id("message")}
           maxLength={5000}
           rows={4}
           value={form.message}

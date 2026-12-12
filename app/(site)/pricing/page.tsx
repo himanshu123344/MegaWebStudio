@@ -6,6 +6,7 @@ import { BUSINESS_ID, getSiteSettings, SITE_URL, whatsappLink } from "@/lib/site
 import JsonLd from "@/app/components/JsonLd";
 import CtaBanner from "@/app/components/CtaBanner";
 import { FaqAccordion } from "@/app/components/HomeInteractive";
+import { PRICING_FAQS } from "@/app/components/home-data";
 import { container, PageHero } from "@/app/components/ui";
 import PricingTable, { type PricingGroup } from "./PricingTable";
 
@@ -15,15 +16,6 @@ export const metadata: Metadata = pageMetadata({
     "Clear starting prices for website design, eCommerce, mobile apps, SEO and ads in INR and USD. Fixed quotes, no hidden charges. Get your custom quote.",
   path: "/pricing",
 });
-
-const PRICING_FAQS = [
-  { q: "Do you take advance payment?", a: "Yes, usually 40 to 50 percent upfront, with the balance split across agreed milestones." },
-  { q: "Can I pay in USD?", a: "Yes. Clients outside India can pay in USD by bank transfer or PayPal." },
-  {
-    q: "Is there a refund?",
-    a: "Work already completed is not refundable, but we agree on clear milestones so you only pay as the project moves forward.",
-  },
-];
 
 export default async function PricingPage() {
   const [plans, settings] = await Promise.all([
