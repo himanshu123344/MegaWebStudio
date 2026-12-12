@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { pageMetadata, plainText } from "@/lib/seo";
 import { prisma } from "@/lib/prisma";
 import { parseJson } from "@/lib/json";
-import { getSiteSettings, SITE_URL, whatsappLink } from "@/lib/site";
+import { BUSINESS_ID, getSiteSettings, SITE_URL, whatsappLink } from "@/lib/site";
 import JsonLd from "@/app/components/JsonLd";
 import CtaBanner from "@/app/components/CtaBanner";
 import { FaqAccordion } from "@/app/components/HomeInteractive";
@@ -70,7 +70,7 @@ export default async function PricingPage() {
               description: p.desc,
               priceCurrency: "INR",
               price: p.inr.replace(/[^\d]/g, ""),
-              seller: { "@id": `${SITE_URL}/#organization` },
+              seller: { "@id": BUSINESS_ID },
             })),
           })),
         }}

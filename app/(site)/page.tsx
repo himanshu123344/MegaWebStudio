@@ -39,7 +39,8 @@ import RichText from "@/app/components/RichText";
 import { HOME_FAQS, HOME_PARTNER_COPY } from "@/app/components/home-data";
 import { card, container, SectionHeading } from "@/app/components/ui";
 import { prisma } from "@/lib/prisma";
-import { getCategories, getSiteSettings, SITE_URL, whatsappLink } from "@/lib/site";
+import { businessSchema } from "@/lib/business-schema";
+import { getCategories, getNavCategories, getSiteSettings, whatsappLink } from "@/lib/site";
 import { shownSocials } from "@/app/components/social";
 import { PROJECT_GRADIENTS, toProject, type Project } from "@/lib/projects";
 import { toBlogPost } from "@/lib/blog";
@@ -190,9 +191,10 @@ function FeaturedProjectSmall({ p, index }: { p: Project; index: number }) {
 }
 
 export default async function HomePage() {
-  const [settings, categories, projectRows, postRows, reviewRows] = await Promise.all([
+  const [settings, categories, navCategories, projectRows, postRows, reviewRows] = await Promise.all([
     getSiteSettings(),
     getCategories(),
+    getNavCategories(),
     prisma.project.findMany({ where: { featured: true }, orderBy: [{ order: "asc" }, { createdAt: "desc" }], take: 3 }),
     prisma.blogPost.findMany({ where: { published: true }, orderBy: { createdAt: "desc" }, take: 3 }),
     prisma.testimonial.findMany({ where: { published: true }, orderBy: [{ order: "asc" }, { createdAt: "desc" }], take: 12 }),
@@ -211,6 +213,7 @@ export default async function HomePage() {
 
   return (
     <>
+      <JsonLd data={businessSchema(settings, navCategories, reviews)} />
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -431,32 +434,6 @@ export default async function HomePage() {
 
       {/* CLIENT REVIEWS — only published reviews; hidden when there are none */}
       <TestimonialsSection reviews={reviews} profiles={shownSocials(settings.socialLinks)} />
-      {reviews.length > 0 && (
-        // Review markup only exists when real, published reviews exist.
-        <JsonLd
-          data={{
-            "@context": "https://schema.org",
-            "@type": "ProfessionalService",
-            "@id": `${SITE_URL}/#organization`,
-            name: settings.siteName,
-            url: SITE_URL,
-            aggregateRating: {
-              "@type": "AggregateRating",
-              ratingValue: (reviews.reduce((n, r) => n + r.rating, 0) / reviews.length).toFixed(1),
-              reviewCount: reviews.length,
-              bestRating: 5,
-              worstRating: 1,
-            },
-            review: reviews.map((r) => ({
-              "@type": "Review",
-              author: { "@type": "Person", name: r.name },
-              reviewRating: { "@type": "Rating", ratingValue: r.rating, bestRating: 5, worstRating: 1 },
-              reviewBody: r.quote,
-              datePublished: r.createdAt.slice(0, 10),
-            })),
-          }}
-        />
-      )}
 
       {/* PROCESS — dark panel with step cards */}
       <section className="px-3 py-10 sm:px-5" aria-labelledby="process-title">

@@ -8,7 +8,7 @@ import { cache, Fragment } from "react";
 import { ArrowLeft, ArrowRight, CalendarDays, Clock } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { formatDate, toBlogPost } from "@/lib/blog";
-import { getSiteSettings, SITE_URL, whatsappLink } from "@/lib/site";
+import { BUSINESS_ID, getSiteSettings, SITE_URL, whatsappLink } from "@/lib/site";
 import Breadcrumbs from "@/app/components/Breadcrumbs";
 import JsonLd from "@/app/components/JsonLd";
 import CardImage from "@/app/components/CardImage";
@@ -123,9 +123,9 @@ export default async function BlogPostPage({ params }: Props) {
           datePublished: post.createdAt,
           dateModified: post.updatedAt,
           author: /team/i.test(post.author)
-            ? { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: post.author }
+            ? { "@type": "Organization", "@id": BUSINESS_ID, name: post.author }
             : { "@type": "Person", name: post.author, jobTitle: post.authorRole, ...(post.author === OWNER.name ? { url: `${SITE_URL}/about` } : {}) },
-          publisher: { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: settings.siteName, url: SITE_URL, logo: { "@type": "ImageObject", url: `${SITE_URL}/icon.png` } },
+          publisher: { "@type": "Organization", "@id": BUSINESS_ID, name: settings.siteName, url: SITE_URL, logo: { "@type": "ImageObject", url: `${SITE_URL}/icon.png` } },
           mainEntityOfPage: `${SITE_URL}/blog/${post.slug}`,
           ...(post.coverImage ? { image: post.coverImage.startsWith("/") ? `${SITE_URL}${post.coverImage}` : post.coverImage } : {}),
         }}

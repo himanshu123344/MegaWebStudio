@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { pageMetadata, plainText } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
-import { getSiteSettings, SITE_URL, whatsappLink } from "@/lib/site";
+import { BUSINESS_ID, getSiteSettings, SITE_URL, whatsappLink } from "@/lib/site";
 import { toExplorerCategories } from "@/lib/service-meta";
 import { CATEGORY_CONTENT } from "@/lib/content/services";
 import Breadcrumbs from "@/app/components/Breadcrumbs";
@@ -63,7 +63,7 @@ export default async function CategoryPage({ params }: Props) {
               serviceType: category.title,
               description: content?.seoDesc || category.shortDesc,
               url,
-              provider: { "@id": `${SITE_URL}/#organization` },
+              provider: { "@id": BUSINESS_ID },
               areaServed: ["Noida", "Greater Noida", "Delhi NCR", "India"],
             },
             ...(faqs.length

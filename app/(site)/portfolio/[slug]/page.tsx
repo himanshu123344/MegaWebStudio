@@ -8,7 +8,7 @@ import { cache } from "react";
 import { ArrowRight, ExternalLink, Lightbulb } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { PROJECT_GRADIENTS, toProject } from "@/lib/projects";
-import { getSiteSettings, SITE_URL, whatsappLink } from "@/lib/site";
+import { BUSINESS_ID, getSiteSettings, SITE_URL, whatsappLink } from "@/lib/site";
 import Breadcrumbs from "@/app/components/Breadcrumbs";
 import JsonLd from "@/app/components/JsonLd";
 import CardImage from "@/app/components/CardImage";
@@ -59,7 +59,7 @@ export default async function ProjectPage({ params }: Props) {
           url: `${SITE_URL}/portfolio/${project.slug}`,
           ...(project.imageUrl ? { image: project.imageUrl.startsWith("/") ? `${SITE_URL}${project.imageUrl}` : project.imageUrl } : {}),
           keywords: project.technologies.join(", "),
-          creator: { "@id": `${SITE_URL}/#organization` },
+          creator: { "@id": BUSINESS_ID },
         }}
       />
       <DarkBanner>

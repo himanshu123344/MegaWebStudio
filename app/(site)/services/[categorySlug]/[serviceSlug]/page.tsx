@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { ArrowRight, CheckCircle2, Phone } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { parseJson } from "@/lib/json";
-import { getSiteSettings, SITE_URL, whatsappLink } from "@/lib/site";
+import { BUSINESS_ID, getSiteSettings, SITE_URL, whatsappLink } from "@/lib/site";
 import { serviceTag, toExplorerCategories } from "@/lib/service-meta";
 import { CATEGORY_PROCESS, hasOwnProcess, SERVICE_CONTENT, type ServiceContent } from "@/lib/content/services";
 import Breadcrumbs from "@/app/components/Breadcrumbs";
@@ -89,11 +89,10 @@ export default async function ServicePage({ params }: Props) {
             "@type": "Service",
             name: title,
             description: content.seoDesc,
-            serviceType: service.category.title,
-            url: `${SITE_URL}/services/${service.category.slug}/${service.slug}`,
-            provider: { "@type": "ProfessionalService", "@id": `${SITE_URL}/#organization`, name: settings.siteName, url: SITE_URL },
+            url: new URL(service.canonicalUrl || `/services/${service.category.slug}/${service.slug}`, SITE_URL).href,
             areaServed: [...["Noida", "Delhi", "Gurugram", "Ghaziabad"].map((name) => ({ "@type": "City", name })), { "@type": "Country", name: "India" }],
-            ...(service.ogImage ? { image: `${SITE_URL}${service.ogImage}` } : {}),
+            // Reference only, no "@type": the full business node is on the home page.
+            provider: { "@id": BUSINESS_ID },
           },
           ...(content.faqs.length
             ? [

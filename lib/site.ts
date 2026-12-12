@@ -5,6 +5,8 @@ import { EMPTY_OFFER, parseOffer, type Offer } from "./offer";
 import { sortServices } from "./service-meta";
 
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/+$/, "");
+/** "@id" of the business in structured data. The full node lives on the home page (lib/business-schema.ts). */
+export const BUSINESS_ID = `${SITE_URL}/#business`;
 
 export type Stat = { label: string; value: string };
 export const SOCIAL_KEYS = ["linkedin", "upwork", "fiverr", "behance", "instagram", "facebook", "twitter", "youtube"] as const;
