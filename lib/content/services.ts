@@ -45,61 +45,76 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
   "website-designing": {
     title: "Website Designing",
     shortDesc: "Clean, mobile-first designs for business sites, online stores and redesigns.",
-    seoTitle: "Website Designing Company in India | Meta Web Studio",
+    seoTitle: "Website Designing Services for Business | Meta Web Studio",
     seoDesc:
-      "Looking for the best website designing company in India? We design fast, mobile-friendly websites that turn visitors into enquiries. Free quote.",
-    h1: "Website Designing Company in India for Businesses That Want Leads",
+      "Website designing services for businesses: new designs, redesigns, online stores and mobile-friendly layouts. Get a free quote.",
+    h1: "Website Designing Services That Help Visitors Take Action",
     intro:
-      "A good website does three things: it loads fast, it ranks on Google and it turns visitors into enquiries. As a website designing company in India, we design sites around those three goals, not around trends. Every layout is built mobile-first, planned for search, and tested before launch. I work with clients across India.",
+      "A website has a few seconds to show visitors they are in the right place. Good design makes your offer clear, guides the eye and makes getting in touch easy. Every layout is built mobile-first, planned for search, and tested before launch.",
     sections: [
       {
-        heading: "What our website designing service includes",
-        body: "Business websites, landing pages and [eCommerce website designing](/services/website-designing/ecommerce-website-designing), [website redesigning](/services/website-designing/website-redesigning) for outdated sites, and [mobile responsive designing](/services/website-designing/mobile-responsive-designing) so your site works on every screen. Each project covers page layouts, brand-matched visuals, clear calls to action, speed-friendly images and on-page SEO basics such as titles, headings and meta tags.",
+        heading: "What's included",
+        body: "Business websites, landing pages and [eCommerce website designing](/services/website-designing/ecommerce-website-designing), [website redesigning](/services/website-designing/website-redesigning) for outdated sites, and [mobile responsive designing](/services/website-designing/mobile-responsive-designing) so your site works on every screen.",
         items: [
-          "Custom layout and visual design, not a recycled template",
+          "Page layout planned around your goals, not a recycled template",
+          "Colours and fonts that match your brand",
           "Clear page structure and navigation",
-          "Mobile, tablet and desktop versions",
+          "Layouts for mobile, tablet and desktop",
+          "Clear calls to action on every key page",
           "Contact forms, WhatsApp button and click-to-call",
           "Basic on-page SEO: titles, descriptions, headings and image names",
           "Fast loading images and clean code",
         ],
       },
       {
-        heading: "Why businesses choose us as their website design company in India",
-        body: "One person handles design and build, so nothing gets lost between a designer and a developer. You get a fixed price and scope before we start. After launch, my [SEO service](/services/digital-marketing/search-engine-optimization) can help your new site get found, and my [development service](/services/website-development) can add features as you grow. See what we have built in our [portfolio](/portfolio).\n\nPlanning a new site? Our [high-converting website design checklist](/blog/high-converting-website-design-checklist) shows what every page needs before launch.",
+        heading: "Design starts with your customer",
+        body: "Before choosing colours, I look at who visits, what they want to know and what you want them to do next. That decides which pages you need and what goes at the top of each one.",
+      },
+      {
+        heading: "Design and build by one person",
+        body: "One person handles design and build, so nothing gets lost between a designer and a developer. You get a fixed price and scope before work starts. After launch, my [SEO service](/services/digital-marketing/search-engine-optimization) can help your new site get found, and my [development service](/services/website-development) can add features as you grow. See sample designs in my [portfolio](/portfolio).\n\nPlanning a new site? My [high-converting website design checklist](/blog/high-converting-website-design-checklist) shows what every page needs before launch.",
       },
       {
         heading: "Timeline",
-        body: "A 5 to 8 page business website usually takes 2 to 4 weeks. We confirm the timeline in writing before we start.",
+        body: "A 5 to 8 page business website usually takes 2 to 4 weeks. I confirm the timeline in writing before I start.",
       },
     ],
     faqs: [
       {
         question: "What is the cost of website designing in India?",
         answer:
-          "Business websites at Meta Web Studio start from around ₹25,000. Price depends on pages, custom design and features. Visit our [pricing page](/pricing) or request a free quote.",
+          "Business websites at Meta Web Studio start from around ₹25,000. Price depends on pages, custom design and features. Visit my [pricing page](/pricing) or request a free quote.",
       },
       {
-        question: "Do you design websites for businesses across India?",
-        answer: "Yes. We work with clients across India, mostly over calls and WhatsApp.",
+        question: "Can you design around my existing logo?",
+        answer: "Yes. Your logo and brand colours can be the starting point.",
+      },
+      {
+        question: "Will I see the design before development?",
+        answer: "The design is shared for your feedback before the pages are built.",
+      },
+      { question: "How many revisions are included?", answer: "Two rounds of design revisions are included." },
+      {
+        question: "Do I need to provide the content?",
+        answer:
+          "Share your services, photos and business details. The page structure helps you see what is needed. I can also write the content for an additional fee.",
       },
       {
         question: "Will my website work on mobile?",
         answer:
-          "Yes. Every website we design is mobile-first and tested on common phone and tablet sizes. Read more on [mobile responsive designing](/services/website-designing/mobile-responsive-designing).",
+          "Yes. Every website I design is mobile-first and tested on common phone and tablet sizes. Read more on [mobile responsive designing](/services/website-designing/mobile-responsive-designing).",
       },
       {
         question: "Can you redesign my existing website without losing my Google rankings?",
         answer:
-          "Yes. We keep important URLs, set proper redirects and preserve useful content. See my [website redesigning service](/services/website-designing/website-redesigning).",
+          "A careful redesign keeps the risk low. I keep important URLs, set proper redirects and preserve useful content. See my [website redesigning service](/services/website-designing/website-redesigning).",
       },
       {
-        question: "Do I need to provide content?",
-        answer: "You can share your own text and photos, or we can write the content for an additional fee.",
+        question: "Do you design websites for businesses across India?",
+        answer: "Yes. I work with clients across India, mostly over calls and WhatsApp.",
       },
-      { question: "How many revisions are included?", answer: "Two rounds of design revisions are included." },
     ],
-    cta: "Get a Free Design Consultation",
+    cta: "Get a Free Quote",
   },
   "website-development": {
     title: "Website Development",
@@ -288,7 +303,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
 /** Default delivery process per category, shown on service pages that do not describe their own. */
 export const CATEGORY_PROCESS: Record<string, ProcessStep[]> = {
   "website-designing": [
-    { step: "01", title: "Brief & Research", desc: "We learn your business, customers and competitors, and the action you want visitors to take." },
+    { step: "01", title: "Brief & Research", desc: "I learn your business, customers and competitors, and the action you want visitors to take." },
     { step: "02", title: "Sitemap & Wireframes", desc: "A clear page structure and content plan for you to approve." },
     { step: "03", title: "Visual Design", desc: "Mobile and desktop designs, refined with two rounds of your feedback." },
     { step: "04", title: "Build & Launch", desc: "Development, testing on real devices and launch with speed and SEO checks." },
@@ -306,13 +321,13 @@ export const CATEGORY_PROCESS: Record<string, ProcessStep[]> = {
     { step: "04", title: "Final Files", desc: "Print and digital-ready files in every format you need." },
   ],
   "mobile-app-development": [
-    { step: "01", title: "Problem & Scope", desc: "We agree on the problem the app solves and the features for version one." },
+    { step: "01", title: "Problem & Scope", desc: "You and I agree on the problem the app solves and the features for version one." },
     { step: "02", title: "Clickable Prototype", desc: "You approve the screens and flow before development begins." },
     { step: "03", title: "Build in Phases", desc: "Short development phases, with progress you can test every week." },
     { step: "04", title: "Store Launch", desc: "Play Store and App Store publishing, then bug fixes and updates." },
   ],
   "digital-marketing": [
-    { step: "01", title: "Review & Measure", desc: "We look at your website, competitors and analytics, and set up enquiry tracking before anything else." },
+    { step: "01", title: "Review & Measure", desc: "I look at your website, competitors and analytics, and set up enquiry tracking before anything else." },
     { step: "02", title: "Plan", desc: "Keywords, audiences, budget and content calendar tied to your goals." },
     { step: "03", title: "Launch & Optimise", desc: "Campaigns and content go live and improve every week based on results." },
     { step: "04", title: "Monthly Report", desc: "Leads, cost per lead and next steps in plain language." },
@@ -328,74 +343,96 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
   // (The old "website-designing" service page duplicated its category page. It now redirects there.)
   "ecommerce-website-designing": {
     title: "eCommerce Website Designing",
-    seoTitle: "eCommerce Website Design Services in India | Meta Web Studio",
+    seoTitle: "eCommerce Website Design Services | Meta Web Studio",
     seoDesc:
-      "eCommerce website design services in India. Clean product pages, smooth checkout, mobile-first layouts. Stores from ₹60,000.",
-    h1: "eCommerce Website Design Services in India",
+      "eCommerce website design services with clear product pages, simple navigation and an easy checkout on mobile. Request a quote.",
+    h1: "eCommerce Website Design Services for Online Stores",
     intro:
-      "An online store should make buying easy. As an eCommerce website design company serving brands across India, we design eCommerce websites with clear product pages, simple navigation, fast loading and a checkout that does not lose customers. Online stores at Meta Web Studio start from around ₹60,000.",
+      "Shoppers leave when they cannot find a product or understand the next step. Store design is about making browsing and buying feel easy.",
     sections: [
       {
-        heading: "What we design",
-        body: "Home, category and product page layouts, cart and checkout flow, trust elements (reviews, returns, secure payments) and mobile-first screens, since most shoppers buy on phones. When your design is ready, my [eCommerce website development](/services/website-development/ecommerce-website-development) work builds it on the platform that suits you. See an example in my [LuxeCart fashion store concept design](/portfolio/luxecart-fashion-store).",
+        heading: "What's included",
+        body: "Home, category and product page layouts, cart and checkout screens, trust elements (reviews, returns, secure payments) and mobile-first shopping views. When your design is ready, my [eCommerce website development](/services/website-development/ecommerce-website-development) work builds it on the platform that suits you. See an example in my [LuxeCart fashion store concept design](/portfolio/luxecart-fashion-store), and more sample designs in my [portfolio](/portfolio).",
         items: [
           "Home page with clear offers and best sellers",
-          "Category pages with filters and sorting",
+          "Category pages with search, filters and sorting",
           "Product pages with large images, reviews and clear delivery details",
           "Cart and one-page checkout",
           "Trust elements: secure payment badges, return policy and customer reviews",
         ],
       },
+      {
+        heading: "Product pages that answer questions",
+        body: "Photos, price, size or variant options, delivery details and returns information should be easy to find. The design gives each one a clear place.",
+      },
       { heading: "Platforms", body: "WooCommerce, Shopify and custom stores." },
       {
         heading: "Why design matters for sales",
-        body: "Even a small improvement in product page clarity or checkout steps can noticeably reduce abandoned carts. We design with that in mind and recommend what to test after launch. Wondering about budget? Read our guide to [eCommerce website development cost in India](/blog/ecommerce-website-development-cost-india) or see our [pricing](/pricing).",
+        body: "Clear product pages and fewer checkout steps make it easier for shoppers to finish an order. I design with that in mind and recommend what to test after launch. [Social media post design](/services/graphics-designing/social-media-post-design) in the same style keeps your store and your posts looking like one brand.\n\nOnline stores at Meta Web Studio start from around ₹60,000. Read my guide to [eCommerce website development cost in India](/blog/ecommerce-website-development-cost-india) or see the [pricing](/pricing).",
       },
     ],
     benefits: [
-      "Higher add-to-cart and checkout completion rates",
-      "Lower bounce rate on category and product pages",
+      "A clear path from product page to checkout",
+      "Categories and filters that make products easy to find",
       "A premium look that supports better pricing",
-      "Fewer customer questions thanks to clear product information",
+      "Clear product information that answers common customer questions",
     ],
     faqs: [
       {
+        question: "Is design different from development?",
+        answer: "Design decides how the store looks and flows. Development makes the cart, payments and admin work.",
+      },
+      {
+        question: "Can you improve an existing store design?",
+        answer: "Yes. A review shows where shoppers may be getting stuck, and those pages are redesigned first.",
+      },
+      { question: "Will it work on phones?", answer: "Yes. Layouts are planned for small screens first." },
+      {
         question: "Which platform do you use for online stores?",
         answer:
-          "We choose based on your needs, commonly WooCommerce on WordPress or Shopify, and a custom build when your business model needs it.",
+          "I choose based on your needs, commonly WooCommerce on WordPress or Shopify, and a custom build when your business model needs it.",
       },
       {
         question: "Can you integrate Indian payment gateways and UPI?",
-        answer: "Yes. We set up gateways such as Razorpay and PayU with UPI, cards, net banking, wallets and cash on delivery.",
+        answer: "Yes. I set up gateways such as Razorpay and PayU with UPI, cards, net banking, wallets and cash on delivery.",
       },
       {
         question: "Do you also market the store?",
         answer:
           "Yes, through [SEO](/services/digital-marketing/search-engine-optimization) and [Meta Ads](/services/digital-marketing/meta-ads-lead-generation).",
       },
-      { question: "Can I add products myself?", answer: "Yes, we show you how." },
-      {
-        question: "Can you redesign my existing online store?",
-        answer: "Yes. We review where shoppers drop off and redesign those pages first.",
-      },
+      { question: "Can I add products myself?", answer: "Yes, I show you how." },
     ],
-    cta: "Plan My Online Store",
+    cta: "Get a Free Quote",
   },
   "website-redesigning": {
     title: "Website Redesigning",
-    seoTitle: "Website Redesign Services in India | Meta Web Studio",
+    seoTitle: "Website Redesign Services | Meta Web Studio",
     seoDesc:
-      "Outdated website? Redesign for speed, trust and leads while keeping your SEO value. Free quote.",
-    h1: "Website Redesign Services in India",
+      "Website redesign services to refresh an outdated or slow site while protecting useful content and search rankings. Get a quote.",
+    h1: "Website Redesign Services for Outdated Websites",
     intro:
-      "If your website looks dated, loads slowly or does not bring enquiries, a redesign can fix that without starting from zero. We keep what works, fix what does not and protect the search rankings you have already earned.",
+      "If your site looks dated, is hard to use on a phone or no longer describes your business, a redesign can fix it without throwing away what already works.",
     sections: [
       {
-        heading: "Our redesign process",
+        heading: "What's included",
+        items: [
+          "Review of current pages and content",
+          "New layout and visual style",
+          "Redirect plan for changed URLs",
+          "Checks before and after launch",
+        ],
+      },
+      {
+        heading: "Redesign without losing search traffic",
+        body: "Changing URLs or removing pages carelessly can hurt rankings. Existing pages are listed first, useful content is kept and old addresses are redirected to new ones.",
+      },
+      {
+        heading: "My redesign process",
         ordered: true,
         items: [
-          { title: "Audit", desc: "We review design, speed, SEO and traffic to see what to keep and what to change." },
-          { title: "Plan", desc: "We map old URLs to new ones so no ranking is lost." },
+          { title: "Audit", desc: "I review design, speed, SEO and traffic to see what to keep and what to change." },
+          { title: "Plan", desc: "I map old URLs to new ones to protect the rankings you have." },
           { title: "Redesign", desc: "New look, better structure and a stronger message." },
           { title: "Redirect and launch", desc: "301 redirects, testing and submission to Google Search Console." },
         ],
@@ -406,78 +443,90 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
       },
       {
         heading: "Part of a complete website service",
-        body: "A redesign is one of our [website designing services](/services/website-designing). We make every redesign [mobile responsive](/services/website-designing/mobile-responsive-designing), and after relaunch my [SEO service](/services/digital-marketing/search-engine-optimization) can help the new site climb further. Use our [website design checklist](/blog/high-converting-website-design-checklist) to see what to improve first.",
+        body: "A redesign is one of my [website designing services](/services/website-designing). I make every redesign [mobile responsive](/services/website-designing/mobile-responsive-designing), and after relaunch my [SEO service](/services/digital-marketing/search-engine-optimization) can help the new site climb further. Use my [website design checklist](/blog/high-converting-website-design-checklist) to see what to improve first.",
       },
     ],
     benefits: [
       "A website that finally reflects your current business",
-      "Existing Google rankings preserved through the switch",
+      "A redirect plan to protect your existing rankings",
       "Faster pages that keep visitors from leaving",
       "Easier content updates after relaunch",
     ],
     faqs: [
       {
-        question: "Will a redesign hurt my Google rankings?",
-        answer:
-          "Not when it is done correctly. We map every old URL to its new page, keep important content and set up 301 redirects before launch.",
+        question: "How do I know I need a redesign?",
+        answer: "Common signs are a poor mobile view, slow pages, outdated information and few enquiries.",
       },
       {
+        question: "Will a redesign hurt my Google rankings?",
+        answer:
+          "The risk is low when it is done carefully. I map every old URL to its new page, keep important content and set up 301 redirects before launch.",
+      },
+      { question: "Do I need a new domain?", answer: "No. Your current domain can stay." },
+      { question: "Can only some pages be redesigned?", answer: "Yes. The scope can cover key pages first." },
+      {
         question: "Can you keep my existing content?",
-        answer: "Yes. We can reuse, improve or rewrite your content, whatever serves your visitors and SEO best.",
+        answer: "Yes. I can reuse, improve or rewrite your content, whatever serves your visitors and SEO best.",
       },
       {
         question: "How much does a website redesign cost?",
-        answer: "Redesigns start from around ₹20,000. You get a fixed quote after our free website review. See our [pricing](/pricing).",
+        answer: "Redesigns start from around ₹20,000. You get a fixed quote after a free website review. See the [pricing](/pricing).",
       },
     ],
-    cta: "Get a Free Website Review",
+    cta: "Get a Free Quote",
   },
   "mobile-responsive-designing": {
     title: "Mobile Responsive Designing",
-    seoTitle: "Mobile Responsive Website Design | Meta Web Studio",
-    seoDesc: "Mobile-first website design that works on every phone, tablet and desktop. Built to bring better leads.",
-    h1: "Mobile Responsive Website Design",
+    seoTitle: "Responsive Website Design Services | Meta Web Studio",
+    seoDesc: "Responsive website design that reads well and works smoothly on phones, tablets and desktops. Get a free quote.",
+    h1: "Responsive Website Design for Every Screen",
     intro:
-      "Most of your visitors are on a phone. Google also judges your site mainly by its mobile version. A website that is hard to read or tap on a small screen loses customers and rankings.",
+      "Many of your visitors will arrive on a phone. A responsive website adjusts its layout so text stays readable and buttons stay easy to tap.",
     sections: [
       {
-        heading: "What we fix or build",
+        heading: "What's included",
         items: [
-          "Layouts that adapt to every screen size",
+          "Flexible layouts that adapt to every screen size",
           "Text and buttons that are easy to read and tap",
           "Menus that work with a thumb",
           "Images that load fast on mobile data",
-          "Forms that are quick to fill on a phone",
+          "Forms that are easy to fill on mobile",
+          "Testing across common screen sizes",
         ],
       },
-      { heading: "How we test", body: "On real Android and iPhone devices and in common browsers, not only in a desktop preview." },
+      {
+        heading: "More than shrinking the desktop page",
+        body: "On a small screen the order of information matters. Key details and contact options move up, and heavy elements are reduced so pages load sooner.",
+      },
+      { heading: "How I test", body: "On real Android and iPhone devices and in common browsers, not only in a desktop preview." },
       {
         heading: "When responsive fixes are not enough",
-        body: "If the site is old or slow at its core, a full [website redesign](/services/website-designing/website-redesigning) is often cheaper than patching it. Every website from my [website designing](/services/website-designing) work is mobile-first from day one, and a fast mobile site gives our [SEO work](/services/digital-marketing/search-engine-optimization) a strong base.",
+        body: "If the site is old or slow at its core, a full [website redesign](/services/website-designing/website-redesigning) is often cheaper than patching it. Every website from my [website designing](/services/website-designing) and [website development](/services/website-development) work is mobile-first from day one, and a fast mobile site gives my [SEO work](/services/digital-marketing/search-engine-optimization) a strong base.",
       },
     ],
     benefits: [
-      "Better rankings under Google's mobile-first indexing",
-      "Fewer visitors leaving because the site is hard to use",
-      "More calls and WhatsApp enquiries from mobile users",
+      "A mobile version ready for Google's mobile-first indexing",
+      "A site that is easier to use on a phone",
+      "Call and WhatsApp buttons that are easy to tap",
       "One website that works everywhere",
     ],
     faqs: [
+      { question: "Is a separate mobile site needed?", answer: "No. One responsive website serves all screen sizes." },
       {
-        question: "Can you make my existing website responsive?",
+        question: "Can my current site be made responsive?",
         answer:
-          "In most cases, yes. We review your current code and either adapt it or recommend a redesign if that is more cost-effective.",
+          "Often yes. I review your current code first. Older sites may be easier to rebuild, and I recommend that only if it is more cost-effective.",
       },
       {
-        question: "Does a responsive design help SEO?",
-        answer: "Yes. Google indexes the mobile version of your site first, so a good mobile experience directly supports rankings.",
+        question: "Does mobile design affect SEO?",
+        answer: "Google primarily uses the mobile version of a page for indexing, so it matters.",
       },
       {
         question: "Which devices do you test on?",
         answer: "Real Android phones and iPhones in common sizes, plus tablets and the main desktop browsers.",
       },
     ],
-    cta: "Check My Website on Mobile",
+    cta: "Get a Free Quote",
   },
 
   // ---------------------------------------------------------------- Website Development
