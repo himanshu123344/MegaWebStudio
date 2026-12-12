@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { CHAT_MAX_INPUT, CHAT_MAX_TURNS, type ChatMessage } from "@/lib/chat";
 import { chatSystemPrompt } from "@/lib/chat-knowledge";
-import { chatEnabled, streamReply } from "@/lib/claude";
+import { chatProvider, streamReply } from "@/lib/chat-provider";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
 import { getSiteSettings } from "@/lib/site";
 
@@ -25,7 +25,7 @@ function cleanMessages(input: unknown): ChatMessage[] {
 }
 
 export async function POST(req: NextRequest) {
-  if (!chatEnabled()) return fail("Chat is not available right now.", 503);
+  if (!chatProvider()) return fail("Chat is not available right now.", 503);
   // Only this site's own pages may use the assistant.
   const site = req.headers.get("sec-fetch-site");
   if (site && site !== "same-origin") return fail("Not allowed.", 403);

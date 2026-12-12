@@ -1,0 +1,144 @@
+import { HOME_FAQS, PRICING_FAQS } from "@/app/components/home-data";
+import { CATEGORY_CONTENT, SERVICE_CONTENT, type ContentSection } from "./content/services";
+import { parseJson } from "./json";
+import { OWNER } from "./owner";
+import { prisma } from "./prisma";
+import { getCategories, getSiteSettings, SITE_URL } from "./site";
+import { sortServices } from "./service-meta";
+
+/** Site content as Markdown for AI assistants (the llms.txt format, https://llmstxt.org). */
+
+const absolute = (md: string) => md.replace(/\]\(\/(?!\/)/g, `](${SITE_URL}/`);
+const link = (title: string, path: string, note?: string) => `- [${title}](${SITE_URL}${path})${note ? `: ${note.replace(/\s+/g, " ").trim()}` : ""}`;
+
+async function load() {
+  const [settings, categories, plans, posts, projects] = await Promise.all([
+    getSiteSettings(),
+    getCategories(),
+    prisma.pricingPlan.findMany({ orderBy: [{ order: "asc" }, { id: "asc" }] }),
+    prisma.blogPost.findMany({ where: { published: true }, orderBy: { createdAt: "desc" } }),
+    prisma.project.findMany({ orderBy: [{ order: "asc" }, { createdAt: "desc" }] }),
+  ]);
+  return { settings, categories, plans, posts, projects };
+}
+type Data = Awaited<ReturnType<typeof load>>;
+
+function intro({ settings }: Data) {
+  return `# ${settings.siteName}
+
+> ${settings.siteName} is a one-person web studio in Noida, India, run by ${OWNER.name}. It offers website design and development, eCommerce stores, mobile apps, graphic design, SEO and paid ads for small and growing businesses.
+
+- Work is done directly by ${OWNER.name}, with no agency team or middleman.
+- Location: ${settings.address}. Clients are served across India over calls, WhatsApp and video meetings.
+- Contact: ${settings.contactPhone}, ${settings.contactEmail}. Enquiries get a reply within 24 hours.
+- Hours: Monday to Saturday, 10 AM to 7 PM IST.
+- Languages: English and Hindi.
+- Portfolio pieces marked "concept" are sample designs, not client projects.`;
+}
+
+const priceLines = ({ plans }: Data) => plans.map((p) => `- ${p.category}, ${p.tier}: from ${p.priceINR} (${p.priceUSD}). ${p.description}`).join("\n");
+
+/** Short index: what the site is and where to find each topic. */
+export async function llmsIndex() {
+  const d = await load();
+  const services = d.categories
+    .map((c) => {
+      const cat = CATEGORY_CONTENT[c.slug];
+      const items = sortServices(c.slug, c.services).map((s) => link(SERVICE_CONTENT[s.slug]?.title ?? s.title, `/services/${c.slug}/${s.slug}`, SERVICE_CONTENT[s.slug]?.seoDesc ?? s.heroDesc));
+      return `## ${cat?.title ?? c.title}\n\n${[link(`${cat?.title ?? c.title} overview`, `/services/${c.slug}`, cat?.shortDesc ?? c.shortDesc), ...items].join("\n")}`;
+    })
+    .join("\n\n");
+
+  return `${intro(d)}
+
+## Main pages
+
+${[
+  link("Services", "/services", "Every service in one place"),
+  link("Pricing", "/pricing", "Starting prices in INR and USD, and what each plan includes"),
+  link("Portfolio", "/portfolio", "Project and concept designs"),
+  link("About", "/about", `Who ${OWNER.name} is and how the work is done`),
+  link("Contact", "/contact", "Quote form, phone, WhatsApp and email"),
+  link("Full site content in one file", "/llms-full.txt", "Service details, prices, questions and articles as Markdown"),
+].join("\n")}
+
+## Starting prices
+
+${priceLines(d)}
+
+${services}
+
+## Guides
+
+${d.posts.map((p) => link(p.title, `/blog/${p.slug}`, p.excerpt)).join("\n")}
+
+## Optional
+
+${[
+  ...d.projects.map((p) => link(p.title, `/portfolio/${p.slug}`, `${p.concept ? "Concept design. " : ""}${p.summary}`)),
+  link("Privacy policy", "/privacy-policy"),
+  link("Terms", "/terms"),
+].join("\n")}
+`;
+}
+
+function sectionText(s: ContentSection) {
+  const items = (s.items ?? []).map((it, i) => `${s.ordered ? `${i + 1}.` : "-"} ${typeof it === "string" ? it : `**${it.title}:** ${it.desc}`}`);
+  return [`#### ${s.heading}`, s.body, items.join("\n")].filter(Boolean).join("\n\n");
+}
+const faqText = (faqs: { question: string; answer: string }[]) => faqs.map((f) => `**${f.question}**\n\n${f.answer}`).join("\n\n");
+
+/** Long version: the actual page copy. */
+export async function llmsFull() {
+  const d = await load();
+  const services = d.categories
+    .map((c) => {
+      const cat = CATEGORY_CONTENT[c.slug];
+      const pages = sortServices(c.slug, c.services).map((s) => {
+        const content = SERVICE_CONTENT[s.slug];
+        return [
+          `### ${content?.title ?? s.title}`,
+          `${SITE_URL}/services/${c.slug}/${s.slug}`,
+          content?.intro ?? s.heroDesc,
+          ...(content?.sections ?? []).map(sectionText),
+          content?.benefits.length ? `#### Benefits\n\n${content.benefits.map((b) => `- ${b}`).join("\n")}` : "",
+          content?.faqs.length ? `#### Questions\n\n${faqText(content.faqs)}` : "",
+        ]
+          .filter(Boolean)
+          .join("\n\n");
+      });
+      return [`## ${cat?.title ?? c.title}`, cat?.intro ?? c.shortDesc, ...pages].join("\n\n");
+    })
+    .join("\n\n");
+
+  const plans = d.plans
+    .map((p) => `### ${p.category}: ${p.tier}\n\nFrom ${p.priceINR} (${p.priceUSD}). ${p.description}\n\n${parseJson<string[]>(p.features, []).map((f) => `- ${f}`).join("\n")}`)
+    .join("\n\n");
+
+  // Article headings become level 4 so they sit under the article title.
+  const articles = d.posts
+    .map((p) => {
+      const sections = parseJson<{ heading: string; body: string }[]>(p.sections, []);
+      return [`### ${p.title}`, `${SITE_URL}/blog/${p.slug} (by ${p.author})`, p.excerpt, ...sections.map((s) => [s.heading && `#### ${s.heading}`, s.body.replace(/^#{2,3} /gm, "##### ")].filter(Boolean).join("\n\n"))].join("\n\n");
+    })
+    .join("\n\n");
+
+  return absolute(`${intro(d)}
+
+## Prices
+
+These are starting prices. The final quote depends on the scope.
+
+${plans}
+
+## Common questions
+
+${faqText([...HOME_FAQS, ...PRICING_FAQS].map((f) => ({ question: f.q, answer: f.a })))}
+
+${services}
+
+## Guides
+
+${articles}
+`);
+}

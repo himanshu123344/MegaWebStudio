@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import { getSiteSettings } from "@/lib/site";
+import { chatProvider } from "@/lib/chat-provider";
 import LegalPage from "../LegalPage";
 
 export const metadata: Metadata = pageMetadata({
@@ -12,6 +13,7 @@ export const metadata: Metadata = pageMetadata({
 
 export default async function PrivacyPolicyPage() {
   const { siteName, contactEmail, address } = await getSiteSettings();
+  const chat = chatProvider();
 
   return (
     <LegalPage
@@ -48,14 +50,16 @@ export default async function PrivacyPolicyPage() {
             "You can change or withdraw your choice at any time using \"Cookie Settings\" in the footer of every page. You can also delete cookies in your browser settings.",
           ],
         },
-        {
+        ...(chat ? [{
           heading: "Chat assistant",
           id: "chat",
           body: [
-            "The chat on this site is answered by an AI model, not a person. What you type is sent to Anthropic, the company that runs the model, to write the reply. Please do not share passwords, payment details or other sensitive information in it.",
+            `The chat on this site is answered by an AI model, not a person. What you type is sent to ${
+              chat === "gemini" ? "Google, which runs the Gemini model," : "Anthropic, which runs the Claude model,"
+            } to write the reply.${chat === "gemini" ? " Google may use this text to improve its products." : ""} Please do not share passwords, payment details or other sensitive information in it.`,
             "Chats are not saved on this website. If you send the quote form from the chat window, the chat is included with your enquiry so the request is clear.",
           ],
-        },
+        }] : []),
         {
           heading: "Data security",
           body: ["We use reasonable technical and organisational measures to protect your information, but no online system is completely secure."],

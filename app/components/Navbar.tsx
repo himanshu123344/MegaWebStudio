@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowRight, ArrowUpRight, ChevronDown, ChevronRight, FileText, LayoutGrid, LifeBuoy, Menu, Phone, Search, Smartphone, Star, X } from "lucide-react";
+import { ArrowRight, ChevronDown, Menu, Phone, X } from "lucide-react";
 import type { NavCategory } from "@/lib/site";
 import { CategoryIcon } from "./icons";
 import Logo from "./Logo";
@@ -32,8 +32,6 @@ export default function Navbar({
 }) {
   const pathname = usePathname();
   const [megaOpen, setMegaOpen] = useState(false);
-  const [activeCat, setActiveCat] = useState(0);
-  const [query, setQuery] = useState("");
   const [mobileOpen, setMobileOpen] = useState(false);
   const [expandedCat, setExpandedCat] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
@@ -45,7 +43,6 @@ export default function Navbar({
     setLastPath(pathname);
     setMegaOpen(false);
     setMobileOpen(false);
-    setQuery("");
   }
 
   useEffect(() => {
@@ -80,9 +77,6 @@ export default function Navbar({
     `relative px-3.5 py-2 text-[15px] font-medium transition-colors after:absolute after:left-3.5 after:right-3.5 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-gradient-to-r after:from-violet-600 after:to-fuchsia-500 after:origin-left after:transition-transform after:duration-300 ${
       active ? "text-slate-900 after:scale-x-100" : "text-slate-600 hover:text-slate-900 after:scale-x-0 hover:after:scale-x-100"
     }`;
-  const cat = categories[activeCat] ?? categories[0];
-  const q = query.trim().toLowerCase();
-  const results = q ? categories.flatMap((c) => c.services.filter((srv) => srv.title.toLowerCase().includes(q)).map((srv) => ({ srv, c }))) : [];
   const tel = `tel:${phone.replace(/[^\d+]/g, "")}`;
 
   return (
@@ -115,147 +109,64 @@ export default function Navbar({
               <ChevronDown className={`w-4 h-4 transition-transform duration-300 ${megaOpen ? "rotate-180 text-violet-600" : ""}`} aria-hidden />
             </button>
 
-            {megaOpen && cat && (
+            {megaOpen && (
               <div id="mega-menu" className="absolute left-0 right-0 top-full animate-menu-in">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-3 pb-6">
-                  <div className="grid grid-cols-[17rem_1fr] overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl shadow-violet-950/10">
-                    {/* Category list */}
-                    <div className="border-r border-slate-100 bg-slate-50/60 p-3">
-                      <ul className="space-y-0.5" role="list">
-                        {categories.map((c, i) => {
-                          const on = i === activeCat && !q;
-                          return (
-                            <li key={c.id}>
-                              <Link
-                                href={`/services/${c.slug}`}
-                                onMouseEnter={() => {
-                                  setActiveCat(i);
-                                  setQuery("");
-                                }}
-                                onFocus={() => setActiveCat(i)}
-                                className={`flex items-center gap-3 rounded-xl px-3.5 py-3 text-[15px] transition ${
-                                  on ? "bg-white font-bold text-violet-700 shadow-sm ring-1 ring-violet-100" : "font-medium text-slate-700 hover:bg-white/80"
-                                }`}
-                              >
-                                <CategoryIcon name={c.icon} className={`w-[18px] h-[18px] ${on ? "text-violet-600!" : "text-slate-500!"}`} />
-                                <span className="flex-1">{c.title}</span>
-                                {on && <ChevronRight className="w-4 h-4" aria-hidden />}
-                              </Link>
-                            </li>
-                          );
-                        })}
-                      </ul>
-                      <div className="mt-2 border-t border-slate-200 pt-2">
-                        <Link
-                          href="/services"
-                          className="flex items-center gap-3 rounded-xl px-3.5 py-3 text-[15px] font-medium text-slate-700 transition hover:bg-white/80"
-                        >
-                          <LayoutGrid className="w-[18px] h-[18px] text-slate-500" aria-hidden />
-                          Browse every service
-                        </Link>
-                      </div>
-                    </div>
-
-                    {/* Active category (or search results) */}
-                    <div className="flex flex-col p-7">
-                      <div className="flex items-start justify-between gap-6">
-                        <div className="min-w-0">
-                          {q ? (
-                            <p className="font-display text-xl font-bold text-slate-900">Results for &ldquo;{query.trim()}&rdquo;</p>
-                          ) : (
-                            <Link href={`/services/${cat.slug}`} className="group inline-flex items-center gap-1 font-display text-xl font-bold text-slate-900 hover:text-violet-700">
-                              {cat.title}
-                              <ChevronRight className="w-5 h-5 transition group-hover:translate-x-0.5" aria-hidden />
-                            </Link>
-                          )}
-                          <p className="mt-1 text-sm text-slate-500">
-                            {q ? `${results.length} matching ${results.length === 1 ? "service" : "services"}` : cat.shortDesc}
-                          </p>
-                        </div>
-                        <label className="relative shrink-0">
-                          <span className="sr-only">Search services</span>
-                          <Search className="pointer-events-none absolute left-3.5 top-1/2 w-4 h-4 -translate-y-1/2 text-slate-400" aria-hidden />
-                          <input
-                            type="search"
-                            value={query}
-                            onChange={(e) => setQuery(e.target.value)}
-                            placeholder="Search services"
-                            className="w-64 rounded-xl border border-slate-200 bg-white py-2.5 pl-10 pr-3 text-sm text-slate-800 placeholder:text-slate-400 outline-none transition focus:border-violet-300 focus:ring-4 focus:ring-violet-100"
-                          />
-                        </label>
-                      </div>
-
-                      <ul key={q ? "search" : cat.id} className="mt-5 grid grid-cols-3 gap-x-6 gap-y-1 animate-menu-in" role="list">
-                        {(q ? results : cat.services.map((srv) => ({ srv, c: cat }))).map(({ srv, c }) => (
-                          <li key={srv.id}>
-                            <Link
-                              href={`/services/${c.slug}/${srv.slug}`}
-                              className="group flex items-center gap-1.5 rounded-lg py-2.5 text-[15px] text-slate-700 transition hover:text-violet-700"
-                            >
-                              <span>
-                                {srv.title}
-                                {q && <span className="block text-xs text-slate-400">{c.title}</span>}
-                              </span>
-                              <ArrowUpRight className="w-3.5 h-3.5 text-violet-500 opacity-0 transition group-hover:opacity-100" aria-hidden />
-                            </Link>
-                          </li>
-                        ))}
-                        {q && results.length === 0 && (
-                          <li className="col-span-3 py-2.5 text-sm text-slate-500">
-                            Nothing found.{" "}
-                            <Link href="/contact" className="font-semibold text-violet-700 hover:underline">
-                              Tell us what you need
-                            </Link>{" "}
-                            and we will point you the right way.
-                          </li>
-                        )}
-                      </ul>
-
-                      {/* Highlight card */}
-                      <div className="mt-6 rounded-2xl border border-violet-100 bg-aurora-soft p-5">
-                        <div className="flex items-center gap-4">
-                          <span className="flex w-10 h-10 shrink-0 items-center justify-center rounded-full bg-white shadow-sm ring-1 ring-violet-100">
-                            <Star className="w-[18px] h-[18px] text-violet-600" aria-hidden />
-                          </span>
-                          <div className="min-w-0 flex-1">
-                            <p className="font-display font-bold text-slate-900">Not sure where to start?</p>
-                            <p className="mt-0.5 text-sm text-slate-600">Share your goal and get an honest plan with a fixed price within 24 hours.</p>
-                          </div>
-                          <Link
-                            href="/contact"
-                            className="shrink-0 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-500 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-violet-600/25 transition hover:brightness-110"
-                          >
-                            {ctaText} <ArrowRight className="w-4 h-4" aria-hidden />
+                  <div
+                    data-native-scroll
+                    className="max-h-[calc(100dvh-7rem)] overflow-y-auto overscroll-contain rounded-2xl border border-slate-200 bg-white shadow-2xl shadow-violet-950/15"
+                  >
+                    {/* Every category and service at once: nothing to hover through */}
+                    <ul className="grid grid-cols-5 gap-x-7 px-8 pt-8 pb-7" role="list">
+                      {categories.map((c) => (
+                        <li key={c.id} className="row-span-2 grid min-w-0 grid-rows-subgrid">
+                          <Link href={`/services/${c.slug}`} className="group block border-b border-slate-200 pb-4 transition-colors hover:border-violet-500">
+                            <CategoryIcon name={c.icon} className="w-6 h-6" />
+                            <span className="mt-3 flex items-start justify-between gap-2 font-display text-[15px] font-bold leading-snug text-slate-900 transition-colors group-hover:text-violet-700">
+                              {c.title}
+                              <ArrowRight className="mt-0.5 w-4 h-4 shrink-0 text-slate-400 transition group-hover:translate-x-0.5 group-hover:text-violet-700" aria-hidden />
+                            </span>
                           </Link>
-                        </div>
-                        <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2 border-t border-violet-100 pt-4 text-sm font-medium text-slate-700" role="list">
-                          {[
-                            { Icon: FileText, t: "Written quote before work starts" },
-                            { Icon: Smartphone, t: "Checked on real phones" },
-                            { Icon: LifeBuoy, t: "Help after go-live" },
-                          ].map(({ Icon, t }) => (
-                            <li key={t} className="flex items-center gap-2">
-                              <span className="flex w-7 h-7 items-center justify-center rounded-full bg-white ring-1 ring-violet-100">
-                                <Icon className="w-3.5 h-3.5 text-violet-600" aria-hidden />
-                              </span>
-                              {t}
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
+                          <ul className="mt-2.5" role="list">
+                            {c.services
+                              .filter((srv) => srv.slug !== c.slug)
+                              .map((srv) => {
+                                const href = `/services/${c.slug}/${srv.slug}`;
+                                const here = pathname === href;
+                                return (
+                                  <li key={srv.id}>
+                                    <Link
+                                      href={href}
+                                      aria-current={here ? "page" : undefined}
+                                      className={`-mx-2.5 block rounded-lg px-2.5 py-2 text-sm leading-snug transition-colors hover:bg-violet-50 hover:text-violet-800 ${
+                                        here ? "bg-violet-50 font-semibold text-violet-800" : "text-slate-600"
+                                      }`}
+                                    >
+                                      {srv.title}
+                                    </Link>
+                                  </li>
+                                );
+                              })}
+                          </ul>
+                        </li>
+                      ))}
+                    </ul>
 
-                      <div className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-2 border-t border-slate-100 pt-4 text-sm font-semibold">
-                        <Link href={`/services/${cat.slug}`} className="text-violet-700 hover:text-violet-900">
-                          {cat.title} overview ›
+                    {/* Help strip */}
+                    <div className="flex items-center justify-between gap-8 bg-slate-950 px-8 py-5 text-white">
+                      <div>
+                        <p className="font-display text-lg font-bold">Not sure which one you need?</p>
+                        <p className="mt-0.5 text-sm text-slate-300">Tell me about your business and I will suggest the right service, with a fixed price.</p>
+                      </div>
+                      <div className="flex shrink-0 items-center gap-6 text-sm font-semibold">
+                        <Link href="/services" className="text-slate-200 hover:text-white hover:underline underline-offset-4">
+                          All services
                         </Link>
-                        <Link href="/services" className="text-violet-700 hover:text-violet-900">
-                          Every service ›
+                        <Link href="/pricing" className="text-slate-200 hover:text-white hover:underline underline-offset-4">
+                          See prices
                         </Link>
-                        <Link href="/pricing" className="text-slate-600 hover:text-slate-900">
-                          Starting prices
-                        </Link>
-                        <Link href="/portfolio" className="text-slate-600 hover:text-slate-900">
-                          Recent work
+                        <Link href="/contact" className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 font-bold text-slate-900 transition hover:bg-violet-100">
+                          {ctaText} <ArrowRight className="w-4 h-4" aria-hidden />
                         </Link>
                       </div>
                     </div>
