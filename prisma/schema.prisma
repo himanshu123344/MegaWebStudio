@@ -28,6 +28,7 @@ model SiteSettings {
   address        String
   socialLinks    String   // JSON string
   homeStats      String   // JSON string
+  offer          String   @default("{}") // JSON: festival offer, see lib/offer.ts
   updatedAt      DateTime @updatedAt
 }
 

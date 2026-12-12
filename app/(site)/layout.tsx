@@ -3,6 +3,8 @@ import Footer from "@/app/components/Footer";
 import JsonLd from "@/app/components/JsonLd";
 import WhatsAppButton from "@/app/components/WhatsAppButton";
 import GoogleTagManager from "@/app/components/GoogleTagManager";
+import MetaPixel from "@/app/components/MetaPixel";
+import OfferBar from "@/app/components/OfferBar";
 import TopBar from "@/app/components/TopBar";
 import SmoothScroll from "@/app/components/SmoothScroll";
 import CookieConsent from "@/app/components/CookieConsent";
@@ -18,6 +20,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
   return (
     <>
       <GoogleTagManager />
+      <MetaPixel />
       <SmoothScroll />
       <JsonLd
         data={[
@@ -92,6 +95,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       >
         Skip to content
       </a>
+      <OfferBar offer={settings.offer} />
       <TopBar phone={settings.contactPhone} email={settings.contactEmail} address={settings.address} whatsapp={wa} />
       <Navbar
         categories={categories}

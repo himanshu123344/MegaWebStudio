@@ -54,6 +54,8 @@ export default function SettingsPanel({ flash, onUnauthorized }: PanelProps) {
   const setStat = (i: number, patch: Partial<{ label: string; value: string }>) =>
     set("homeStats", form.homeStats.map((s, idx) => (idx === i ? { ...s, ...patch } : s)));
 
+  const setOffer = (patch: Partial<SiteSettingsData["offer"]>) => set("offer", { ...form.offer, ...patch });
+
   const save = async (e: React.FormEvent) => {
     e.preventDefault();
     setSaving(true);
@@ -142,6 +144,39 @@ export default function SettingsPanel({ flash, onUnauthorized }: PanelProps) {
             <Plus className="w-4 h-4" aria-hidden /> Add stat
           </button>
         )}
+      </section>
+
+      <section className={`${cardCls} p-6 sm:p-8 grid sm:grid-cols-2 gap-5`}>
+        <div className="sm:col-span-2">
+          <h2 className="text-lg font-extrabold text-white">Festival offer</h2>
+          <p className="text-xs text-slate-400 mt-1">
+            Shows a strip at the top of every page and on the home page form, only between these dates (Indian time). It disappears by itself after the end date.
+          </p>
+        </div>
+        <label className="sm:col-span-2 flex items-center gap-3 text-sm font-bold text-white cursor-pointer">
+          <input type="checkbox" checked={form.offer.enabled} onChange={(e) => setOffer({ enabled: e.target.checked })} className="w-5 h-5 accent-violet-500" />
+          Offer is on
+        </label>
+        <div>
+          <label className={labelCls} htmlFor="offer-name">Festival name</label>
+          <input id="offer-name" maxLength={40} value={form.offer.name} onChange={(e) => setOffer({ name: e.target.value })} placeholder="e.g. Diwali Offer" className={inputCls} />
+        </div>
+        <div>
+          <label className={labelCls} htmlFor="offer-title">Offer headline</label>
+          <input id="offer-title" maxLength={120} value={form.offer.title} onChange={(e) => setOffer({ title: e.target.value })} placeholder="e.g. [X]% off on business websites" className={inputCls} />
+        </div>
+        <div className="sm:col-span-2">
+          <label className={labelCls} htmlFor="offer-details">Details and conditions (optional)</label>
+          <textarea id="offer-details" rows={3} maxLength={400} value={form.offer.details} onChange={(e) => setOffer({ details: e.target.value })} placeholder="What is included and who can use it" className={`${inputCls} resize-y`} />
+        </div>
+        <div>
+          <label className={labelCls} htmlFor="offer-start">First day</label>
+          <input id="offer-start" type="date" value={form.offer.startDate} onChange={(e) => setOffer({ startDate: e.target.value })} className={`${inputCls} [color-scheme:dark]`} />
+        </div>
+        <div>
+          <label className={labelCls} htmlFor="offer-end">Last day</label>
+          <input id="offer-end" type="date" value={form.offer.endDate} onChange={(e) => setOffer({ endDate: e.target.value })} className={`${inputCls} [color-scheme:dark]`} />
+        </div>
       </section>
 
       {error && (

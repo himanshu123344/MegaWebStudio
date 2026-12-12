@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/admin-auth";
 import { getSiteSettings, SOCIAL_KEYS, type SocialLinks, type Stat } from "@/lib/site";
 import { str } from "@/lib/json";
+import { validateOffer } from "@/lib/offer";
 import { revalidateSite } from "@/lib/revalidate";
 
 
@@ -48,7 +49,16 @@ export async function PUT(req: NextRequest) {
     .filter((s: Stat) => s.label && s.value)
     .slice(0, 8);
 
-  const data = { ...required, socialLinks: JSON.stringify(socialLinks), homeStats: JSON.stringify(homeStats) };
+  const { offer, error: offerError } = validateOffer(b.offer);
+  if (offerError) return NextResponse.json({ error: offerError }, { status: 400 });
+
+  const data = {
+    ...required,
+    socialLinks: JSON.stringify(socialLinks),
+    homeStats: JSON.stringify(homeStats),
+    // An admin tab opened before offers existed sends none: keep the saved one.
+    ...(b.offer ? { offer: JSON.stringify(offer) } : {}),
+  };
   await prisma.siteSettings.upsert({ where: { id: "default" }, update: data, create: { id: "default", ...data } });
   revalidateSite();
   return NextResponse.json({ ok: true });

@@ -27,6 +27,7 @@ import {
   Zap,
 } from "lucide-react";
 import { FaqAccordion } from "@/app/components/HomeInteractive";
+import HomeEnquiry from "@/app/components/HomeEnquiry";
 import ServicesBento from "@/app/components/ServicesBento";
 import BlogCard from "@/app/components/BlogCard";
 import CardImage from "@/app/components/CardImage";
@@ -355,6 +356,14 @@ export default async function HomePage() {
           ))}
         </div>
       </section>
+
+      {/* ENQUIRY FORM — shows the festival offer while one is running */}
+      <HomeEnquiry
+        offer={settings.offer}
+        services={categories.flatMap((c) => c.services.map((s) => s.title))}
+        phone={settings.contactPhone}
+        whatsapp={wa}
+      />
 
       {/* SERVICES — bento */}
       <section className="py-24">

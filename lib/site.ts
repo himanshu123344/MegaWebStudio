@@ -1,6 +1,7 @@
 import { cache } from "react";
 import { prisma } from "./prisma";
 import { parseJson } from "./json";
+import { EMPTY_OFFER, parseOffer, type Offer } from "./offer";
 import { sortServices } from "./service-meta";
 
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/+$/, "");
@@ -20,6 +21,7 @@ export type SiteSettingsData = {
   address: string;
   socialLinks: SocialLinks;
   homeStats: Stat[];
+  offer: Offer;
 };
 
 export const DEFAULT_SETTINGS: SiteSettingsData = {
@@ -39,6 +41,7 @@ export const DEFAULT_SETTINGS: SiteSettingsData = {
     { label: "Direct Contact, No Middleman", value: "1:1" },
     { label: "Websites From", value: "₹25k" },
   ],
+  offer: EMPTY_OFFER,
 };
 
 /** Drop placeholder links such as "https://facebook.com" that point at no actual profile. */
@@ -69,6 +72,7 @@ export const getSiteSettings = cache(async (): Promise<SiteSettingsData> => {
     address: row.address,
     socialLinks: realProfiles(parseJson<SocialLinks>(row.socialLinks, {})),
     homeStats: parseJson<Stat[]>(row.homeStats, DEFAULT_SETTINGS.homeStats),
+    offer: parseOffer(row.offer),
   };
 });
 

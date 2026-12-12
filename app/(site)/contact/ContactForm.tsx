@@ -67,29 +67,44 @@ function Turnstile({ onToken }: { onToken: (token: string) => void }) {
   return <div ref={box} className="min-h-[65px]" aria-label="Security check" />;
 }
 
+type FormOptions = {
+  services: string[];
+  compact?: boolean; // home page: no budget or message field
+  source?: string; // shown in Admin > Inquiries and in the notification email
+  title?: string;
+  submitLabel?: string;
+};
+
 /** A link like /contact?service=Website%20Designing%20-%20Basic preselects that option. */
-function WithSearchParams({ services }: { services: string[] }) {
+function WithSearchParams(props: FormOptions) {
   const service = useSearchParams().get("service")?.slice(0, 150) ?? "";
-  return <Form key={service} services={services} initialService={service} />;
+  return <Form key={service} {...props} initialService={service} />;
 }
 
 // The page is static; the query string is only known in the browser, so the plain form renders until it is read.
-export default function ContactForm({ services }: { services: string[] }) {
+export default function ContactForm(props: FormOptions) {
   return (
-    <Suspense fallback={<Form services={services} initialService="" />}>
-      <WithSearchParams services={services} />
+    <Suspense fallback={<Form {...props} initialService="" />}>
+      <WithSearchParams {...props} />
     </Suspense>
   );
 }
 
-function Form({ services, initialService }: { services: string[]; initialService: string }) {
+function Form({
+  services,
+  initialService,
+  compact = false,
+  source = "Contact Page",
+  title = "Request a Free Quote",
+  submitLabel = "Get My Free Quote",
+}: FormOptions & { initialService: string }) {
   const options = initialService && !services.includes(initialService) ? [initialService, ...services] : services;
   const empty = {
     name: "",
     email: "",
     phone: "",
     service: initialService,
-    budget: BUDGET_OPTIONS[1],
+    budget: compact ? "" : BUDGET_OPTIONS[1],
     message: "",
     website: "", // honeypot
   };
@@ -99,6 +114,8 @@ function Form({ services, initialService }: { services: string[]; initialService
   const [error, setError] = useState("");
   const [token, setToken] = useState("");
   const [attempt, setAttempt] = useState(0); // remounts the Turnstile widget: its tokens are single-use
+  // On the home page the security script waits until someone uses the form, so it never slows the first load.
+  const [touched, setTouched] = useState(!compact);
   const openedAt = useRef(0);
   useEffect(() => {
     openedAt.current = Date.now();
@@ -122,7 +139,7 @@ function Form({ services, initialService }: { services: string[]; initialService
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...form,
-          source: "Contact Page",
+          source,
           page: window.location.href,
           elapsed: Date.now() - openedAt.current,
           turnstileToken: token,
@@ -171,9 +188,9 @@ function Form({ services, initialService }: { services: string[]; initialService
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-5 relative">
+    <form onSubmit={handleSubmit} onFocusCapture={() => setTouched(true)} className="space-y-5 relative">
       <div>
-        <h2 className="font-display text-2xl font-bold text-slate-900">Request a Free Quote</h2>
+        <h2 className="font-display text-2xl font-bold text-slate-900">{title}</h2>
         <p className="mt-1 text-sm text-slate-500">Takes about 30 seconds. No obligation.</p>
       </div>
       {error && (
@@ -220,6 +237,7 @@ function Form({ services, initialService }: { services: string[]; initialService
         </div>
       </div>
 
+      {!compact && (
       <div>
         <label htmlFor="budget" className={labelCls}>
           Budget <span className="font-normal text-slate-400">(optional)</span>
@@ -230,10 +248,12 @@ function Form({ services, initialService }: { services: string[]; initialService
           ))}
         </select>
       </div>
+      )}
 
+      {!compact && (
       <div>
         <label htmlFor="message" className={labelCls}>
-          Anything we should know? <span className="font-normal text-slate-400">(optional)</span>
+          Anything I should know? <span className="font-normal text-slate-400">(optional)</span>
         </label>
         <textarea
           id="message"
@@ -245,8 +265,9 @@ function Form({ services, initialService }: { services: string[]; initialService
           className={`${fieldCls} resize-y`}
         />
       </div>
+      )}
 
-      <Turnstile key={attempt} onToken={setToken} />
+      {touched && <Turnstile key={attempt} onToken={setToken} />}
 
       <button
         disabled={status === "sending"}
@@ -254,10 +275,10 @@ function Form({ services, initialService }: { services: string[]; initialService
         className="w-full bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-500 text-white py-4 rounded-xl font-bold text-[15px] shadow-lg shadow-violet-600/25 hover:brightness-110 transition disabled:opacity-60 flex items-center justify-center gap-2"
       >
         {status === "sending" && <Loader2 className="w-4 h-4 animate-spin" aria-hidden />}
-        {status === "sending" ? "Sending..." : "Get My Free Quote"}
+        {status === "sending" ? "Sending..." : submitLabel}
       </button>
       <p className="text-xs text-slate-500 text-center">
-        Only name and phone are required. I reply within 24 hours and never share your details.
+        Only name, phone and service are required. I reply within 24 hours and never share your details.
       </p>
     </form>
   );
