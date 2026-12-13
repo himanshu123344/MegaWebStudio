@@ -39,7 +39,8 @@ function Turnstile({ onToken }: { onToken: (token: string) => void }) {
       if (cancelled || !box.current || !window.turnstile) return;
       id = window.turnstile.render(box.current, {
         sitekey: TURNSTILE_SITE_KEY,
-        size: "flexible",
+        // The flexible widget needs 300px. On narrow phones it would push the page sideways.
+        size: box.current.clientWidth < 300 ? "compact" : "flexible",
         theme: "light",
         callback: (t: string) => cb.current(t),
         "expired-callback": () => cb.current(""),
