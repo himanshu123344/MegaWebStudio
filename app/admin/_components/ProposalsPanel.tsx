@@ -12,13 +12,16 @@ export type ProposalPrefill = { inquiryId: string; clientName: string; clientEma
 
 /** One-click line items, matching the public pricing page. */
 const PRESETS: ProposalItem[] = [
-  { title: "Business Website", desc: "Up to 10 pages, custom design, mobile responsive, contact forms, WhatsApp button, on-page SEO and Google Analytics.", price: 25000 },
-  { title: "eCommerce Website", desc: "Online store with product catalogue, cart, UPI/card payments, shipping setup and order emails.", price: 60000 },
-  { title: "Website Redesign", desc: "Fresh design of your existing website with faster pages and improved structure for SEO.", price: 20000 },
+  { title: "Starter Website", desc: "5-page responsive website, contact form, basic SEO, Google Analytics and 30 days support.", price: 8000 },
+  { title: "Business Website", desc: "6 to 8 pages, custom design, mobile responsive, contact forms, WhatsApp button, on-page SEO and Google Analytics.", price: 18000 },
+  { title: "eCommerce Website", desc: "Online store with product catalogue, cart, UPI/card payments, shipping setup and order emails.", price: 30000 },
+  { title: "Website Redesign", desc: "Fresh design of your existing website with faster pages and improved structure for SEO.", price: 0 },
   { title: "CRM / Web Application", desc: "Custom web app with user roles, dashboards, reports and integrations.", price: 150000 },
   { title: "Mobile App (Android & iOS)", desc: "Cross-platform app with admin panel, push notifications and store publishing.", price: 200000 },
   { title: "Logo & Brand Kit", desc: "Logo concepts, final logo files, colour palette and typography guide.", price: 5000 },
-  { title: "SEO (monthly)", desc: "Technical SEO, content, local SEO and a monthly ranking report.", price: 15000 },
+  { title: "SEO Starter (monthly)", desc: "SEO audit, on-page SEO and a monthly report.", price: 8000 },
+  { title: "SEO Growth (monthly)", desc: "Everything in SEO Starter, plus a content plan, link building and local SEO.", price: 18000 },
+  { title: "SEO Enterprise (monthly)", desc: "Everything in Growth, plus technical SEO fixes, eCommerce SEO, AI SEO and GEO.", price: 35000 },
   { title: "Google Ads management (monthly)", desc: "Campaign setup, keyword research, ad copy, conversion tracking and weekly optimisation. Ad budget extra.", price: 10000 },
   { title: "Social Media Marketing (monthly)", desc: "Content calendar, post and story design, community replies and a monthly report.", price: 12000 },
 ];

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { pageMetadata, plainText } from "@/lib/seo";
 import { prisma } from "@/lib/prisma";
 import { parseJson } from "@/lib/json";
+import { hasAmount } from "@/lib/pricing";
 import { BUSINESS_ID, getSiteSettings, SITE_URL, whatsappHref } from "@/lib/site";
 import JsonLd from "@/app/components/JsonLd";
 import CtaBanner from "@/app/components/CtaBanner";
@@ -60,8 +61,8 @@ export default async function PricingPage() {
               "@type": "Offer",
               name: p.tier,
               description: p.desc,
-              priceCurrency: "INR",
-              price: p.inr.replace(/[^\d]/g, ""),
+              // Plans quoted per project have no price to publish.
+              ...(hasAmount(p.inr) ? { priceCurrency: "INR", price: p.inr.replace(/[^\d]/g, "") } : {}),
               seller: { "@id": BUSINESS_ID },
             })),
           })),

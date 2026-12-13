@@ -13,7 +13,7 @@ export const HOME_PARTNER_COPY = `A good website should explain what you do, loa
 export const HOME_FAQS = [
   {
     q: "How much does a website cost in India?",
-    a: "Business websites here start from about ₹25,000, and online stores from about ₹60,000. Your quote depends on the number of pages and features.",
+    a: "A 5-page Starter website starts from ₹8,000, business websites from about ₹18,000 and online stores from about ₹30,000. Your quote depends on the number of pages and features.",
   },
   {
     q: "Are you a website development company?",

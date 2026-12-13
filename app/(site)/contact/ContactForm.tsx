@@ -109,7 +109,7 @@ function Form({
     email: "",
     phone: "",
     service: initialService,
-    budget: compact ? "" : BUDGET_OPTIONS[1],
+    budget: compact ? "" : BUDGET_OPTIONS[2],
     message: "",
     website: "", // honeypot
   };

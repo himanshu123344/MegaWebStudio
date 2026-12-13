@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Check, ArrowRight } from "lucide-react";
+import { hasAmount } from "@/lib/pricing";
 
 export type PricingGroup = {
   category: string;
@@ -13,6 +14,10 @@ export default function PricingTable({ groups }: { groups: PricingGroup[] }) {
   const [currency, setCurrency] = useState<"INR" | "USD">("INR");
   const [activeCat, setActiveCat] = useState(groups[0].category);
   const active = groups.find((g) => g.category === activeCat) ?? groups[0];
+  // Four plans: 1 column on phones, 2 x 2 on tablets, one row on desktop. Up to three plans: one row from tablet up.
+  const four = active.plans.length >= 4;
+  const width = four ? "md:w-[calc(50%-0.75rem)] xl:w-[calc(25%-1.125rem)] p-8 xl:p-6" : "md:w-[calc(33.333%-1rem)] p-8";
+  const lift = four ? "xl:-translate-y-3" : "md:-translate-y-3";
 
   return (
     <>
@@ -48,11 +53,13 @@ export default function PricingTable({ groups }: { groups: PricingGroup[] }) {
       </div>
 
       <div className="flex flex-wrap justify-center gap-6">
-        {active.plans.map((plan) => (
+        {active.plans.map((plan) => {
+          const price = currency === "INR" ? plan.inr : plan.usd;
+          return (
           <div
             key={plan.id}
-            className={`relative w-full md:w-[calc(33.333%-1rem)] rounded-3xl p-8 flex flex-col ${
-              plan.popular ? "bg-night text-white shadow-2xl shadow-violet-900/25 md:-translate-y-3" : "bg-white border border-slate-200 shadow-sm"
+            className={`relative w-full ${width} rounded-3xl flex flex-col ${
+              plan.popular ? `bg-night text-white shadow-2xl shadow-violet-900/25 ${lift}` : "bg-white border border-slate-200 shadow-sm"
             }`}
           >
             {plan.popular && (
@@ -62,9 +69,9 @@ export default function PricingTable({ groups }: { groups: PricingGroup[] }) {
             )}
             <h2 className={`font-display text-xl font-bold ${plan.popular ? "text-white" : "text-slate-900"}`}>{plan.tier}</h2>
             <p className={`mt-2 text-sm leading-relaxed ${plan.popular ? "text-slate-300" : "text-slate-600"}`}>{plan.desc}</p>
-            <p className={`mt-6 text-xs font-bold uppercase tracking-wider ${plan.popular ? "text-violet-300" : "text-slate-500"}`}>Starting at</p>
-            <p className={`mt-1 font-display text-4xl font-extrabold ${plan.popular ? "text-white" : "text-slate-900"}`}>
-              {currency === "INR" ? plan.inr : plan.usd}
+            <p className={`mt-6 text-xs font-bold uppercase tracking-wider ${plan.popular ? "text-violet-300" : "text-slate-500"}`}>{hasAmount(price) ? "Starting at" : "Price"}</p>
+            <p className={`mt-1 font-display font-extrabold ${hasAmount(price) ? "text-4xl" : "text-2xl leading-10"} ${plan.popular ? "text-white" : "text-slate-900"}`}>
+              {price}
             </p>
             <ul className={`mt-7 space-y-3.5 flex-1 border-t pt-7 ${plan.popular ? "border-white/10" : "border-slate-100"}`}>
               {plan.features.map((feat) => (
@@ -83,7 +90,8 @@ export default function PricingTable({ groups }: { groups: PricingGroup[] }) {
               Get a Quote <ArrowRight className="w-4 h-4" aria-hidden />
             </Link>
           </div>
-        ))}
+          );
+        })}
       </div>
     </>
   );

@@ -39,7 +39,7 @@ export const DEFAULT_SETTINGS: SiteSettingsData = {
     { label: "Industries Served", value: "8" },
     { label: "Reply Time", value: "24h" },
     { label: "Direct Contact, No Middleman", value: "1:1" },
-    { label: "Websites From", value: "₹25k" },
+    { label: "Websites From", value: "₹8,000" },
   ],
   offer: EMPTY_OFFER,
 };

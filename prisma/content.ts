@@ -24,24 +24,31 @@ export const PRICING_PLANS: { category: string; plans: SeedPlan[] }[] = [
     category: "Websites",
     plans: [
       {
+        tier: "Starter",
+        inr: "₹8,000",
+        usd: "On request",
+        desc: "A simple 5-page website to get your business online.",
+        features: ["5-page responsive website", "Contact form", "Basic SEO", "Google Analytics", "30 days support"],
+      },
+      {
         tier: "Business Website",
-        inr: "₹25,000",
-        usd: "$450",
+        inr: "₹18,000",
+        usd: "On request",
         popular: true,
-        desc: "A 5 to 8 page website for service businesses, clinics, consultants and startups.",
+        desc: "A 6 to 8 page website for service businesses, clinics, consultants and startups.",
         features: ["Custom design", "Mobile responsive", "Basic on-page SEO", "Contact form, WhatsApp and click-to-call", "2 to 4 weeks delivery"],
       },
       {
         tier: "eCommerce Website",
-        inr: "₹60,000",
-        usd: "$900",
+        inr: "₹30,000",
+        usd: "On request",
         desc: "An online store that is easy to manage and simple to buy from on a phone.",
         features: ["Product catalogue", "Payment gateway (UPI, cards, COD)", "Order management", "Shipping and GST settings", "6 to 12 weeks delivery"],
       },
       {
         tier: "Website Redesign",
-        inr: "₹20,000",
-        usd: "$350",
+        inr: "Custom quote",
+        usd: "Custom quote",
         desc: "A modern look and faster pages for an outdated website, without losing rankings.",
         features: ["New design", "Speed improvement", "SEO retained with 301 redirects", "Free website review first"],
       },
@@ -84,13 +91,32 @@ export const PRICING_PLANS: { category: string; plans: SeedPlan[] }[] = [
     category: "Digital Marketing",
     plans: [
       {
-        tier: "SEO",
-        inr: "₹15,000/mo",
-        usd: "$250/mo",
-        popular: true,
-        desc: "Steady rankings and enquiries from Google, built month by month.",
-        features: ["SEO audit", "On-page SEO", "Content plan", "Link building", "Monthly report"],
+        tier: "SEO Starter",
+        inr: "₹8,000/mo",
+        usd: "On request",
+        desc: "The basics done properly, for a small website starting with SEO.",
+        features: ["SEO audit", "On-page SEO", "Monthly report"],
       },
+      {
+        tier: "Growth",
+        inr: "₹18,000/mo",
+        usd: "On request",
+        popular: true,
+        desc: "Regular content and link building, for businesses that want to build visibility on Google.",
+        features: ["Everything in SEO Starter", "Content plan", "Link building", "Local SEO"],
+      },
+      {
+        tier: "Enterprise",
+        inr: "₹35,000/mo",
+        usd: "On request",
+        desc: "Wider SEO work for larger websites and online stores.",
+        features: ["Everything in Growth", "Technical SEO fixes", "eCommerce SEO", "AI SEO and GEO"],
+      },
+    ],
+  },
+  {
+    category: "Ads & Social",
+    plans: [
       {
         tier: "Google or Meta Ads Management",
         inr: "₹10,000/mo",
@@ -626,7 +652,7 @@ The two work together. A site that is fast, well-structured and trusted does wel
     slug: "ecommerce-website-development-cost-india",
     seoTitle: "eCommerce Website Cost in India (2026) | Meta Web Studio",
     seoDesc:
-      "What does an eCommerce website cost in India? See what sets the price, what is included and how to get a clear quote. Stores from ₹60,000.",
+      "What does an eCommerce website cost in India? See what sets the price, what is included and how to get a clear quote. Stores from ₹30,000.",
     title: "eCommerce Website Development Cost in India (2026 Guide)",
     category: "Website Development",
     excerpt: "What decides the price of an online store in India, what a typical project includes and how to get an accurate quote.",
@@ -634,7 +660,7 @@ The two work together. A site that is fast, well-structured and trusted does wel
     sections: [
       {
         heading: "",
-        body: "Planning an online store and wondering what it will cost? The honest answer is that the price depends on what you need the store to do. At Meta Web Studio, online stores start from around ₹60,000, and the final quote depends on the factors below.",
+        body: "Planning an online store and wondering what it will cost? The honest answer is that the price depends on what you need the store to do. At Meta Web Studio, online stores start from around ₹30,000, and the final quote depends on the factors below.",
       },
       {
         heading: "What decides the cost of an eCommerce website in India",
@@ -654,8 +680,8 @@ The two work together. A site that is fast, well-structured and trusted does wel
         heading: "Cost ranges",
         body: `| Project type | What it covers | Starting price |
 |---|---|---|
-| Business website (no online payments) | 5 to 8 pages, custom design, enquiry forms and WhatsApp | from around ₹25,000 |
-| Online store | Product catalogue, payment gateway (UPI, cards, COD), order management, shipping and GST settings | from around ₹60,000 |
+| Business website (no online payments) | 6 to 8 pages, custom design, enquiry forms and WhatsApp | from around ₹18,000 |
+| Online store | Product catalogue, payment gateway (UPI, cards, COD), order management, shipping and GST settings | from around ₹30,000 |
 | Custom store | Custom features, integrations, admin and reporting tools | Fixed quote after a discovery call |
 
 Most online stores take 6 to 12 weeks, depending on catalogue size, integrations and how quickly content is ready.`,
@@ -668,7 +694,7 @@ Most online stores take 6 to 12 weeks, depending on catalogue size, integrations
         heading: "Frequently asked questions",
         body: `### Why do eCommerce websites cost more than business websites?
 
-Stores need product catalogs, cart, checkout, payments, shipping and order management, which adds design and development work. Business websites start from around ₹25,000.
+Stores need product catalogs, cart, checkout, payments, shipping and order management, which adds design and development work. Business websites start from around ₹18,000.
 
 ### Are there monthly costs after launch?
 

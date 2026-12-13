@@ -1,3 +1,4 @@
+import { priceText } from "./pricing";
 import { HOME_FAQS, PRICING_FAQS } from "@/app/components/home-data";
 import { CATEGORY_CONTENT, SERVICE_CONTENT } from "./content/services";
 import { parseJson } from "./json";
@@ -29,13 +30,13 @@ export async function chatSystemPrompt(): Promise<string> {
     .join("\n\n");
 
   const pricing = plans
-    .map((p) => `- ${p.category} / ${p.tier}: from ${p.priceINR} (${p.priceUSD}). ${p.description} Includes: ${parseJson<string[]>(p.features, []).join("; ")}`)
+    .map((p) => `- ${p.category} / ${p.tier}: ${priceText(p.priceINR, p.priceUSD)}. ${p.description} Includes: ${parseJson<string[]>(p.features, []).join("; ")}`)
     .join("\n");
 
   const faqs = [...HOME_FAQS, ...PRICING_FAQS].map((f) => `Q: ${f.q}\nA: ${f.a}`).join("\n\n");
 
   const offer = isOfferLive(settings.offer, todayInIndia())
-    ? `${settings.offer.name}: ${settings.offer.title}. ${settings.offer.details} Last day: ${settings.offer.endDate}. Claim it with the quote form.`
+    ? `${settings.offer.name}: ${settings.offer.title}. ${settings.offer.details} ${settings.offer.validFrom ? `Valid from ${settings.offer.validFrom}. ` : ""}Last day: ${settings.offer.endDate}. Claim it with the quote form.`
     : "No offer is running right now.";
 
   const whatsapp = whatsappLink(settings.whatsappNumber);

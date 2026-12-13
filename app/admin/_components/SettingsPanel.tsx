@@ -176,6 +176,11 @@ export default function SettingsPanel({ flash, onUnauthorized }: PanelProps) {
           <label className={labelCls} htmlFor="offer-end">Last day</label>
           <input id="offer-end" type="date" value={form.offer.endDate} onChange={(e) => setOffer({ endDate: e.target.value })} className={`${inputCls} [color-scheme:dark]`} />
         </div>
+        <div>
+          <label className={labelCls} htmlFor="offer-valid">Offer valid from (optional)</label>
+          <input id="offer-valid" type="date" value={form.offer.validFrom} onChange={(e) => setOffer({ validFrom: e.target.value })} className={`${inputCls} [color-scheme:dark]`} />
+          <p className="mt-1.5 text-xs text-slate-400">Fill this when the banner starts before the offer itself.</p>
+        </div>
       </section>
 
       {error && (

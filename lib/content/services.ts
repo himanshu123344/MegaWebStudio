@@ -83,7 +83,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
       {
         question: "What is the cost of website designing in India?",
         answer:
-          "Business websites at Meta Web Studio start from around ₹25,000. Price depends on pages, custom design and features. Visit my [pricing page](/pricing) or request a free quote.",
+          "Business websites at Meta Web Studio start from around ₹18,000, and a 5-page Starter website from ₹8,000. Price depends on pages, custom design and features. Visit my [pricing page](/pricing) or request a free quote.",
       },
       {
         question: "Can you design around my existing logo?",
@@ -152,7 +152,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
     faqs: [
       {
         question: "How much does a business website cost?",
-        answer: "Business websites start from about ₹25,000. Pages and features change the final price.",
+        answer: "Business websites start from about ₹18,000, and a 5-page Starter website from ₹8,000. Pages and features change the final price.",
       },
       {
         question: "Who writes the content?",
@@ -414,7 +414,7 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
       { heading: "Platforms", body: "WooCommerce, Shopify and custom stores." },
       {
         heading: "Why design matters for sales",
-        body: "Clear product pages and fewer checkout steps make it easier for shoppers to finish an order. I design with that in mind and recommend what to test after launch. [Social media post design](/services/graphics-designing/social-media-post-design) in the same style keeps your store and your posts looking like one brand.\n\nOnline stores at Meta Web Studio start from around ₹60,000. Read my guide to [eCommerce website development cost in India](/blog/ecommerce-website-development-cost-india) or see the [pricing](/pricing).",
+        body: "Clear product pages and fewer checkout steps make it easier for shoppers to finish an order. I design with that in mind and recommend what to test after launch. [Social media post design](/services/graphics-designing/social-media-post-design) in the same style keeps your store and your posts looking like one brand.\n\nOnline stores at Meta Web Studio start from around ₹30,000. Read my guide to [eCommerce website development cost in India](/blog/ecommerce-website-development-cost-india) or see the [pricing](/pricing).",
       },
     ],
     benefits: [
@@ -516,7 +516,7 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
       },
       {
         question: "How much does a website redesign cost?",
-        answer: "Redesigns start from around ₹20,000. You get a fixed quote after a free website review. See the [pricing](/pricing).",
+        answer: "Every redesign is different, so you get a custom quote after a free website review. See the [pricing](/pricing).",
       },
     ],
     cta: "Get a Free Quote",
@@ -760,7 +760,7 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
       {
         question: "How much does eCommerce website development cost in India?",
         answer:
-          "Stores start from about ₹60,000. The number of products, custom features and integrations change the price, and you get a fixed quote before work starts. Read my full guide to [eCommerce website development cost in India](/blog/ecommerce-website-development-cost-india) or see the [pricing](/pricing).",
+          "Stores start from about ₹30,000. The number of products, custom features and integrations change the price, and you get a fixed quote before work starts. Read my full guide to [eCommerce website development cost in India](/blog/ecommerce-website-development-cost-india) or see the [pricing](/pricing).",
       },
       { question: "Can I add products myself?", answer: "Yes, through the store's admin panel." },
       {
@@ -1241,7 +1241,7 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
       {
         question: "How much do SEO services cost?",
         answer:
-          "SEO is priced monthly, depending on your industry, competition and the number of pages to work on. Plans start from around ₹15,000 per month. After a free audit I share a clear scope and price.",
+          "SEO is priced monthly, depending on your industry, competition and the number of pages to work on. Plans start from around ₹8,000 per month. After a free audit I share a clear scope and price.",
       },
       {
         question: "How long does SEO take?",

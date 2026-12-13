@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { ArrowRight, CalendarClock, CheckCircle2, Gift, Phone } from "lucide-react";
 import ContactForm from "@/app/(site)/contact/ContactForm";
-import { offerEndsText, type Offer } from "@/lib/offer";
+import { offerDatesText, type Offer } from "@/lib/offer";
 import { container } from "./ui";
 import { useLiveOffer } from "./useLiveOffer";
 import WhatsAppIcon from "./WhatsAppIcon";
@@ -36,7 +36,7 @@ export default function HomeEnquiry({
               </h2>
               {live.offer.details && <p className="mt-5 text-lg text-slate-300 leading-relaxed max-w-xl whitespace-pre-line">{live.offer.details}</p>}
               <p className="mt-6 flex items-center gap-2 font-bold text-amber-300">
-                <CalendarClock className="w-5 h-5" aria-hidden /> {offerEndsText(live.offer, live.today)}
+                <CalendarClock className="w-5 h-5" aria-hidden /> {offerDatesText(live.offer, live.today)}
               </p>
             </>
           ) : (
@@ -45,8 +45,8 @@ export default function HomeEnquiry({
                 Website pricing
               </h2>
               <p className="mt-5 text-lg text-slate-300 leading-relaxed max-w-xl">
-                Business websites start from about ₹25,000 and online stores from about ₹60,000. The final price depends on pages, features and
-                content.
+                A 5-page Starter website starts from ₹8,000, business websites from about ₹18,000 and online stores from about ₹30,000. The final
+                price depends on pages, features and content.
               </p>
               <Link href="/pricing" className="mt-4 inline-flex items-center gap-1.5 font-bold text-violet-300 hover:text-white transition">
                 View Pricing <ArrowRight className="w-4 h-4" aria-hidden />

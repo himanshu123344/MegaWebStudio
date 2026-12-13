@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { ArrowRight, Gift } from "lucide-react";
-import { offerEndsText, type Offer } from "@/lib/offer";
+import { offerDatesText, type Offer } from "@/lib/offer";
 import { useLiveOffer } from "./useLiveOffer";
 
 /** Strip above the header on every public page while an offer is running. Links to the home page form. */
@@ -18,7 +18,7 @@ export default function OfferBar({ offer }: { offer: Offer }) {
         <Gift className="hidden sm:block w-4 h-4 shrink-0" aria-hidden />
         <span>
           <strong className="font-bold">{live.offer.name}:</strong> {live.offer.title}
-          <span className="hidden md:inline text-white/85"> · {offerEndsText(live.offer, live.today)}</span>
+          <span className="hidden md:inline text-white/85"> · {offerDatesText(live.offer, live.today)}</span>
         </span>
         <span className="inline-flex items-center gap-1 font-bold underline underline-offset-4 whitespace-nowrap">
           Claim offer <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden />

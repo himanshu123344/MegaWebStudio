@@ -1,3 +1,4 @@
+import { priceText } from "./pricing";
 import { HOME_FAQS, PRICING_FAQS } from "@/app/components/home-data";
 import { CATEGORY_CONTENT, SERVICE_CONTENT, type ContentSection } from "./content/services";
 import { parseJson } from "./json";
@@ -35,7 +36,7 @@ function intro({ settings }: Data) {
 - Portfolio pieces marked "concept" are sample designs, not client projects.`;
 }
 
-const priceLines = ({ plans }: Data) => plans.map((p) => `- ${p.category}, ${p.tier}: from ${p.priceINR} (${p.priceUSD}). ${p.description}`).join("\n");
+const priceLines = ({ plans }: Data) => plans.map((p) => `- ${p.category}, ${p.tier}: ${priceText(p.priceINR, p.priceUSD)}. ${p.description}`).join("\n");
 
 /** Short index: what the site is and where to find each topic. */
 export async function llmsIndex() {
@@ -111,7 +112,7 @@ export async function llmsFull() {
     .join("\n\n");
 
   const plans = d.plans
-    .map((p) => `### ${p.category}: ${p.tier}\n\nFrom ${p.priceINR} (${p.priceUSD}). ${p.description}\n\n${parseJson<string[]>(p.features, []).map((f) => `- ${f}`).join("\n")}`)
+    .map((p) => `### ${p.category}: ${p.tier}\n\nPrice: ${priceText(p.priceINR, p.priceUSD)}. ${p.description}\n\n${parseJson<string[]>(p.features, []).map((f) => `- ${f}`).join("\n")}`)
     .join("\n\n");
 
   // Article headings become level 4 so they sit under the article title.
