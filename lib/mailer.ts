@@ -1,4 +1,4 @@
-import nodemailer from "nodemailer";
+import nodemailer, { type Transporter } from "nodemailer";
 import { getSiteSettings, SITE_URL, whatsappLink } from "./site";
 import { proposalPath, type Proposal } from "./proposals";
 import {
@@ -34,7 +34,7 @@ export function mailConfigured() {
   return smtpConfigured() && Boolean(process.env.NOTIFY_EMAIL);
 }
 
-let transporter: nodemailer.Transporter | null = null;
+let transporter: Transporter | null = null;
 function getTransporter() {
   if (!transporter) {
     const port = Number(process.env.SMTP_PORT || 465);
