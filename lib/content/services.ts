@@ -237,10 +237,10 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
   "mobile-app-development": {
     title: "Mobile App Development",
     shortDesc: "Android and iOS apps from idea to Play Store and App Store.",
-    seoTitle: "Mobile App Development Services | Meta Web Studio",
+    seoTitle: "Mobile App Development Services in Noida | Meta Web Studio",
     seoDesc:
-      "Mobile app development services for Android and iOS, planned around your users and business goals. Discuss your idea.",
-    h1: "Mobile App Development for Android and iOS",
+      "Mobile app development services in Noida for Android and iOS. Work directly with one freelance developer, from first idea to store release. Get a quote.",
+    h1: "Mobile App Development Services in Noida for Android and iOS",
     intro:
       "An app makes sense when customers or staff need to return often and do a task quickly. I design and build apps from the first idea to the store release, with a clear scope and progress you can see.",
     sections: [
@@ -263,6 +263,16 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
       {
         heading: "My approach",
         body: "I begin with the problem the app must solve, build a clickable prototype for your approval, then develop in short phases so you can follow the progress. See my [SwiftRide mobility app concept design](/portfolio/swiftride-mobility-app).",
+      },
+      {
+        heading: "Mobile apps for Noida businesses",
+        body: "If you run a business in Noida, you deal with me directly from the first call to the store release. I am one freelance developer, and the project runs online through calls, WhatsApp and test builds on your own phone. Some app ideas to consider:",
+        items: [
+          { title: "Clinics and salons", desc: "Appointment booking, reminders and visit history." },
+          { title: "Coaching institutes", desc: "Class schedules, study material, tests and fee reminders." },
+          { title: "Shops and restaurants", desc: "Ordering, online payments and offers for repeat customers." },
+          { title: "Factories and field staff", desc: "Attendance, job updates and stock entries from a phone." },
+        ],
       },
       {
         heading: "Beyond the app",
@@ -288,6 +298,25 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
       {
         question: "Do you help publish the app?",
         answer: "Yes, including store listing setup and submission. Google and Apple make the final decision on approval.",
+      },
+      {
+        question: "Are you an Android app development company in Noida?",
+        answer:
+          "I am a solo freelance developer, not a company with a team. I can build an [Android app](/services/mobile-app-development/android-app-development) for your Noida business, and you speak directly with the person who designs and develops your app.",
+      },
+      {
+        question: "How does the project run if my business is in Noida?",
+        answer:
+          "It runs online. You explain the idea on a call, approve a clickable prototype, then test each phase on your own phone before the store release.",
+      },
+      {
+        question: "Should a Noida business launch on Android or iOS first?",
+        answer:
+          "Start with the phones your customers use. If most of them are on Android, launch there first and add [iOS](/services/mobile-app-development/ios-app-development) once the app proves useful.",
+      },
+      {
+        question: "Do you only work with businesses in Noida?",
+        answer: "No. The project runs online, so I can work with businesses anywhere in India in the same way.",
       },
     ],
     cta: "Get a Free Quote",

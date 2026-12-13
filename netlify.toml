@@ -4,3 +4,10 @@
 
 [build.environment]
   NODE_VERSION = "22"
+
+# Send the default Netlify address to the real domain, so visitors and Google see only one site.
+[[redirects]]
+  from = "https://curious-pudding-42717d.netlify.app/*"
+  to = "https://metawebstudio.in/:splat"
+  status = 301
+  force = true
