@@ -31,10 +31,11 @@ const STEPS = [
 ];
 
 const TEAM = [
-  { name: "Jyoti", role: "HR Manager", desc: "Handles employee relations and ensures a positive workplace environment." },
-  { name: "Kamini", role: "Management & Support", desc: "Provides strategic support and smooth operations across the organization." },
-  { name: "Akriti", role: "Web Developer", desc: "Builds responsive, user-friendly websites with modern technologies." },
-  { name: "Prince", role: "PHP Developer", desc: "Specializes in backend development using PHP — secure, scalable web apps." },
+  { name: "Jyoti", role: "HR Manager", desc: "Looks after our people and keeps the team working well together." },
+  { name: "Kamini", role: "Management & Support", desc: "Keeps projects organised and helps clients when they need support." },
+  { name: "Akriti", role: "Web Developer", desc: "Builds websites that look right and work well on every screen." },
+  { name: "Prince", role: "PHP Developer", desc: "Develops the PHP side of websites, from forms to custom features." },
+  { name: "Mansi", role: "SEO Executive", desc: "Works on SEO so the right people can find your website on Google." },
 ];
 
 export default async function AboutPage() {
@@ -135,11 +136,11 @@ export default async function AboutPage() {
                 Meet Our <span className={gradientText}>Experts</span>
               </>
             }
-            desc="Our team consists of passionate professionals who work together to deliver the best results for our clients."
+            desc="The people behind your website, from the first plan to support after launch."
           />
-          <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="flex flex-wrap justify-center gap-6">
             {TEAM.map((m) => (
-              <li key={m.name} className="rounded-3xl border border-slate-200 bg-white px-7 py-10 text-center shadow-sm">
+              <li key={m.name} className="w-full rounded-3xl border border-slate-200 bg-white px-7 py-10 text-center shadow-sm sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)] xl:w-[calc(20%-1.2rem)] xl:px-5">
                 <span
                   className={`mx-auto flex h-28 w-28 items-center justify-center rounded-full font-display text-4xl font-extrabold text-white ${brandGradient}`}
                   aria-hidden
