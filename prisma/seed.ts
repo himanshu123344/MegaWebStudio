@@ -151,7 +151,7 @@ async function main() {
     }
   }
 
-  // Pricing has no editor in the admin panel either, so the seed always resets it.
+  // The site reads plans from lib/content/pricing.ts; this table is only a copy, so the seed always resets it.
   await prisma.pricingPlan.deleteMany();
   await prisma.pricingPlan.createMany({
     data: PRICING_PLANS.flatMap((group, gi) =>

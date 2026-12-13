@@ -1,6 +1,7 @@
 import { includedFeatures, priceText } from "./pricing";
 import { HOME_FAQS, PRICING_FAQS } from "@/app/components/home-data";
 import { CATEGORY_CONTENT, SERVICE_CONTENT, type ContentSection } from "./content/services";
+import { PLANS } from "./content/pricing";
 import { parseJson } from "./json";
 import { prisma } from "./prisma";
 import { getCategories, getSiteSettings, SITE_URL } from "./site";
@@ -12,14 +13,13 @@ const absolute = (md: string) => md.replace(/\]\(\/(?!\/)/g, `](${SITE_URL}/`);
 const link = (title: string, path: string, note?: string) => `- [${title}](${SITE_URL}${path})${note ? `: ${note.replace(/\s+/g, " ").trim()}` : ""}`;
 
 async function load() {
-  const [settings, categories, plans, posts, projects] = await Promise.all([
+  const [settings, categories, posts, projects] = await Promise.all([
     getSiteSettings(),
     getCategories(),
-    prisma.pricingPlan.findMany({ orderBy: [{ order: "asc" }, { id: "asc" }] }),
     prisma.blogPost.findMany({ where: { published: true }, orderBy: { createdAt: "desc" } }),
     prisma.project.findMany({ orderBy: [{ order: "asc" }, { createdAt: "desc" }] }),
   ]);
-  return { settings, categories, plans, posts, projects };
+  return { settings, categories, plans: PLANS, posts, projects };
 }
 type Data = Awaited<ReturnType<typeof load>>;
 
@@ -36,7 +36,7 @@ function intro({ settings }: Data) {
 - Portfolio pieces marked "concept" are sample designs, not client projects.`;
 }
 
-const priceLines = ({ plans }: Data) => plans.map((p) => `- ${p.category}, ${p.tier}: ${priceText(p.priceINR, p.priceUSD)}. ${p.description}`).join("\n");
+const priceLines = ({ plans }: Data) => plans.map((p) => `- ${p.category}, ${p.tier}: ${priceText(p.inr, p.usd)}. ${p.desc}`).join("\n");
 
 /** Short index: what the site is and where to find each topic. */
 export async function llmsIndex() {
@@ -112,7 +112,7 @@ export async function llmsFull() {
     .join("\n\n");
 
   const plans = d.plans
-    .map((p) => `### ${p.category}: ${p.tier}\n\nPrice: ${priceText(p.priceINR, p.priceUSD)}. ${p.description}\n\n${includedFeatures(parseJson<string[]>(p.features, [])).map((f) => `- ${f}`).join("\n")}`)
+    .map((p) => `### ${p.category}: ${p.tier}\n\nPrice: ${priceText(p.inr, p.usd)}. ${p.desc}\n\n${includedFeatures(p.features).map((f) => `- ${f}`).join("\n")}`)
     .join("\n\n");
 
   // Article headings become level 4 so they sit under the article title.

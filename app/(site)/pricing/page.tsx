@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { pageMetadata, plainText } from "@/lib/seo";
-import { prisma } from "@/lib/prisma";
-import { parseJson } from "@/lib/json";
+import { PRICING_PLANS } from "@/lib/content/pricing";
 import { hasAmount } from "@/lib/pricing";
 import { BUSINESS_ID, getSiteSettings, SITE_URL, whatsappHref } from "@/lib/site";
 import JsonLd from "@/app/components/JsonLd";
@@ -19,25 +18,11 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default async function PricingPage() {
-  const [plans, settings] = await Promise.all([
-    prisma.pricingPlan.findMany({ orderBy: [{ order: "asc" }, { id: "asc" }] }),
-    getSiteSettings(),
-  ]);
-
-  const groups: PricingGroup[] = [];
-  for (const p of plans) {
-    let g = groups.find((x) => x.category === p.category);
-    if (!g) groups.push((g = { category: p.category, plans: [] }));
-    g.plans.push({
-      id: p.id,
-      tier: p.tier,
-      inr: p.priceINR,
-      usd: p.priceUSD,
-      desc: p.description,
-      features: parseJson<string[]>(p.features, []),
-      popular: p.isPopular,
-    });
-  }
+  const settings = await getSiteSettings();
+  const groups: PricingGroup[] = PRICING_PLANS.map(({ category, plans }) => ({
+    category,
+    plans: plans.map((p) => ({ ...p, id: p.tier, popular: Boolean(p.popular) })),
+  }));
 
   return (
     <>
