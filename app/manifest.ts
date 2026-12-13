@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Meta Web Studio — Web Design & Digital Marketing",
     short_name: "Meta Web Studio",
-    description: "Website design, development, apps and SEO by a freelance web developer.",
+    description: "Website design, development, apps and SEO for growing businesses.",
     start_url: "/",
     display: "standalone",
     background_color: "#ffffff",

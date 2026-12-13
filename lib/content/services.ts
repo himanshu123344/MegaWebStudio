@@ -71,8 +71,8 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
         body: "Before choosing colours, I look at who visits, what they want to know and what you want them to do next. That decides which pages you need and what goes at the top of each one.",
       },
       {
-        heading: "Design and build by one person",
-        body: "One person handles design and build, so nothing gets lost between a designer and a developer. You get a fixed price and scope before work starts. After launch, my [SEO service](/services/digital-marketing/search-engine-optimization) can help your new site get found, and my [development service](/services/website-development) can add features as you grow. See sample designs in my [portfolio](/portfolio).\n\nPlanning a new site? My [high-converting website design checklist](/blog/high-converting-website-design-checklist) shows what every page needs before launch.",
+        heading: "Design and build in one place",
+        body: "Design and build are handled together, so nothing gets lost between a designer and a developer. You get a fixed price and scope before work starts. After launch, my [SEO service](/services/digital-marketing/search-engine-optimization) can help your new site get found, and my [development service](/services/website-development) can add features as you grow. See sample designs in my [portfolio](/portfolio).\n\nPlanning a new site? My [high-converting website design checklist](/blog/high-converting-website-design-checklist) shows what every page needs before launch.",
       },
       {
         heading: "Timeline",
@@ -239,7 +239,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
     shortDesc: "Android and iOS apps from idea to Play Store and App Store.",
     seoTitle: "Mobile App Development Services in Noida | Meta Web Studio",
     seoDesc:
-      "Mobile app development services in Noida for Android and iOS. Work directly with one freelance developer, from first idea to store release. Get a quote.",
+      "Mobile app development services in Noida for Android and iOS. Work directly with the people who build it, from first idea to store release. Get a quote.",
     h1: "Mobile App Development Services in Noida for Android and iOS",
     intro:
       "An app makes sense when customers or staff need to return often and do a task quickly. I design and build apps from the first idea to the store release, with a clear scope and progress you can see.",
@@ -266,7 +266,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
       },
       {
         heading: "Mobile apps for Noida businesses",
-        body: "If you run a business in Noida, you deal with me directly from the first call to the store release. I am one freelance developer, and the project runs online through calls, WhatsApp and test builds on your own phone. Some app ideas to consider:",
+        body: "If you run a business in Noida, you deal with me directly from the first call to the store release. The project runs online through calls, WhatsApp and test builds on your own phone. Some app ideas to consider:",
         items: [
           { title: "Clinics and salons", desc: "Appointment booking, reminders and visit history." },
           { title: "Coaching institutes", desc: "Class schedules, study material, tests and fee reminders." },
@@ -302,7 +302,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
       {
         question: "Are you an Android app development company in Noida?",
         answer:
-          "I am a solo freelance developer, not a company with a team. I can build an [Android app](/services/mobile-app-development/android-app-development) for your Noida business, and you speak directly with the person who designs and develops your app.",
+          "Meta Web Studio is a small studio with its own developers. It can build an [Android app](/services/mobile-app-development/android-app-development) for your Noida business. The project runs online, and you speak directly with the people working on your app.",
       },
       {
         question: "How does the project run if my business is in Noida?",

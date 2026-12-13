@@ -226,7 +226,7 @@ export default async function HomePage() {
               </h1>
               <p className="mt-6 text-lg text-slate-600 leading-relaxed max-w-xl animate-fade-up [animation-delay:120ms]">
                 Meta Web Studio builds fast, mobile-friendly websites for growing businesses. If you are comparing a website development
-                company or a website designing company, here you speak to the person who actually builds your site.
+                company or a website designing company, here you speak to the people who actually build your site.
               </p>
               <div className="mt-9 flex flex-wrap gap-3.5 animate-fade-up [animation-delay:220ms]">
                 <Link

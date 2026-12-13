@@ -1,5 +1,5 @@
 /**
- * The one person who runs Meta Web Studio, so the site speaks in the first person.
+ * The founder of Meta Web Studio. The site speaks in the founder's voice.
  * The personal name is shown only on the About page, not in metadata, schema, the footer or bylines.
  */
 export const OWNER = {

@@ -11,7 +11,7 @@ import { brandGradient, card, container, eyebrow, gradientText, h2, SectionHeadi
 export const metadata: Metadata = pageMetadata({
   title: "About Meta Web Studio | Independent Web Studio",
   description:
-    "Meta Web Studio is an independent, one-person web studio. WordPress, WooCommerce, Figma to WordPress, custom plugins and SEO, with no middleman.",
+    "Meta Web Studio is an independent web studio with a small team. WordPress, WooCommerce, Figma to WordPress, custom plugins and SEO, with no middleman.",
   path: "/about",
 });
 
@@ -28,6 +28,13 @@ const STEPS = [
   { title: "Design", desc: "Clean, mobile-friendly layouts that match your brand." },
   { title: "Build", desc: "WordPress, WooCommerce or Next.js, set up to load fast." },
   { title: "Support", desc: "SEO basics, fixes and help after launch." },
+];
+
+const TEAM = [
+  { name: "Jyoti", role: "HR Manager", desc: "Handles employee relations and ensures a positive workplace environment." },
+  { name: "Kamini", role: "Management & Support", desc: "Provides strategic support and smooth operations across the organization." },
+  { name: "Akriti", role: "Web Developer", desc: "Builds responsive, user-friendly websites with modern technologies." },
+  { name: "Prince", role: "PHP Developer", desc: "Specializes in backend development using PHP — secure, scalable web apps." },
 ];
 
 export default async function AboutPage() {
@@ -95,10 +102,10 @@ export default async function AboutPage() {
             kicker="How I Help"
             title={
               <>
-                One Person, <span className={gradientText}>Every Step</span>
+                Clear Help at <span className={gradientText}>Every Step</span>
               </>
             }
-            desc="No hand-offs. The person you speak to does the work."
+            desc="From the first plan to support after your website is live."
           />
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
             {STEPS.map((s) => (
@@ -114,6 +121,37 @@ export default async function AboutPage() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Team */}
+      <section className="pt-20">
+        <div className={container}>
+          <SectionHeading
+            center
+            kicker="Our People"
+            title={
+              <>
+                Meet Our <span className={gradientText}>Experts</span>
+              </>
+            }
+            desc="Our team consists of passionate professionals who work together to deliver the best results for our clients."
+          />
+          <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {TEAM.map((m) => (
+              <li key={m.name} className="rounded-3xl border border-slate-200 bg-white px-7 py-10 text-center shadow-sm">
+                <span
+                  className={`mx-auto flex h-28 w-28 items-center justify-center rounded-full font-display text-4xl font-extrabold text-white ${brandGradient}`}
+                  aria-hidden
+                >
+                  {m.name[0]}
+                </span>
+                <h3 className="mt-6 text-xl font-bold text-slate-900">{m.name}</h3>
+                <p className="mt-1 font-semibold text-violet-600">{m.role}</p>
+                <p className="mt-4 text-slate-600 leading-relaxed">{m.desc}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -169,8 +207,8 @@ export default async function AboutPage() {
               </span>
               <h2 className="mt-5 text-xl font-bold text-slate-900">Who I work with</h2>
               <p className="mt-4 text-slate-600 leading-relaxed">
-                Small and growing businesses that want a website which brings in customers, and owners who prefer one reliable person over a
-                large agency.
+                Small and growing businesses that want a website which brings in customers, and owners who prefer a small, reliable team over
+                a large agency.
               </p>
             </div>
           </div>

@@ -30,7 +30,7 @@ export const DEFAULT_SETTINGS: SiteSettingsData = {
   tagline: "Website design, development and digital marketing for growing businesses.",
   headerCtaText: "Get a Quote",
   footerAbout:
-    "Meta Web Studio is a one-person web design and development studio. I build fast websites, apps and SEO systems that bring in real leads for businesses across India.",
+    "Meta Web Studio is a web design and development studio. I build fast websites, apps and SEO systems that bring in real leads for businesses across India.",
   contactEmail: "info@metawebstudio.in",
   contactPhone: "+91 95402-26920",
   whatsappNumber: "919540226920",

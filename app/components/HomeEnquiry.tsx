@@ -52,7 +52,7 @@ export default function HomeEnquiry({
                 View Pricing <ArrowRight className="w-4 h-4" aria-hidden />
               </Link>
               <ul className="mt-7 space-y-3 text-slate-200">
-                {["You talk directly to the person who builds it", "Price and timeline agreed before work starts", "No obligation to go ahead"].map((t) => (
+                {["You talk directly to the people who build it", "Price and timeline agreed before work starts", "No obligation to go ahead"].map((t) => (
                   <li key={t} className="flex items-start gap-3">
                     <CheckCircle2 className="w-5 h-5 shrink-0 mt-0.5 text-emerald-400" aria-hidden /> {t}
                   </li>

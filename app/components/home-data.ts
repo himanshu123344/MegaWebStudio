@@ -17,7 +17,7 @@ export const HOME_FAQS = [
   },
   {
     q: "Are you a website development company?",
-    a: "Meta Web Studio is an independent studio. You get website design and development services while dealing directly with the person doing the work.",
+    a: "Meta Web Studio is an independent studio. You get website design and development services while dealing directly with the people doing the work.",
   },
   {
     q: "What is the difference between web design and web development?",

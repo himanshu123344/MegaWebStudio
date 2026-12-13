@@ -26,9 +26,9 @@ type Data = Awaited<ReturnType<typeof load>>;
 function intro({ settings }: Data) {
   return `# ${settings.siteName}
 
-> ${settings.siteName} is an independent, one-person web studio. It offers website design and development, eCommerce stores, mobile apps, graphic design, SEO and paid ads for small and growing businesses.
+> ${settings.siteName} is an independent web studio with a small team. It offers website design and development, eCommerce stores, mobile apps, graphic design, SEO and paid ads for small and growing businesses.
 
-- Work is done directly by the developer you speak to, with no agency team or middleman.
+- You speak directly with the people doing the work, with no middleman.
 - Projects are taken up for businesses in India, and enquiries from the UK are welcome. Calls, reviews and updates happen online.
 - Contact: ${settings.contactPhone}, ${settings.contactEmail}. Enquiries get a reply within 24 hours.
 - Hours: Monday to Saturday, 10 AM to 7 PM IST.

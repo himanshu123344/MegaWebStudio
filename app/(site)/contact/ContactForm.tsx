@@ -3,6 +3,7 @@
 import { Suspense, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { CheckCircle2, Loader2 } from "lucide-react";
+import { safeService, trackEvent } from "@/lib/analytics";
 import { BUDGET_OPTIONS } from "@/lib/inquiries";
 import { TURNSTILE_SITE_KEY } from "@/lib/turnstile";
 
@@ -65,6 +66,14 @@ function Turnstile({ onToken }: { onToken: (token: string) => void }) {
 
   if (!TURNSTILE_SITE_KEY) return null;
   return <div ref={box} className="min-h-[65px]" aria-label="Security check" />;
+}
+
+/** Form name for analytics, from the source shown in the admin panel. */
+function formName(source: string) {
+  if (source.startsWith("Offer")) return "offer";
+  if (source === "Home Page") return "home_enquiry";
+  if (source === "Chat Assistant") return "chat_quote";
+  return "contact";
 }
 
 type FormOptions = {
@@ -159,6 +168,8 @@ function Form({
         setAttempt((n) => n + 1);
         return;
       }
+      // The server has accepted the enquiry. A filled honeypot means a bot, which it accepts but does not save.
+      if (!form.website) trackEvent("generate_lead", { form_name: formName(source), service: safeService(form.service) });
       setStatus("sent");
       setForm(empty);
       setToken("");

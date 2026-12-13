@@ -76,7 +76,7 @@ export default async function PricingPage() {
       <section className="py-16">
         <div className={container}>
           {groups.length ? (
-            <PricingTable groups={groups} />
+            <PricingTable groups={groups} offer={settings.offer} />
           ) : (
             <p className="text-center text-slate-500">Pricing is available on request. Please contact us.</p>
           )}

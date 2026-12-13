@@ -26,7 +26,7 @@ type Inquiry = {
   pageUrl?: string;
 };
 
-/** The person who signs every email. Meta Web Studio is run by one person. */
+/** The person who signs every email. The founder signs them. */
 
 const istTime = (d: Date | string) =>
   new Date(d).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", dateStyle: "medium", timeStyle: "short" }) + " IST";

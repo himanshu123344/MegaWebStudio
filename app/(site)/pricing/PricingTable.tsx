@@ -3,14 +3,20 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Check, ArrowRight } from "lucide-react";
-import { hasAmount } from "@/lib/pricing";
+import { useLiveOffer } from "@/app/components/useLiveOffer";
+import { offerDatesText, type Offer } from "@/lib/offer";
+import { discounted, hasAmount, isMonthly } from "@/lib/pricing";
 
 export type PricingGroup = {
   category: string;
   plans: { id: string; tier: string; inr: string; usd: string; desc: string; features: string[]; popular: boolean }[];
 };
 
-export default function PricingTable({ groups }: { groups: PricingGroup[] }) {
+export default function PricingTable({ groups, offer }: { groups: PricingGroup[]; offer: Offer }) {
+  const live = useLiveOffer(offer);
+  const percent = live?.offer.discountPercent ?? 0;
+  // The banner can start before the offer itself: until then, show the normal price and announce the lower one.
+  const started = !!live && (live.offer.validFrom || live.offer.startDate) <= live.today;
   const [currency, setCurrency] = useState<"INR" | "USD">("INR");
   const [activeCat, setActiveCat] = useState(groups[0].category);
   const active = groups.find((g) => g.category === activeCat) ?? groups[0];
@@ -55,6 +61,9 @@ export default function PricingTable({ groups }: { groups: PricingGroup[] }) {
       <div className="flex flex-wrap justify-center gap-6">
         {active.plans.map((plan) => {
           const price = currency === "INR" ? plan.inr : plan.usd;
+          const offerPrice = live && percent > 0 && hasAmount(price) ? discounted(price, percent) : null;
+          const showOffer = offerPrice !== null && started;
+          const monthly = isMonthly(price); // the offer covers the first month only
           return (
           <div
             key={plan.id}
@@ -69,10 +78,31 @@ export default function PricingTable({ groups }: { groups: PricingGroup[] }) {
             )}
             <h2 className={`font-display text-xl font-bold ${plan.popular ? "text-white" : "text-slate-900"}`}>{plan.tier}</h2>
             <p className={`mt-2 text-sm leading-relaxed ${plan.popular ? "text-slate-300" : "text-slate-600"}`}>{plan.desc}</p>
-            <p className={`mt-6 text-xs font-bold uppercase tracking-wider ${plan.popular ? "text-violet-300" : "text-slate-500"}`}>{hasAmount(price) ? "Starting at" : "Price"}</p>
+            <p className={`mt-6 text-xs font-bold uppercase tracking-wider ${plan.popular ? "text-violet-300" : "text-slate-500"}`}>{showOffer ? "Starting at just" : hasAmount(price) ? "Starting at" : "Price"}</p>
             <p className={`mt-1 font-display font-extrabold ${hasAmount(price) ? "text-4xl" : "text-2xl leading-10"} ${plan.popular ? "text-white" : "text-slate-900"}`}>
-              {price}
+              {showOffer ? offerPrice?.replace("/mo", "") : price}
             </p>
+            {live && offerPrice && (
+              <p className={`mt-2 text-sm font-semibold ${plan.popular ? "text-emerald-300" : "text-emerald-700"}`}>
+                {showOffer && monthly ? (
+                  <>
+                    <span className="block">for the first month, then {price}</span>
+                    {percent}% off · {offerDatesText(live.offer, live.today)}
+                  </>
+                ) : showOffer ? (
+                  <>
+                    <span className="sr-only">Regular price </span>
+                    <s className={`mr-2 font-medium ${plan.popular ? "text-slate-400" : "text-slate-500"}`}>{price}</s>{" "}
+                    {percent}% off · {offerDatesText(live.offer, live.today)}
+                  </>
+                ) : (
+                  <>
+                    Just {offerPrice.replace("/mo", "")}
+                    {monthly ? " for the first month" : ""} · {offerDatesText(live.offer, live.today)}
+                  </>
+                )}
+              </p>
+            )}
             <ul className={`mt-7 space-y-3.5 flex-1 border-t pt-7 ${plan.popular ? "border-white/10" : "border-slate-100"}`}>
               {plan.features.map((feat) => (
                 <li key={feat} className={`flex items-start gap-3 text-sm ${plan.popular ? "text-slate-200" : "text-slate-700"}`}>

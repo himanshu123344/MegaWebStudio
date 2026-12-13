@@ -10,9 +10,11 @@ export type Offer = {
   endDate: string;
   /** First day the offer can be used, when the banner starts earlier. Empty = same as startDate. */
   validFrom: string;
+  /** Percent taken off every plan on the pricing page while the offer is valid. 0 = prices stay as they are. */
+  discountPercent: number;
 };
 
-export const EMPTY_OFFER: Offer = { enabled: false, name: "", title: "", details: "", startDate: "", endDate: "", validFrom: "" };
+export const EMPTY_OFFER: Offer = { enabled: false, name: "", title: "", details: "", startDate: "", endDate: "", validFrom: "", discountPercent: 0 };
 
 const DAY = 86_400_000;
 
@@ -37,10 +39,13 @@ export function validateOffer(input: unknown): { offer: Offer; error?: string } 
     startDate: str(o.startDate, 10),
     endDate: str(o.endDate, 10),
     validFrom: str(o.validFrom, 10),
+    discountPercent: Number(o.discountPercent) || 0,
   };
   if (offer.startDate && !isDate(offer.startDate)) return { offer, error: "Offer start date is not valid." };
   if (offer.endDate && !isDate(offer.endDate)) return { offer, error: "Offer end date is not valid." };
   if (offer.validFrom && !isDate(offer.validFrom)) return { offer, error: "Offer valid-from date is not valid." };
+  if (!Number.isInteger(offer.discountPercent) || offer.discountPercent < 0 || offer.discountPercent > 90)
+    return { offer, error: "Offer discount must be a whole number from 0 to 90." };
   if (offer.enabled) {
     if (!offer.name || !offer.title) return { offer, error: "Add a festival name and an offer headline, or switch the offer off." };
     if (!offer.startDate || !offer.endDate) return { offer, error: "Add a start date and an end date for the offer." };

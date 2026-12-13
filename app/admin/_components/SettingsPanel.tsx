@@ -181,6 +181,11 @@ export default function SettingsPanel({ flash, onUnauthorized }: PanelProps) {
           <input id="offer-valid" type="date" value={form.offer.validFrom} onChange={(e) => setOffer({ validFrom: e.target.value })} className={`${inputCls} [color-scheme:dark]`} />
           <p className="mt-1.5 text-xs text-slate-400">Fill this when the banner starts before the offer itself.</p>
         </div>
+        <div>
+          <label className={labelCls} htmlFor="offer-percent">Discount on all plan prices (%)</label>
+          <input id="offer-percent" type="number" min={0} max={90} step={1} value={form.offer.discountPercent || ""} onChange={(e) => setOffer({ discountPercent: Number(e.target.value) })} placeholder="e.g. 10" className={inputCls} />
+          <p className="mt-1.5 text-xs text-slate-400">The pricing page shows every plan with this much off. Monthly plans get it for the first month only. Leave empty to keep prices as they are.</p>
+        </div>
       </section>
 
       {error && (

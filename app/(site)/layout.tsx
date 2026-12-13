@@ -4,6 +4,7 @@ import JsonLd from "@/app/components/JsonLd";
 import WhatsAppButton from "@/app/components/WhatsAppButton";
 import GoogleTagManager from "@/app/components/GoogleTagManager";
 import MetaPixel from "@/app/components/MetaPixel";
+import ContactClickTracking from "@/app/components/ContactClickTracking";
 import ChatWidget from "@/app/components/ChatWidget";
 import OfferBar from "@/app/components/OfferBar";
 import TopBar from "@/app/components/TopBar";
@@ -20,6 +21,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
     <>
       <GoogleTagManager />
       <MetaPixel />
+      <ContactClickTracking />
       <SmoothScroll />
       <JsonLd
         data={{
