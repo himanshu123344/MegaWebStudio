@@ -1,4 +1,4 @@
-import { priceText } from "./pricing";
+import { includedFeatures, priceText } from "./pricing";
 import { HOME_FAQS, PRICING_FAQS } from "@/app/components/home-data";
 import { CATEGORY_CONTENT, SERVICE_CONTENT } from "./content/services";
 import { parseJson } from "./json";
@@ -30,7 +30,7 @@ export async function chatSystemPrompt(): Promise<string> {
     .join("\n\n");
 
   const pricing = plans
-    .map((p) => `- ${p.category} / ${p.tier}: ${priceText(p.priceINR, p.priceUSD)}. ${p.description} Includes: ${parseJson<string[]>(p.features, []).join("; ")}`)
+    .map((p) => `- ${p.category} / ${p.tier}: ${priceText(p.priceINR, p.priceUSD)}. ${p.description} Includes: ${includedFeatures(parseJson<string[]>(p.features, [])).join("; ")}`)
     .join("\n");
 
   const faqs = [...HOME_FAQS, ...PRICING_FAQS].map((f) => `Q: ${f.q}\nA: ${f.a}`).join("\n\n");

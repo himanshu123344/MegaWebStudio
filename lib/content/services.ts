@@ -1270,7 +1270,7 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
       {
         question: "How much do SEO services cost?",
         answer:
-          "SEO is priced monthly, depending on your industry, competition and the number of pages to work on. Plans start from around ₹8,000 per month. After a free audit I share a clear scope and price.",
+          "SEO is priced monthly, depending on your industry, competition and the number of pages to work on. Plans start from around ₹14,000 per month. After a free audit I share a clear scope and price.",
       },
       {
         question: "How long does SEO take?",

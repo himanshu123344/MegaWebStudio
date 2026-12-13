@@ -19,9 +19,9 @@ const PRESETS: ProposalItem[] = [
   { title: "CRM / Web Application", desc: "Custom web app with user roles, dashboards, reports and integrations.", price: 150000 },
   { title: "Mobile App (Android & iOS)", desc: "Cross-platform app with admin panel, push notifications and store publishing.", price: 200000 },
   { title: "Logo & Brand Kit", desc: "Logo concepts, final logo files, colour palette and typography guide.", price: 5000 },
-  { title: "SEO Starter (monthly)", desc: "SEO audit, on-page SEO and a monthly report.", price: 8000 },
-  { title: "SEO Growth (monthly)", desc: "Everything in SEO Starter, plus a content plan, link building and local SEO.", price: 18000 },
-  { title: "SEO Enterprise (monthly)", desc: "Everything in Growth, plus technical SEO fixes, eCommerce SEO, AI SEO and GEO.", price: 35000 },
+  { title: "SEO for Small Business (monthly)", desc: "10 keywords: competitor analysis, keyword research, on-page optimisation, blog submission and a monthly report.", price: 14000 },
+  { title: "SEO for Mid-Size Business (monthly)", desc: "20 keywords: everything in the Small Business plan, plus Google Maps, Google My Business setup and guest blogging.", price: 24000 },
+  { title: "SEO for E-Commerce Business (monthly)", desc: "30 keywords: everything in the Mid-Size plan, plus Q & A and product related videos.", price: 32000 },
   { title: "Google Ads management (monthly)", desc: "Campaign setup, keyword research, ad copy, conversion tracking and weekly optimisation. Ad budget extra.", price: 10000 },
   { title: "Social Media Marketing (monthly)", desc: "Content calendar, post and story design, community replies and a monthly report.", price: 12000 },
 ];

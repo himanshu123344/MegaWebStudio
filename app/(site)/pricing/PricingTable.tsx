@@ -2,10 +2,10 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Check, ArrowRight } from "lucide-react";
+import { Check, X, ArrowRight } from "lucide-react";
 import { useLiveOffer } from "@/app/components/useLiveOffer";
 import { offerDatesText, type Offer } from "@/lib/offer";
-import { discounted, hasAmount, isMonthly } from "@/lib/pricing";
+import { discounted, hasAmount, isMonthly, planFeatures } from "@/lib/pricing";
 
 export type PricingGroup = {
   category: string;
@@ -104,12 +104,20 @@ export default function PricingTable({ groups, offer }: { groups: PricingGroup[]
               </p>
             )}
             <ul className={`mt-7 space-y-3.5 flex-1 border-t pt-7 ${plan.popular ? "border-white/10" : "border-slate-100"}`}>
-              {plan.features.map((feat) => (
-                <li key={feat} className={`flex items-start gap-3 text-sm ${plan.popular ? "text-slate-200" : "text-slate-700"}`}>
-                  <Check className={`w-4 h-4 shrink-0 mt-0.5 ${plan.popular ? "text-violet-400" : "text-violet-600"}`} aria-hidden />
-                  {feat}
-                </li>
-              ))}
+              {planFeatures(plan.features).map(({ name, included }) => {
+                const Icon = included ? Check : X;
+                const text = included ? (plan.popular ? "text-slate-200" : "text-slate-700") : plan.popular ? "text-slate-400" : "text-slate-500";
+                const icon = included ? (plan.popular ? "text-violet-400" : "text-violet-600") : plan.popular ? "text-slate-500" : "text-slate-400";
+                return (
+                  <li key={name} className={`flex items-start gap-3 text-sm ${text}`}>
+                    <Icon className={`w-4 h-4 shrink-0 mt-0.5 ${icon}`} aria-hidden />
+                    <span>
+                      {!included && <span className="sr-only">Not included: </span>}
+                      {included ? name : <s>{name}</s>}
+                    </span>
+                  </li>
+                );
+              })}
             </ul>
             <Link
               href={`/contact?service=${encodeURIComponent(plan.tier)}`}

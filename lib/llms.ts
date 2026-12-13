@@ -1,4 +1,4 @@
-import { priceText } from "./pricing";
+import { includedFeatures, priceText } from "./pricing";
 import { HOME_FAQS, PRICING_FAQS } from "@/app/components/home-data";
 import { CATEGORY_CONTENT, SERVICE_CONTENT, type ContentSection } from "./content/services";
 import { parseJson } from "./json";
@@ -112,7 +112,7 @@ export async function llmsFull() {
     .join("\n\n");
 
   const plans = d.plans
-    .map((p) => `### ${p.category}: ${p.tier}\n\nPrice: ${priceText(p.priceINR, p.priceUSD)}. ${p.description}\n\n${parseJson<string[]>(p.features, []).map((f) => `- ${f}`).join("\n")}`)
+    .map((p) => `### ${p.category}: ${p.tier}\n\nPrice: ${priceText(p.priceINR, p.priceUSD)}. ${p.description}\n\n${includedFeatures(parseJson<string[]>(p.features, [])).map((f) => `- ${f}`).join("\n")}`)
     .join("\n\n");
 
   // Article headings become level 4 so they sit under the article title.
