@@ -10,6 +10,7 @@ import OfferBar from "@/app/components/OfferBar";
 import TopBar from "@/app/components/TopBar";
 import SmoothScroll from "@/app/components/SmoothScroll";
 import CookieConsent from "@/app/components/CookieConsent";
+import PushPrompt from "@/app/components/PushPrompt";
 import { BUSINESS_ID, getNavCategories, getSiteSettings, SITE_URL, whatsappHref } from "@/lib/site";
 import { chatProvider } from "@/lib/chat-provider";
 
@@ -56,6 +57,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       {/* Appears once GEMINI_API_KEY or ANTHROPIC_API_KEY is set */}
       {chatProvider() && <ChatWidget services={categories.flatMap((c) => c.services.map((s) => s.title))} phone={settings.contactPhone} />}
       {wa && <WhatsAppButton href={wa} raised={chatProvider() !== null} />}
+      <PushPrompt />
       <CookieConsent />
     </>
   );

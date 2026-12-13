@@ -13,15 +13,15 @@ if (process.env.NETLIFY === "true" || process.env.VERCEL === "1") {
 
 // Content Security Policy. Inline scripts stay allowed because Next.js and the GTM snippet use them; nonces would
 // force every page to render on each request (no static caching). Third parties: Google Tag Manager / Analytics,
-// Meta Pixel (loaded through GTM, only after consent) and Cloudflare Turnstile.
+// Meta Pixel (only after consent), Cloudflare Turnstile and OneSignal push (only after the visitor subscribes).
 const isDev = process.env.NODE_ENV !== "production";
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://www.googletagmanager.com https://*.googletagmanager.com https://www.google-analytics.com https://connect.facebook.net https://challenges.cloudflare.com`,
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://www.googletagmanager.com https://*.googletagmanager.com https://www.google-analytics.com https://connect.facebook.net https://challenges.cloudflare.com https://cdn.onesignal.com https://api.onesignal.com https://onesignal.com`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https:",
   "font-src 'self' data:",
-  "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.google.com https://www.facebook.com https://connect.facebook.net https://challenges.cloudflare.com",
+  "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.google.com https://www.facebook.com https://connect.facebook.net https://challenges.cloudflare.com https://api.onesignal.com https://onesignal.com",
   "frame-src https://challenges.cloudflare.com https://www.googletagmanager.com https://www.facebook.com",
   "worker-src 'self' blob:",
   "object-src 'none'",

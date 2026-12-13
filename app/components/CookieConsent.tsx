@@ -23,7 +23,7 @@ const CATEGORIES = [
   {
     key: "marketing",
     title: "Marketing",
-    desc: "Ad measurement tags such as Meta Pixel or Google Ads, used to see whether ads bring visitors. Off unless you allow it.",
+    desc: "Ad measurement tags such as Meta Pixel or Google Ads, used to see whether ads bring visitors. Also lets the site offer push notifications, which need a separate yes. Off unless you allow it.",
   },
 ] as const;
 
