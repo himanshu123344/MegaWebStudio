@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
-import Image from "next/image";
-import { ArrowRight, BadgeCheck, CheckCircle2, Handshake, UserRound, Video, Wrench } from "lucide-react";
+import { CheckCircle2, Handshake, UserRound, Video, Wrench } from "lucide-react";
 import { getCategories, getSiteSettings, whatsappHref } from "@/lib/site";
 import { OWNER } from "@/lib/owner";
 import CtaBanner from "@/app/components/CtaBanner";
 import { SOCIAL, SocialIcon, shownSocials } from "@/app/components/social";
-import { btnLight, card, container, DarkBanner, eyebrow, eyebrowDark, h2 } from "@/app/components/ui";
+import { brandGradient, card, container, eyebrow, gradientText, h2, SectionHeading } from "@/app/components/ui";
 
 export const metadata: Metadata = pageMetadata({
   title: "About Meta Web Studio | Independent Web Studio",
@@ -22,13 +21,14 @@ const BELIEFS = [
   "Straight answers about time and cost beat big promises every time.",
 ];
 
-const initials = (name: string) =>
-  name
-    .split(/\s+/)
-    .map((w) => w[0])
-    .join("")
-    .slice(0, 2)
-    .toUpperCase();
+const PILLS = ["Design", "Development", "SEO", "Support"];
+
+const STEPS = [
+  { title: "Planning", desc: "Understanding your business and deciding the pages." },
+  { title: "Design", desc: "Clean, mobile-friendly layouts that match your brand." },
+  { title: "Build", desc: "WordPress, WooCommerce or Next.js, set up to load fast." },
+  { title: "Support", desc: "SEO basics, fixes and help after launch." },
+];
 
 export default async function AboutPage() {
   const [settings, categories] = await Promise.all([getSiteSettings(), getCategories()]);
@@ -36,107 +36,108 @@ export default async function AboutPage() {
 
   return (
     <>
-      <DarkBanner>
-        <div className={`${container} py-16 sm:py-20 grid lg:grid-cols-[1.2fr_1fr] gap-12 items-center`}>
-          <div>
-            <p className={eyebrowDark}>Who I Am</p>
-            <h1 className="mt-4 font-display text-4xl sm:text-5xl font-extrabold tracking-tight text-white leading-[1.1]">
-              About {settings.siteName}
-            </h1>
-            <p className="mt-6 text-lg text-slate-300 leading-relaxed">
-              {settings.siteName} is an independent, one-person web studio. I design and build websites, online stores and
-              web apps, and take care of their SEO, so every page is made to be found and to bring in enquiries. When you work with{" "}
-              {settings.siteName}, you work directly with me.
-            </p>
-            <Link href="/contact" className={`${btnLight} mt-8`}>
-              Book a Free 20-Minute Call <ArrowRight className="w-4 h-4" aria-hidden />
-            </Link>
+      {/* Founder */}
+      <section className="pt-10 sm:pt-14">
+        <div className={container}>
+          <div className="grid items-center gap-10 rounded-3xl border border-slate-200 bg-aurora p-7 shadow-sm sm:p-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16 lg:p-16">
+            <div className="flex flex-col items-center">
+              <span
+                className={`flex h-48 w-48 items-center justify-center rounded-full font-display text-8xl font-extrabold text-white shadow-xl shadow-violet-600/25 sm:h-64 sm:w-64 sm:text-9xl ${brandGradient}`}
+                aria-hidden
+              >
+                H
+              </span>
+              <ul className="mt-8 flex flex-wrap justify-center gap-2.5">
+                {PILLS.map((p) => (
+                  <li key={p} className="rounded-full border border-violet-200 bg-white px-4 py-1.5 text-sm font-semibold text-violet-700">
+                    {p}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <p className={eyebrow}>Founder &amp; Developer</p>
+              <h1 className="mt-4 font-display text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 leading-[1.1]">Himanshu Verma</h1>
+              <p className="mt-6 text-lg text-slate-700 leading-relaxed">
+                I&apos;m the developer behind Meta Web Studio. I have 6+ years of experience and have delivered 40+ client websites for
+                businesses in the US, UK and Europe, using WordPress, WooCommerce and Next.js.
+              </p>
+              <p className="mt-4 text-lg text-slate-700 leading-relaxed">
+                You deal with me directly, from the first call to launch. I agree the price upfront, keep you updated, and stay available
+                after go-live.
+              </p>
+              {socials.length > 0 && (
+                <ul className="mt-6 flex flex-wrap gap-2.5">
+                  {socials.map(([key, url]) => (
+                    <li key={key}>
+                      <a
+                        href={url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3.5 py-2 text-sm font-semibold text-slate-900 transition hover:border-violet-300"
+                      >
+                        <SocialIcon name={key} className="h-4 w-4" /> {SOCIAL[key].label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
           </div>
+        </div>
+      </section>
 
-          {/* Personal card */}
-          <div className="rounded-3xl border border-white/10 bg-white/[0.06] p-7 backdrop-blur">
-            <div className="flex items-center gap-5">
-              {OWNER.photo ? (
-                <Image
-                  src={OWNER.photo}
-                  alt={`${OWNER.role} at ${settings.siteName}`}
-                  width={96}
-                  height={96}
-                  className="h-24 w-24 rounded-2xl object-cover ring-2 ring-white/20"
-                  preload
-                />
-              ) : (
+      {/* How I help */}
+      <section className="pt-20">
+        <div className={container}>
+          <SectionHeading
+            center
+            kicker="How I Help"
+            title={
+              <>
+                One Person, <span className={gradientText}>Every Step</span>
+              </>
+            }
+            desc="No hand-offs. The person you speak to does the work."
+          />
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+            {STEPS.map((s) => (
+              <div key={s.title} className={`${card} p-7 text-center`}>
                 <span
-                  className="flex h-24 w-24 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-500 via-violet-500 to-fuchsia-500 font-display text-3xl font-extrabold text-white"
+                  className={`mx-auto flex h-16 w-16 items-center justify-center rounded-full font-display text-2xl font-extrabold text-white ${brandGradient}`}
                   aria-hidden
                 >
-                  {initials(settings.siteName)}
+                  {s.title[0]}
                 </span>
-              )}
-              <div>
-                <p className="font-display text-2xl font-bold text-white">{settings.siteName}</p>
-                <p className="mt-1 text-sm text-slate-300">{OWNER.role}</p>
+                <h3 className="mt-5 text-xl font-bold text-slate-900">{s.title}</h3>
+                <p className="mt-2 text-slate-600 leading-relaxed">{s.desc}</p>
               </div>
-            </div>
-            <p className="mt-6 flex items-start gap-3 rounded-2xl bg-white/[0.06] p-4 text-[15px] leading-relaxed text-slate-200">
-              <BadgeCheck className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" aria-hidden />
-              <span>
-                <strong className="text-white">Direct work, only with me.</strong> No middleman, no account manager and no outsourcing. You talk to
-                the person who designs and builds your site.
-              </span>
-            </p>
-            {socials.length > 0 && (
-              <ul className="mt-6 flex flex-wrap gap-2.5">
-                {socials.map(([key, url]) => (
-                  <li key={key}>
-                    <a
-                      href={url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-2 text-sm font-semibold text-white ring-1 ring-white/15 transition hover:bg-white/20"
-                    >
-                      <SocialIcon name={key} className="h-4 w-4" /> {SOCIAL[key].label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            )}
+            ))}
           </div>
         </div>
-      </DarkBanner>
+      </section>
 
-      {/* Background + skills */}
+      {/* Skills and working style */}
       <section className="py-20">
-        <div className={`${container} grid gap-10 lg:grid-cols-12`}>
-          <div className="lg:col-span-7">
-            <p className={eyebrow}>Meet the Developer</p>
-            <h2 className={`${h2} mt-3`}>The Person Behind {settings.siteName}</h2>
-            {OWNER.background && <p className="mt-5 text-lg text-slate-600 leading-relaxed whitespace-pre-line">{OWNER.background}</p>}
-            <p className="mt-5 text-lg text-slate-600 leading-relaxed">
-              Every project is planned, designed, built and launched by me. That keeps communication simple, decisions quick and
-              responsibility clear: if something needs fixing, you know exactly who will fix it.
-            </p>
-          </div>
-          <div className="lg:col-span-5">
-            <div className={`${card} p-7`}>
-              <div className="flex items-center gap-3">
-                <span className="w-11 h-11 rounded-xl flex items-center justify-center text-white bg-gradient-to-br from-indigo-500 via-violet-500 to-fuchsia-500">
-                  <Wrench className="w-5 h-5" aria-hidden />
-                </span>
-                <h3 className="text-lg font-bold text-slate-900">Skills I work with</h3>
-              </div>
-              <ul className="mt-5 flex flex-wrap gap-2">
-                {OWNER.skills.map((s) => (
-                  <li key={s} className="rounded-full bg-violet-50 px-3.5 py-1.5 text-sm font-semibold text-violet-700 ring-1 ring-violet-100">
-                    {s}
-                  </li>
-                ))}
-              </ul>
+        <div className={container}>
+          <div className={`${card} p-7`}>
+            <div className="flex items-center gap-3">
+              <span className="w-11 h-11 rounded-xl flex items-center justify-center text-white bg-gradient-to-br from-indigo-500 via-violet-500 to-fuchsia-500">
+                <Wrench className="w-5 h-5" aria-hidden />
+              </span>
+              <h2 className="text-lg font-bold text-slate-900">Skills I work with</h2>
             </div>
+            <ul className="mt-5 flex flex-wrap gap-2">
+              {OWNER.skills.map((s) => (
+                <li key={s} className="rounded-full bg-violet-50 px-3.5 py-1.5 text-sm font-semibold text-violet-700 ring-1 ring-violet-100">
+                  {s}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
 
-        <div className={`${container} mt-10`}>
+        <div className={`${container} mt-6`}>
           <div className="grid md:grid-cols-3 gap-6">
             <div className={`${card} p-8`}>
               <span className="w-12 h-12 rounded-xl flex items-center justify-center text-violet-600 bg-violet-50">
