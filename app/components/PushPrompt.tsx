@@ -1,37 +1,20 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { usePathname } from "next/navigation";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { Bell, X } from "lucide-react";
 import { parseConsent, readConsentRaw, subscribeConsent } from "@/lib/consent";
 import { canAskForPush, dismissPush, resumePush, stopPush, subscribeToPush } from "@/lib/push";
 
-const WAIT_MS = 30_000;
-const SECOND_PAGE_WAIT_MS = 1_000; // let the new page appear first
-const FIRST_PAGE_KEY = "mws_first_page";
-
-/** The first page seen in this tab, so a second page is noticed after a full page load too. */
-function firstPage(pathname: string) {
-  try {
-    const saved = sessionStorage.getItem(FIRST_PAGE_KEY);
-    if (saved) return saved;
-    sessionStorage.setItem(FIRST_PAGE_KEY, pathname);
-  } catch {
-    /* storage blocked: the 30 second wait still works */
-  }
-  return pathname;
-}
+const WAIT_MS = 5_000;
 
 /**
- * Small box that offers push notifications after 30 seconds or on the second page.
+ * Small box that offers push notifications 5 seconds after cookies are accepted (or after the page loads, if they were accepted earlier).
  * Shown only to visitors who allowed marketing cookies. The browser's own popup appears only after "Yes".
  */
 export default function PushPrompt() {
   const consent = parseConsent(useSyncExternalStore(subscribeConsent, readConsentRaw, () => ""));
   const decided = consent !== null;
   const allowed = consent?.marketing === true;
-  const pathname = usePathname();
-  const first = useRef<string | null>(null);
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -41,10 +24,9 @@ export default function PushPrompt() {
 
   useEffect(() => {
     if (!allowed || !canAskForPush()) return;
-    first.current ??= firstPage(pathname);
-    const timer = setTimeout(() => setOpen(canAskForPush()), first.current === pathname ? WAIT_MS : SECOND_PAGE_WAIT_MS);
+    const timer = setTimeout(() => setOpen(canAskForPush()), WAIT_MS);
     return () => clearTimeout(timer);
-  }, [allowed, pathname]);
+  }, [allowed]);
 
   if (!open || !allowed) return null;
 
