@@ -20,13 +20,16 @@ const S = {
   geo: { label: "AI SEO and GEO service", href: "/services/digital-marketing/ai-seo-geo-optimization" },
   metaAds: { label: "Meta Ads lead generation", href: "/services/digital-marketing/meta-ads-lead-generation" },
   pricing: { label: "pricing", href: "/pricing" },
+  clinic: { label: "clinic website design", href: "/industries/clinic-website-design" },
+  realEstate: { label: "real estate website design", href: "/industries/real-estate-website-design" },
 } satisfies Record<string, RelatedLink>;
 
 const BLOG: Record<string, RelatedLink[]> = {
-  "ai-seo-geo-optimization-guide": [S.geo, S.seo],
-  "high-converting-website-design-checklist": [S.webDesign, S.redesign],
-  "wordpress-vs-nextjs-for-business": [S.wordpress, S.webDev],
+  "ai-seo-geo-optimization-guide": [S.geo, S.seo, S.pricing],
+  "high-converting-website-design-checklist": [S.webDesign, S.redesign, S.pricing],
+  "wordpress-vs-nextjs-for-business": [S.wordpress, S.webDev, S.pricing],
   "ecommerce-website-development-cost-india": [S.ecomDev, S.ecomDesign, S.pricing],
+  "website-development-cost-india": [S.webDev, S.wordpress, S.webDesign, S.pricing],
 };
 
 const PROJECT: Record<string, RelatedLink[]> = {
@@ -36,6 +39,8 @@ const PROJECT: Record<string, RelatedLink[]> = {
   "scalepulse-b2b-growth-engine": [S.marketing, S.metaAds],
   "medcore-diagnostics-portal": [S.webDev, S.crm],
   "fintech-expense-dashboard": [S.webDev, S.crm],
+  "brightsmile-dental-clinic-website": [S.clinic, S.webDesign],
+  "greenaxis-real-estate-microsite": [S.realEstate, S.metaAds],
 };
 
 /** Fallback by portfolio category, for projects added later in the admin panel. */

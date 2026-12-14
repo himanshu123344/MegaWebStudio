@@ -39,7 +39,7 @@ export default async function ProposalPage({ params }: Props) {
   // Drafts are visible only to a logged-in admin (preview before sending).
   if (!p || (p.status === "DRAFT" && !admin)) notFound();
 
-  const { subtotal, gst, total } = proposalTotals(p);
+  const { total } = proposalTotals(p);
   const expired = isExpired(p.validUntil);
   const [first, last] = /^(.+?)([A-Z][a-z]+)$/.exec(settings.siteName)?.slice(1) ?? [settings.siteName, ""];
   const terms = p.terms.split(/\r?\n/).map((t) => t.trim()).filter(Boolean);
@@ -129,14 +129,6 @@ export default async function ProposalPage({ params }: Props) {
                 </tbody>
                 <tfoot className="border-t border-slate-200 bg-slate-50">
                   <tr>
-                    <td className="px-5 py-2.5 text-right text-slate-600">Subtotal</td>
-                    <td className="px-5 py-2.5 text-right font-semibold text-slate-900">{inr(subtotal)}</td>
-                  </tr>
-                  <tr>
-                    <td className="px-5 py-2.5 text-right text-slate-600">GST ({p.gstPercent}%)</td>
-                    <td className="px-5 py-2.5 text-right font-semibold text-slate-900">{inr(gst)}</td>
-                  </tr>
-                  <tr className="border-t border-slate-200">
                     <td className="px-5 py-4 text-right font-extrabold text-slate-900">Total</td>
                     <td className="px-5 py-4 text-right text-lg font-extrabold text-blue-700">{inr(total)}</td>
                   </tr>

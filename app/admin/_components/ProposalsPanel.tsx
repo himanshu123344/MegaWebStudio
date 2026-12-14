@@ -36,7 +36,6 @@ type Draft = {
   title: string;
   intro: string;
   items: ProposalItem[];
-  gstPercent: number;
   timeline: string;
   validUntil: string;
   terms: string;
@@ -53,7 +52,6 @@ const emptyDraft = (pre?: ProposalPrefill | null): Draft => ({
   title: pre?.service ? `${pre.service} for ` : "",
   intro: "",
   items: [{ title: "", desc: "", price: 0 }],
-  gstPercent: 18,
   timeline: "4 to 5 weeks",
   validUntil: inDays(14),
   terms: DEFAULT_TERMS,
@@ -69,7 +67,6 @@ const toDraft = (p: Proposal): Draft => ({
   title: p.title,
   intro: p.intro,
   items: p.items.length ? p.items : [{ title: "", desc: "", price: 0 }],
-  gstPercent: p.gstPercent,
   timeline: p.timeline,
   validUntil: p.validUntil ? p.validUntil.slice(0, 10) : "",
   terms: p.terms,
@@ -188,7 +185,7 @@ export default function ProposalsPanel({
     const setItem = (i: number, patch: Partial<ProposalItem>) => set("items", draft.items.map((it, j) => (j === i ? { ...it, ...patch } : it)));
     const addItem = (it: ProposalItem = { title: "", desc: "", price: 0 }) =>
       set("items", [...draft.items.filter((x) => x.title.trim() || x.desc.trim() || x.price), it]);
-    const totals = proposalTotals({ items: draft.items, gstPercent: draft.gstPercent });
+    const totals = proposalTotals({ items: draft.items });
 
     return (
       <section className={`${cardCls} p-6 sm:p-8`}>
@@ -296,13 +293,11 @@ export default function ProposalsPanel({
             <Plus className="w-3.5 h-3.5" aria-hidden /> Add custom item
           </button>
           <div className="mt-4 rounded-2xl bg-white/[0.03] border border-white/10 p-4 text-sm text-slate-300 flex flex-wrap gap-x-6 gap-y-1 justify-end">
-            <span>Subtotal {inr(totals.subtotal)}</span>
-            <span>GST {inr(totals.gst)}</span>
             <span className="font-extrabold text-white">Total {inr(totals.total)}</span>
           </div>
         </div>
 
-        <div className="mt-8 grid sm:grid-cols-3 gap-4">
+        <div className="mt-8 grid sm:grid-cols-2 gap-4">
           <div>
             <label className={labelCls} htmlFor="pr-timeline">Timeline</label>
             <input id="pr-timeline" className={inputCls} value={draft.timeline} onChange={(e) => set("timeline", e.target.value)} />
@@ -311,19 +306,7 @@ export default function ProposalsPanel({
             <label className={labelCls} htmlFor="pr-valid">Valid until</label>
             <input id="pr-valid" type="date" className={inputCls} value={draft.validUntil} onChange={(e) => set("validUntil", e.target.value)} />
           </div>
-          <div>
-            <label className={labelCls} htmlFor="pr-gst">GST %</label>
-            <input
-              id="pr-gst"
-              type="number"
-              min={0}
-              max={28}
-              className={inputCls}
-              value={draft.gstPercent}
-              onChange={(e) => set("gstPercent", Math.max(0, Math.min(28, Number(e.target.value) || 0)))}
-            />
-          </div>
-          <div className="sm:col-span-3">
+          <div className="sm:col-span-2">
             <label className={labelCls} htmlFor="pr-terms">Terms (one per line)</label>
             <textarea id="pr-terms" rows={6} className={`${inputCls} resize-y`} value={draft.terms} onChange={(e) => set("terms", e.target.value)} />
           </div>
@@ -388,7 +371,6 @@ export default function ProposalsPanel({
                   </div>
                   <div className="text-right">
                     <p className="text-lg font-extrabold text-white">{inr(total)}</p>
-                    <p className="text-[11px] text-slate-500">incl. {p.gstPercent}% GST</p>
                   </div>
                 </div>
 

@@ -20,7 +20,7 @@ export default function LiveProjectCard({ project, priority = false }: { project
         <h3 className="mt-4 text-xl font-bold text-slate-900 leading-snug">{project.name}</h3>
         <p className="mt-2.5 text-sm text-slate-600 leading-relaxed">{project.description}</p>
         <p className="mt-3 text-sm text-slate-600">
-          <strong className="font-bold text-slate-900">My role:</strong> {project.role}
+          <strong className="font-bold text-slate-900">Our role:</strong> {project.role}
         </p>
         <ul className="flex flex-wrap gap-1.5 mt-4" aria-label="Platform">
           {project.platform.map((t) => (

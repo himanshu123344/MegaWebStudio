@@ -28,7 +28,7 @@ export default async function TermsPage() {
         {
           heading: "Quotes and payment",
           body: [
-            "Work begins after you approve a written quote and pay the agreed advance. Remaining payments follow the milestones in the quote. Prices exclude GST and third-party costs unless stated.",
+            "Work begins after you approve a written quote and pay the agreed advance. Remaining payments follow the milestones in the quote. Prices exclude third-party costs unless stated.",
           ],
         },
         {

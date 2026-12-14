@@ -21,7 +21,11 @@ export function businessSchema(settings: SiteSettingsData, categories: NavCatego
     image: `${SITE_URL}/opengraph-image.jpg`,
     email: settings.contactEmail,
     telephone: settings.contactPhone,
-    areaServed: { "@type": "Country", name: "India" },
+    areaServed: [
+      { "@type": "City", name: "Noida" },
+      { "@type": "AdministrativeArea", name: "Delhi NCR" },
+      { "@type": "Country", name: "India" },
+    ],
     contactPoint: {
       "@type": "ContactPoint",
       telephone: settings.contactPhone,

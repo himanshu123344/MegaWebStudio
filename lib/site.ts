@@ -8,6 +8,9 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3
 /** "@id" of the business in structured data. The full node lives on the home page (lib/business-schema.ts). */
 export const BUSINESS_ID = `${SITE_URL}/#business`;
 
+/** Shown instead of an address: the studio works remotely and has no office open to visitors. */
+export const SERVICE_AREA = "Serving Noida, Delhi NCR and all India";
+
 export type Stat = { label: string; value: string };
 export const SOCIAL_KEYS = ["linkedin", "upwork", "fiverr", "behance", "instagram", "facebook", "twitter", "youtube"] as const;
 export type SocialLinks = Partial<Record<(typeof SOCIAL_KEYS)[number], string>>;
@@ -30,7 +33,7 @@ export const DEFAULT_SETTINGS: SiteSettingsData = {
   tagline: "Website design, development and digital marketing for growing businesses.",
   headerCtaText: "Get a Quote",
   footerAbout:
-    "Meta Web Studio is a web design and development studio. I build fast websites, apps and SEO systems that bring in real leads for businesses across India.",
+    "Meta Web Studio is a web design and development studio. We build fast websites, apps and SEO systems that bring in real leads for businesses across India.",
   contactEmail: "info@metawebstudio.in",
   contactPhone: "+91 95402-26920",
   whatsappNumber: "919540226920",

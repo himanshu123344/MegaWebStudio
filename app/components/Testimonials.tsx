@@ -186,7 +186,7 @@ export default function TestimonialsSection({ reviews, profiles = [] }: { review
             <span className="text-gradient">About Working With Me</span>
           </h2>
           <p className="mt-5 text-lg text-slate-300">
-            Honest feedback from business owners I have built websites, apps and marketing for.
+            Honest feedback from business owners we have built websites, apps and marketing for.
           </p>
         </div>
 
@@ -241,9 +241,9 @@ export default function TestimonialsSection({ reviews, profiles = [] }: { review
             <div className={cta}>
               <div className="relative h-full overflow-hidden rounded-3xl border border-fuchsia-400/20 bg-gradient-to-br from-violet-500/10 via-fuchsia-600/10 to-orange-500/10 p-7 flex flex-col justify-center">
                 <div className="pointer-events-none absolute -right-16 -top-16 w-48 h-48 rounded-full bg-fuchsia-400/15 blur-3xl" aria-hidden />
-                <h3 className="relative text-2xl font-extrabold leading-snug">Your business could be my next project</h3>
+                <h3 className="relative text-2xl font-extrabold leading-snug">Your business could be our next project</h3>
                 <p className="relative mt-3 text-slate-300">
-                  Tell me what you need. You get a clear plan and a fixed quote within 24 hours.
+                  Tell us what you need. You get a clear plan and a fixed quote within 24 hours.
                 </p>
                 <Link
                   href="/contact"

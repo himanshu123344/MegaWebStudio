@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
-import { Clock, Mail, Phone } from "lucide-react";
+import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import WhatsAppIcon from "@/app/components/WhatsAppIcon";
-import { getCategories, getSiteSettings, whatsappHref } from "@/lib/site";
+import { getCategories, getSiteSettings, SERVICE_AREA, whatsappHref } from "@/lib/site";
 import { container, PageHero } from "@/app/components/ui";
+import Breadcrumbs from "@/app/components/Breadcrumbs";
 import ContactForm from "./ContactForm";
 
 export const metadata: Metadata = pageMetadata({
@@ -20,14 +21,15 @@ export default async function ContactPage() {
   const wa = whatsappHref(settings.whatsappNumber);
 
   const items = [
-    { Icon: Phone, label: "Call Me", value: settings.contactPhone, href: `tel:${settings.contactPhone.replace(/[^\d+]/g, "")}`, color: "text-violet-600 bg-violet-50" },
-    ...(wa ? [{ Icon: WhatsAppIcon, label: "WhatsApp", value: "Chat with me directly", href: wa, external: true, color: "text-emerald-600 bg-emerald-50" }] : []),
-    { Icon: Mail, label: "Email Me", value: settings.contactEmail, href: `mailto:${settings.contactEmail}`, color: "text-violet-600 bg-violet-50" },
+    { Icon: Phone, label: "Call Us", value: settings.contactPhone, href: `tel:${settings.contactPhone.replace(/[^\d+]/g, "")}`, color: "text-violet-600 bg-violet-50" },
+    ...(wa ? [{ Icon: WhatsAppIcon, label: "WhatsApp", value: "Chat with us directly", href: wa, external: true, color: "text-emerald-600 bg-emerald-50" }] : []),
+    { Icon: Mail, label: "Email Us", value: settings.contactEmail, href: `mailto:${settings.contactEmail}`, color: "text-violet-600 bg-violet-50" },
   ];
 
   return (
     <>
       <PageHero
+        breadcrumb={<Breadcrumbs dark items={[{ name: "Home", href: "/" }, { name: "Contact", href: "/contact" }]} />}
         kicker="Get in Touch"
         title={`Contact ${settings.siteName}`}
         desc="Share a little about your project. Within 24 hours we come back with questions, ideas and a clear price. No pressure and no jargon."
@@ -58,6 +60,15 @@ export default async function ContactPage() {
               <span>
                 <span className="block text-sm text-slate-500">Working Hours</span>
                 <span className="block font-semibold text-slate-900">Monday to Saturday, 10:00 AM to 7:00 PM IST</span>
+              </span>
+            </div>
+            <div className="flex items-center gap-4 rounded-2xl border border-slate-200 bg-slate-50 p-5">
+              <span className="w-12 h-12 rounded-xl flex items-center justify-center text-slate-600 bg-white border border-slate-200">
+                <MapPin className="w-5 h-5" aria-hidden />
+              </span>
+              <span>
+                <span className="block text-sm text-slate-500">Service Area</span>
+                <span className="block font-semibold text-slate-900">{SERVICE_AREA}</span>
               </span>
             </div>
             <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">

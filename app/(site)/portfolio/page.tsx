@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import { prisma } from "@/lib/prisma";
-import { toProject } from "@/lib/projects";
+import { toPublicProject } from "@/lib/projects";
 import { getSiteSettings, whatsappHref } from "@/lib/site";
+import Breadcrumbs from "@/app/components/Breadcrumbs";
 import CtaBanner from "@/app/components/CtaBanner";
 import ProjectCard from "@/app/components/ProjectCard";
 import { container, h2, lead, PageHero } from "@/app/components/ui";
@@ -13,7 +14,7 @@ import PortfolioGrid from "./PortfolioGrid";
 export const metadata: Metadata = pageMetadata({
   title: "Our Work: Websites, Apps & Brand Projects | Meta Web Studio",
   description:
-    "See how Meta Web Studio designs and builds websites, apps and brands for fintech, retail, healthcare, mobility and B2B businesses.",
+    "See live websites Meta Web Studio has worked on, plus concept projects for clinics, real estate, retail, fintech and other businesses.",
   path: "/portfolio",
 });
 
@@ -22,23 +23,24 @@ export default async function PortfolioPage() {
     prisma.project.findMany({ orderBy: [{ order: "asc" }, { createdAt: "desc" }] }),
     getSiteSettings(),
   ]);
-  const all = rows.map(toProject);
-  // Real projects added in the admin panel belong with the live websites, not under "Concept designs".
+  const all = rows.map(toPublicProject);
+  // Real projects added in the admin panel belong with the live websites, not under "Concept projects".
   const clientProjects = all.filter((p) => !p.concept);
   const projects = all.filter((p) => p.concept);
 
   return (
     <>
       <PageHero
+        breadcrumb={<Breadcrumbs dark items={[{ name: "Home", href: "/" }, { name: "Portfolio", href: "/portfolio" }]} />}
         kicker="Recent Projects"
         title="Our Work"
-        desc="A look at projects where design, code and marketing came together. Each one walks through the challenge, what we built and how it turned out."
+        desc="Live websites we have worked on, followed by concept projects that show our approach for different kinds of businesses."
       />
       {LIVE_PROJECTS.length + clientProjects.length > 0 && (
         <section className="pt-16" aria-labelledby="live-projects-title">
           <div className={container}>
             <h2 id="live-projects-title" className={h2}>Live website projects</h2>
-            <p className={`mt-3 mb-10 max-w-3xl ${lead}`}>Real websites I have worked on. Each card says what my part was.</p>
+            <p className={`mt-3 mb-10 max-w-3xl ${lead}`}>Real websites we have worked on. Each card says what our part was.</p>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
               {LIVE_PROJECTS.map((p, i) => (
                 <LiveProjectCard key={p.url} project={p} priority={i < 3} />
@@ -52,8 +54,8 @@ export default async function PortfolioPage() {
       )}
       <section className="py-16" aria-labelledby="concept-designs-title">
         <div className={container}>
-          <h2 id="concept-designs-title" className={h2}>Concept designs</h2>
-          <p className={`mt-3 mb-10 max-w-3xl ${lead}`}>Sample designs I made to show how a project for each kind of business could look.</p>
+          <h2 id="concept-designs-title" className={h2}>Concept projects</h2>
+          <p className={`mt-3 mb-10 max-w-3xl ${lead}`}>Sample designs we made to show how a project for each kind of business could look.</p>
           {projects.length === 0 ? (
             <p className="p-10 rounded-2xl border border-slate-200 bg-slate-50 text-center text-slate-500">More projects are being added. Please check back soon.</p>
           ) : (

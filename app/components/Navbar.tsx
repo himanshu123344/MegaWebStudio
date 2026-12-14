@@ -19,12 +19,14 @@ const LINKS = [
 
 export default function Navbar({
   categories,
+  industries,
   siteName,
   ctaText,
   phone,
   whatsapp,
 }: {
   categories: NavCategory[];
+  industries: { href: string; label: string }[];
   siteName: string;
   ctaText: string;
   phone: string;
@@ -152,11 +154,21 @@ export default function Navbar({
                       ))}
                     </ul>
 
+                    {/* Industry pages */}
+                    <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-slate-200 px-8 py-4 text-sm">
+                      <span className="font-display font-bold text-slate-900">By industry</span>
+                      {industries.map(({ href, label }) => (
+                        <Link key={href} href={href} className="text-slate-600 transition-colors hover:text-violet-800">
+                          {label}
+                        </Link>
+                      ))}
+                    </div>
+
                     {/* Help strip */}
                     <div className="flex items-center justify-between gap-8 bg-slate-950 px-8 py-5 text-white">
                       <div>
                         <p className="font-display text-lg font-bold">Not sure which one you need?</p>
-                        <p className="mt-0.5 text-sm text-slate-300">Tell me about your business and I will suggest the right service, with a fixed price.</p>
+                        <p className="mt-0.5 text-sm text-slate-300">Tell us about your business and we will suggest the right service, with a fixed price.</p>
                       </div>
                       <div className="flex shrink-0 items-center gap-6 text-sm font-semibold">
                         <Link href="/services" className="text-slate-200 hover:text-white hover:underline underline-offset-4">
@@ -243,6 +255,11 @@ export default function Navbar({
                   </div>
                 )}
               </div>
+            ))}
+            {industries.map(({ href, label }) => (
+              <Link key={href} href={href} className="block px-3 py-2 text-slate-700">
+                {label}
+              </Link>
             ))}
           </div>
           {LINKS.map(({ href, label }) => (

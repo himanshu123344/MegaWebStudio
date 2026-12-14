@@ -1,3 +1,5 @@
+import { SERVICE_CONTENT } from "./content/services";
+
 /** Short positioning tag shown above each service title on cards. */
 export const SERVICE_TAGS: Record<string, string> = {
   "ecommerce-website-designing": "D2C Storefront UX",
@@ -48,7 +50,7 @@ export function toExplorerCategories(categories: CategoryWithServices[]) {
       id: s.id,
       slug: s.slug,
       title: s.title,
-      heroDesc: s.heroDesc,
+      heroDesc: SERVICE_CONTENT[s.slug]?.intro ?? s.heroDesc,
       image: s.ogImage,
       tag: serviceTag(s.slug, c.title),
       categorySlug: c.slug,

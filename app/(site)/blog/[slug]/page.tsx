@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/seo";
+import { pageMetadata, plainText } from "@/lib/seo";
 import { blogLinks } from "@/lib/related-links";
 import RelatedServices from "@/app/components/RelatedServices";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { cache, Fragment } from "react";
+import { Fragment } from "react";
 import { ArrowLeft, ArrowRight, CalendarDays, Clock } from "lucide-react";
-import { prisma } from "@/lib/prisma";
-import { formatDate, toBlogPost } from "@/lib/blog";
+import { blogFaqs, formatDate } from "@/lib/blog";
+import { getPublicPost, getPublicPosts } from "@/lib/public-posts";
 import { BUSINESS_ID, getSiteSettings, SITE_URL, whatsappHref } from "@/lib/site";
 import Breadcrumbs from "@/app/components/Breadcrumbs";
 import JsonLd from "@/app/components/JsonLd";
@@ -19,19 +19,14 @@ import { SOCIAL, SocialIcon, shownSocials } from "@/app/components/social";
 
 type Props = { params: Promise<{ slug: string }> };
 
-const getPost = cache(async (slug: string) => {
-  const row = await prisma.blogPost.findUnique({ where: { slug } });
-  return row && row.published ? toBlogPost(row) : null;
-});
-
 export async function generateStaticParams() {
-  const posts = await prisma.blogPost.findMany({ where: { published: true }, select: { slug: true } });
+  const posts = await getPublicPosts();
   return posts.map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const post = await getPost(slug);
+  const post = await getPublicPost(slug);
   if (!post) return {};
   const title = post.seoTitle || post.title;
   const description = post.seoDesc || post.excerpt;
@@ -99,12 +94,11 @@ const shortDate = (d: string) => new Date(d).toLocaleDateString("en-US", { year:
 
 export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params;
-  const [post, settings] = await Promise.all([getPost(slug), getSiteSettings()]);
+  const [post, settings] = await Promise.all([getPublicPost(slug), getSiteSettings()]);
   if (!post) notFound();
 
-  const recent = (
-    await prisma.blogPost.findMany({ where: { published: true, id: { not: post.id } }, orderBy: { createdAt: "desc" }, take: 4 })
-  ).map(toBlogPost);
+  const recent = (await getPublicPosts()).filter((p) => p.slug !== post.slug).slice(0, 4);
+  const faqs = blogFaqs(post.sections);
   const socials = shownSocials(settings.socialLinks);
   const updated = Date.parse(post.updatedAt) - Date.parse(post.createdAt) > 864e5;
   // Inline call-to-action boxes: one after roughly the first third, a second after two thirds on longer posts.
@@ -129,6 +123,15 @@ export default async function BlogPostPage({ params }: Props) {
           ...(post.coverImage ? { image: post.coverImage.startsWith("/") ? `${SITE_URL}${post.coverImage}` : post.coverImage } : {}),
         }}
       />
+      {faqs.length > 0 && (
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: plainText(f.answer) } })),
+          }}
+        />
+      )}
 
       {/* Title band */}
       <header className="bg-aurora-soft border-b border-violet-100/70">
@@ -152,7 +155,7 @@ export default async function BlogPostPage({ params }: Props) {
         <article className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-xl shadow-slate-200/50">
           {post.coverImage && (
             <div className="relative aspect-[16/9] bg-slate-100">
-              <CardImage src={post.coverImage} alt={post.title} sizes="(min-width: 1280px) 820px, (min-width: 1024px) 65vw, 100vw" priority />
+              <CardImage src={post.coverImage} alt={post.coverAlt ?? post.title} sizes="(min-width: 1280px) 820px, (min-width: 1024px) 65vw, 100vw" priority />
             </div>
           )}
 

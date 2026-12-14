@@ -14,7 +14,7 @@ Locally nothing changes: `npm run dev` keeps using `dev.db`.
 
 Open `/admin` → **Settings** and confirm everything is real:
 
-- [ ] Office address (currently "Sector 63, Noida…")
+- [ ] Service area text ("Serving Noida, Delhi NCR and all India"; there is no office address)
 - [ ] Phone, WhatsApp, email
 - [ ] Social links (currently placeholders like `https://linkedin.com`)
 - [ ] Homepage statistics (150+ projects, etc.)

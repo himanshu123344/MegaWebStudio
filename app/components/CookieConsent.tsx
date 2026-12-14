@@ -18,7 +18,7 @@ const CATEGORIES = [
   {
     key: "analytics",
     title: "Analytics",
-    desc: "Google Analytics, through Google Tag Manager. Shows which pages are visited, so I can improve the site. No data is sold.",
+    desc: "Google Analytics, through Google Tag Manager. Shows which pages are visited, so we can improve the site. No data is sold.",
   },
   {
     key: "marketing",
@@ -125,7 +125,7 @@ export default function CookieConsent() {
               <div>
                 <h2 className="font-display text-base font-bold text-slate-900">Cookies, your choice</h2>
                 <p className="mt-1 text-sm leading-relaxed text-slate-600">
-                  I use analytics cookies to see how the site is used, and marketing cookies only if you allow them. Nothing that tracks you loads
+                  We use analytics cookies to see how the site is used, and marketing cookies only if you allow them. Nothing that tracks you loads
                   until you choose.{" "}
                   <Link href="/privacy-policy#cookies" className="font-semibold text-violet-700 underline underline-offset-2">
                     Read more

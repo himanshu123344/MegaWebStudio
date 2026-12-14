@@ -172,16 +172,16 @@ We developed a logo with a sense of motion, a clean colour system built around e
     title: "ScalePulse: Building a B2B Lead Pipeline",
     seoTitle: "ScalePulse B2B Lead Generation Concept | Meta Web Studio",
     seoDesc:
-      "A combined website, SEO and Google Ads setup that built a steady pipeline of B2B enquiries. Concept design by Meta Web Studio.",
+      "A concept for a B2B lead generation setup that combines a website, SEO and Google Ads. Concept project by Meta Web Studio.",
     category: "Digital Marketing",
-    summary: "A combined website, SEO and Google Ads setup that built a steady pipeline of B2B enquiries.",
+    summary: "A concept for a B2B lead generation setup that combines a website, SEO and Google Ads.",
     description: `## The idea
 
-B2B buyers research for a long time before enquiring. ScalePulse needed a website and marketing system that earned trust and captured serious leads.
+B2B buyers research for a long time before enquiring. ScalePulse is an imagined B2B company that needs a website and marketing system to earn trust and capture serious leads.
 
 ## Our approach
 
-We built a focused website with service and industry pages, added in-depth content for search, and ran Google Ads on high-intent keywords with proper conversion tracking and a lead follow-up routine.
+We planned a focused website with service and industry pages, in-depth content for search, and Google Ads on high-intent keywords, with conversion tracking and a lead follow-up routine.
 
 ## What the concept includes
 

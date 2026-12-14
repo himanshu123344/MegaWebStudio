@@ -41,6 +41,19 @@ export function estimateReadTime(sections: BlogSection[], excerpt: string) {
   return `${Math.max(1, Math.round(words / 200))} min read`;
 }
 
+/** Questions and answers from the visible "Frequently asked questions" section, for FAQ structured data. */
+export function blogFaqs(sections: BlogSection[]) {
+  const body = sections.find((s) => s.heading.trim().toLowerCase() === "frequently asked questions")?.body.replace(/\r\n/g, "\n") ?? "";
+  return body
+    .split(/^### /m)
+    .slice(1)
+    .map((block) => {
+      const [question, ...answer] = block.split("\n");
+      return { question: question.trim(), answer: answer.join("\n").trim() };
+    })
+    .filter((f) => f.question && f.answer);
+}
+
 export function formatDate(d: Date | string) {
   return new Date(d).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
 }

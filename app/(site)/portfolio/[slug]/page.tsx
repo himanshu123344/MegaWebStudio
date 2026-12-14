@@ -7,7 +7,7 @@ import { notFound } from "next/navigation";
 import { cache } from "react";
 import { ArrowRight, ExternalLink, Lightbulb } from "lucide-react";
 import { prisma } from "@/lib/prisma";
-import { PROJECT_GRADIENTS, toProject } from "@/lib/projects";
+import { PROJECT_GRADIENTS, toPublicProject } from "@/lib/projects";
 import { BUSINESS_ID, getSiteSettings, SITE_URL, whatsappHref } from "@/lib/site";
 import Breadcrumbs from "@/app/components/Breadcrumbs";
 import JsonLd from "@/app/components/JsonLd";
@@ -20,7 +20,7 @@ type Props = { params: Promise<{ slug: string }> };
 
 const getProject = cache(async (slug: string) => {
   const row = await prisma.project.findUnique({ where: { slug } });
-  return row ? toProject(row) : null;
+  return row ? toPublicProject(row) : null;
 });
 
 export async function generateStaticParams() {
@@ -77,7 +77,7 @@ export default async function ProjectPage({ params }: Props) {
               <span className="inline-flex rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-sm font-semibold text-violet-200 backdrop-blur">{project.category}</span>
               {project.concept && (
                 <span className="inline-flex rounded-full border border-cyan-300/30 bg-cyan-400/15 px-4 py-1.5 text-sm font-semibold text-cyan-200 backdrop-blur">
-                  Concept design
+                  Concept project
                 </span>
               )}
             </div>
@@ -151,7 +151,7 @@ export default async function ProjectPage({ params }: Props) {
                 {project.concept ? (
                   <div>
                     <dt className="text-xs font-bold uppercase tracking-wider text-slate-500">Project type</dt>
-                    <dd className="mt-1 font-semibold text-slate-900">Concept design by Meta Web Studio</dd>
+                    <dd className="mt-1 font-semibold text-slate-900">Concept project by Meta Web Studio</dd>
                   </div>
                 ) : (
                   project.clientName && (

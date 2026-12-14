@@ -41,10 +41,9 @@ export function toProposal(r: ProposalRow): Proposal {
   };
 }
 
-export function proposalTotals(p: Pick<Proposal, "items" | "gstPercent">) {
-  const subtotal = p.items.reduce((n, i) => n + (Number.isFinite(i.price) ? i.price : 0), 0);
-  const gst = Math.round((subtotal * p.gstPercent) / 100);
-  return { subtotal, gst, total: subtotal + gst };
+/** The total is the sum of the items. The business is not GST registered, so no tax is added. */
+export function proposalTotals(p: Pick<Proposal, "items">) {
+  return { total: p.items.reduce((n, i) => n + (Number.isFinite(i.price) ? i.price : 0), 0) };
 }
 
 export const inr = (n: number) => `₹${n.toLocaleString("en-IN")}`;
@@ -94,9 +93,6 @@ export function validateProposalInput(body: unknown): { ok: true; data: ValidInp
     .filter((i) => i.title);
   if (!items.length) return { ok: false, error: "Add at least one line item." };
 
-  const gst = Number(b.gstPercent);
-  const gstPercent = Number.isInteger(gst) && gst >= 0 && gst <= 28 ? gst : 18;
-
   const vu = str(b.validUntil, 30);
   const validUntil = vu && !Number.isNaN(Date.parse(vu)) ? new Date(vu) : null;
 
@@ -110,7 +106,7 @@ export function validateProposalInput(body: unknown): { ok: true; data: ValidInp
       title,
       intro: str(b.intro, 3000),
       items: JSON.stringify(items),
-      gstPercent,
+      gstPercent: 0, // not GST registered; the column defaults to 18
       timeline: str(b.timeline, 300),
       terms: str(b.terms, 5000) || DEFAULT_TERMS,
       validUntil,

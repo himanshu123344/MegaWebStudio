@@ -9,7 +9,7 @@ Is doc me metawebstudio.in ke saare 41 pages ka unique content hai. Har page me 
 | Detail           | Jo maine use kiya                      | Action                                                        |
 | ---------------- | -------------------------------------- | ------------------------------------------------------------- |
 | Brand name       | Meta Web Studio                          | Site par ek hi naam rakho (abhi MegaWebStudio bhi dikhta hai) |
-| Location         | Sector 63, Noida, Uttar Pradesh, India | Footer wala address                                           |
+| Location         | Serving Noida, Delhi NCR and all India | Footer wala address                                           |
 | Phone / WhatsApp | +91 95402-26920                        | Site par jo number hai wahi                                   |
 | Email            | info@metawebstudio.in                 | Agar alag hai to replace karo                                 |
 
@@ -32,7 +32,7 @@ Zaroori baatein:
 
 **Hero buttons:** Get a Free Quote | Chat on WhatsApp
 
-**Trust line under buttons:** Based in Sector 63, Noida. Working with businesses across India, the USA, the UK and Europe.
+**Trust line under buttons:** Serving Noida, Delhi NCR and all India, plus the USA, the UK and Europe.
 
 ### What We Do (H2: Web, App and Marketing Services Under One Roof)
 
@@ -129,7 +129,7 @@ Tell us what you need and we will reply within 24 hours with a clear plan and qu
 
 **Our strengths:** WordPress and custom development, Next.js and React web apps, eCommerce, mobile apps, SEO and paid advertising.
 
-**Where we are:** Sector 63, Noida, Uttar Pradesh. We serve clients across India and work remotely with businesses in the USA, UK and Europe.
+**Where we are:** Serving Noida, Delhi NCR and all India. We also work remotely with businesses in the USA, UK and Europe.
 
 **CTA:** Want to know if we are the right fit? Book a free 20-minute call.
 
@@ -155,7 +155,7 @@ Tell us what you need and we will reply within 24 hours with a clear plan and qu
 | Google or Meta Ads management (monthly) | ₹10,000              | $180                 | Setup, creatives, optimisation, report (ad spend extra)   |
 | Social media management (monthly)       | ₹12,000              | $200                 | Content calendar, posts, community, report                |
 
-**Note under table:** Prices exclude GST and third-party costs such as domain, hosting, paid plugins and ad spend.
+**Note under table:** Prices exclude third-party costs such as domain, hosting, paid plugins and ad spend.
 
 **FAQ on this page:**
 
@@ -181,7 +181,7 @@ Tell us what you need and we will reply within 24 hours with a clear plan and qu
 
 - Phone and WhatsApp: +91 95402-26920
 - Email: info@metawebstudio.in
-- Address: Sector 63, Noida, Uttar Pradesh, India
+- Service area: Serving Noida, Delhi NCR and all India
 - Working hours: Monday to Saturday, 10:00 AM to 7:00 PM IST
 
 **What happens next:** 1. We read your message. 2. We call or message you to understand the goal. 3. You receive a fixed quote and timeline.
@@ -1061,7 +1061,7 @@ Ye general drafts hain. Live karne se pehle kisi lawyer se check karwa lena.
 
 **Last updated:** December 2026
 
-**Who we are:** Meta Web Studio, Sector 63, Noida, Uttar Pradesh, India. Contact: info@metawebstudio.in.
+**Who we are:** Meta Web Studio, serving Noida, Delhi NCR and all India. Contact: info@metawebstudio.in.
 
 **Information we collect:** Details you give us through forms, email, phone or WhatsApp, such as name, email, phone number, company and project details. We also collect basic usage data such as pages visited, device type and approximate location through analytics tools and cookies.
 
@@ -1089,7 +1089,7 @@ Ye general drafts hain. Live karne se pehle kisi lawyer se check karwa lena.
 
 **Services:** We provide web design, development, graphic design, app development and digital marketing services as described in each written quote or agreement.
 
-**Quotes and payment:** Work begins after you approve a written quote and pay the agreed advance. Remaining payments follow the milestones in the quote. Prices exclude GST and third-party costs unless stated.
+**Quotes and payment:** Work begins after you approve a written quote and pay the agreed advance. Remaining payments follow the milestones in the quote. Prices exclude third-party costs unless stated.
 
 **Client responsibilities:** You agree to provide content, images and feedback on time and to own or have permission to use the material you supply.
 

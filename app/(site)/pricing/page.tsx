@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { pageMetadata, plainText } from "@/lib/seo";
-import { PRICING_PLANS } from "@/lib/content/pricing";
+import { planPrice, PRICING_PLANS } from "@/lib/content/pricing";
 import { hasAmount } from "@/lib/pricing";
 import { BUSINESS_ID, getSiteSettings, SITE_URL, whatsappHref } from "@/lib/site";
+import Breadcrumbs from "@/app/components/Breadcrumbs";
+import RichText from "@/app/components/RichText";
 import JsonLd from "@/app/components/JsonLd";
 import CtaBanner from "@/app/components/CtaBanner";
 import { FaqAccordion } from "@/app/components/HomeInteractive";
@@ -11,11 +13,14 @@ import { container, PageHero } from "@/app/components/ui";
 import PricingTable, { type PricingGroup } from "./PricingTable";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Website Design & SEO Pricing in India | Meta Web Studio",
+  title: "Website Design Price in India | Meta Web Studio",
   description:
-    "Clear starting prices for website design, eCommerce, mobile apps, SEO and ads in INR and USD. Fixed quotes, no hidden charges. Get your custom quote.",
+    `Website design price in India: 5-page sites from ${planPrice("Starter")}, business websites from ${planPrice("Business Website")}, online stores from ${planPrice("eCommerce Website")}. Fixed written quotes.`,
   path: "/pricing",
 });
+
+const GUIDES =
+  "Planning your budget? Read our guides to [website development cost in India](/blog/website-development-cost-india) and [eCommerce website development cost in India](/blog/ecommerce-website-development-cost-india). To see what each service covers, visit [website designing](/services/website-designing), [WordPress development](/services/website-development/wordpress-website-development) and [SEO services](/services/digital-marketing/search-engine-optimization).";
 
 export default async function PricingPage() {
   const settings = await getSiteSettings();
@@ -54,9 +59,10 @@ export default async function PricingPage() {
         }}
       />
       <PageHero
+        breadcrumb={<Breadcrumbs dark items={[{ name: "Home", href: "/" }, { name: "Pricing", href: "/pricing" }]} />}
         kicker="Pricing"
-        title="Clear, Upfront Pricing for Websites, Apps and Marketing"
-        desc="Every project has its own scope, so the final figure depends on what you need. These starting prices give you a fair idea, and you always get a fixed written quote before work begins."
+        title="Website Design Price in India, Clear and Upfront"
+        desc={`Our website design price in India starts from ${planPrice("Starter")} for a 5-page site, ${planPrice("Business Website")} for a business website and ${planPrice("eCommerce Website")} for an online store. You will also find prices for apps, branding, SEO and ads. These are starting prices, and you always get a fixed written quote before work begins.`}
       />
       <section className="py-16">
         <div className={container}>
@@ -66,8 +72,9 @@ export default async function PricingPage() {
             <p className="text-center text-slate-500">Pricing is available on request. Please contact us.</p>
           )}
           <p className="text-center text-sm text-slate-500 mt-12">
-            Prices exclude GST and third-party costs such as domain, hosting, paid plugins and ad spend.
+            Prices exclude third-party costs such as domain, hosting, paid plugins and ad spend.
           </p>
+          <RichText text={GUIDES} className="mx-auto mt-6 max-w-3xl text-center text-slate-600 leading-relaxed" />
         </div>
       </section>
       <section className="py-16 bg-slate-50 border-y border-slate-200">

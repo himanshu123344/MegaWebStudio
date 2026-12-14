@@ -8,12 +8,12 @@ const body = DM_Sans({ subsets: ["latin"], display: "swap", variable: "--font-bo
 const display = Sora({ subsets: ["latin"], display: "swap", variable: "--font-heading" });
 
 const DESCRIPTION =
-  "Looking for a website development company? Meta Web Studio builds business websites, WordPress and eCommerce stores, with SEO. Get a free quote.";
+  "Website development company in India for business websites, WordPress, online stores and SEO. Work directly with our small team. Get a free quote.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Website Development Company for Business | Meta Web Studio",
+    default: "Website Development Company in India | Meta Web Studio",
     template: "%s | Meta Web Studio",
   },
   description: DESCRIPTION,
@@ -22,12 +22,12 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "Meta Web Studio",
     locale: "en_IN",
-    title: "Website Development Company for Business | Meta Web Studio",
+    title: "Website Development Company in India | Meta Web Studio",
     description: DESCRIPTION,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Website Development Company for Business | Meta Web Studio",
+    title: "Website Development Company in India | Meta Web Studio",
     description: DESCRIPTION,
   },
   robots: { index: true, follow: true },

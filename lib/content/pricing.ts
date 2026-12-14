@@ -182,3 +182,10 @@ export const PRICING_PLANS: { category: string; plans: Plan[] }[] = [
 
 /** Every plan in page order. */
 export const PLANS = PRICING_PLANS.flatMap(({ category, plans }) => plans.map((p) => ({ category, ...p })));
+
+/** Starting price (INR) of one plan, so copy elsewhere always matches /pricing. Throws at build time if the plan is renamed. */
+export function planPrice(tier: string) {
+  const plan = PLANS.find((p) => p.tier === tier);
+  if (!plan) throw new Error(`Unknown pricing plan: ${tier}`);
+  return plan.inr;
+}

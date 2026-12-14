@@ -1,4 +1,5 @@
 import type { Project as ProjectRow } from "@prisma/client";
+import { PROJECT_SEO } from "./content/seo-overrides";
 import { isSafeUrl, parseJson, slugify, str } from "./json";
 
 /** A measured outcome, e.g. { value: "+65%", label: "organic traffic in 6 months" }. Real numbers only. */
@@ -21,6 +22,11 @@ export function toProject(row: ProjectRow): Project {
     createdAt: row.createdAt.toISOString(),
     updatedAt: row.updatedAt.toISOString(),
   };
+}
+
+/** A project as visitors see it: the database row with any copy from lib/content/seo-overrides.ts on top. */
+export function toPublicProject(row: ProjectRow): Project {
+  return { ...toProject(row), ...PROJECT_SEO[row.slug] };
 }
 
 export type ProjectInput = {

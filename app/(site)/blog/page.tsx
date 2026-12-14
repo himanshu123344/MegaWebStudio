@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
-import { prisma } from "@/lib/prisma";
-import { toBlogPost } from "@/lib/blog";
+import { getPublicPosts } from "@/lib/public-posts";
+import Breadcrumbs from "@/app/components/Breadcrumbs";
 import BlogCard from "@/app/components/BlogCard";
 import { container, PageHero } from "@/app/components/ui";
 
@@ -13,11 +13,12 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default async function BlogPage() {
-  const posts = (await prisma.blogPost.findMany({ where: { published: true }, orderBy: { createdAt: "desc" } })).map(toBlogPost);
+  const posts = await getPublicPosts();
 
   return (
     <>
       <PageHero
+        breadcrumb={<Breadcrumbs dark items={[{ name: "Home", href: "/" }, { name: "Blog", href: "/blog" }]} />}
         kicker="The Blog"
         title="Ideas and Guides to Grow Online"
         desc="Short, useful articles on web design, SEO and digital marketing, written for small and growing businesses. Only what actually works."

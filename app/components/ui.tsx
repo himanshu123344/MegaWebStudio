@@ -79,10 +79,11 @@ export function DarkBanner({ as: Tag = "section", children }: { as?: "section" |
 }
 
 /** Page header used at the top of inner pages. */
-export function PageHero({ kicker, title, desc, children }: { kicker: string; title: React.ReactNode; desc?: React.ReactNode; children?: React.ReactNode }) {
+export function PageHero({ breadcrumb, kicker, title, desc, children }: { breadcrumb?: React.ReactNode; kicker: string; title: React.ReactNode; desc?: React.ReactNode; children?: React.ReactNode }) {
   return (
     <DarkBanner>
       <div className={`${container} py-16 sm:py-24`}>
+        {breadcrumb && <div className="mb-8">{breadcrumb}</div>}
         <div className="max-w-3xl">
           <p className={`${eyebrowDark} animate-fade-up`}>{kicker}</p>
           <h1 className="font-display text-4xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight mt-4">{title}</h1>

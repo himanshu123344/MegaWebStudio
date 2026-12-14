@@ -163,7 +163,7 @@ function Form({
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
-        setError(data.error || "Something went wrong. Please try again, or call or WhatsApp me directly.");
+        setError(data.error || "Something went wrong. Please try again, or call or WhatsApp us directly.");
         setStatus("idle");
         setToken("");
         setAttempt((n) => n + 1);
@@ -186,9 +186,9 @@ function Form({
     return (
       <div className="py-12 text-center space-y-4" role="status">
         <CheckCircle2 className="w-14 h-14 text-emerald-500 mx-auto" aria-hidden />
-        <h2 className="font-display text-2xl font-bold text-slate-900">Thanks, your message reached me!</h2>
+        <h2 className="font-display text-2xl font-bold text-slate-900">Thanks, your message reached us!</h2>
         <p className="text-slate-600 max-w-md mx-auto">
-          I will reply within 24 hours. If you added your email, a confirmation is on its way (check the spam folder just in case).
+          We will reply within 24 hours. If you added your email, a confirmation is on its way (check the spam folder just in case).
         </p>
         <button
           type="button"
@@ -271,7 +271,7 @@ function Form({
       {!compact && (
       <div>
         <label htmlFor={id("message")} className={labelCls}>
-          Anything I should know? <span className="font-normal text-slate-400">(optional)</span>
+          Anything we should know? <span className="font-normal text-slate-400">(optional)</span>
         </label>
         <textarea
           id={id("message")}
@@ -296,7 +296,7 @@ function Form({
         {status === "sending" ? "Sending..." : submitLabel}
       </button>
       <p className="text-xs text-slate-500 text-center">
-        Only name, phone and service are required. I reply within 24 hours and never share your details.
+        Only name, phone and service are required. We reply within 24 hours and never share your details.
       </p>
     </form>
   );

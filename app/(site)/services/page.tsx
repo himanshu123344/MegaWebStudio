@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import { getCategories, getSiteSettings, whatsappHref } from "@/lib/site";
 import { toExplorerCategories } from "@/lib/service-meta";
+import Breadcrumbs from "@/app/components/Breadcrumbs";
 import ServicesExplorer from "@/app/components/ServicesExplorer";
 import CtaBanner from "@/app/components/CtaBanner";
 import { container, PageHero } from "@/app/components/ui";
@@ -9,7 +10,7 @@ import { container, PageHero } from "@/app/components/ui";
 export const metadata: Metadata = pageMetadata({
   title: "Services: Web, Apps, Design & Marketing | Meta Web Studio",
   description:
-    "Explore Meta Web Studio services: website design and development, mobile apps, graphic design and digital marketing. One developer, clear pricing.",
+    "Explore Meta Web Studio services: website design and development, mobile apps, graphic design and digital marketing. One team, clear pricing.",
   path: "/services",
 });
 
@@ -20,9 +21,10 @@ export default async function AllServicesPage() {
   return (
     <>
       <PageHero
+        breadcrumb={<Breadcrumbs dark items={[{ name: "Home", href: "/" }, { name: "Services", href: "/services" }]} />}
         kicker="What We Offer"
         title="Web Design, Development and Digital Marketing Services"
-        desc="A new website, a mobile app or a steady flow of leads from Google: I handle every stage. Choose a single service or bundle a few into one plan, all run by me."
+        desc="A new website, a mobile app or a steady flow of leads from Google: we handle every stage. Choose a single service or bundle a few into one plan, all run by our team."
       />
       <section className="py-16">
         <div className={container}>

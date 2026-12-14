@@ -28,7 +28,7 @@ export default function ProjectCard({ project, index, priority = false }: { proj
           <span className={`px-3 py-1 rounded-full text-xs font-bold ${TAG_COLORS[index % TAG_COLORS.length]}`}>{project.category}</span>
           {project.concept ? (
             <span className="shrink-0 rounded-full border border-cyan-200 bg-cyan-50 px-2.5 py-0.5 text-[11px] font-bold text-cyan-700" title="Our own sample design, not a client project">
-              Concept design
+              Concept project
             </span>
           ) : (
             project.clientName && <span className="text-xs text-slate-400 truncate">{project.clientName}</span>

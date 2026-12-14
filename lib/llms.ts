@@ -1,10 +1,12 @@
 import { includedFeatures, priceText } from "./pricing";
 import { HOME_FAQS, PRICING_FAQS } from "@/app/components/home-data";
 import { CATEGORY_CONTENT, SERVICE_CONTENT, type ContentSection } from "./content/services";
+import { INDUSTRY_PAGES } from "./content/industries";
 import { PLANS } from "./content/pricing";
-import { parseJson } from "./json";
+import { toPublicProject } from "./projects";
+import { getPublicPosts } from "./public-posts";
 import { prisma } from "./prisma";
-import { getCategories, getSiteSettings, SITE_URL } from "./site";
+import { getCategories, getSiteSettings, SERVICE_AREA, SITE_URL } from "./site";
 import { sortServices } from "./service-meta";
 
 /** Site content as Markdown for AI assistants (the llms.txt format, https://llmstxt.org). */
@@ -16,10 +18,10 @@ async function load() {
   const [settings, categories, posts, projects] = await Promise.all([
     getSiteSettings(),
     getCategories(),
-    prisma.blogPost.findMany({ where: { published: true }, orderBy: { createdAt: "desc" } }),
+    getPublicPosts(),
     prisma.project.findMany({ orderBy: [{ order: "asc" }, { createdAt: "desc" }] }),
   ]);
-  return { settings, categories, plans: PLANS, posts, projects };
+  return { settings, categories, plans: PLANS, posts, projects: projects.map(toPublicProject) };
 }
 type Data = Awaited<ReturnType<typeof load>>;
 
@@ -29,7 +31,7 @@ function intro({ settings }: Data) {
 > ${settings.siteName} is an independent web studio with a small team. It offers website design and development, eCommerce stores, mobile apps, graphic design, SEO and paid ads for small and growing businesses.
 
 - You speak directly with the people doing the work, with no middleman.
-- Projects are taken up for businesses in India, and enquiries from the UK are welcome. Calls, reviews and updates happen online.
+- ${SERVICE_AREA}. Enquiries from the UK are welcome. Calls, reviews and updates happen online.
 - Contact: ${settings.contactPhone}, ${settings.contactEmail}. Enquiries get a reply within 24 hours.
 - Hours: Monday to Saturday, 10 AM to 7 PM IST.
 - Languages: English and Hindi.
@@ -68,6 +70,10 @@ ${priceLines(d)}
 
 ${services}
 
+## By industry
+
+${INDUSTRY_PAGES.map((p) => link(p.title, `/industries/${p.slug}`, p.seoDesc)).join("\n")}
+
 ## Guides
 
 ${d.posts.map((p) => link(p.title, `/blog/${p.slug}`, p.excerpt)).join("\n")}
@@ -75,7 +81,7 @@ ${d.posts.map((p) => link(p.title, `/blog/${p.slug}`, p.excerpt)).join("\n")}
 ## Optional
 
 ${[
-  ...d.projects.map((p) => link(p.title, `/portfolio/${p.slug}`, `${p.concept ? "Concept design. " : ""}${p.summary}`)),
+  ...d.projects.map((p) => link(p.title, `/portfolio/${p.slug}`, `${p.concept ? "Concept project. " : ""}${p.summary}`)),
   link("Privacy policy", "/privacy-policy"),
   link("Terms", "/terms"),
 ].join("\n")}
@@ -118,8 +124,7 @@ export async function llmsFull() {
   // Article headings become level 4 so they sit under the article title.
   const articles = d.posts
     .map((p) => {
-      const sections = parseJson<{ heading: string; body: string }[]>(p.sections, []);
-      return [`### ${p.title}`, `${SITE_URL}/blog/${p.slug} (by ${p.author})`, p.excerpt, ...sections.map((s) => [s.heading && `#### ${s.heading}`, s.body.replace(/^#{2,3} /gm, "##### ")].filter(Boolean).join("\n\n"))].join("\n\n");
+      return [`### ${p.title}`, `${SITE_URL}/blog/${p.slug} (by ${p.author})`, p.excerpt, ...p.sections.map((s) => [s.heading && `#### ${s.heading}`, s.body.replace(/^#{2,3} /gm, "##### ")].filter(Boolean).join("\n\n"))].join("\n\n");
     })
     .join("\n\n");
 

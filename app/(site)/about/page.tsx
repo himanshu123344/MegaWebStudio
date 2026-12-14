@@ -4,6 +4,7 @@ import Link from "next/link";
 import { CheckCircle2, Handshake, UserRound, Video, Wrench } from "lucide-react";
 import { getCategories, getSiteSettings, whatsappHref } from "@/lib/site";
 import { OWNER } from "@/lib/owner";
+import Breadcrumbs from "@/app/components/Breadcrumbs";
 import CtaBanner from "@/app/components/CtaBanner";
 import { SOCIAL, SocialIcon, shownSocials } from "@/app/components/social";
 import { brandGradient, card, container, eyebrow, gradientText, h2, SectionHeading } from "@/app/components/ui";
@@ -47,6 +48,9 @@ export default async function AboutPage() {
       {/* Founder */}
       <section className="pt-10 sm:pt-14">
         <div className={container}>
+          <div className="mb-6">
+            <Breadcrumbs items={[{ name: "Home", href: "/" }, { name: "About", href: "/about" }]} />
+          </div>
           <div className="grid items-center gap-10 rounded-3xl border border-slate-200 bg-aurora p-7 shadow-sm sm:p-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16 lg:p-16">
             <div className="flex flex-col items-center">
               <span
@@ -67,12 +71,12 @@ export default async function AboutPage() {
               <p className={eyebrow}>Founder &amp; Developer</p>
               <h1 className="mt-4 font-display text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 leading-[1.1]">Himanshu Verma</h1>
               <p className="mt-6 text-lg text-slate-700 leading-relaxed">
-                I&apos;m the developer behind Meta Web Studio. I have 6+ years of experience and have delivered 40+ client websites for
+                I&apos;m the developer behind Meta Web Studio. I have 2+ years of experience and have delivered 40+ client websites for
                 businesses in the US, UK and Europe, using WordPress, WooCommerce and Next.js.
               </p>
               <p className="mt-4 text-lg text-slate-700 leading-relaxed">
-                You deal with me directly, from the first call to launch. I agree the price upfront, keep you updated, and stay available
-                after go-live.
+                You deal directly with our team, from the first call to launch. We agree the price upfront, keep you updated, and stay
+                available after go-live.
               </p>
               {socials.length > 0 && (
                 <ul className="mt-6 flex flex-wrap gap-2.5">
@@ -100,7 +104,7 @@ export default async function AboutPage() {
         <div className={container}>
           <SectionHeading
             center
-            kicker="How I Help"
+            kicker="How We Help"
             title={
               <>
                 Clear Help at <span className={gradientText}>Every Step</span>
@@ -164,7 +168,7 @@ export default async function AboutPage() {
               <span className="w-11 h-11 rounded-xl flex items-center justify-center text-white bg-gradient-to-br from-indigo-500 via-violet-500 to-fuchsia-500">
                 <Wrench className="w-5 h-5" aria-hidden />
               </span>
-              <h2 className="text-lg font-bold text-slate-900">Skills I work with</h2>
+              <h2 className="text-lg font-bold text-slate-900">Skills we work with</h2>
             </div>
             <ul className="mt-5 flex flex-wrap gap-2">
               {OWNER.skills.map((s) => (
@@ -182,7 +186,7 @@ export default async function AboutPage() {
               <span className="w-12 h-12 rounded-xl flex items-center justify-center text-violet-600 bg-violet-50">
                 <CheckCircle2 className="w-6 h-6" aria-hidden />
               </span>
-              <h2 className="mt-5 text-xl font-bold text-slate-900">What I stand for</h2>
+              <h2 className="mt-5 text-xl font-bold text-slate-900">What we stand for</h2>
               <ul className="mt-4 space-y-3 text-slate-600 leading-relaxed">
                 {BELIEFS.map((b) => (
                   <li key={b} className="flex gap-3">
@@ -196,9 +200,9 @@ export default async function AboutPage() {
               <span className="w-12 h-12 rounded-xl flex items-center justify-center text-violet-600 bg-violet-50">
                 <Handshake className="w-6 h-6" aria-hidden />
               </span>
-              <h2 className="mt-5 text-xl font-bold text-slate-900">Working with me</h2>
+              <h2 className="mt-5 text-xl font-bold text-slate-900">Working with us</h2>
               <p className="mt-4 text-slate-600 leading-relaxed">
-                You deal with me directly on WhatsApp, phone and email. Scope and price are fixed in writing before I start, and at handover
+                You deal with us directly on WhatsApp, phone and email. Scope and price are fixed in writing before we start, and at handover
                 you get full ownership of your website, domain and data.
               </p>
             </div>
@@ -206,7 +210,7 @@ export default async function AboutPage() {
               <span className="w-12 h-12 rounded-xl flex items-center justify-center text-emerald-600 bg-emerald-50">
                 <UserRound className="w-6 h-6" aria-hidden />
               </span>
-              <h2 className="mt-5 text-xl font-bold text-slate-900">Who I work with</h2>
+              <h2 className="mt-5 text-xl font-bold text-slate-900">Who we work with</h2>
               <p className="mt-4 text-slate-600 leading-relaxed">
                 Small and growing businesses that want a website which brings in customers, and owners who prefer a small, reliable team over
                 a large agency.
@@ -220,7 +224,7 @@ export default async function AboutPage() {
             </span>
             <div>
               <h2 className="text-xl font-bold text-slate-900">Clients across India</h2>
-              <p className="mt-1.5 text-slate-600 leading-relaxed">I work remotely by phone, WhatsApp and video call, so it does not matter which city you are in.</p>
+              <p className="mt-1.5 text-slate-600 leading-relaxed">We work remotely by phone, WhatsApp and video call, so it does not matter which city you are in.</p>
             </div>
           </div>
         </div>
@@ -229,7 +233,7 @@ export default async function AboutPage() {
       <section className="py-20 bg-aurora-soft">
         <div className={container}>
           <p className={eyebrow}>Services</p>
-          <h2 className={`${h2} mt-3 mb-10`}>What I Can Build for You</h2>
+          <h2 className={`${h2} mt-3 mb-10`}>What We Can Build for You</h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
             {categories.map((c) => (
               <Link key={c.id} href={`/services/${c.slug}`} className={`${card} p-6 hover:border-violet-300 hover:shadow-md transition`}>
@@ -244,7 +248,7 @@ export default async function AboutPage() {
 
       <CtaBanner
         title="Wondering if we are a good match?"
-        desc="Grab a free 20-minute call. I will hear your goals, share what I would do and give you an honest idea of the cost."
+        desc="Grab a free 20-minute call. We will hear your goals, share what we would do and give you an honest idea of the cost."
         cta="Schedule a Call"
         whatsapp={whatsappHref(settings.whatsappNumber)}
       />

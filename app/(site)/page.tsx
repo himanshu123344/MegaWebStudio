@@ -37,17 +37,17 @@ import { HOME_FAQS, HOME_PARTNER_COPY } from "@/app/components/home-data";
 import { card, container, SectionHeading } from "@/app/components/ui";
 import { prisma } from "@/lib/prisma";
 import { businessSchema } from "@/lib/business-schema";
-import { getCategories, getNavCategories, getSiteSettings, whatsappHref } from "@/lib/site";
+import { getCategories, getNavCategories, getSiteSettings, SERVICE_AREA, whatsappHref } from "@/lib/site";
 import { shownSocials } from "@/app/components/social";
-import { PROJECT_GRADIENTS, toProject, type Project } from "@/lib/projects";
-import { toBlogPost } from "@/lib/blog";
+import { PROJECT_GRADIENTS, toPublicProject, type Project } from "@/lib/projects";
+import { getPublicPosts } from "@/lib/public-posts";
 import { toTestimonial } from "@/lib/testimonials";
 import { toExplorerCategories } from "@/lib/service-meta";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Website Development Company for Business | Meta Web Studio",
+  title: "Website Development Company in India | Meta Web Studio",
   description:
-    "Looking for a website development company? Meta Web Studio builds business websites, WordPress and eCommerce stores, with SEO. Get a free quote.",
+    "Website development company in India for business websites, WordPress, online stores and SEO. Work directly with our small team. Get a free quote.",
   path: "/",
 });
 
@@ -60,8 +60,8 @@ const PROCESS = [
 
 const WHY = [
   {
-    title: "Direct communication with the person building your website",
-    desc: "You speak with me from kickoff to launch. Your project never bounces between people or agencies.",
+    title: "Direct communication with the people building your website",
+    desc: "You speak with our team from kickoff to launch. Your project is never passed on to another agency.",
     Icon: Layers,
   },
   {
@@ -84,9 +84,9 @@ const WHY = [
 // Desktop columns for the stats band, so 1–4 stats always fill the row.
 const STAT_COLS: Record<number, string> = { 1: "lg:grid-cols-1", 2: "lg:grid-cols-2", 3: "lg:grid-cols-3", 4: "lg:grid-cols-4" };
 
-const INDUSTRIES = [
-  { name: "Healthcare & Clinics", desc: "Online appointments, doctor pages and near-me search visibility.", Icon: HeartPulse, tint: "from-rose-500 to-pink-500" },
-  { name: "Real Estate", desc: "Project microsites, enquiry capture and site-visit campaigns.", Icon: Building2, tint: "from-amber-500 to-orange-500" },
+const INDUSTRIES: { name: string; href?: string; desc: string; Icon: typeof HeartPulse; tint: string }[] = [
+  { name: "Healthcare & Clinics", href: "/industries/clinic-website-design", desc: "Online appointments, doctor pages and near-me search visibility.", Icon: HeartPulse, tint: "from-rose-500 to-pink-500" },
+  { name: "Real Estate", href: "/industries/real-estate-website-design", desc: "Project microsites, enquiry capture and site-visit campaigns.", Icon: Building2, tint: "from-amber-500 to-orange-500" },
   { name: "Education", desc: "Course listings, admission forms and student login areas.", Icon: GraduationCap, tint: "from-sky-500 to-indigo-600" },
   { name: "eCommerce & Fashion", desc: "Shops with UPI checkout and product catalogue ads.", Icon: ShoppingBag, tint: "from-violet-500 to-purple-600" },
   { name: "Fintech", desc: "Clear dashboards, smooth sign-ups and design that earns trust.", Icon: Landmark, tint: "from-emerald-500 to-teal-600" },
@@ -110,7 +110,7 @@ function FeaturedProjectLarge({ p }: { p: Project }) {
       <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/60 to-transparent" aria-hidden />
       <div className="relative">
         <span className="inline-block rounded-full bg-white/15 backdrop-blur px-3 py-1 text-xs font-bold">{p.category}</span>
-        {p.concept && <span className="ml-2 inline-block rounded-full bg-cyan-400/20 backdrop-blur px-3 py-1 text-xs font-bold text-cyan-200">Concept design</span>}
+        {p.concept && <span className="ml-2 inline-block rounded-full bg-cyan-400/20 backdrop-blur px-3 py-1 text-xs font-bold text-cyan-200">Concept project</span>}
         <h3 className="mt-4 text-3xl sm:text-4xl font-bold leading-tight max-w-xl">{p.title}</h3>
         <p className="mt-3 max-w-xl text-slate-300 leading-relaxed">{p.summary}</p>
         {!p.concept && p.results.length > 0 && (
@@ -175,19 +175,19 @@ function FeaturedProjectSmall({ p, index }: { p: Project; index: number }) {
 }
 
 export default async function HomePage() {
-  const [settings, categories, navCategories, projectRows, postRows, reviewRows] = await Promise.all([
+  const [settings, categories, navCategories, projectRows, allPosts, reviewRows] = await Promise.all([
     getSiteSettings(),
     getCategories(),
     getNavCategories(),
     prisma.project.findMany({ where: { featured: true }, orderBy: [{ order: "asc" }, { createdAt: "desc" }], take: 3 }),
-    prisma.blogPost.findMany({ where: { published: true }, orderBy: { createdAt: "desc" }, take: 3 }),
+    getPublicPosts(),
     prisma.testimonial.findMany({ where: { published: true }, orderBy: [{ order: "asc" }, { createdAt: "desc" }], take: 12 }),
   ]);
 
-  const projects = projectRows.map(toProject);
+  const projects = projectRows.map(toPublicProject);
   // The results heading only appears once real, measured numbers are filled in for a featured project.
   const hasResults = projects.some((p) => !p.concept && p.results.length > 0);
-  const posts = postRows.map(toBlogPost);
+  const posts = allPosts.slice(0, 3);
   const reviews = reviewRows.map(toTestimonial);
   const explorer = toExplorerCategories(categories);
   const wa = whatsappHref(settings.whatsappNumber);
@@ -222,11 +222,11 @@ export default async function HomePage() {
                 Websites · Apps · SEO · Paid Ads
               </span>
               <h1 className="mt-7 font-display text-[2.25rem] sm:text-[2.85rem] font-extrabold tracking-tight text-slate-900 leading-[1.05]">
-                Looking for a Website Development Company? Work Directly With <span className="text-gradient">Your Developer</span>
+                Website Development Company in India for <span className="text-gradient">Growing Businesses</span>
               </h1>
               <p className="mt-6 text-lg text-slate-600 leading-relaxed max-w-xl animate-fade-up [animation-delay:120ms]">
-                Meta Web Studio builds fast, mobile-friendly websites for growing businesses. If you are comparing a website development
-                company or a website designing company, here you speak to the people who actually build your site.
+                Meta Web Studio is a website development company in India. We design and build fast, mobile-friendly websites, and you speak
+                directly to the people who work on yours.
               </p>
               <div className="mt-9 flex flex-wrap gap-3.5 animate-fade-up [animation-delay:220ms]">
                 <Link
@@ -252,8 +252,7 @@ export default async function HomePage() {
                 ))}
               </ul>
               <p className="mt-6 flex items-start gap-2 text-sm text-slate-500 max-w-xl animate-fade-up [animation-delay:400ms]">
-                Meta Web Studio takes up projects for businesses in India and is open to enquiries from the UK. Calls, reviews and updates can
-                all happen online.
+                {SERVICE_AREA}, and open to enquiries from the UK. Calls, reviews and updates can all happen online.
               </p>
             </div>
 
@@ -360,12 +359,12 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* SEO INTRO — who I am, with links into every service area */}
+      {/* SEO INTRO — who we are, with links into every service area */}
       <section className="pb-24" aria-labelledby="partner-title">
         <div className={container}>
           <div className="grid lg:grid-cols-12 gap-10 rounded-3xl border border-violet-100 bg-aurora-soft p-8 sm:p-12">
             <h2 id="partner-title" className="lg:col-span-4 font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 leading-tight">
-              A web design company experience, without the layers
+              A website designing company in India, without the layers
             </h2>
             <RichText text={HOME_PARTNER_COPY} className="lg:col-span-8 text-lg text-slate-600 leading-relaxed" />
           </div>
@@ -469,7 +468,7 @@ export default async function HomePage() {
       {/* WHY + INDUSTRIES */}
       <section className="py-24 bg-aurora-soft">
         <div className={container}>
-          <SectionHeading center kicker="Why Me" title={`Why choose ${settings.siteName}`} />
+          <SectionHeading center kicker="Why Us" title={`Why choose ${settings.siteName}`} />
           <div className="flex flex-wrap justify-center gap-5 *:w-full sm:*:w-[calc(50%-0.625rem)] xl:*:w-[calc(25%-0.9375rem)]">
             {WHY.map(({ title, desc, Icon }) => (
               <div key={title} className={`${card} p-7`}>
@@ -506,7 +505,7 @@ export default async function HomePage() {
                 </Link>
               </div>
               <ul className="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-3.5" role="list">
-                {INDUSTRIES.map(({ name, desc, Icon, tint }) => (
+                {INDUSTRIES.map(({ name, href, desc, Icon, tint }) => (
                   <li
                     key={name}
                     className="group relative rounded-2xl border border-white/15 bg-white/[0.04] p-4 sm:p-5 backdrop-blur transition duration-300 hover:-translate-y-1 hover:border-white/25 hover:bg-white/[0.08]"
@@ -516,7 +515,15 @@ export default async function HomePage() {
                     >
                       <Icon className="w-5 h-5 text-white" aria-hidden />
                     </span>
-                    <h3 className="mt-3.5 sm:mt-4 text-sm sm:text-[15px] font-bold leading-snug">{name}</h3>
+                    <h3 className="mt-3.5 sm:mt-4 text-sm sm:text-[15px] font-bold leading-snug">
+                      {href ? (
+                        <Link href={href} className="after:absolute after:inset-0">
+                          {name}
+                        </Link>
+                      ) : (
+                        name
+                      )}
+                    </h3>
                     <p className="mt-1.5 hidden sm:block text-[13px] text-slate-400 leading-relaxed">{desc}</p>
                   </li>
                 ))}
@@ -558,7 +565,7 @@ export default async function HomePage() {
 
       <CtaBanner
         title="Ready to start your website?"
-        desc="Tell me what your business needs and get a free quote."
+        desc="Tell us what your business needs and get a free quote."
         cta="Get a Free Quote"
         whatsapp={wa}
       />

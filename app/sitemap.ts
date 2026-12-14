@@ -1,14 +1,16 @@
 import type { MetadataRoute } from "next";
 import { prisma } from "@/lib/prisma";
+import { getPublicPosts } from "@/lib/public-posts";
+import { INDUSTRY_LINKS } from "@/lib/content/industries";
 import { SITE_URL } from "@/lib/site";
 
 /** Last content update for pages whose copy lives in code (static pages and service categories). */
-const CONTENT_UPDATED = new Date("2026-12-11");
+const CONTENT_UPDATED = new Date("2026-12-14");
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [categories, posts, projects] = await Promise.all([
     prisma.serviceCategory.findMany({ include: { services: { select: { slug: true, updatedAt: true } } } }),
-    prisma.blogPost.findMany({ where: { published: true }, select: { slug: true, updatedAt: true } }),
+    getPublicPosts(),
     prisma.project.findMany({ select: { slug: true, updatedAt: true } }),
   ]);
 
@@ -35,6 +37,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         priority: 0.8,
       }))
     ),
+    ...INDUSTRY_LINKS.map(({ href }) => ({ url: `${SITE_URL}${href}`, lastModified: CONTENT_UPDATED, priority: 0.8 })),
     ...posts.map((p) => ({ url: `${SITE_URL}/blog/${p.slug}`, lastModified: p.updatedAt, priority: 0.6 })),
     ...projects.map((p) => ({ url: `${SITE_URL}/portfolio/${p.slug}`, lastModified: p.updatedAt, priority: 0.5 })),
   ];

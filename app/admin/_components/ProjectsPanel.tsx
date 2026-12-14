@@ -290,7 +290,7 @@ export default function ProjectsPanel({ flash, onUnauthorized }: PanelProps) {
         </label>
         <label className="sm:col-span-2 flex items-center gap-3 text-sm text-slate-200 cursor-pointer">
           <input type="checkbox" checked={form.concept} onChange={(e) => set("concept", e.target.checked)} className="w-4 h-4 accent-[#3B6EF5]" />
-          Concept design (own sample work, not a client project; shows a &ldquo;Concept design&rdquo; label)
+          Concept project (own sample work, not a client project; shows a &ldquo;Concept project&rdquo; label)
         </label>
       </div>
 

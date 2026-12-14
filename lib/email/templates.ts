@@ -101,7 +101,7 @@ function proposalSummary(pr: Proposal) {
   const { total } = proposalTotals(pr);
   const rows: [string, string][] = [
     ["Proposal", `${pr.number} · ${pr.title}`],
-    ["Investment", `${inr(total)} incl. ${pr.gstPercent}% GST`],
+    ["Investment", inr(total)],
   ];
   if (pr.timeline) rows.push(["Timeline", pr.timeline]);
   if (pr.validUntil) rows.push(["Valid until", fmtDate(pr.validUntil)]);
@@ -247,7 +247,7 @@ export function proposalEmail(pr: Proposal, link: string, b: Brand): Email {
   return {
     subject: oneLine(`Your proposal: ${pr.title} | ${b.siteName}`),
     html: layout(b, { preheader: `Scope, timeline and a fixed price for ${pr.title}.`, eyebrow: `Proposal ${pr.number}`, title: `Your proposal is ready, ${name}`, body }),
-    text: [`Hi ${name},`, "", `Here is my proposal for ${pr.title}.`, "", `View it here: ${link}`, "", `Total: ${inr(proposalTotals(pr).total)} incl. GST`, pr.timeline ? `Timeline: ${pr.timeline}` : "", pr.validUntil ? `Valid until: ${fmtDate(pr.validUntil)}` : ""]
+    text: [`Hi ${name},`, "", `Here is my proposal for ${pr.title}.`, "", `View it here: ${link}`, "", `Total: ${inr(proposalTotals(pr).total)}`, pr.timeline ? `Timeline: ${pr.timeline}` : "", pr.validUntil ? `Valid until: ${fmtDate(pr.validUntil)}` : ""]
       .filter((l) => l !== "")
       .join("\n") + signature(b),
   };
@@ -333,7 +333,7 @@ export function proposalAcceptedNotification(pr: Proposal, b: Brand): Email {
     p(`<strong style="color:${C.ink}">${esc(pr.clientName)}</strong>${pr.company ? ` (${esc(pr.company)})` : ""} accepted proposal ${esc(pr.number)} online.`),
     detailsTable([
       ["Project", pr.title],
-      ["Total", `${inr(total)} incl. GST`],
+      ["Total", inr(total)],
       ["Email", pr.clientEmail],
       ["Phone", pr.clientPhone || "—"],
     ]),
@@ -344,6 +344,6 @@ export function proposalAcceptedNotification(pr: Proposal, b: Brand): Email {
   return {
     subject: oneLine(`Proposal accepted: ${pr.title} — ${pr.clientName}`),
     html: layout(b, { preheader: `${pr.clientName} accepted ${pr.number} (${inr(total)}).`, eyebrow: "Proposal accepted", title: `${pr.clientName} said yes!`, body }),
-    text: `${pr.clientName} accepted proposal ${pr.number} (${pr.title}), total ${inr(total)} incl. GST.\n${b.siteUrl}/admin?tab=proposals`,
+    text: `${pr.clientName} accepted proposal ${pr.number} (${pr.title}), total ${inr(total)}.\n${b.siteUrl}/admin?tab=proposals`,
   };
 }

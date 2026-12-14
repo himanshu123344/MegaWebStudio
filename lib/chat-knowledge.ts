@@ -1,9 +1,10 @@
 import { includedFeatures, priceText } from "./pricing";
 import { HOME_FAQS, PRICING_FAQS } from "@/app/components/home-data";
 import { CATEGORY_CONTENT, SERVICE_CONTENT } from "./content/services";
+import { INDUSTRY_PAGES } from "./content/industries";
 import { PLANS } from "./content/pricing";
 import { isOfferLive, todayInIndia } from "./offer";
-import { getCategories, getSiteSettings, whatsappLink } from "./site";
+import { getCategories, getSiteSettings, SERVICE_AREA, whatsappLink } from "./site";
 
 /**
  * Instructions and facts for the chat assistant. Everything comes from the live site data, so a price or
@@ -63,8 +64,8 @@ CURRENT OFFER
 ${offer}
 
 CONTACT
-Phone: ${settings.contactPhone}. Email: ${settings.contactEmail}.${whatsapp ? ` WhatsApp: ${settings.contactPhone}.` : ""} Works remotely with businesses in India and is open to enquiries from the UK. No address or city is published: if asked, say that and offer a call, WhatsApp or video meeting; never guess a location. Hours: Monday to Saturday, 10 AM to 7 PM IST.
-Pages: [Pricing](/pricing), [Portfolio](/portfolio), [About](/about), [Contact](/contact), [Blog](/blog)
+Phone: ${settings.contactPhone}. Email: ${settings.contactEmail}.${whatsapp ? ` WhatsApp: ${settings.contactPhone}.` : ""} ${SERVICE_AREA}, working remotely, and open to enquiries from the UK. There is no office to visit and no street address: if asked, say that and offer a call, WhatsApp or video meeting; never guess an address. Hours: Monday to Saturday, 10 AM to 7 PM IST.
+Pages: [Pricing](/pricing), [Portfolio](/portfolio), [About](/about), [Contact](/contact), [Blog](/blog), ${INDUSTRY_PAGES.map((p) => `[${p.title}](/industries/${p.slug})`).join(", ")}
 
 SERVICES
 ${services}
