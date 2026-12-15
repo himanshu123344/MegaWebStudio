@@ -1,4 +1,3 @@
-import { INDUSTRY_LINKS } from "@/lib/content/industries";
 import Navbar from "@/app/components/Navbar";
 import Footer from "@/app/components/Footer";
 import JsonLd from "@/app/components/JsonLd";
@@ -46,7 +45,6 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       <OfferBar offer={settings.offer} />
       <TopBar phone={settings.contactPhone} email={settings.contactEmail} whatsapp={wa} />
       <Navbar
-        industries={INDUSTRY_LINKS}
         categories={categories}
         siteName={settings.siteName}
         ctaText={settings.headerCtaText}

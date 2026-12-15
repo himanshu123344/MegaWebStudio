@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { Mail, Phone } from "lucide-react";
 import { type NavCategory, type SiteSettingsData } from "@/lib/site";
-import { INDUSTRY_LINKS } from "@/lib/content/industries";
 import Logo from "./Logo";
 import CookieSettingsButton from "./CookieSettingsButton";
 import { SOCIAL, SocialIcon, shownSocials } from "./social";
@@ -21,6 +20,9 @@ const linkCls = "text-[15px] text-slate-300 transition hover:text-white hover:tr
 
 export default function Footer({ settings, categories }: { settings: SiteSettingsData; categories: NavCategory[] }) {
   const socials = shownSocials(settings.socialLinks);
+  const android = categories
+    .flatMap((c) => c.services.map((s) => ({ title: s.title, href: `/services/${c.slug}/${s.slug}` })))
+    .find((s) => s.href.endsWith("/android-app-development"));
   const tel = `tel:${settings.contactPhone.replace(/[^\d+]/g, "")}`;
 
   return (
@@ -78,13 +80,13 @@ export default function Footer({ settings, categories }: { settings: SiteSetting
                     </Link>
                   </li>
                 ))}
-                {INDUSTRY_LINKS.map(({ href, label }) => (
-                  <li key={href}>
-                    <Link href={href} className={linkCls}>
-                      {label}
+                {android && (
+                  <li>
+                    <Link href={android.href} className={linkCls}>
+                      {android.title}
                     </Link>
                   </li>
-                ))}
+                )}
               </ul>
             </nav>
 
