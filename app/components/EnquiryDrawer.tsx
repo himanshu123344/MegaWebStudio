@@ -15,17 +15,7 @@ export function openEnquiry() {
 }
 
 /** "Enquiry Now" tab fixed to the right edge of every public page. It slides an enquiry form in from the side. */
-export default function EnquiryDrawer({
-  offer,
-  services,
-  phone,
-  whatsapp,
-}: {
-  offer: Offer;
-  services: string[];
-  phone: string;
-  whatsapp: string | null;
-}) {
+export default function EnquiryDrawer({ offer, services, phone, whatsapp }: { offer: Offer; services: string[]; phone: string; whatsapp: string | null }) {
   const live = useLiveOffer(offer);
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false); // the form is only rendered after the first open
@@ -36,9 +26,10 @@ export default function EnquiryDrawer({
     setMounted(true);
     setOpen(true);
   };
-  const close = () => {
+  // Focus goes back to the tab only for keyboard users, so a mouse close leaves no focus ring on it.
+  const close = (byKeyboard = false) => {
     setOpen(false);
-    tab.current?.focus({ preventScroll: true });
+    if (byKeyboard) tab.current?.focus({ preventScroll: true });
   };
 
   // Open from other components and from old links to #enquiry.
@@ -61,7 +52,7 @@ export default function EnquiryDrawer({
   // While open: Escape closes it, the page behind does not scroll, and focus moves into the form.
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && close();
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && close(true);
     window.addEventListener("keydown", onKey);
     const { overflow } = document.body.style;
     document.body.style.overflow = "hidden";
@@ -75,23 +66,26 @@ export default function EnquiryDrawer({
 
   return (
     <>
-      <button
-        ref={tab}
-        type="button"
-        onClick={show}
-        aria-haspopup="dialog"
-        aria-expanded={open}
-        aria-controls="enquiry-drawer"
-        className={`fixed right-0 top-1/2 z-[45] -translate-y-1/2 flex items-center gap-2 rounded-l-xl bg-gradient-to-b from-indigo-600 via-violet-600 to-fuchsia-600 px-5 py-2.5 text-sm font-bold tracking-wide text-white shadow-xl shadow-violet-900/30 [writing-mode:vertical-rl] rotate-180 transition-[opacity,filter] duration-300 hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-500 ${
-          open ? "pointer-events-none opacity-0" : "opacity-100"
-        }`}
-      >
-        Enquiry Now
-      </button>
+      {/* Centred with flexbox, not a transform, so the vertical text stays sharp. */}
+      <div className="pointer-events-none fixed inset-y-0 right-0 z-[45] flex items-center">
+        <button
+          ref={tab}
+          type="button"
+          onClick={show}
+          aria-haspopup="dialog"
+          aria-expanded={open}
+          aria-controls="enquiry-drawer"
+          className={`rounded-l-xl bg-gradient-to-b from-indigo-600 via-violet-600 to-fuchsia-600 px-5 py-2.5 text-sm font-bold tracking-wide text-white antialiased shadow-lg shadow-violet-900/25 [writing-mode:vertical-rl] transition-[opacity,background-color] duration-300 hover:from-indigo-500 hover:to-fuchsia-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-500 ${
+            open ? "opacity-0" : "pointer-events-auto opacity-100"
+          }`}
+        >
+          Enquiry Now
+        </button>
+      </div>
 
       <div
         className={`fixed inset-0 z-[65] bg-slate-950/50 backdrop-blur-[2px] transition-opacity duration-300 ${open ? "opacity-100" : "pointer-events-none opacity-0"}`}
-        onClick={close}
+        onClick={() => close()}
         aria-hidden
       />
 
@@ -110,7 +104,7 @@ export default function EnquiryDrawer({
         <div className="relative bg-gradient-to-br from-indigo-700 via-violet-700 to-fuchsia-700 px-6 pb-6 pt-7 text-white sm:px-8">
           <button
             type="button"
-            onClick={close}
+            onClick={(e) => close(e.detail === 0)}
             aria-label="Close enquiry form"
             className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full bg-white/15 transition hover:bg-white/25"
           >

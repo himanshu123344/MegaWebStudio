@@ -3,7 +3,6 @@ import { Mail, Phone } from "lucide-react";
 import { type NavCategory, type SiteSettingsData } from "@/lib/site";
 import { INDUSTRY_LINKS } from "@/lib/content/industries";
 import Logo from "./Logo";
-import NewsletterForm from "./NewsletterForm";
 import CookieSettingsButton from "./CookieSettingsButton";
 import { SOCIAL, SocialIcon, shownSocials } from "./social";
 
@@ -29,25 +28,12 @@ export default function Footer({ settings, categories }: { settings: SiteSetting
       <div className="relative overflow-hidden rounded-[2rem] bg-night text-slate-300">
         <div className="absolute inset-0 bg-dot-grid opacity-60" aria-hidden />
         <div className="relative max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 pt-16 sm:pt-20 pb-10">
-          {/* Brand + newsletter */}
-          <div className="grid gap-10 lg:grid-cols-12 lg:items-center pb-14 border-b border-white/10">
-            <div className="lg:col-span-4">
-              <Logo siteName={settings.siteName} dark />
-            </div>
-            <div className="lg:col-span-8 grid gap-6 rounded-3xl bg-white/[0.06] p-6 sm:p-8 ring-1 ring-white/10 backdrop-blur md:grid-cols-[1.1fr_1fr] md:items-center">
-              <div>
-                <p className="font-display text-2xl sm:text-3xl font-bold text-white">Get growth tips in your inbox</p>
-                <p className="mt-2 text-[15px] leading-relaxed text-slate-300">
-                  Occasional, practical notes on websites, SEO and getting more enquiries online. No spam, unsubscribe anytime.
-                </p>
-              </div>
-              <NewsletterForm />
-            </div>
-          </div>
-
           {/* Columns */}
-          <div className="grid gap-12 py-14 sm:grid-cols-2 lg:grid-cols-12 border-b border-white/10">
+          <div className="grid gap-12 pb-14 sm:grid-cols-2 lg:grid-cols-12 border-b border-white/10">
             <div className="lg:col-span-4">
+              <div className="mb-8">
+                <Logo siteName={settings.siteName} dark />
+              </div>
               <p className={headCls}>About the Studio</p>
               <p className="text-[15px] leading-relaxed max-w-sm">{settings.footerAbout}</p>
               {socials.length > 0 && (
