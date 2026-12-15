@@ -35,7 +35,7 @@ import { HOME_FAQS, HOME_PARTNER_COPY } from "@/app/components/home-data";
 import { card, container, SectionHeading } from "@/app/components/ui";
 import { prisma } from "@/lib/prisma";
 import { businessSchema } from "@/lib/business-schema";
-import { getCategories, getNavCategories, getSiteSettings, SERVICE_AREA } from "@/lib/site";
+import { getCategories, getNavCategories, getSiteSettings } from "@/lib/site";
 import { shownSocials } from "@/app/components/social";
 import { PROJECT_GRADIENTS, toPublicProject, type Project } from "@/lib/projects";
 import { getPublicPosts } from "@/lib/public-posts";
@@ -248,9 +248,6 @@ export default async function HomePage() {
                   </li>
                 ))}
               </ul>
-              <p className="mt-6 flex items-start gap-2 text-sm text-slate-500 max-w-xl animate-fade-up [animation-delay:400ms]">
-                {SERVICE_AREA}, and open to enquiries from the UK. Calls, reviews and updates can all happen online.
-              </p>
             </div>
 
             {/* Photo collage */}
