@@ -73,6 +73,7 @@ function Turnstile({ onToken }: { onToken: (token: string) => void }) {
 function formName(source: string) {
   if (source.startsWith("Offer")) return "offer";
   if (source === "Home Page") return "home_enquiry";
+  if (source === "Enquiry Popup") return "enquiry_popup";
   if (source === "Chat Assistant") return "chat_quote";
   return "contact";
 }
@@ -81,7 +82,7 @@ type FormOptions = {
   services: string[];
   compact?: boolean; // home page: no budget or message field
   source?: string; // shown in Admin > Inquiries and in the notification email
-  title?: string;
+  title?: string; // empty hides the heading (the enquiry popup has its own)
   submitLabel?: string;
   message?: string; // sent as the message when the form has no message field (the chat transcript)
   idPrefix?: string; // keeps field ids unique when two forms are on one page
@@ -207,10 +208,12 @@ function Form({
 
   return (
     <form onSubmit={handleSubmit} onFocusCapture={() => setTouched(true)} className="space-y-5 relative">
-      <div>
-        <h2 className="font-display text-2xl font-bold text-slate-900">{title}</h2>
-        <p className="mt-1 text-sm text-slate-500">Takes about 30 seconds. No obligation.</p>
-      </div>
+      {title && (
+        <div>
+          <h2 className="font-display text-2xl font-bold text-slate-900">{title}</h2>
+          <p className="mt-1 text-sm text-slate-500">Takes about 30 seconds. No obligation.</p>
+        </div>
+      )}
       {error && (
         <p role="alert" className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-sm">
           {error}

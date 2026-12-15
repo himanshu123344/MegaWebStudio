@@ -8,6 +8,7 @@ import MetaPixel from "@/app/components/MetaPixel";
 import ContactClickTracking from "@/app/components/ContactClickTracking";
 import ChatWidget from "@/app/components/ChatWidget";
 import OfferBar from "@/app/components/OfferBar";
+import EnquiryDrawer from "@/app/components/EnquiryDrawer";
 import TopBar from "@/app/components/TopBar";
 import SmoothScroll from "@/app/components/SmoothScroll";
 import CookieConsent from "@/app/components/CookieConsent";
@@ -59,6 +60,12 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       {/* Appears once GEMINI_API_KEY or ANTHROPIC_API_KEY is set */}
       {chatProvider() && <ChatWidget services={categories.flatMap((c) => c.services.map((s) => s.title))} phone={settings.contactPhone} />}
       {wa && <WhatsAppButton href={wa} raised={chatProvider() !== null} />}
+      <EnquiryDrawer
+        offer={settings.offer}
+        services={categories.flatMap((c) => c.services.map((s) => s.title))}
+        phone={settings.contactPhone}
+        whatsapp={wa}
+      />
       <PushPrompt />
       <CookieConsent />
     </>

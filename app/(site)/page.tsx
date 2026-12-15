@@ -25,11 +25,9 @@ import {
   Zap,
 } from "lucide-react";
 import { FaqAccordion } from "@/app/components/HomeInteractive";
-import HomeEnquiry from "@/app/components/HomeEnquiry";
 import ServicesBento from "@/app/components/ServicesBento";
 import BlogCard from "@/app/components/BlogCard";
 import CardImage from "@/app/components/CardImage";
-import CtaBanner from "@/app/components/CtaBanner";
 import JsonLd from "@/app/components/JsonLd";
 import TestimonialsSection from "@/app/components/Testimonials";
 import RichText from "@/app/components/RichText";
@@ -37,7 +35,7 @@ import { HOME_FAQS, HOME_PARTNER_COPY } from "@/app/components/home-data";
 import { card, container, SectionHeading } from "@/app/components/ui";
 import { prisma } from "@/lib/prisma";
 import { businessSchema } from "@/lib/business-schema";
-import { getCategories, getNavCategories, getSiteSettings, SERVICE_AREA, whatsappHref } from "@/lib/site";
+import { getCategories, getNavCategories, getSiteSettings, SERVICE_AREA } from "@/lib/site";
 import { shownSocials } from "@/app/components/social";
 import { PROJECT_GRADIENTS, toPublicProject, type Project } from "@/lib/projects";
 import { getPublicPosts } from "@/lib/public-posts";
@@ -190,7 +188,6 @@ export default async function HomePage() {
   const posts = allPosts.slice(0, 3);
   const reviews = reviewRows.map(toTestimonial);
   const explorer = toExplorerCategories(categories);
-  const wa = whatsappHref(settings.whatsappNumber);
   const stats = settings.homeStats;
   const statA = stats[0];
   const statD = stats.length > 1 ? stats[stats.length - 1] : undefined;
@@ -334,14 +331,6 @@ export default async function HomePage() {
           ))}
         </div>
       </section>
-
-      {/* ENQUIRY FORM — shows the festival offer while one is running */}
-      <HomeEnquiry
-        offer={settings.offer}
-        services={categories.flatMap((c) => c.services.map((s) => s.title))}
-        phone={settings.contactPhone}
-        whatsapp={wa}
-      />
 
       {/* SERVICES — bento */}
       <section className="py-24">
@@ -562,13 +551,6 @@ export default async function HomePage() {
           <FaqAccordion items={HOME_FAQS} />
         </div>
       </section>
-
-      <CtaBanner
-        title="Ready to start your website?"
-        desc="Tell us what your business needs and get a free quote."
-        cta="Get a Free Quote"
-        whatsapp={wa}
-      />
     </>
   );
 }
