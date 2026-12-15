@@ -23,8 +23,9 @@ export default function ChatWidget({ services, phone }: { services: string[]; ph
           setOpen(true);
         }}
         aria-label="Open chat assistant"
+        title="Chat with us"
         aria-expanded={open}
-        className="fixed bottom-5 right-5 z-40 w-14 h-14 rounded-full bg-violet-700 text-white flex items-center justify-center shadow-xl shadow-violet-900/30 hover:scale-105 hover:bg-violet-800 transition cursor-pointer"
+        className="fixed bottom-5 right-5 z-40 w-14 h-14 rounded-full bg-gradient-to-br from-indigo-600 via-violet-600 to-fuchsia-600 text-white flex items-center justify-center shadow-xl shadow-violet-900/30 ring-4 ring-white hover:scale-105 transition cursor-pointer"
       >
         <MessageCircleMore className="w-7 h-7" aria-hidden />
       </button>

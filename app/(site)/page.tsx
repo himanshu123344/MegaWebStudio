@@ -270,7 +270,7 @@ export default async function HomePage() {
                 </div>
               </div>
               <div className="absolute bottom-10 left-0 aspect-[4/3] w-[46%] overflow-hidden rounded-3xl border-[6px] border-white shadow-2xl shadow-slate-900/25 animate-float-slow motion-loop">
-                <Image src="/images/services/website-designing.jpg" alt="Website design work on a desktop screen" fill sizes="(min-width: 1024px) 22vw, 45vw" className="object-cover" />
+                <Image src="/images/services/website-designing.jpg" alt="Website design shown on a laptop and a phone" fill sizes="(min-width: 1024px) 22vw, 45vw" className="object-cover" />
               </div>
               {statA && (
                 <div className="absolute top-8 left-[4%] flex items-center gap-3 rounded-2xl border border-white/60 bg-white/90 backdrop-blur px-4 py-3 shadow-xl shadow-slate-900/10 animate-float motion-loop">

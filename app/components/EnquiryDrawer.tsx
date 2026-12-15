@@ -227,7 +227,7 @@ export default function EnquiryDrawer({
                 <p className="text-xs font-bold uppercase tracking-[0.2em] text-violet-300">{reviews.length ? "Client reviews" : "How we work"}</p>
                 <p className="mt-3 font-display text-[2rem] font-extrabold leading-[1.15]">Websites, apps and marketing that bring you enquiries</p>
                 <p className="mt-4 text-[15px] leading-relaxed text-white/75">
-                  2+ years and 40+ client websites. Tell us what you need and we will suggest the right plan, with a clear price.
+                  6+ years and 40+ client websites. Tell us what you need and we will suggest the right plan, with a clear price.
                 </p>
               </div>
               <div className="relative mt-8">

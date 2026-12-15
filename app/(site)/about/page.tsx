@@ -71,7 +71,7 @@ export default async function AboutPage() {
               <p className={eyebrow}>Founder &amp; Developer</p>
               <h1 className="mt-4 font-display text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 leading-[1.1]">Himanshu Verma</h1>
               <p className="mt-6 text-lg text-slate-700 leading-relaxed">
-                I&apos;m the developer behind Meta Web Studio. I have 2+ years of experience and have delivered 40+ client websites for
+                I&apos;m the developer behind Meta Web Studio. I have 6+ years of experience and have delivered 40+ client websites for
                 businesses in the US, UK and Europe, using WordPress, WooCommerce and Next.js.
               </p>
               <p className="mt-4 text-lg text-slate-700 leading-relaxed">
