@@ -14,9 +14,19 @@ import CookieConsent from "@/app/components/CookieConsent";
 import PushPrompt from "@/app/components/PushPrompt";
 import { BUSINESS_ID, getNavCategories, getSiteSettings, SITE_URL, whatsappHref } from "@/lib/site";
 import { chatProvider } from "@/lib/chat-provider";
+import { prisma } from "@/lib/prisma";
+import { hasPlaceholder } from "@/lib/testimonials";
 
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
-  const [settings, categories] = await Promise.all([getSiteSettings(), getNavCategories()]);
+  const [settings, categories, reviewRows] = await Promise.all([
+    getSiteSettings(),
+    getNavCategories(),
+    // Published client reviews for the enquiry popup slider. None published: the popup shows how we work instead.
+    prisma.testimonial.findMany({ where: { published: true }, orderBy: [{ order: "asc" }, { createdAt: "desc" }], take: 6 }).catch(() => []),
+  ]);
+  const reviews = reviewRows
+    .filter((r) => !hasPlaceholder(r))
+    .map(({ name, role, company, quote, rating }) => ({ name, role, company, quote, rating }));
   const wa = whatsappHref(settings.whatsappNumber);
 
   return (
@@ -63,6 +73,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
         services={categories.flatMap((c) => c.services.map((s) => s.title))}
         phone={settings.contactPhone}
         whatsapp={wa}
+        reviews={reviews}
       />
       <PushPrompt />
       <CookieConsent />

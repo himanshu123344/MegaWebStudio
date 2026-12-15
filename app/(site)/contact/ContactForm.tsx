@@ -24,7 +24,7 @@ declare global {
 const TURNSTILE_SRC = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
 
 /** Cloudflare Turnstile widget. Renders nothing until NEXT_PUBLIC_TURNSTILE_SITE_KEY is set. */
-function Turnstile({ onToken }: { onToken: (token: string) => void }) {
+export function Turnstile({ onToken }: { onToken: (token: string) => void }) {
   const box = useRef<HTMLDivElement>(null);
   const cb = useRef(onToken);
   useEffect(() => {
@@ -70,7 +70,7 @@ function Turnstile({ onToken }: { onToken: (token: string) => void }) {
 }
 
 /** Form name for analytics, from the source shown in the admin panel. */
-function formName(source: string) {
+export function formName(source: string) {
   if (source.startsWith("Offer")) return "offer";
   if (source === "Home Page") return "home_enquiry";
   if (source === "Enquiry Popup") return "enquiry_popup";
