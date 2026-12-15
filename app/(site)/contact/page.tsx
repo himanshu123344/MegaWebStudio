@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
-import { Clock, Mail, MapPin, Phone } from "lucide-react";
+import { Clock, Mail, Phone } from "lucide-react";
 import WhatsAppIcon from "@/app/components/WhatsAppIcon";
-import { getCategories, getSiteSettings, SERVICE_AREA, whatsappHref } from "@/lib/site";
+import { getCategories, getSiteSettings, whatsappHref } from "@/lib/site";
 import { container, PageHero } from "@/app/components/ui";
 import Breadcrumbs from "@/app/components/Breadcrumbs";
 import ContactForm from "./ContactForm";
@@ -60,15 +60,6 @@ export default async function ContactPage() {
               <span>
                 <span className="block text-sm text-slate-500">Working Hours</span>
                 <span className="block font-semibold text-slate-900">Monday to Saturday, 10:00 AM to 7:00 PM IST</span>
-              </span>
-            </div>
-            <div className="flex items-center gap-4 rounded-2xl border border-slate-200 bg-slate-50 p-5">
-              <span className="w-12 h-12 rounded-xl flex items-center justify-center text-slate-600 bg-white border border-slate-200">
-                <MapPin className="w-5 h-5" aria-hidden />
-              </span>
-              <span>
-                <span className="block text-sm text-slate-500">Service Area</span>
-                <span className="block font-semibold text-slate-900">{SERVICE_AREA}</span>
               </span>
             </div>
             <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
