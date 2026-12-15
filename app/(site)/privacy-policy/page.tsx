@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/seo";
+import { seoMetadata } from "@/lib/seo-override";
 import { getSiteSettings } from "@/lib/site";
 import { chatProvider } from "@/lib/chat-provider";
 import LegalPage from "../LegalPage";
 
-export const metadata: Metadata = pageMetadata({
-  title: "Privacy Policy | Meta Web Studio",
-  description:
-    "Read how Meta Web Studio collects, uses and protects your personal information when you use our website and services.",
-  path: "/privacy-policy",
-});
+export async function generateMetadata(): Promise<Metadata> {
+  return seoMetadata({
+    title: "Privacy Policy | Meta Web Studio",
+    description:
+      "Read how Meta Web Studio collects, uses and protects your personal information when you use our website and services.",
+    path: "/privacy-policy",
+  });
+}
 
 export default async function PrivacyPolicyPage() {
   const { siteName, contactEmail } = await getSiteSettings();

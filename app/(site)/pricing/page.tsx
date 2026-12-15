@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { pageMetadata, plainText } from "@/lib/seo";
+import { seoMetadata } from "@/lib/seo-override";
+import { plainText } from "@/lib/seo";
 import { planPrice, PRICING_PLANS } from "@/lib/content/pricing";
 import { hasAmount } from "@/lib/pricing";
 import { BUSINESS_ID, getSiteSettings, SITE_URL, whatsappHref } from "@/lib/site";
@@ -12,12 +13,14 @@ import { PRICING_FAQS } from "@/app/components/home-data";
 import { container, PageHero } from "@/app/components/ui";
 import PricingTable, { type PricingGroup } from "./PricingTable";
 
-export const metadata: Metadata = pageMetadata({
-  title: "Website Design Price in India | Meta Web Studio",
-  description:
-    `Website design price in India: 5-page sites from ${planPrice("Starter")}, business websites from ${planPrice("Business Website")}, online stores from ${planPrice("eCommerce Website")}. Fixed written quotes.`,
-  path: "/pricing",
-});
+export async function generateMetadata(): Promise<Metadata> {
+  return seoMetadata({
+    title: "Website Design Price in India | Meta Web Studio",
+    description:
+      `Website design price in India: 5-page sites from ${planPrice("Starter")}, business websites from ${planPrice("Business Website")}, online stores from ${planPrice("eCommerce Website")}. Fixed written quotes.`,
+    path: "/pricing",
+  });
+}
 
 const GUIDES =
   "Planning your budget? Read our guides to [website development cost in India](/blog/website-development-cost-india) and [eCommerce website development cost in India](/blog/ecommerce-website-development-cost-india). To see what each service covers, visit [website designing](/services/website-designing), [WordPress development](/services/website-development/wordpress-website-development) and [SEO services](/services/digital-marketing/search-engine-optimization).";

@@ -1,4 +1,4 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, type LucideIcon } from "lucide-react";
 import type { AdminTab } from "./AdminDashboard";
 import { cardCls, fmtDateTime } from "./ui";
 import StatusBadge from "./StatusBadge";
@@ -18,11 +18,13 @@ export default function Overview({
   stats,
   recent,
   onNavigate,
+  sections,
 }: {
   name: string;
   stats: OverviewStats;
   recent: RecentInquiry[];
   onNavigate: (t: AdminTab) => void;
+  sections: { id: AdminTab; label: string; Icon: LucideIcon; help: string }[];
 }) {
   const tiles: { label: string; value: number; hint: string; tab: AdminTab }[] = [
     { label: "New inquiries", value: stats.newInquiries, hint: `${stats.totalInquiries} total`, tab: "inquiries" },
@@ -51,6 +53,27 @@ export default function Overview({
           </button>
         ))}
       </div>
+
+      <section>
+        <h2 className="font-bold text-white">What each section does</h2>
+        <p className="text-sm text-slate-400 mt-1">Click a section to open it. Changes you save there update the live website.</p>
+        <div className="mt-4 grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          {sections.map(({ id, label, Icon, help }) => (
+            <button
+              key={id}
+              type="button"
+              onClick={() => onNavigate(id)}
+              className={`${cardCls} p-5 text-left flex flex-col items-start justify-start hover:border-white/25 transition-colors cursor-pointer`}
+            >
+              <span className="w-9 h-9 rounded-xl bg-[#3B6EF5]/15 grid place-items-center">
+                <Icon className="w-4.5 h-4.5 text-[#9DB4FF]" aria-hidden />
+              </span>
+              <div className="font-bold text-white mt-3">{label}</div>
+              <p className="text-xs text-slate-400 mt-1 leading-relaxed">{help}</p>
+            </button>
+          ))}
+        </div>
+      </section>
 
       <section className={`${cardCls} overflow-hidden`}>
         <div className="px-6 py-4 flex items-center justify-between border-b border-white/5">

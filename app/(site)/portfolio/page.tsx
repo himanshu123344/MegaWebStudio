@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/seo";
+import { seoMetadata } from "@/lib/seo-override";
 import { prisma } from "@/lib/prisma";
 import { toPublicProject } from "@/lib/projects";
 import { getSiteSettings, whatsappHref } from "@/lib/site";
@@ -11,12 +11,14 @@ import { LIVE_PROJECTS } from "@/lib/content/live-projects";
 import LiveProjectCard from "./LiveProjectCard";
 import PortfolioGrid from "./PortfolioGrid";
 
-export const metadata: Metadata = pageMetadata({
-  title: "Our Work: Websites, Apps & Brand Projects | Meta Web Studio",
-  description:
-    "See live websites Meta Web Studio has worked on, plus concept projects for clinics, real estate, retail, fintech and other businesses.",
-  path: "/portfolio",
-});
+export async function generateMetadata(): Promise<Metadata> {
+  return seoMetadata({
+    title: "Our Work: Websites, Apps & Brand Projects | Meta Web Studio",
+    description:
+      "See live websites Meta Web Studio has worked on, plus concept projects for clinics, real estate, retail, fintech and other businesses.",
+    path: "/portfolio",
+  });
+}
 
 export default async function PortfolioPage() {
   const [rows, settings] = await Promise.all([

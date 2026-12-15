@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, CheckCircle2, Phone } from "lucide-react";
-import { pageMetadata, plainText } from "@/lib/seo";
+import { plainText } from "@/lib/seo";
+import { seoMetadata } from "@/lib/seo-override";
 import { BUSINESS_ID, getSiteSettings, SITE_URL, whatsappHref } from "@/lib/site";
 import { INDUSTRY_PAGES } from "@/lib/content/industries";
 import Breadcrumbs from "@/app/components/Breadcrumbs";
@@ -27,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const page = getPage(slug);
   if (!page) return {};
-  return pageMetadata({ title: page.seoTitle, description: page.seoDesc, path: `/industries/${slug}`, image: page.image });
+  return seoMetadata({ title: page.seoTitle, description: page.seoDesc, path: `/industries/${slug}`, image: page.image });
 }
 
 /** Landing page for one industry. Same layout as a service page, with copy from lib/content/industries.ts. */

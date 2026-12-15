@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/seo";
+import { seoMetadata } from "@/lib/seo-override";
 import Link from "next/link";
 import { CheckCircle2, Handshake, UserRound, Video, Wrench } from "lucide-react";
 import { getCategories, getSiteSettings, whatsappHref } from "@/lib/site";
@@ -9,12 +9,14 @@ import CtaBanner from "@/app/components/CtaBanner";
 import { SOCIAL, SocialIcon, shownSocials } from "@/app/components/social";
 import { brandGradient, card, container, eyebrow, gradientText, h2, SectionHeading } from "@/app/components/ui";
 
-export const metadata: Metadata = pageMetadata({
-  title: "About Meta Web Studio | Independent Web Studio",
-  description:
-    "Meta Web Studio is an independent web studio with a small team. WordPress, WooCommerce, Figma to WordPress, custom plugins and SEO, with no middleman.",
-  path: "/about",
-});
+export async function generateMetadata(): Promise<Metadata> {
+  return seoMetadata({
+    title: "About Meta Web Studio | Independent Web Studio",
+    description:
+      "Meta Web Studio is an independent web studio with a small team. WordPress, WooCommerce, Figma to WordPress, custom plugins and SEO, with no middleman.",
+    path: "/about",
+  });
+}
 
 const BELIEFS = [
   "Your website should earn its keep, not just look nice.",

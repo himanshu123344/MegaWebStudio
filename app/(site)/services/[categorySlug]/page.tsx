@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { pageMetadata, plainText } from "@/lib/seo";
+import { plainText } from "@/lib/seo";
+import { seoMetadata } from "@/lib/seo-override";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { BUSINESS_ID, getSiteSettings, SITE_URL, whatsappHref } from "@/lib/site";
@@ -33,7 +34,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const cat = await getCategory(categorySlug);
   if (!cat) return {};
   const content = CATEGORY_CONTENT[cat.slug];
-  return pageMetadata({
+  return seoMetadata({
     title: content?.seoTitle || cat.seoTitle || `${cat.title} Services | Meta Web Studio`,
     description: content?.seoDesc || cat.seoDesc || cat.shortDesc,
     path: `/services/${cat.slug}`,

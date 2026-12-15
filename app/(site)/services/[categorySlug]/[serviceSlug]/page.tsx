@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { pageMetadata, plainText } from "@/lib/seo";
+import { plainText } from "@/lib/seo";
+import { seoMetadata } from "@/lib/seo-override";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, CheckCircle2, Phone } from "lucide-react";
@@ -59,7 +60,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!service || service.category.slug !== categorySlug) return {};
   const content = pageContent(service);
   const url = `/services/${service.category.slug}/${service.slug}`;
-  return pageMetadata({
+  return seoMetadata({
+    key: url,
     title: content.seoTitle,
     description: content.seoDesc,
     path: service.canonicalUrl || url,

@@ -2,7 +2,7 @@
 
 import { useCallback, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Briefcase, ExternalLink, FileSignature, FileText, Inbox, LayoutDashboard, LogOut, MessageSquareQuote, Settings } from "lucide-react";
+import { Briefcase, ExternalLink, FileSignature, FileText, Inbox, Info, LayoutDashboard, LogOut, MessageSquareQuote, SearchCheck, Settings } from "lucide-react";
 import { ghostBtn } from "./ui";
 import Overview, { type OverviewStats, type RecentInquiry } from "./Overview";
 import InquiriesPanel from "./InquiriesPanel";
@@ -11,17 +11,60 @@ import ProjectsPanel from "./ProjectsPanel";
 import SettingsPanel from "./SettingsPanel";
 import ProposalsPanel, { type ProposalPrefill } from "./ProposalsPanel";
 import ReviewsPanel from "./ReviewsPanel";
+import SeoPanel from "./SeoPanel";
 
-export type AdminTab = "overview" | "inquiries" | "proposals" | "blog" | "portfolio" | "reviews" | "settings";
+export type AdminTab = "overview" | "inquiries" | "proposals" | "blog" | "portfolio" | "reviews" | "seo" | "settings";
 
-const TABS: { id: AdminTab; label: string; Icon: typeof Inbox }[] = [
-  { id: "overview", label: "Dashboard", Icon: LayoutDashboard },
-  { id: "inquiries", label: "Inquiries", Icon: Inbox },
-  { id: "proposals", label: "Proposals", Icon: FileSignature },
-  { id: "blog", label: "Blog", Icon: FileText },
-  { id: "portfolio", label: "Portfolio", Icon: Briefcase },
-  { id: "reviews", label: "Reviews", Icon: MessageSquareQuote },
-  { id: "settings", label: "Settings", Icon: Settings },
+/** `help` says in plain words what the section is for and where its changes show on the website. */
+export const TABS: { id: AdminTab; label: string; Icon: typeof Inbox; help: string }[] = [
+  {
+    id: "overview",
+    label: "Dashboard",
+    Icon: LayoutDashboard,
+    help: "A quick summary of your website: new enquiries, blog posts and portfolio projects, and a guide to every section.",
+  },
+  {
+    id: "inquiries",
+    label: "Inquiries",
+    Icon: Inbox,
+    help: "Every form a visitor sends from the website (contact page, Enquiry Now popup, quote forms) lands here. Update the status as you follow up, export to CSV, or turn an enquiry into a proposal.",
+  },
+  {
+    id: "proposals",
+    label: "Proposals",
+    Icon: FileSignature,
+    help: "Create a price quote for a client, preview it, then email them a private link. The client can save it as a PDF and accept it online.",
+  },
+  {
+    id: "blog",
+    label: "Blog",
+    Icon: FileText,
+    help: "Write and publish articles. Published posts appear on the Blog page straight away; drafts stay hidden from visitors.",
+  },
+  {
+    id: "portfolio",
+    label: "Portfolio",
+    Icon: Briefcase,
+    help: "Projects shown on the Portfolio page. Projects marked as featured also appear on the homepage.",
+  },
+  {
+    id: "reviews",
+    label: "Reviews",
+    Icon: MessageSquareQuote,
+    help: "Client reviews. Published reviews appear on the homepage and in the Enquiry Now popup. Add only genuine feedback from real clients.",
+  },
+  {
+    id: "seo",
+    label: "SEO",
+    Icon: SearchCheck,
+    help: "How each page appears in Google: its title and description. See which pages need work, edit the text and preview it before saving.",
+  },
+  {
+    id: "settings",
+    label: "Settings",
+    Icon: Settings,
+    help: "Business details (email, phone, WhatsApp), social links, homepage numbers and the festival offer banner.",
+  },
 ];
 
 export default function AdminDashboard({
@@ -103,7 +146,16 @@ export default function AdminDashboard({
       </header>
 
       <main className="max-w-6xl mx-auto px-4 sm:px-6 py-10">
-        {tab === "overview" && <Overview name={admin.name} stats={stats} recent={recentInquiries} onNavigate={go} />}
+        {tab !== "overview" && (
+          <div className="mb-8 flex items-start gap-3 rounded-2xl border border-[#3B6EF5]/25 bg-[#3B6EF5]/[0.07] px-4 py-3 text-sm text-slate-300">
+            <Info className="w-4 h-4 mt-0.5 shrink-0 text-[#7C9BFF]" aria-hidden />
+            <p>
+              <span className="font-bold text-white">What happens here: </span>
+              {TABS.find((x) => x.id === tab)?.help}
+            </p>
+          </div>
+        )}
+        {tab === "overview" && <Overview name={admin.name} stats={stats} recent={recentInquiries} onNavigate={go} sections={TABS.slice(1)} />}
         {tab === "inquiries" && (
           <InquiriesPanel
             {...panelProps}
@@ -117,6 +169,7 @@ export default function AdminDashboard({
         {tab === "blog" && <BlogPanel {...panelProps} />}
         {tab === "portfolio" && <ProjectsPanel {...panelProps} />}
         {tab === "reviews" && <ReviewsPanel {...panelProps} />}
+        {tab === "seo" && <SeoPanel {...panelProps} />}
         {tab === "settings" && <SettingsPanel {...panelProps} />}
       </main>
 

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/seo";
+import { seoMetadata } from "@/lib/seo-override";
 import { getCategories, getSiteSettings, whatsappHref } from "@/lib/site";
 import { toExplorerCategories } from "@/lib/service-meta";
 import Breadcrumbs from "@/app/components/Breadcrumbs";
@@ -7,12 +7,14 @@ import ServicesExplorer from "@/app/components/ServicesExplorer";
 import CtaBanner from "@/app/components/CtaBanner";
 import { container, PageHero } from "@/app/components/ui";
 
-export const metadata: Metadata = pageMetadata({
-  title: "Services: Web, Apps, Design & Marketing | Meta Web Studio",
-  description:
-    "Explore Meta Web Studio services: website design and development, mobile apps, graphic design and digital marketing. One team, clear pricing.",
-  path: "/services",
-});
+export async function generateMetadata(): Promise<Metadata> {
+  return seoMetadata({
+    title: "Services: Web, Apps, Design & Marketing | Meta Web Studio",
+    description:
+      "Explore Meta Web Studio services: website design and development, mobile apps, graphic design and digital marketing. One team, clear pricing.",
+    path: "/services",
+  });
+}
 
 export default async function AllServicesPage() {
   const [categories, settings] = await Promise.all([getCategories(), getSiteSettings()]);

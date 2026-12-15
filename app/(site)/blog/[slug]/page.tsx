@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { pageMetadata, plainText } from "@/lib/seo";
+import { plainText } from "@/lib/seo";
+import { seoMetadata } from "@/lib/seo-override";
 import { blogLinks } from "@/lib/related-links";
 import RelatedServices from "@/app/components/RelatedServices";
 import Link from "next/link";
@@ -30,7 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!post) return {};
   const title = post.seoTitle || post.title;
   const description = post.seoDesc || post.excerpt;
-  return pageMetadata({
+  return seoMetadata({
     // Skip the " | Meta Web Studio" suffix when it would push the title past ~60 characters.
     title: title.includes("|") || `${title} | Meta Web Studio`.length > 60 ? title : `${title} | Meta Web Studio`,
     description,

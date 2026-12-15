@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { pageMetadata, plainText } from "@/lib/seo";
+import { seoMetadata } from "@/lib/seo-override";
+import { plainText } from "@/lib/seo";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -42,12 +43,14 @@ import { getPublicPosts } from "@/lib/public-posts";
 import { toTestimonial } from "@/lib/testimonials";
 import { toExplorerCategories } from "@/lib/service-meta";
 
-export const metadata: Metadata = pageMetadata({
-  title: "Website Development Company in India | Meta Web Studio",
-  description:
-    "Website development company in India for business websites, WordPress, online stores and SEO. Work directly with our small team. Get a free quote.",
-  path: "/",
-});
+export async function generateMetadata(): Promise<Metadata> {
+  return seoMetadata({
+    title: "Website Development Company in India | Meta Web Studio",
+    description:
+      "Website development company in India for business websites, WordPress, online stores and SEO. Work directly with our small team. Get a free quote.",
+    path: "/",
+  });
+}
 
 const PROCESS = [
   { step: "01", title: "Discuss", desc: "Share your business, goals and examples of websites you like.", Icon: Compass },

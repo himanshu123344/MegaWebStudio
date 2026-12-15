@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/seo";
+import { seoMetadata } from "@/lib/seo-override";
 import { projectLinks } from "@/lib/related-links";
 import RelatedServices from "@/app/components/RelatedServices";
 import Link from "next/link";
@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = await getProject(slug);
   if (!p) return {};
   const base = p.seoTitle || `${p.title} — ${p.concept ? "Concept" : "Case Study"}`;
-  return pageMetadata({
+  return seoMetadata({
     // A custom SEO title that already names the brand is used as-is (no " | Meta Web Studio" suffix).
     title: base.includes("|") || `${base} | Meta Web Studio`.length > 60 ? base : `${base} | Meta Web Studio`,
     description: p.seoDesc || p.summary,

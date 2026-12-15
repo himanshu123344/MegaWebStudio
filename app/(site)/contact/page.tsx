@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/seo";
+import { seoMetadata } from "@/lib/seo-override";
 import { Clock, Mail, Phone } from "lucide-react";
 import WhatsAppIcon from "@/app/components/WhatsAppIcon";
 import { getCategories, getSiteSettings, whatsappHref } from "@/lib/site";
@@ -7,12 +7,14 @@ import { container, PageHero } from "@/app/components/ui";
 import Breadcrumbs from "@/app/components/Breadcrumbs";
 import ContactForm from "./ContactForm";
 
-export const metadata: Metadata = pageMetadata({
-  title: "Contact Meta Web Studio | Get a Free Quote",
-  description:
-    "Talk to Meta Web Studio about your website, app or marketing project. Call, WhatsApp or send a message and get a reply within 24 hours.",
-  path: "/contact",
-});
+export async function generateMetadata(): Promise<Metadata> {
+  return seoMetadata({
+    title: "Contact Meta Web Studio | Get a Free Quote",
+    description:
+      "Talk to Meta Web Studio about your website, app or marketing project. Call, WhatsApp or send a message and get a reply within 24 hours.",
+    path: "/contact",
+  });
+}
 
 // Static page (served straight from the CDN). A ?service= preselect is read in the browser by ContactForm.
 export default async function ContactPage() {

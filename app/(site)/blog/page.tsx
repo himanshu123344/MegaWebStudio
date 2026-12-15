@@ -1,16 +1,18 @@
 import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/seo";
+import { seoMetadata } from "@/lib/seo-override";
 import { getPublicPosts } from "@/lib/public-posts";
 import Breadcrumbs from "@/app/components/Breadcrumbs";
 import BlogCard from "@/app/components/BlogCard";
 import { container, PageHero } from "@/app/components/ui";
 
-export const metadata: Metadata = pageMetadata({
-  title: "Web Design, SEO & AI Search Guides | Meta Web Studio Blog",
-  description:
-    "Practical guides on website design, SEO, AI search optimisation and choosing the right technology for your business, from Meta Web Studio.",
-  path: "/blog",
-});
+export async function generateMetadata(): Promise<Metadata> {
+  return seoMetadata({
+    title: "Web Design, SEO & AI Search Guides | Meta Web Studio Blog",
+    description:
+      "Practical guides on website design, SEO, AI search optimisation and choosing the right technology for your business, from Meta Web Studio.",
+    path: "/blog",
+  });
+}
 
 export default async function BlogPage() {
   const posts = await getPublicPosts();

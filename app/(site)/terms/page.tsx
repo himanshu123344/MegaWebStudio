@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/seo";
+import { seoMetadata } from "@/lib/seo-override";
 import { getSiteSettings } from "@/lib/site";
 import LegalPage from "../LegalPage";
 
-export const metadata: Metadata = pageMetadata({
-  title: "Terms of Service | Meta Web Studio",
-  description:
-    "The terms that apply when you use the Meta Web Studio website or hire us for web design, development or marketing services.",
-  path: "/terms",
-});
+export async function generateMetadata(): Promise<Metadata> {
+  return seoMetadata({
+    title: "Terms of Service | Meta Web Studio",
+    description:
+      "The terms that apply when you use the Meta Web Studio website or hire us for web design, development or marketing services.",
+    path: "/terms",
+  });
+}
 
 export default async function TermsPage() {
   const { siteName, contactEmail } = await getSiteSettings();
