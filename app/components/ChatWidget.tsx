@@ -3,12 +3,13 @@
 import { useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { MessageCircleMore } from "lucide-react";
+import type { SiteContent } from "@/lib/cms/docs/site";
 
 // The chat window's code is downloaded only when someone opens it.
 const ChatPanel = dynamic(() => import("./ChatPanel"), { ssr: false });
 
 /** Round button at the bottom right that opens the AI chat assistant. */
-export default function ChatWidget({ services, phone }: { services: string[]; phone: string }) {
+export default function ChatWidget({ services, phone, text }: { services: string[]; phone: string; text: SiteContent["chat"] }) {
   const [open, setOpen] = useState(false);
   const [started, setStarted] = useState(false); // stays mounted after the first open, so the chat is kept
   const button = useRef<HTMLButtonElement>(null);
@@ -34,6 +35,7 @@ export default function ChatWidget({ services, phone }: { services: string[]; ph
           open={open}
           services={services}
           phone={phone}
+          text={text}
           onClose={() => {
             setOpen(false);
             button.current?.focus();

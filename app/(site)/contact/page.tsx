@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { seoMetadata } from "@/lib/seo-override";
+import { getContactContent } from "@/lib/cms/docs/pages";
 import { Clock, Mail, Phone } from "lucide-react";
 import WhatsAppIcon from "@/app/components/WhatsAppIcon";
 import { getCategories, getSiteSettings, whatsappHref } from "@/lib/site";
@@ -18,13 +19,13 @@ export async function generateMetadata(): Promise<Metadata> {
 
 // Static page (served straight from the CDN). A ?service= preselect is read in the browser by ContactForm.
 export default async function ContactPage() {
-  const [settings, categories] = await Promise.all([getSiteSettings(), getCategories()]);
+  const [c, settings, categories] = await Promise.all([getContactContent(), getSiteSettings(), getCategories()]);
   const services = categories.flatMap((c) => c.services.map((s) => s.title));
   const wa = whatsappHref(settings.whatsappNumber);
 
   const items = [
     { Icon: Phone, label: "Call Us", value: settings.contactPhone, href: `tel:${settings.contactPhone.replace(/[^\d+]/g, "")}`, color: "text-violet-600 bg-violet-50" },
-    ...(wa ? [{ Icon: WhatsAppIcon, label: "WhatsApp", value: "Chat with us directly", href: wa, external: true, color: "text-emerald-600 bg-emerald-50" }] : []),
+    ...(wa ? [{ Icon: WhatsAppIcon, label: "WhatsApp", value: c.whatsappText, href: wa, external: true, color: "text-emerald-600 bg-emerald-50" }] : []),
     { Icon: Mail, label: "Email Us", value: settings.contactEmail, href: `mailto:${settings.contactEmail}`, color: "text-violet-600 bg-violet-50" },
   ];
 
@@ -32,9 +33,9 @@ export default async function ContactPage() {
     <>
       <PageHero
         breadcrumb={<Breadcrumbs dark items={[{ name: "Home", href: "/" }, { name: "Contact", href: "/contact" }]} />}
-        kicker="Get in Touch"
-        title={`Contact ${settings.siteName}`}
-        desc="Share a little about your project. Within 24 hours we come back with questions, ideas and a clear price. No pressure and no jargon."
+        kicker={c.hero.kicker}
+        title={c.hero.title}
+        desc={c.hero.intro}
       />
       <section className="py-16">
         <div className={`${container} grid lg:grid-cols-12 gap-10`}>
@@ -60,14 +61,14 @@ export default async function ContactPage() {
                 <Clock className="w-5 h-5" aria-hidden />
               </span>
               <span>
-                <span className="block text-sm text-slate-500">Working Hours</span>
-                <span className="block font-semibold text-slate-900">Monday to Saturday, 10:00 AM to 7:00 PM IST</span>
+                <span className="block text-sm text-slate-500">{c.hoursLabel}</span>
+                <span className="block font-semibold text-slate-900">{c.hours}</span>
               </span>
             </div>
             <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-              <h2 className="font-bold text-slate-900">What happens next</h2>
+              <h2 className="font-bold text-slate-900">{c.nextTitle}</h2>
               <ol className="mt-4 space-y-3">
-                {["We read your message carefully.", "We call or message to understand your goal.", "You get a fixed price and timeline in writing."].map((step, i) => (
+                {c.nextSteps.filter(Boolean).map((step, i) => (
                   <li key={step} className="flex items-start gap-3 text-sm text-slate-600">
                     <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-slate-900 text-xs font-bold text-white">{i + 1}</span>
                     <span className="pt-0.5">{step}</span>

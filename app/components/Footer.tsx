@@ -4,21 +4,12 @@ import { type NavCategory, type SiteSettingsData } from "@/lib/site";
 import Logo from "./Logo";
 import CookieSettingsButton from "./CookieSettingsButton";
 import { SOCIAL, SocialIcon, shownSocials } from "./social";
-
-const QUICK_LINKS: [string, string][] = [
-  ["/", "Home"],
-  ["/about", "About Us"],
-  ["/services", "Services"],
-  ["/portfolio", "Our Work"],
-  ["/pricing", "Pricing"],
-  ["/blog", "Blog"],
-  ["/contact", "Contact Us"],
-];
+import type { SiteContent } from "@/lib/cms/docs/site";
 
 const headCls = "font-display text-lg font-bold text-white mb-6";
 const linkCls = "text-[15px] text-slate-300 transition hover:text-white hover:translate-x-0.5 inline-block";
 
-export default function Footer({ settings, categories }: { settings: SiteSettingsData; categories: NavCategory[] }) {
+export default function Footer({ settings, categories, text }: { settings: SiteSettingsData; categories: NavCategory[]; text: SiteContent["footer"] }) {
   const socials = shownSocials(settings.socialLinks);
   const android = categories
     .flatMap((c) => c.services.map((s) => ({ title: s.title, href: `/services/${c.slug}/${s.slug}` })))
@@ -36,7 +27,7 @@ export default function Footer({ settings, categories }: { settings: SiteSetting
               <div className="mb-8">
                 <Logo siteName={settings.siteName} dark />
               </div>
-              <p className={headCls}>About the Studio</p>
+              <p className={headCls}>{text.aboutTitle}</p>
               <p className="text-[15px] leading-relaxed max-w-sm">{settings.footerAbout}</p>
               {socials.length > 0 && (
                 <ul className="mt-7 flex flex-wrap gap-3">
@@ -58,9 +49,9 @@ export default function Footer({ settings, categories }: { settings: SiteSetting
             </div>
 
             <nav aria-label="Quick links" className="lg:col-span-2">
-              <p className={headCls}>Quick Links</p>
+              <p className={headCls}>{text.linksTitle}</p>
               <ul className="space-y-3.5">
-                {QUICK_LINKS.map(([href, label]) => (
+                {text.links.filter((l) => l.label && l.link).map(({ link: href, label }) => (
                   <li key={href}>
                     <Link href={href} className={linkCls}>
                       {label}
@@ -71,7 +62,7 @@ export default function Footer({ settings, categories }: { settings: SiteSetting
             </nav>
 
             <nav aria-label="Services" className="lg:col-span-3">
-              <p className={headCls}>What We Offer</p>
+              <p className={headCls}>{text.servicesTitle}</p>
               <ul className="space-y-3.5">
                 {categories.map((cat) => (
                   <li key={cat.id}>
@@ -91,7 +82,7 @@ export default function Footer({ settings, categories }: { settings: SiteSetting
             </nav>
 
             <div className="lg:col-span-3">
-              <p className={headCls}>Get in Touch</p>
+              <p className={headCls}>{text.contactTitle}</p>
               <ul className="space-y-5">
                 <li>
                   <p className="flex items-center gap-2 text-sm text-slate-400">

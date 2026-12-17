@@ -6,6 +6,7 @@ import { prisma } from "@/lib/prisma";
 import { BUSINESS_ID, getSiteSettings, SITE_URL, whatsappHref } from "@/lib/site";
 import { toExplorerCategories } from "@/lib/service-meta";
 import { CATEGORY_CONTENT } from "@/lib/content/services";
+import { getCategoryContent } from "@/lib/cms/docs/services";
 import Breadcrumbs from "@/app/components/Breadcrumbs";
 import ServiceCard from "@/app/components/ServiceCard";
 import CtaBanner from "@/app/components/CtaBanner";
@@ -46,7 +47,8 @@ export default async function CategoryPage({ params }: Props) {
   const [category, settings] = await Promise.all([getCategory(categorySlug), getSiteSettings()]);
   if (!category) notFound();
   const [data] = toExplorerCategories([category]);
-  const content = CATEGORY_CONTENT[category.slug];
+  const content = await getCategoryContent(category.slug);
+  const seoDesc = CATEGORY_CONTENT[category.slug]?.seoDesc;
   const contactHref = `/contact?service=${encodeURIComponent(category.title)}`;
 
   const faqs = content?.faqs ?? [];
@@ -62,7 +64,7 @@ export default async function CategoryPage({ params }: Props) {
               "@type": "Service",
               name: content?.title ?? category.title,
               serviceType: category.title,
-              description: content?.seoDesc || category.shortDesc,
+              description: seoDesc || category.shortDesc,
               url,
               provider: { "@id": BUSINESS_ID },
               areaServed: { "@type": "Country", name: "India" },
@@ -133,8 +135,8 @@ export default async function CategoryPage({ params }: Props) {
       )}
 
       <CtaBanner
-        title={`Need ${category.title}? Let's talk.`}
-        desc={`Tell us your goal and we will reply within 24 hours with a clear plan and a fixed quote. Call or WhatsApp ${settings.contactPhone}.`}
+        title={content?.ctaTitle || `Need ${category.title}? Let's talk.`}
+        desc={(content?.ctaDesc || "Tell us your goal and we will reply within 24 hours with a clear plan and a fixed quote. Call or WhatsApp {phone}.").replaceAll("{phone}", settings.contactPhone)}
         cta={content?.cta}
         href={contactHref}
         whatsapp={whatsappHref(settings.whatsappNumber)}

@@ -205,3 +205,23 @@ model RateLimit {
   count       Int    @default(0)
   windowStart Int    // unix seconds
 }
+
+/// Page text and images edited in the admin Content tab, one row per page or section (JSON).
+/// Anything not saved here falls back to the default copy in lib/content and the page files.
+model SiteContent {
+  key       String   @id
+  data      String
+  updatedAt DateTime @updatedAt
+}
+
+/// Images uploaded in the admin panel, served at /media/<id>.
+model Media {
+  id        String   @id @default(cuid())
+  name      String
+  mime      String
+  width     Int
+  height    Int
+  size      Int
+  data      Bytes
+  createdAt DateTime @default(now())
+}

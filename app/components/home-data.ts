@@ -1,5 +1,3 @@
-import { planPrice } from "@/lib/content/pricing";
-
 /** Home page SEO copy (RichText format: blank line = new paragraph, "- " = list, [label](/path) = link). */
 export const HOME_PARTNER_COPY = `A good website should explain what you do, load quickly and make it easy to contact you. Every project starts with your business goals, then moves to page structure, design and development. You get one point of contact from the first call to launch.
 
@@ -15,7 +13,7 @@ export const HOME_PARTNER_COPY = `A good website should explain what you do, loa
 export const HOME_FAQS = [
   {
     q: "How much does a website cost in India?",
-    a: `A 5-page Starter website starts from ${planPrice("Starter")}, business websites from ${planPrice("Business Website")} and online stores from ${planPrice("eCommerce Website")}. Your quote depends on the number of pages and features. See the full [website design price list](/pricing).`,
+    a: `Your quote depends on the number of pages, the design and the features you need. See the full [website design price list](/pricing), or ask for a free quote.`,
   },
   {
     q: "Are you a website development company in India?",
@@ -55,7 +53,7 @@ export const HOME_FAQS = [
 export const PRICING_FAQS = [
   {
     q: "Do you offer low price website design in India?",
-    a: `Yes. The Starter plan is a 5-page responsive website from ${planPrice("Starter")}, with a contact form, basic SEO, Google Analytics and 30 days of support. If you need a custom design, the Business Website plan starts from ${planPrice("Business Website")}.`,
+    a: `Yes. The Starter plan is a 5-page responsive website with a contact form, basic SEO, Google Analytics and 30 days of support. If you need a custom design, choose the Business Website plan. Both are on the [pricing page](/pricing).`,
   },
   {
     q: "Are domain and hosting included in the website price?",

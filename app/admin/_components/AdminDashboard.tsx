@@ -2,7 +2,7 @@
 
 import { useCallback, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Briefcase, ExternalLink, FileSignature, FileText, Inbox, Info, LayoutDashboard, LogOut, MessageSquareQuote, SearchCheck, Settings } from "lucide-react";
+import { Briefcase, ExternalLink, FileSignature, FileText, Inbox, Info, LayoutDashboard, LayoutTemplate, LogOut, MessageSquareQuote, SearchCheck, Settings } from "lucide-react";
 import { ghostBtn } from "./ui";
 import Overview, { type OverviewStats, type RecentInquiry } from "./Overview";
 import InquiriesPanel from "./InquiriesPanel";
@@ -12,8 +12,9 @@ import SettingsPanel from "./SettingsPanel";
 import ProposalsPanel, { type ProposalPrefill } from "./ProposalsPanel";
 import ReviewsPanel from "./ReviewsPanel";
 import SeoPanel from "./SeoPanel";
+import ContentPanel from "./ContentPanel";
 
-export type AdminTab = "overview" | "inquiries" | "proposals" | "blog" | "portfolio" | "reviews" | "seo" | "settings";
+export type AdminTab = "overview" | "content" | "inquiries" | "proposals" | "blog" | "portfolio" | "reviews" | "seo" | "settings";
 
 /** `help` says in plain words what the section is for and where its changes show on the website. */
 export const TABS: { id: AdminTab; label: string; Icon: typeof Inbox; help: string }[] = [
@@ -22,6 +23,12 @@ export const TABS: { id: AdminTab; label: string; Icon: typeof Inbox; help: stri
     label: "Dashboard",
     Icon: LayoutDashboard,
     help: "A quick summary of your website: new enquiries, blog posts and portfolio projects, and a guide to every section.",
+  },
+  {
+    id: "content",
+    label: "Content",
+    Icon: LayoutTemplate,
+    help: "Change the text and pictures on every page: home, about, pricing, contact, services, industries, legal pages, and the menu, footer, popup and chat. Saved changes show on the website straight away.",
   },
   {
     id: "inquiries",
@@ -156,6 +163,7 @@ export default function AdminDashboard({
           </div>
         )}
         {tab === "overview" && <Overview name={admin.name} stats={stats} recent={recentInquiries} onNavigate={go} sections={TABS.slice(1)} />}
+        {tab === "content" && <ContentPanel {...panelProps} />}
         {tab === "inquiries" && (
           <InquiriesPanel
             {...panelProps}

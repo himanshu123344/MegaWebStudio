@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { seoMetadata } from "@/lib/seo-override";
+import { getServicesPageContent } from "@/lib/cms/docs/pages";
 import { getCategories, getSiteSettings, whatsappHref } from "@/lib/site";
 import { toExplorerCategories } from "@/lib/service-meta";
 import Breadcrumbs from "@/app/components/Breadcrumbs";
@@ -17,16 +18,16 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function AllServicesPage() {
-  const [categories, settings] = await Promise.all([getCategories(), getSiteSettings()]);
+  const [c, categories, settings] = await Promise.all([getServicesPageContent(), getCategories(), getSiteSettings()]);
   const explorer = toExplorerCategories(categories);
 
   return (
     <>
       <PageHero
         breadcrumb={<Breadcrumbs dark items={[{ name: "Home", href: "/" }, { name: "Services", href: "/services" }]} />}
-        kicker="What We Offer"
-        title="Web Design, Development and Digital Marketing Services"
-        desc="A new website, a mobile app or a steady flow of leads from Google: we handle every stage. Choose a single service or bundle a few into one plan, all run by our team."
+        kicker={c.hero.kicker}
+        title={c.hero.title}
+        desc={c.hero.intro}
       />
       <section className="py-16">
         <div className={container}>
@@ -34,9 +35,9 @@ export default async function AllServicesPage() {
         </div>
       </section>
       <CtaBanner
-        title="Can't decide where to begin?"
-        desc="Describe your goal in a couple of lines and we will suggest the simplest way to get there."
-        cta="Ask Us"
+        title={c.cta.title}
+        desc={c.cta.desc}
+        cta={c.cta.button}
         whatsapp={whatsappHref(settings.whatsappNumber)}
       />
     </>

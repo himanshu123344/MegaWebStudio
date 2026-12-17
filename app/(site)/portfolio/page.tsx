@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { seoMetadata } from "@/lib/seo-override";
+import { getPortfolioPageContent } from "@/lib/cms/docs/pages";
 import { prisma } from "@/lib/prisma";
 import { toPublicProject } from "@/lib/projects";
 import { getSiteSettings, whatsappHref } from "@/lib/site";
@@ -21,7 +22,8 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function PortfolioPage() {
-  const [rows, settings] = await Promise.all([
+  const [c, rows, settings] = await Promise.all([
+    getPortfolioPageContent(),
     prisma.project.findMany({ orderBy: [{ order: "asc" }, { createdAt: "desc" }] }),
     getSiteSettings(),
   ]);
@@ -34,9 +36,9 @@ export default async function PortfolioPage() {
     <>
       <PageHero
         breadcrumb={<Breadcrumbs dark items={[{ name: "Home", href: "/" }, { name: "Portfolio", href: "/portfolio" }]} />}
-        kicker="Recent Projects"
-        title="Our Work"
-        desc="Live websites we have worked on, followed by concept projects that show our approach for different kinds of businesses."
+        kicker={c.hero.kicker}
+        title={c.hero.title}
+        desc={c.hero.intro}
       />
       {LIVE_PROJECTS.length + clientProjects.length > 0 && (
         <section className="pt-16" aria-labelledby="live-projects-title">
@@ -65,7 +67,7 @@ export default async function PortfolioPage() {
           )}
         </div>
       </section>
-      <CtaBanner title="Have something similar in mind?" cta="Plan My Project" whatsapp={whatsappHref(settings.whatsappNumber)} />
+      <CtaBanner title={c.cta.title} desc={c.cta.desc || undefined} cta={c.cta.button} whatsapp={whatsappHref(settings.whatsappNumber)} />
     </>
   );
 }

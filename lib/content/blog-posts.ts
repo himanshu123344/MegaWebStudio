@@ -5,11 +5,10 @@
  * BLOG_SEO replaces fields of an article stored in the database, matched by slug. Text set here cannot be changed
  * from /admin: remove the entry first.
  *
- * Bodies use the RichText format. Prices always come from the /pricing list through planPrice().
+ * Bodies use the RichText format. Prices are shown only on /pricing: articles link there instead of naming amounts.
  * A section headed "Frequently asked questions" with "### Question" blocks also becomes FAQ structured data.
  */
 import type { BlogSection } from "../blog";
-import { planPrice } from "./pricing";
 
 type CodePost = {
   slug: string;
@@ -26,44 +25,38 @@ type CodePost = {
   sections: BlogSection[];
 };
 
-const STARTER = planPrice("Starter");
-const BUSINESS = planPrice("Business Website");
-const STORE = planPrice("eCommerce Website");
-const CUSTOM = planPrice("Custom CRM / Web App");
-const SEO = planPrice("SEO for Small Business");
-
 export const BLOG_POSTS: CodePost[] = [
   {
     slug: "website-development-cost-india",
     title: "Website Development Cost in India: What Decides the Price",
-    excerpt: `Website development cost in India depends on the number of pages, the design and the features you need. At Meta Web Studio, a 5-page website starts from ${STARTER}, a business website from ${BUSINESS} and an online store from ${STORE}.`,
+    excerpt: `Website development cost in India depends on the number of pages, the design and the features you need. Here is what each of these changes, and where to see our plans.`,
     category: "Website Development",
     coverImage: "/images/blog/website-development-cost-india.jpg",
     coverAlt: "Website development cost in India guide: pages, design, features and content decide the price",
     seoTitle: "Website Development Cost in India: Full Price Guide",
-    seoDesc: `Website development cost in India explained: what changes the price, WordPress costs, extra charges and our starting prices from ${STARTER}.`,
+    seoDesc: `Website development cost in India explained: what changes the price, WordPress costs, extra charges and how to get an exact quote.`,
     createdAt: "2026-12-14T06:00:00.000Z",
-    updatedAt: "2026-12-14T06:00:00.000Z",
+    updatedAt: "2026-12-17T06:00:00.000Z",
     sections: [
       {
         heading: "",
         body: `Ask three companies for a website price and you may get three very different answers. That does not always mean someone is overcharging. Often, each one is pricing a different website.
 
-This guide explains what you are paying for, using our own starting prices as examples. We have not included "market average" figures, because they say little about the website you need.`,
+This guide explains what you are paying for. We have not included "market average" figures, because they say little about the website you need. Our own plans and prices are on the [pricing page](/pricing).`,
       },
       {
-        heading: "How much does a website cost at Meta Web Studio?",
-        body: `These are the starting prices from our [pricing page](/pricing).
+        heading: "What our website plans include",
+        body: `Each plan covers a clear scope. The price of every plan is on our [pricing page](/pricing).
 
-| Type of website | Starting price | What it includes |
-|---|---|---|
-| Starter website | ${STARTER} | 5 responsive pages, contact form, basic SEO, Google Analytics, 30 days of support |
-| Business website | ${BUSINESS} | 6 to 8 pages, custom design, basic on-page SEO, contact form, WhatsApp and click-to-call |
-| eCommerce website | ${STORE} | Product catalogue, payment gateway, order management, shipping and GST settings |
-| Custom CRM or web app | ${CUSTOM} | Custom modules, admin dashboard, role-based access, training |
-| Website redesign | Custom quote | New design, speed improvement, 301 redirects to protect your SEO |
+| Type of website | What it includes |
+|---|---|
+| Starter website | 5 responsive pages, contact form, basic SEO, Google Analytics, 30 days of support |
+| Business website | 6 to 8 pages, custom design, basic on-page SEO, contact form, WhatsApp and click-to-call |
+| eCommerce website | Product catalogue, payment gateway, order management, shipping and GST settings |
+| Custom CRM or web app | Custom modules, admin dashboard, role-based access, training |
+| Website redesign | New design, speed improvement, 301 redirects to protect your SEO |
 
-A starting price covers the scope in the table. If you need more than that, the quote goes up, and you see the final figure in writing before any work begins.`,
+A plan price covers the scope in the table. If you need more than that, the quote goes up, and you see the final figure in writing before any work begins.`,
       },
       {
         heading: "What changes the cost of a website",
@@ -80,7 +73,7 @@ Of these, features usually make the biggest difference. Before you add one, ask 
         heading: "WordPress website development cost in India",
         body: `WordPress itself is free to use. What you pay for is the design, setup and testing that turn it into your website.
 
-Our WordPress websites follow the same starting prices: ${STARTER} for a 5-page website, ${BUSINESS} for a business website and ${STORE} for an online store built with WooCommerce.
+Our WordPress websites use the same plans: Starter for a 5-page website, Business Website for a custom design and eCommerce Website for an online store built with WooCommerce. You can compare them on the [pricing page](/pricing).
 
 Three things can raise the price of a WordPress website:
 
@@ -99,7 +92,7 @@ WordPress suits most businesses that want to edit their own pages. See what our 
 - **Paid plugins and tools:** only if your website needs them.
 - **Payment gateway charges:** for online stores, charged by the gateway.
 - **Maintenance:** updates, backups and small changes after the support period.
-- **Marketing:** basic SEO is part of our website plans. Monthly [SEO services](/services/digital-marketing/search-engine-optimization) are separate and start from ${SEO}.`,
+- **Marketing:** basic SEO is part of our website plans. Monthly [SEO services](/services/digital-marketing/search-engine-optimization) are a separate plan.`,
       },
       {
         heading: "Planning an online store?",
@@ -138,7 +131,7 @@ You can [ask for a free quote](/contact), compare all plans on the [pricing page
         heading: "Frequently asked questions",
         body: `### How much does a 5-page website cost in India?
 
-At Meta Web Studio, a 5-page responsive website starts from ${STARTER}. It includes a contact form, basic SEO, Google Analytics and 30 days of support. Domain and hosting are extra.
+At Meta Web Studio, a 5-page responsive website is our Starter plan, priced on the [pricing page](/pricing). It includes a contact form, basic SEO, Google Analytics and 30 days of support. Domain and hosting are extra.
 
 ### Why do website prices differ so much between companies?
 
@@ -163,17 +156,17 @@ Yes. You can start with a few pages and add a blog, booking or an online store w
 export const BLOG_SEO: Record<string, Partial<Omit<CodePost, "slug" | "createdAt">>> = {
   "ecommerce-website-development-cost-india": {
     title: "eCommerce Website Development Cost in India: A Clear Price Guide",
-    excerpt: `eCommerce website development cost in India depends on your platform, product count, design and custom features. At Meta Web Studio, online stores start from ${STORE}. Here is what that covers and what changes the price.`,
+    excerpt: `eCommerce website development cost in India depends on your platform, product count, design and custom features. Here is what a store covers and what changes the price.`,
     coverAlt: "eCommerce website development cost in India guide: platform, features and integrations decide the price",
     seoTitle: "eCommerce Website Development Cost in India: Price Guide",
-    seoDesc: `eCommerce website development cost in India: what changes the price, what a store includes and which costs are extra. Online stores from ${STORE}.`,
-    updatedAt: "2026-12-14T06:00:00.000Z",
+    seoDesc: `eCommerce website development cost in India: what changes the price, what a store includes and which costs are extra, and how to get a fixed quote.`,
+    updatedAt: "2026-12-17T06:00:00.000Z",
     sections: [
       {
         heading: "",
         body: `Planning an online store and wondering what it will cost? The honest answer is that it depends on what the store has to do. A small shop with a few products is a different project from a store with hundreds of products, sizes, colours and discount rules.
 
-This guide uses only our own starting prices, so you can see what each one covers.`,
+This guide explains what each part of a store involves. Our plans and prices are on the [pricing page](/pricing).`,
       },
       {
         heading: "What changes the cost of an eCommerce website",
@@ -192,12 +185,12 @@ This guide uses only our own starting prices, so you can see what each one cover
 Most stores take 6 to 12 weeks, depending on the number of products, the connections with other tools and how quickly content is ready.`,
       },
       {
-        heading: "Our starting prices",
-        body: `| Project type | Starting price | What it covers |
-|---|---|---|
-| Business website (no online payments) | ${BUSINESS} | 6 to 8 pages, custom design, contact form, WhatsApp and click-to-call |
-| eCommerce website | ${STORE} | Product catalogue, payment gateway, order management, shipping and GST settings |
-| Custom web app | ${CUSTOM} | Custom modules, admin dashboard and role-based access |
+        heading: "Which plan fits your project",
+        body: `| Project type | What it covers |
+|---|---|
+| Business website (no online payments) | 6 to 8 pages, custom design, contact form, WhatsApp and click-to-call |
+| eCommerce website | Product catalogue, payment gateway, order management, shipping and GST settings |
+| Custom web app | Custom modules, admin dashboard and role-based access |
 
 Not sure you need a store yet? Our guide to [website development cost in India](/blog/website-development-cost-india) covers normal business websites and WordPress. You can compare every plan on the [pricing page](/pricing).`,
       },
@@ -218,7 +211,7 @@ See our [eCommerce website development service](/services/website-development/ec
         heading: "Frequently asked questions",
         body: `### Why does an eCommerce website cost more than a business website?
 
-A store needs product pages, a cart, checkout, payments, shipping and order management. Each of these has to be set up and tested. Our business websites start from ${BUSINESS} and online stores from ${STORE}.
+A store needs product pages, a cart, checkout, payments, shipping and order management. Each of these has to be set up and tested, which is why the eCommerce plan is priced above the Business Website plan.
 
 ### Is WooCommerce or Shopify cheaper?
 

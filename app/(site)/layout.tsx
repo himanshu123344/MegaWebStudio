@@ -16,9 +16,11 @@ import { BUSINESS_ID, getNavCategories, getSiteSettings, SITE_URL, whatsappHref 
 import { chatProvider } from "@/lib/chat-provider";
 import { prisma } from "@/lib/prisma";
 import { hasPlaceholder } from "@/lib/testimonials";
+import { getSiteContent } from "@/lib/cms/docs/site";
 
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
-  const [settings, categories, reviewRows] = await Promise.all([
+  const [site, settings, categories, reviewRows] = await Promise.all([
+    getSiteContent(),
     getSiteSettings(),
     getNavCategories(),
     // Published client reviews for the enquiry popup slider. None published: the popup shows how we work instead.
@@ -53,20 +55,21 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
         Skip to content
       </a>
       <OfferBar offer={settings.offer} />
-      <TopBar phone={settings.contactPhone} email={settings.contactEmail} whatsapp={wa} />
+      <TopBar phone={settings.contactPhone} email={settings.contactEmail} whatsapp={wa} text={site.topBar} />
       <Navbar
         categories={categories}
         siteName={settings.siteName}
         ctaText={settings.headerCtaText}
         phone={settings.contactPhone}
         whatsapp={wa}
+        links={site.menu.links}
       />
       <main id="main" className="min-h-[60vh]">
         {children}
       </main>
-      <Footer settings={settings} categories={categories} />
+      <Footer settings={settings} categories={categories} text={site.footer} />
       {/* Appears once GEMINI_API_KEY or ANTHROPIC_API_KEY is set */}
-      {chatProvider() && <ChatWidget services={categories.flatMap((c) => c.services.map((s) => s.title))} phone={settings.contactPhone} />}
+      {chatProvider() && <ChatWidget services={categories.flatMap((c) => c.services.map((s) => s.title))} phone={settings.contactPhone} text={site.chat} />}
       {wa && <WhatsAppButton href={wa} raised={chatProvider() !== null} />}
       <EnquiryDrawer
         offer={settings.offer}
@@ -74,6 +77,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
         phone={settings.contactPhone}
         whatsapp={wa}
         reviews={reviews}
+        text={site.popup}
       />
       <PushPrompt />
       <CookieConsent />

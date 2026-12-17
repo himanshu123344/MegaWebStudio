@@ -1,8 +1,8 @@
 import { includedFeatures, priceText } from "./pricing";
-import { HOME_FAQS, PRICING_FAQS } from "@/app/components/home-data";
+import { getHomeContent } from "./cms/docs/home";
+import { getPricingContent } from "./cms/docs/pages";
 import { CATEGORY_CONTENT, SERVICE_CONTENT, type ContentSection } from "./content/services";
 import { INDUSTRY_PAGES } from "./content/industries";
-import { PLANS } from "./content/pricing";
 import { toPublicProject } from "./projects";
 import { getPublicPosts } from "./public-posts";
 import { prisma } from "./prisma";
@@ -15,13 +15,16 @@ const absolute = (md: string) => md.replace(/\]\(\/(?!\/)/g, `](${SITE_URL}/`);
 const link = (title: string, path: string, note?: string) => `- [${title}](${SITE_URL}${path})${note ? `: ${note.replace(/\s+/g, " ").trim()}` : ""}`;
 
 async function load() {
-  const [settings, categories, posts, projects] = await Promise.all([
+  const [settings, categories, posts, projects, home, pricing] = await Promise.all([
     getSiteSettings(),
     getCategories(),
     getPublicPosts(),
     prisma.project.findMany({ orderBy: [{ order: "asc" }, { createdAt: "desc" }] }),
+    getHomeContent(),
+    getPricingContent(),
   ]);
-  return { settings, categories, plans: PLANS, posts, projects: projects.map(toPublicProject) };
+  const plans = pricing.groups.flatMap((g) => g.plans.map((p) => ({ category: g.category, ...p })));
+  return { settings, categories, plans, posts, projects: projects.map(toPublicProject), faqs: [...home.faq.items, ...pricing.faqs] };
 }
 type Data = Awaited<ReturnType<typeof load>>;
 
@@ -138,7 +141,7 @@ ${plans}
 
 ## Common questions
 
-${faqText([...HOME_FAQS, ...PRICING_FAQS].map((f) => ({ question: f.q, answer: f.a })))}
+${faqText(d.faqs.map((f) => ({ question: f.q, answer: f.a })))}
 
 ${services}
 

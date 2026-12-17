@@ -5,13 +5,10 @@ import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
 import { ArrowLeft, ArrowUp, Clock, FileText, IndianRupee, ShoppingBag, Smartphone, Sparkles, X } from "lucide-react";
 import ContactForm from "@/app/(site)/contact/ContactForm";
 import { CHAT_MAX_INPUT, CHAT_MAX_TURNS, type ChatMessage } from "@/lib/chat";
+import type { SiteContent } from "@/lib/cms/docs/site";
 
-const STARTERS = [
-  { icon: IndianRupee, text: "How much does a website cost?" },
-  { icon: ShoppingBag, text: "I need an online store" },
-  { icon: Clock, text: "How long does a website take?" },
-  { icon: Smartphone, text: "Do you build mobile apps?" },
-];
+/** Icons for the suggested questions, in order. The questions are edited in Admin → Content. */
+const STARTER_ICONS = [IndianRupee, ShoppingBag, Clock, Smartphone];
 
 /** Round brand mark used for the assistant in the header and beside its messages. */
 function Avatar({ size = "w-8 h-8", icon = "w-4 h-4" }: { size?: string; icon?: string }) {
@@ -42,12 +39,15 @@ export default function ChatPanel({
   services,
   phone,
   onClose,
+  text,
 }: {
   open: boolean;
   services: string[];
   phone: string;
   onClose: () => void;
+  text: SiteContent["chat"];
 }) {
+  const STARTERS = text.starters.filter(Boolean).map((t, i) => ({ icon: STARTER_ICONS[i % STARTER_ICONS.length], text: t }));
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
@@ -167,8 +167,8 @@ export default function ChatPanel({
             <div className="flex items-end gap-2">
               <Avatar />
               <div className="max-w-[85%] rounded-2xl rounded-bl-md border border-slate-200 bg-white px-4 py-3 shadow-sm">
-                <p className="font-semibold text-slate-900">Hello, welcome to Meta Web Studio.</p>
-                <p className="mt-1 text-slate-600">I can answer questions about our websites, apps, design, SEO and pricing. How can I help you today?</p>
+                <p className="font-semibold text-slate-900">{text.welcomeTitle}</p>
+                <p className="mt-1 text-slate-600">{text.welcomeText}</p>
               </div>
             </div>
             {messages.map((m, i) =>

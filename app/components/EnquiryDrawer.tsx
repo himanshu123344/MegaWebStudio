@@ -1,11 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { BadgeCheck, ChevronLeft, ChevronRight, Gift, Handshake, IndianRupee, LifeBuoy, Phone, Smartphone, Star, X } from "lucide-react";
 import type { Offer } from "@/lib/offer";
 import { useLiveOffer } from "./useLiveOffer";
 import WhatsAppIcon from "./WhatsAppIcon";
 import EnquiryPopupForm from "./EnquiryPopupForm";
+import type { SiteContent } from "@/lib/cms/docs/site";
 
 const OPEN_EVENT = "open-enquiry";
 
@@ -18,12 +19,8 @@ export function openEnquiry() {
 export type PopupReview = { name: string; role: string; company: string; quote: string; rating: number };
 
 /** Shown in the slider while no client reviews are published. Facts only: nothing here is a client claim. */
-const PROMISES = [
-  { icon: IndianRupee, title: "Price agreed before work starts", text: "You get the scope, a fixed price and a timeline in writing. No surprise bills halfway through." },
-  { icon: Handshake, title: "You talk to the people who build it", text: "Your project is never passed on to another agency. You speak with our team from the first call to launch." },
-  { icon: Smartphone, title: "Mobile-first and ready for Google", text: "Every page is built for phones first, loads quickly and has clean headings and structured data." },
-  { icon: LifeBuoy, title: "Help after go-live", text: "Questions and small changes after launch are part of how we work, not an afterthought." },
-];
+/** Icons for the slides, in order. The slide text is edited in Admin → Content. */
+const PROMISE_ICONS = [IndianRupee, Handshake, Smartphone, LifeBuoy];
 
 const initials = (n: string) =>
   n
@@ -35,17 +32,18 @@ const initials = (n: string) =>
     .toUpperCase();
 
 /** Slides change with a cross-fade (no transforms), so the text stays sharp. Auto-advances unless paused or reduced motion is on. */
-function Slider({ reviews, active }: { reviews: PopupReview[]; active: boolean }) {
-  const count = reviews.length || PROMISES.length;
+function Slider({ reviews, active, promises }: { reviews: PopupReview[]; active: boolean; promises: { title: string; text: string }[] }) {
+  const slides = promises.filter((p) => p.title);
+  const count = reviews.length || slides.length || 1;
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
-  const go = useCallback((d: number) => setI((n) => (n + d + count) % count), [count]);
+  const go = (d: number) => setI((n) => (n + d + count) % count);
 
   useEffect(() => {
     if (!active || paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const t = window.setInterval(() => go(1), 6000);
+    const t = window.setInterval(() => setI((n) => (n + 1) % count), 6000);
     return () => window.clearInterval(t);
-  }, [active, paused, go]);
+  }, [active, paused, count]);
 
   const card = "col-start-1 row-start-1 rounded-2xl bg-white/[0.07] p-6 ring-1 ring-white/10 transition-opacity duration-500";
   return (
@@ -71,15 +69,18 @@ function Slider({ reviews, active }: { reviews: PopupReview[]; active: boolean }
                 </figcaption>
               </figure>
             ))
-          : PROMISES.map(({ icon: Icon, title, text }, n) => (
-              <div key={title} className={`${card} ${n === i ? "opacity-100" : "pointer-events-none opacity-0"}`} aria-hidden={n !== i}>
+          : slides.map(({ title, text }, n) => {
+              const Icon = PROMISE_ICONS[n % PROMISE_ICONS.length];
+              return (
+              <div key={n} className={`${card} ${n === i ? "opacity-100" : "pointer-events-none opacity-0"}`} aria-hidden={n !== i}>
                 <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-violet-500 to-fuchsia-500">
                   <Icon className="h-5 w-5" aria-hidden />
                 </span>
                 <p className="mt-4 font-display text-lg font-bold">{title}</p>
                 <p className="mt-2 text-[15px] leading-relaxed text-white/75">{text}</p>
               </div>
-            ))}
+            );
+            })}
       </div>
       <div className="mt-5 flex items-center justify-between">
         <div className="flex gap-1.5">
@@ -114,12 +115,14 @@ export default function EnquiryDrawer({
   phone,
   whatsapp,
   reviews,
+  text,
 }: {
   offer: Offer;
   services: string[];
   phone: string;
   whatsapp: string | null;
   reviews: PopupReview[];
+  text: SiteContent["popup"];
 }) {
   const live = useLiveOffer(offer);
   const [open, setOpen] = useState(false);
@@ -224,14 +227,12 @@ export default function EnquiryDrawer({
               <div className="pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full bg-violet-600/30 blur-3xl" aria-hidden />
               <div className="pointer-events-none absolute -bottom-24 right-0 h-72 w-72 rounded-full bg-fuchsia-600/20 blur-3xl" aria-hidden />
               <div className="relative">
-                <p className="text-xs font-bold uppercase tracking-[0.2em] text-violet-300">{reviews.length ? "Client reviews" : "How we work"}</p>
-                <p className="mt-3 font-display text-[2rem] font-extrabold leading-[1.15]">Websites, apps and marketing that bring you enquiries</p>
-                <p className="mt-4 text-[15px] leading-relaxed text-white/75">
-                  6+ years and 40+ client websites. Tell us what you need and we will suggest the right plan, with a clear price.
-                </p>
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-violet-300">{reviews.length ? "Client reviews" : text.label}</p>
+                <p className="mt-3 font-display text-[2rem] font-extrabold leading-[1.15]">{text.headline}</p>
+                <p className="mt-4 text-[15px] leading-relaxed text-white/75">{text.text}</p>
               </div>
               <div className="relative mt-8">
-                <Slider reviews={reviews} active={open} />
+                <Slider reviews={reviews} active={open} promises={text.promises} />
               </div>
               <div className="relative mt-auto flex flex-wrap gap-x-6 gap-y-2 pt-8 text-sm font-semibold">
                 <a href={`tel:${phone.replace(/[^\d+]/g, "")}`} className="inline-flex items-center gap-2 hover:text-violet-200">
@@ -253,12 +254,12 @@ export default function EnquiryDrawer({
                 </p>
               )}
               <h2 id="enquiry-popup-title" className="text-center font-display text-3xl font-extrabold leading-tight text-slate-900 sm:text-[2.1rem]">
-                {live ? "Claim this offer" : "Start Your Project Discussion"}
+                {live ? "Claim this offer" : text.formTitle}
               </h2>
               <p className="mb-6 mt-2 flex items-center justify-center gap-1.5 text-center text-sm text-slate-500">
-                <BadgeCheck className="h-4 w-4 text-emerald-500" aria-hidden /> Free consultation. No obligation.
+                <BadgeCheck className="h-4 w-4 text-emerald-500" aria-hidden /> {text.formNote}
               </p>
-              {mounted && <EnquiryPopupForm services={services} source={source} submitLabel={live ? "Claim My Offer" : "Get a Free Consultation"} />}
+              {mounted && <EnquiryPopupForm services={services} source={source} submitLabel={live ? "Claim My Offer" : text.button} />}
               <div className="mt-5 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm font-semibold text-slate-700 lg:hidden">
                 <a href={`tel:${phone.replace(/[^\d+]/g, "")}`} className="inline-flex items-center gap-1.5">
                   <Phone className="h-4 w-4 text-violet-600" aria-hidden /> {phone}

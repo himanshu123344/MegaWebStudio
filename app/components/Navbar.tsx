@@ -8,14 +8,8 @@ import type { NavCategory } from "@/lib/site";
 import { CategoryIcon } from "./icons";
 import Logo from "./Logo";
 import WhatsAppIcon from "./WhatsAppIcon";
+import type { SiteContent } from "@/lib/cms/docs/site";
 
-const LINKS = [
-  { href: "/portfolio", label: "Portfolio" },
-  { href: "/pricing", label: "Pricing" },
-  { href: "/blog", label: "Blog" },
-  { href: "/about", label: "About" },
-  { href: "/contact", label: "Contact" },
-];
 
 export default function Navbar({
   categories,
@@ -23,13 +17,17 @@ export default function Navbar({
   ctaText,
   phone,
   whatsapp,
+  links,
 }: {
   categories: NavCategory[];
   siteName: string;
   ctaText: string;
   phone: string;
   whatsapp: string | null;
+  /** Menu links after Services, edited in Admin → Content → Header, footer, popup and chat. */
+  links: SiteContent["menu"]["links"];
 }) {
+  const LINKS = links.filter((l) => l.label && l.link).map((l) => ({ href: l.link, label: l.label }));
   const pathname = usePathname();
   const [megaOpen, setMegaOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);

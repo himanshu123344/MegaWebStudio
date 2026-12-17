@@ -1,15 +1,18 @@
 import { Clock, Mail, Phone } from "lucide-react";
 import WhatsAppIcon from "./WhatsAppIcon";
+import type { SiteContent } from "@/lib/cms/docs/site";
 
 /** Slim contact strip above the main header. Scrolls away; the navbar below stays sticky. */
 export default function TopBar({
   phone,
   email,
   whatsapp,
+  text,
 }: {
   phone: string;
   email: string;
   whatsapp: string | null;
+  text: SiteContent["topBar"];
 }) {
   const tel = `tel:${phone.replace(/[^\d+]/g, "")}`;
 
@@ -31,7 +34,7 @@ export default function TopBar({
           )}
           <span className="hidden lg:flex items-center gap-1.5 whitespace-nowrap">
             <Clock className="w-3.5 h-3.5 text-violet-400" aria-hidden />
-            Mon–Sat, 10 AM – 7 PM
+            {text.hours}
           </span>
         </div>
 
@@ -43,7 +46,7 @@ export default function TopBar({
             className="flex items-center gap-1.5 font-semibold text-[#25D366] hover:text-[#4ce685] transition whitespace-nowrap"
           >
             <WhatsAppIcon className="w-4 h-4" />
-            <span className="hidden sm:inline">Chat on WhatsApp</span>
+            <span className="hidden sm:inline">{text.whatsappLabel}</span>
             <span className="sm:hidden">WhatsApp</span>
           </a>
         )}

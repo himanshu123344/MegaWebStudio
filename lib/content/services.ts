@@ -6,7 +6,6 @@
  * fields (title, SEO, intro) into the database, which feeds the service cards and menus.
  */
 
-import { planPrice } from "./pricing";
 
 export type ContentItem = string | { title: string; desc: string };
 export type ContentSection = { heading: string; body?: string; items?: ContentItem[]; ordered?: boolean };
@@ -93,7 +92,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
       {
         question: "What is the cost of website designing in India?",
         answer:
-          "Business websites at Meta Web Studio start from around ₹18,000, and a 5-page Starter website from ₹8,000. Price depends on pages, custom design and features. Visit our [pricing page](/pricing) or request a free quote.",
+          "The price depends on the number of pages, custom design and features. All our plans and prices are on the [pricing page](/pricing), or request a free quote for your exact needs.",
       },
       { question: "How many revisions are included?", answer: "Two rounds of design revisions are included." },
       {
@@ -149,7 +148,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
     faqs: [
       {
         question: "How much does a business website cost?",
-        answer: `Business websites start from ${planPrice("Business Website")}, and a 5-page Starter website from ${planPrice("Starter")}. Pages and features change the final price. Our guide to [website development cost in India](/blog/website-development-cost-india) explains how, and all plans are on the [pricing page](/pricing).`,
+        answer: `The number of pages, the design and the features decide the final price. Our guide to [website development cost in India](/blog/website-development-cost-india) explains how, and all plans are on the [pricing page](/pricing).`,
       },
       { question: "Can you work on an existing website?", answer: "Yes. The current code and platform are reviewed first." },
       {
@@ -271,7 +270,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
       {
         question: "How much does a mobile app cost?",
         answer:
-          "Mobile apps start from around ₹2,00,000, including UI design, development and store publishing. You get a fixed quote after a discovery call. See the [pricing](/pricing).",
+          "The price depends on the screens, features and integrations your app needs. It covers UI design, development and store publishing, and you get a fixed quote after a discovery call. See the [pricing page](/pricing) for our plans.",
       },
       { question: "Do you build for both Android and iOS?", answer: "Yes, together or one at a time." },
       {
@@ -405,7 +404,7 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
       { heading: "Platforms", body: "WooCommerce, Shopify and custom stores." },
       {
         heading: "Why design matters for sales",
-        body: "Clear product pages and fewer checkout steps make it easier for shoppers to finish an order. We design with that in mind and recommend what to test after launch. [Social media post design](/services/graphics-designing/social-media-post-design) in the same style keeps your store and your posts looking like one brand.\n\nOnline stores at Meta Web Studio start from around ₹30,000. Read our guide to [eCommerce website development cost in India](/blog/ecommerce-website-development-cost-india) or see the [pricing](/pricing).",
+        body: "Clear product pages and fewer checkout steps make it easier for shoppers to finish an order. We design with that in mind and recommend what to test after launch. [Social media post design](/services/graphics-designing/social-media-post-design) in the same style keeps your store and your posts looking like one brand.\n\nThe price depends on your products, payments and features. Read our guide to [eCommerce website development cost in India](/blog/ecommerce-website-development-cost-india) or see the [pricing](/pricing).",
       },
     ],
     benefits: [
@@ -611,7 +610,7 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
     faqs: [
       {
         question: "What does a WordPress website cost?",
-        answer: `A 5-page Starter website starts from ${planPrice("Starter")}, a business website from ${planPrice("Business Website")} and an online store with WooCommerce from ${planPrice("eCommerce Website")}. Your quote depends on pages, design and features. See our [website design prices](/pricing) or the guide to [WordPress website development cost in India](/blog/website-development-cost-india).`,
+        answer: `Your quote depends on the number of pages, the design and the features, such as an online store with WooCommerce. See our [website design prices](/pricing) or the guide to [WordPress website development cost in India](/blog/website-development-cost-india).`,
       },
       {
         question: "Can I edit the website myself?",
@@ -695,7 +694,7 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
       {
         question: "How much does a custom PHP web app cost?",
         answer:
-          "Custom web apps start from around ₹1,50,000. The final price depends on modules and integrations. See the [pricing](/pricing).",
+          "The price depends on the modules and integrations you need. You get a fixed quote once the scope is clear. See the [pricing page](/pricing) for our plans.",
       },
     ],
     cta: "Get a Free Quote",
@@ -754,7 +753,7 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
       {
         question: "How much does eCommerce website development cost in India?",
         answer:
-          "Stores start from about ₹30,000. The number of products, custom features and integrations change the price, and you get a fixed quote before work starts. Read our full guide to [eCommerce website development cost in India](/blog/ecommerce-website-development-cost-india) or see the [pricing](/pricing).",
+          "The number of products, custom features and integrations change the price, and you get a fixed quote before work starts. Read our full guide to [eCommerce website development cost in India](/blog/ecommerce-website-development-cost-india) or see the [pricing](/pricing).",
       },
       {
         question: "Which payment methods can be added?",
@@ -846,7 +845,7 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
       {
         question: "How much does a custom CRM cost?",
         answer:
-          "Custom CRMs start from around ₹1,50,000, depending on modules, users and integrations. See the [pricing](/pricing).",
+          "The price depends on the modules, users and integrations you need. You get a fixed quote once the scope is clear. See the [pricing page](/pricing) for our plans.",
       },
     ],
     cta: "Get a Free Quote",
@@ -920,7 +919,7 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
       {
         question: "How much does a logo cost?",
         answer:
-          "A logo with brand kit starts from around ₹5,000, including 3 concepts and all final files. See the [pricing](/pricing).",
+          "A logo with brand kit includes 3 concepts and all final files. See the [pricing page](/pricing) for the current price.",
       },
     ],
     cta: "Get a Free Quote",
@@ -1110,7 +1109,7 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
       {
         question: "How much does an Android app cost?",
         answer:
-          "Mobile apps start from around ₹2,00,000, including UI design, development and store publishing. The cost depends on features and integrations. See the [pricing](/pricing).",
+          "The cost depends on features and integrations, and covers UI design, development and store publishing. See the [pricing page](/pricing) for our plans.",
       },
       {
         question: "Will you publish the app on the Play Store?",
@@ -1176,7 +1175,7 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
       {
         question: "How much does an iOS app cost?",
         answer:
-          "Mobile apps start from around ₹2,00,000, including design, development and App Store publishing. See the [pricing](/pricing).",
+          "The cost depends on features and integrations, and covers design, development and App Store publishing. See the [pricing page](/pricing) for our plans.",
       },
     ],
     cta: "Get a Free Quote",
@@ -1226,7 +1225,7 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
       {
         question: "How much do SEO services cost?",
         answer:
-          "SEO is priced monthly, depending on your industry, competition and the number of pages to work on. Plans start from around ₹14,000 per month. After a free audit we share a clear scope and price. Compare the plans on our [pricing page](/pricing).",
+          "SEO is priced monthly, depending on your industry, competition and the number of pages to work on. After a free audit we share a clear scope and price. Compare the plans on our [pricing page](/pricing).",
       },
       {
         question: "How long does SEO take?",
@@ -1364,7 +1363,7 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
       {
         question: "What budget do I need?",
         answer:
-          "It depends on your industry's click costs and goals. We recommend a test budget first, then more on what works. Our management fee starts from around ₹10,000 per month, and your ad spend is paid directly to Google. See the [pricing](/pricing).",
+          "It depends on your industry's click costs and goals. We recommend a test budget first, then more on what works. Our management fee is separate, and your ad spend is paid directly to Google. See the [pricing page](/pricing) for our plans.",
       },
       {
         question: "Do I need a landing page?",
@@ -1437,7 +1436,7 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
       },
       {
         question: "How much does social media management cost?",
-        answer: "Social media management starts from around ₹12,000 per month. See the [pricing](/pricing).",
+        answer: "It is a monthly plan with a content calendar, post and story design, community replies and a monthly report. See the [pricing page](/pricing) for the current price.",
       },
     ],
     cta: "Get a Free Quote",
@@ -1491,7 +1490,7 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
       {
         question: "Do I pay Meta directly?",
         answer:
-          "Yes, ad spend goes to Meta. Our management fee is separate and starts from around ₹10,000 per month. See the [pricing](/pricing).",
+          "Yes, ad spend goes to Meta. Our management fee is separate; see the [pricing page](/pricing) for our plans.",
       },
       {
         question: "How do you track leads?",

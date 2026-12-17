@@ -1,5 +1,4 @@
 /** Copy for the industry landing pages at /industries/<slug>. Prices come from the /pricing list. */
-import { planPrice } from "./pricing";
 import type { ServiceContent } from "./services";
 
 /** `title` is the short name used in menus, breadcrumbs and links. */
@@ -11,8 +10,6 @@ export type IndustryPage = ServiceContent & {
   imageAlt: string;
 };
 
-const STARTER = planPrice("Starter");
-const BUSINESS = planPrice("Business Website");
 
 export const INDUSTRY_PAGES: IndustryPage[] = [
   {
@@ -22,7 +19,7 @@ export const INDUSTRY_PAGES: IndustryPage[] = [
     image: "/images/projects/brightsmile-dental-clinic-website.jpg",
     imageAlt: "Concept clinic website design by Meta Web Studio for a dental clinic",
     seoTitle: "Aesthetic Clinic Website Design | Meta Web Studio",
-    seoDesc: `Aesthetic clinic website design with treatment pages, doctor profiles and easy booking. Also for dental and physiotherapy clinics. From ${STARTER}.`,
+    seoDesc: `Aesthetic clinic website design with treatment pages, doctor profiles and easy booking. Also for dental and physiotherapy clinics. Get a free quote.`,
     h1: "Aesthetic Clinic Website Design That Makes Booking Easy",
     intro:
       "Good aesthetic clinic website design answers three questions quickly: what do you treat, who will treat me and how do I book? We design clinic websites around those questions, for aesthetic, dental and physiotherapy clinics across India.",
@@ -72,7 +69,7 @@ export const INDUSTRY_PAGES: IndustryPage[] = [
     faqs: [
       {
         question: "How much does a clinic website cost?",
-        answer: `A 5-page clinic website starts from ${STARTER}, and a 6 to 8 page website with custom design starts from ${BUSINESS}. Online payments, patient login and other special features are quoted separately. See our [pricing](/pricing).`,
+        answer: `The price depends on the number of pages and the design: a simple 5-page website costs less than a 6 to 8 page website with custom design. Online payments, patient login and other special features are quoted separately. See our [pricing page](/pricing) for the plans.`,
       },
       {
         question: "Can patients book appointments on the website?",
@@ -103,7 +100,7 @@ export const INDUSTRY_PAGES: IndustryPage[] = [
     image: "/images/projects/greenaxis-real-estate-microsite.jpg",
     imageAlt: "Concept real estate website design by Meta Web Studio for a residential project",
     seoTitle: "Real Estate Website Design | Meta Web Studio",
-    seoDesc: `Real estate website design for builders, agents and property projects: listings, floor plans and site-visit enquiries. Websites from ${STARTER}.`,
+    seoDesc: `Real estate website design for builders, agents and property projects: listings, floor plans and site-visit enquiries. Get a free quote.`,
     h1: "Real Estate Website Design for Builders, Agents and Projects",
     intro:
       "Property buyers compare many options online before they visit one. Our real estate website design helps them see the location, layout and price details quickly, and then makes it easy to call you or ask for a site visit.",
@@ -168,7 +165,7 @@ export const INDUSTRY_PAGES: IndustryPage[] = [
     faqs: [
       {
         question: "How much does a real estate website cost?",
-        answer: `A 5-page website starts from ${STARTER}, and a 6 to 8 page website with custom design starts from ${BUSINESS}. A property listing website with search, filters or user accounts needs a custom quote. See our [pricing](/pricing).`,
+        answer: `The price depends on the number of pages and the design: a simple 5-page website costs less than a 6 to 8 page website with custom design. A property listing website with search, filters or user accounts needs a custom quote. See our [pricing page](/pricing) for the plans.`,
       },
       {
         question: "Can we update properties ourselves?",

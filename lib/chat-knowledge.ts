@@ -1,20 +1,22 @@
-import { includedFeatures, priceText } from "./pricing";
-import { HOME_FAQS, PRICING_FAQS } from "@/app/components/home-data";
+import { includedFeatures } from "./pricing";
+import { getHomeContent } from "./cms/docs/home";
+import { getPricingContent } from "./cms/docs/pages";
 import { CATEGORY_CONTENT, SERVICE_CONTENT } from "./content/services";
 import { INDUSTRY_PAGES } from "./content/industries";
-import { PLANS } from "./content/pricing";
 import { isOfferLive, todayInIndia } from "./offer";
 import { getCategories, getSiteSettings, SERVICE_AREA, whatsappLink } from "./site";
 
 /**
- * Instructions and facts for the chat assistant. Everything comes from the live site data, so a price or
+ * Instructions and facts for the chat assistant. Everything comes from the live site data, so an
  * offer changed in the admin panel is what the assistant says next. Keep it free of per-visitor values:
  * the same text on every request is what lets the API cache it.
  */
 export async function chatSystemPrompt(): Promise<string> {
-  const [settings, categories] = await Promise.all([
+  const [settings, categories, home, pricingPage] = await Promise.all([
     getSiteSettings(),
     getCategories(),
+    getHomeContent(),
+    getPricingContent(),
   ]);
 
   const services = categories
@@ -28,11 +30,12 @@ export async function chatSystemPrompt(): Promise<string> {
     })
     .join("\n\n");
 
-  const pricing = PLANS
-    .map((p) => `- ${p.category} / ${p.tier}: ${priceText(p.inr, p.usd)}. ${p.desc} Includes: ${includedFeatures(p.features).join("; ")}`)
+  const pricing = pricingPage.groups
+    .flatMap((g) => g.plans.map((p) => ({ category: g.category, ...p })))
+    .map((p) => `- ${p.category} / ${p.tier}: ${p.desc} Includes: ${includedFeatures(p.features).join("; ")}`)
     .join("\n");
 
-  const faqs = [...HOME_FAQS, ...PRICING_FAQS].map((f) => `Q: ${f.q}\nA: ${f.a}`).join("\n\n");
+  const faqs = [...home.faq.items, ...pricingPage.faqs].map((f) => `Q: ${f.q}\nA: ${f.a}`).join("\n\n");
 
   const offer = isOfferLive(settings.offer, todayInIndia())
     ? `${settings.offer.name}: ${settings.offer.title}. ${settings.offer.details} ${settings.offer.validFrom ? `Valid from ${settings.offer.validFrom}. ` : ""}Last day: ${settings.offer.endDate}. ${settings.offer.discountPercent ? `It takes ${settings.offer.discountPercent}% off every starting price listed below; the prices below are before the discount. On monthly plans it applies to the first month only. ` : ""}Claim it with the quote form.`
@@ -54,7 +57,8 @@ Getting a quote
 - Do not ask for phone numbers, emails or payment details in the chat; the form is the place for contact details.
 
 What you may say
-- Use only the facts below for services, prices, timelines, offers and policies. Prices are starting prices; the final quote depends on the scope.
+- Use only the facts below for services, plans, timelines, offers and policies.
+- Never state a price, amount or budget figure. Prices are shown only on the pricing page: when asked about cost, explain what affects the price, name the plan that fits and link to the [pricing page](/pricing), then suggest a free quote.
 - If something is not covered here, say you are not sure and point to the quote form, phone or WhatsApp. Do not guess.
 - Do not promise discounts, search rankings, results or delivery dates. Do not claim past clients, reviews or project numbers. Portfolio pieces marked "Concept" are sample designs, not client work.
 - General questions about websites, apps, design and marketing are welcome. For anything unrelated, say briefly what you can help with.
@@ -70,7 +74,7 @@ Pages: [Pricing](/pricing), [Portfolio](/portfolio), [About](/about), [Contact](
 SERVICES
 ${services}
 
-STARTING PRICES
+PLANS (prices are on the pricing page only)
 ${pricing}
 
 COMMON QUESTIONS

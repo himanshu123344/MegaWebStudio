@@ -42,10 +42,15 @@ export const DEFAULT_SETTINGS: SiteSettingsData = {
     { label: "Industries Served", value: "8" },
     { label: "Reply Time", value: "24h" },
     { label: "Direct Contact, No Middleman", value: "1:1" },
-    { label: "Websites From", value: "₹8,000" },
+    { label: "Years of Experience", value: "6+" },
   ],
   offer: EMPTY_OFFER,
 };
+
+/** True when text names an amount of money. Prices are shown only on the pricing page. */
+export function hasPrice(text: string) {
+  return /[₹$€£]|\bRs\.?\s*\d|\bINR\b|\bUSD\b/i.test(text);
+}
 
 /** Drop placeholder links such as "https://facebook.com" that point at no actual profile. */
 function realProfiles(links: SocialLinks): SocialLinks {
@@ -73,7 +78,8 @@ export const getSiteSettings = cache(async (): Promise<SiteSettingsData> => {
     contactPhone: row.contactPhone,
     whatsappNumber: row.whatsappNumber,
     socialLinks: realProfiles(parseJson<SocialLinks>(row.socialLinks, {})),
-    homeStats: parseJson<Stat[]>(row.homeStats, DEFAULT_SETTINGS.homeStats),
+    // A stat such as "Websites From ₹8,000" is left out: prices appear only on the pricing page.
+    homeStats: parseJson<Stat[]>(row.homeStats, DEFAULT_SETTINGS.homeStats).filter((s) => !hasPrice(`${s.label} ${s.value}`)),
     offer: parseOffer(row.offer),
   };
 });

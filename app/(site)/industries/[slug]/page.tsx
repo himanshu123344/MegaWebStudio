@@ -6,6 +6,7 @@ import { plainText } from "@/lib/seo";
 import { seoMetadata } from "@/lib/seo-override";
 import { BUSINESS_ID, getSiteSettings, SITE_URL, whatsappHref } from "@/lib/site";
 import { INDUSTRY_PAGES } from "@/lib/content/industries";
+import { getIndustryContent } from "@/lib/cms/docs/services";
 import Breadcrumbs from "@/app/components/Breadcrumbs";
 import JsonLd from "@/app/components/JsonLd";
 import CardImage from "@/app/components/CardImage";
@@ -34,9 +35,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 /** Landing page for one industry. Same layout as a service page, with copy from lib/content/industries.ts. */
 export default async function IndustryLandingPage({ params }: Props) {
   const { slug } = await params;
-  const page = getPage(slug);
-  if (!page) notFound();
-  const settings = await getSiteSettings();
+  const base = getPage(slug);
+  if (!base) notFound();
+  const [edited, settings] = await Promise.all([getIndustryContent(slug), getSiteSettings()]);
+  // Text edited in Admin → Content wins; SEO title and description stay with the SEO tab.
+  const page = edited ? { ...base, ...edited } : base;
   const path = `/industries/${slug}`;
   const contactHref = `/contact?service=${encodeURIComponent(page.title)}`;
 

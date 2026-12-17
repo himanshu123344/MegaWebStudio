@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/admin-auth";
-import { getSiteSettings, SOCIAL_KEYS, type SocialLinks, type Stat } from "@/lib/site";
+import { getSiteSettings, hasPrice, SOCIAL_KEYS, type SocialLinks, type Stat } from "@/lib/site";
 import { str } from "@/lib/json";
 import { validateOffer } from "@/lib/offer";
 import { revalidateSite } from "@/lib/revalidate";
@@ -47,6 +47,9 @@ export async function PUT(req: NextRequest) {
     })
     .filter((s: Stat) => s.label && s.value)
     .slice(0, 8);
+
+  if (homeStats.some((s) => hasPrice(`${s.label} ${s.value}`)))
+    return NextResponse.json({ error: "Homepage statistics cannot show a price. Prices appear only on the pricing page." }, { status: 400 });
 
   const { offer, error: offerError } = validateOffer(b.offer);
   if (offerError) return NextResponse.json({ error: offerError }, { status: 400 });

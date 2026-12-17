@@ -9,6 +9,7 @@ import { parseJson } from "@/lib/json";
 import { BUSINESS_ID, getSiteSettings, SITE_URL, whatsappHref } from "@/lib/site";
 import { serviceTag, toExplorerCategories } from "@/lib/service-meta";
 import { CATEGORY_PROCESS, hasOwnProcess, SERVICE_CONTENT, type ServiceContent } from "@/lib/content/services";
+import { getCategoryContent, getServiceContent } from "@/lib/cms/docs/services";
 import Breadcrumbs from "@/app/components/Breadcrumbs";
 import JsonLd from "@/app/components/JsonLd";
 import CardImage from "@/app/components/CardImage";
@@ -74,10 +75,16 @@ export default async function ServicePage({ params }: Props) {
   const [service, settings] = await Promise.all([getService(serviceSlug), getSiteSettings()]);
   if (!service || service.category.slug !== categorySlug) notFound();
 
-  const content = pageContent(service);
+  // Text edited in Admin → Content wins over the default copy; SEO title and description stay with the SEO tab.
+  const [edited, categoryEdited] = await Promise.all([getServiceContent(service.slug), getCategoryContent(service.category.slug)]);
+  const base = pageContent(service);
+  const content: ServiceContent = edited ? { ...base, ...edited } : base;
+  const image = edited?.image || service.ogImage;
   const title = content.title;
   const technologies = parseJson<string[]>(service.technologies, []);
-  const processSteps = hasOwnProcess(content) ? [] : (CATEGORY_PROCESS[service.category.slug] ?? []);
+  const processSteps = hasOwnProcess(content)
+    ? []
+    : (categoryEdited?.process ?? CATEGORY_PROCESS[service.category.slug] ?? []).map((p, i) => ({ ...p, step: String(i + 1).padStart(2, "0") }));
   const [cat] = toExplorerCategories([service.category]);
   const related = cat.services.filter((s) => s.id !== service.id);
   const contactHref = `/contact?service=${encodeURIComponent(title)}`;
@@ -138,7 +145,7 @@ export default async function ServicePage({ params }: Props) {
             </div>
             <div className="lg:col-span-5">
               <div className="relative aspect-[4/3] rounded-3xl overflow-hidden border border-white/10 bg-slate-800 shadow-2xl shadow-black/40">
-                {service.ogImage && <CardImage src={service.ogImage} alt={title} sizes="(min-width: 1024px) 40vw, 100vw" priority />}
+                {image && <CardImage src={image} alt={title} sizes="(min-width: 1024px) 40vw, 100vw" priority />}
               </div>
             </div>
           </div>

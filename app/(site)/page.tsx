@@ -32,7 +32,7 @@ import CardImage from "@/app/components/CardImage";
 import JsonLd from "@/app/components/JsonLd";
 import TestimonialsSection from "@/app/components/Testimonials";
 import RichText from "@/app/components/RichText";
-import { HOME_FAQS, HOME_PARTNER_COPY } from "@/app/components/home-data";
+import { getHomeContent } from "@/lib/cms/docs/home";
 import { card, container, SectionHeading } from "@/app/components/ui";
 import { prisma } from "@/lib/prisma";
 import { businessSchema } from "@/lib/business-schema";
@@ -52,49 +52,38 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-const PROCESS = [
-  { step: "01", title: "Discuss", desc: "Share your business, goals and examples of websites you like.", Icon: Compass },
-  { step: "02", title: "Plan and quote", desc: "Pages, features and price are agreed before work begins.", Icon: PenTool },
-  { step: "03", title: "Design and develop", desc: "You review the design, then it is built and tested on different screen sizes.", Icon: Code2 },
-  { step: "04", title: "Launch", desc: "The website goes live and the contact forms are checked.", Icon: Rocket },
-];
-
-const WHY = [
-  {
-    title: "Direct communication with the people building your website",
-    desc: "You speak with our team from kickoff to launch. Your project is never passed on to another agency.",
-    Icon: Layers,
-  },
-  {
-    title: "Mobile-responsive design as standard",
-    desc: "Every layout is built mobile-first, planned for search, and tested before launch.",
-    Icon: Smartphone,
-  },
-  {
-    title: "SEO-friendly page structure from the start",
-    desc: "Lean code, quick pages, tidy headings and structured data come with every build. They are never sold as extras.",
-    Icon: Zap,
-  },
-  {
-    title: "A quote based on your actual requirements",
-    desc: "Scope, price and timeline are agreed in writing before any work begins.",
-    Icon: ShieldCheck,
-  },
-];
+// Icons and colours follow the order of the items edited in Admin → Content → Home page.
+const PROCESS_ICONS = [Compass, PenTool, Code2, Rocket];
+const WHY_ICONS = [Layers, Smartphone, Zap, ShieldCheck];
 
 // Desktop columns for the stats band, so 1–4 stats always fill the row.
 const STAT_COLS: Record<number, string> = { 1: "lg:grid-cols-1", 2: "lg:grid-cols-2", 3: "lg:grid-cols-3", 4: "lg:grid-cols-4" };
 
-const INDUSTRIES: { name: string; href?: string; desc: string; Icon: typeof HeartPulse; tint: string }[] = [
-  { name: "Healthcare & Clinics", href: "/industries/clinic-website-design", desc: "Online appointments, doctor pages and near-me search visibility.", Icon: HeartPulse, tint: "from-rose-500 to-pink-500" },
-  { name: "Real Estate", href: "/industries/real-estate-website-design", desc: "Project microsites, enquiry capture and site-visit campaigns.", Icon: Building2, tint: "from-amber-500 to-orange-500" },
-  { name: "Education", desc: "Course listings, admission forms and student login areas.", Icon: GraduationCap, tint: "from-sky-500 to-indigo-600" },
-  { name: "eCommerce & Fashion", desc: "Shops with UPI checkout and product catalogue ads.", Icon: ShoppingBag, tint: "from-violet-500 to-purple-600" },
-  { name: "Fintech", desc: "Clear dashboards, smooth sign-ups and design that earns trust.", Icon: Landmark, tint: "from-emerald-500 to-teal-600" },
-  { name: "Logistics", desc: "Rate request forms, shipment tracking and B2B enquiries.", Icon: Truck, tint: "from-cyan-500 to-sky-600" },
-  { name: "Spas & Salons", desc: "Treatment menus, slot booking and Instagram reach.", Icon: Flower2, tint: "from-fuchsia-500 to-pink-600" },
-  { name: "Professional Services", desc: "Polished sites for CAs, lawyers and consultants.", Icon: Briefcase, tint: "from-indigo-500 to-violet-700" },
+const INDUSTRY_STYLES = [
+  { Icon: HeartPulse, tint: "from-rose-500 to-pink-500" },
+  { Icon: Building2, tint: "from-amber-500 to-orange-500" },
+  { Icon: GraduationCap, tint: "from-sky-500 to-indigo-600" },
+  { Icon: ShoppingBag, tint: "from-violet-500 to-purple-600" },
+  { Icon: Landmark, tint: "from-emerald-500 to-teal-600" },
+  { Icon: Truck, tint: "from-cyan-500 to-sky-600" },
+  { Icon: Flower2, tint: "from-fuchsia-500 to-pink-600" },
+  { Icon: Briefcase, tint: "from-indigo-500 to-violet-700" },
 ];
+
+/** A heading whose last part is shown in the brand gradient. */
+function Split({ start, highlight }: { start: string; highlight: string }) {
+  return (
+    <>
+      {start}
+      {highlight && (
+        <>
+          {" "}
+          <span className="text-gradient">{highlight}</span>
+        </>
+      )}
+    </>
+  );
+}
 
 /** Large featured case study card (image with text overlay). */
 function FeaturedProjectLarge({ p }: { p: Project }) {
@@ -176,7 +165,8 @@ function FeaturedProjectSmall({ p, index }: { p: Project; index: number }) {
 }
 
 export default async function HomePage() {
-  const [settings, categories, navCategories, projectRows, allPosts, reviewRows] = await Promise.all([
+  const [c, settings, categories, navCategories, projectRows, allPosts, reviewRows] = await Promise.all([
+    getHomeContent(),
     getSiteSettings(),
     getCategories(),
     getNavCategories(),
@@ -202,7 +192,7 @@ export default async function HomePage() {
         data={{
           "@context": "https://schema.org",
           "@type": "FAQPage",
-          mainEntity: HOME_FAQS.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: plainText(f.a) } })),
+          mainEntity: c.faq.items.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: plainText(f.a) } })),
         }}
       />
 
@@ -219,33 +209,34 @@ export default async function HomePage() {
                   <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75 animate-ping motion-loop" />
                   <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500" />
                 </span>
-                Websites · Apps · SEO · Paid Ads
+                {c.hero.badge}
               </span>
               <h1 className="mt-7 font-display text-[2.25rem] sm:text-[2.85rem] font-extrabold tracking-tight text-slate-900 leading-[1.05]">
-                Website Development Company in India for <span className="text-gradient">Growing Businesses</span>
+                <Split start={c.hero.titleStart} highlight={c.hero.titleHighlight} />
               </h1>
               <p className="mt-6 text-lg text-slate-600 leading-relaxed max-w-xl animate-fade-up [animation-delay:120ms]">
-                Meta Web Studio is a website development company in India. We design and build fast, mobile-friendly websites, and you speak
-                directly to the people who work on yours.
+                {c.hero.intro}
               </p>
               <div className="mt-9 flex flex-wrap gap-3.5 animate-fade-up [animation-delay:220ms]">
                 <Link
-                  href="/contact"
+                  href={c.hero.primaryLink || "/contact"}
                   className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-500 px-7 py-3.5 font-bold text-white shadow-xl shadow-violet-600/30 transition hover:-translate-y-0.5 hover:shadow-fuchsia-600/40"
                 >
                   <span className="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/35 to-transparent animate-shine motion-loop" aria-hidden />
-                  <span className="relative">Get a Free Quote</span>
+                  <span className="relative">{c.hero.primaryLabel}</span>
                   <ArrowRight className="relative w-4 h-4 transition-transform group-hover:translate-x-1" aria-hidden />
                 </Link>
+                {c.hero.secondaryLabel && (
                 <Link
-                  href="/pricing"
+                  href={c.hero.secondaryLink || "/pricing"}
                   className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-7 py-3.5 font-bold text-slate-900 shadow-sm transition hover:-translate-y-0.5 hover:border-violet-300 hover:shadow-md"
                 >
-                  See Prices
+                  {c.hero.secondaryLabel}
                 </Link>
+                )}
               </div>
               <ul className="mt-9 flex flex-wrap gap-x-6 gap-y-2.5 text-[15px] font-medium text-slate-700 animate-fade-up [animation-delay:320ms]">
-                {["Price agreed upfront", "Mobile-first, quick pages", "Help after go-live"].map((t) => (
+                {c.hero.ticks.filter(Boolean).map((t) => (
                   <li key={t} className="flex items-center gap-2">
                     <CheckCircle2 className="w-[18px] h-[18px] text-emerald-500" aria-hidden /> {t}
                   </li>
@@ -262,8 +253,8 @@ export default async function HomePage() {
                 />
                 <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] border-4 border-white shadow-2xl shadow-slate-900/20">
                   <Image
-                    src="/images/projects/scalepulse-b2b-growth-engine.jpg"
-                    alt="Planning a website layout on a whiteboard"
+                    src={c.hero.mainImage}
+                    alt={c.hero.mainImageAlt}
                     fill
                     preload
                     fetchPriority="high"
@@ -273,7 +264,7 @@ export default async function HomePage() {
                 </div>
               </div>
               <div className="absolute bottom-10 left-0 aspect-[4/3] w-[46%] overflow-hidden rounded-3xl border-[6px] border-white shadow-2xl shadow-slate-900/25 animate-float-slow motion-loop">
-                <Image src="/images/services/website-designing.jpg" alt="Website design shown on a laptop and a phone" fill sizes="(min-width: 1024px) 22vw, 45vw" className="object-cover" />
+                <Image src={c.hero.smallImage} alt={c.hero.smallImageAlt} fill sizes="(min-width: 1024px) 22vw, 45vw" className="object-cover" />
               </div>
               {statA && (
                 <div className="absolute top-8 left-[4%] flex items-center gap-3 rounded-2xl border border-white/60 bg-white/90 backdrop-blur px-4 py-3 shadow-xl shadow-slate-900/10 animate-float motion-loop">
@@ -336,11 +327,11 @@ export default async function HomePage() {
       <section className="py-24">
         <div className={container}>
           <SectionHeading
-            kicker="Services"
-            title="Website design and development services"
+            kicker={c.services.kicker}
+            title={c.services.title}
             action={
               <Link href="/services" className="inline-flex items-center gap-1.5 text-sm font-bold text-violet-700 hover:text-violet-900 shrink-0">
-                Explore Every Service <ArrowRight className="w-4 h-4" aria-hidden />
+                {c.services.linkLabel} <ArrowRight className="w-4 h-4" aria-hidden />
               </Link>
             }
           />
@@ -353,9 +344,9 @@ export default async function HomePage() {
         <div className={container}>
           <div className="grid lg:grid-cols-12 gap-10 rounded-3xl border border-violet-100 bg-aurora-soft p-8 sm:p-12">
             <h2 id="partner-title" className="lg:col-span-4 font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 leading-tight">
-              A website designing company in India, without the layers
+              {c.about.title}
             </h2>
-            <RichText text={HOME_PARTNER_COPY} className="lg:col-span-8 text-lg text-slate-600 leading-relaxed" />
+            <RichText text={c.about.body} className="lg:col-span-8 text-lg text-slate-600 leading-relaxed" />
           </div>
         </div>
       </section>
@@ -365,19 +356,19 @@ export default async function HomePage() {
         <section className="py-24 bg-aurora-soft">
           <div className={container}>
             <SectionHeading
-              kicker="Selected Projects"
+              kicker={c.projects.kicker}
               title={
                 hasResults ? (
                   <>
                     Real Numbers, <span className="text-gradient">Real Results</span>
                   </>
                 ) : (
-                  "Recent Projects"
+                  c.projects.title
                 )
               }
               action={
                 <Link href="/portfolio" className="inline-flex items-center gap-1.5 text-sm font-bold text-violet-700 hover:text-violet-900 shrink-0">
-                  Browse All Work <ArrowRight className="w-4 h-4" aria-hidden />
+                  {c.projects.linkLabel} <ArrowRight className="w-4 h-4" aria-hidden />
                 </Link>
               }
             />
@@ -406,20 +397,23 @@ export default async function HomePage() {
           <div className={`${container} relative py-20 sm:py-24`}>
             <div className="text-center max-w-3xl mx-auto">
               <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.25em] text-white">
-                <span className="h-1.5 w-1.5 rounded-full bg-violet-400" aria-hidden /> Process
+                <span className="h-1.5 w-1.5 rounded-full bg-violet-400" aria-hidden /> {c.process.kicker}
               </p>
               <h2 id="process-title" className="mt-4 font-display text-4xl sm:text-5xl font-extrabold tracking-tight leading-tight">
-                How your website <span className="text-gradient">gets built</span>
+                <Split start={c.process.titleStart} highlight={c.process.titleHighlight} />
               </h2>
               <p className="mt-5 text-slate-300 leading-relaxed">
-                A clear routine, so you always know what is happening now, what comes next and what it costs.
+                {c.process.intro}
               </p>
             </div>
 
             <ol className="relative mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
               <span className="absolute left-0 right-0 top-[22px] hidden h-px bg-white/10 lg:block" aria-hidden />
-              {PROCESS.map(({ step, title, desc, Icon }) => (
-                <li key={step} className="relative">
+              {c.process.steps.map(({ title, desc }, i) => {
+                const Icon = PROCESS_ICONS[i % PROCESS_ICONS.length];
+                const step = String(i + 1).padStart(2, "0");
+                return (
+                <li key={i} className="relative">
                   <span className="relative inline-flex items-center gap-2.5 rounded-xl bg-[#1e2540] px-4 py-2.5 text-sm font-semibold uppercase tracking-[0.2em] text-white ring-1 ring-white/10">
                     <span className="h-1.5 w-1.5 rounded-full bg-violet-400" aria-hidden />
                     Step {step}
@@ -432,7 +426,8 @@ export default async function HomePage() {
                     <p className="mt-3 text-[15px] text-slate-300 leading-relaxed">{desc}</p>
                   </div>
                 </li>
-              ))}
+                );
+              })}
             </ol>
 
             <div className="mt-14 flex flex-col items-center justify-center gap-5 sm:flex-row">
@@ -447,7 +442,7 @@ export default async function HomePage() {
                 ))}
               </div>
               <p className="max-w-sm text-center text-slate-200 sm:text-left">
-                Every stage ends with a written update and your approval, so nothing moves forward on guesswork.
+                {c.process.footnote}
               </p>
             </div>
           </div>
@@ -457,17 +452,20 @@ export default async function HomePage() {
       {/* WHY + INDUSTRIES */}
       <section className="py-24 bg-aurora-soft">
         <div className={container}>
-          <SectionHeading center kicker="Why Us" title={`Why choose ${settings.siteName}`} />
+          <SectionHeading center kicker={c.why.kicker} title={c.why.title} />
           <div className="flex flex-wrap justify-center gap-5 *:w-full sm:*:w-[calc(50%-0.625rem)] xl:*:w-[calc(25%-0.9375rem)]">
-            {WHY.map(({ title, desc, Icon }) => (
-              <div key={title} className={`${card} p-7`}>
+            {c.why.items.map(({ title, desc }, i) => {
+              const Icon = WHY_ICONS[i % WHY_ICONS.length];
+              return (
+              <div key={i} className={`${card} p-7`}>
                 <span className="w-11 h-11 rounded-xl bg-gradient-to-br from-indigo-500 via-violet-500 to-fuchsia-500 flex items-center justify-center shadow-md shadow-violet-500/25">
                   <Icon className="w-5 h-5 text-white" aria-hidden />
                 </span>
                 <h3 className="mt-5 text-lg font-bold text-slate-900">{title}</h3>
                 <p className="mt-2 text-sm text-slate-600 leading-relaxed">{desc}</p>
               </div>
-            ))}
+              );
+            })}
           </div>
 
           <div className="relative mt-16 overflow-hidden rounded-[2rem] bg-night p-8 sm:p-12 text-white">
@@ -477,26 +475,27 @@ export default async function HomePage() {
             <div className="relative grid gap-10 lg:grid-cols-[0.8fr_1.6fr] lg:gap-14 items-center">
               <div>
                 <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-bold uppercase tracking-[0.2em] text-violet-300">
-                  <Layers className="w-3.5 h-3.5" aria-hidden /> Industries
+                  <Layers className="w-3.5 h-3.5" aria-hidden /> {c.industries.kicker}
                 </span>
                 <h2 className="mt-5 font-display text-3xl sm:text-4xl font-extrabold leading-tight">
-                  Websites for <span className="text-gradient">your type of business</span>
+                  <Split start={c.industries.titleStart} highlight={c.industries.titleHighlight} />
                 </h2>
                 <p className="mt-4 text-slate-300 leading-relaxed">
-                  Every industry has different customers and questions. Websites can be planned for clinics and healthcare, real estate,
-                  education, eCommerce and fashion, fintech, logistics, spas and salons, and professionals such as CAs, lawyers and consultants.
+                  {c.industries.intro}
                 </p>
                 <Link
                   href="/contact"
                   className="group mt-8 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold text-slate-900 transition hover:-translate-y-0.5 hover:bg-violet-50"
                 >
-                  Talk About Your Industry <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" aria-hidden />
+                  {c.industries.button} <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" aria-hidden />
                 </Link>
               </div>
               <ul className="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-3.5" role="list">
-                {INDUSTRIES.map(({ name, href, desc, Icon, tint }) => (
+                {c.industries.items.map(({ name, link: href, desc }, i) => {
+                  const { Icon, tint } = INDUSTRY_STYLES[i % INDUSTRY_STYLES.length];
+                  return (
                   <li
-                    key={name}
+                    key={i}
                     className="group relative rounded-2xl border border-white/15 bg-white/[0.04] p-4 sm:p-5 backdrop-blur transition duration-300 hover:-translate-y-1 hover:border-white/25 hover:bg-white/[0.08]"
                   >
                     <span
@@ -515,7 +514,8 @@ export default async function HomePage() {
                     </h3>
                     <p className="mt-1.5 hidden sm:block text-[13px] text-slate-400 leading-relaxed">{desc}</p>
                   </li>
-                ))}
+                  );
+                })}
               </ul>
             </div>
           </div>
@@ -527,11 +527,11 @@ export default async function HomePage() {
         <section className="py-24">
           <div className={container}>
             <SectionHeading
-              kicker="From the Blog"
-              title="Practical Reads for Business Owners"
+              kicker={c.blog.kicker}
+              title={c.blog.title}
               action={
                 <Link href="/blog" className="inline-flex items-center gap-1.5 text-sm font-bold text-violet-700 hover:text-violet-900 shrink-0">
-                  See Every Article <ArrowRight className="w-4 h-4" aria-hidden />
+                  {c.blog.linkLabel} <ArrowRight className="w-4 h-4" aria-hidden />
                 </Link>
               }
             />
@@ -547,8 +547,8 @@ export default async function HomePage() {
       {/* FAQ */}
       <section className="py-24 bg-aurora-soft">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionHeading center kicker="Questions" title="Frequently Asked Questions" desc="Quick answers about pricing, timelines, SEO, updates and support." />
-          <FaqAccordion items={HOME_FAQS} />
+          <SectionHeading center kicker={c.faq.kicker} title={c.faq.title} desc={c.faq.intro} />
+          <FaqAccordion items={c.faq.items} />
         </div>
       </section>
     </>

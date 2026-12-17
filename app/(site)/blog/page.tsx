@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { seoMetadata } from "@/lib/seo-override";
+import { getBlogPageContent } from "@/lib/cms/docs/pages";
 import { getPublicPosts } from "@/lib/public-posts";
 import Breadcrumbs from "@/app/components/Breadcrumbs";
 import BlogCard from "@/app/components/BlogCard";
@@ -15,15 +16,15 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function BlogPage() {
-  const posts = await getPublicPosts();
+  const [c, posts] = await Promise.all([getBlogPageContent(), getPublicPosts()]);
 
   return (
     <>
       <PageHero
         breadcrumb={<Breadcrumbs dark items={[{ name: "Home", href: "/" }, { name: "Blog", href: "/blog" }]} />}
-        kicker="The Blog"
-        title="Ideas and Guides to Grow Online"
-        desc="Short, useful articles on web design, SEO and digital marketing, written for small and growing businesses. Only what actually works."
+        kicker={c.hero.kicker}
+        title={c.hero.title}
+        desc={c.hero.intro}
       />
       <section className="py-16">
         <div className={container}>

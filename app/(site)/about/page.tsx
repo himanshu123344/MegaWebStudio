@@ -3,7 +3,8 @@ import { seoMetadata } from "@/lib/seo-override";
 import Link from "next/link";
 import { CheckCircle2, Handshake, UserRound, Video, Wrench } from "lucide-react";
 import { getCategories, getSiteSettings, whatsappHref } from "@/lib/site";
-import { OWNER } from "@/lib/owner";
+import { getAboutContent } from "@/lib/cms/docs/pages";
+import CardImage from "@/app/components/CardImage";
 import Breadcrumbs from "@/app/components/Breadcrumbs";
 import CtaBanner from "@/app/components/CtaBanner";
 import { SOCIAL, SocialIcon, shownSocials } from "@/app/components/social";
@@ -18,31 +19,17 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-const BELIEFS = [
-  "Your website should earn its keep, not just look nice.",
-  "Fast pages, plain language and visible proof turn visitors into buyers.",
-  "Straight answers about time and cost beat big promises every time.",
-];
-
-const PILLS = ["Design", "Development", "SEO", "Support"];
-
-const STEPS = [
-  { title: "Planning", desc: "Understanding your business and deciding the pages." },
-  { title: "Design", desc: "Clean, mobile-friendly layouts that match your brand." },
-  { title: "Build", desc: "WordPress, WooCommerce or Next.js, set up to load fast." },
-  { title: "Support", desc: "SEO basics, fixes and help after launch." },
-];
-
-const TEAM = [
-  { name: "Jyoti", role: "HR Manager", desc: "Looks after our people and keeps the team working well together." },
-  { name: "Kamini", role: "Management & Support", desc: "Keeps projects organised and helps clients when they need support." },
-  { name: "Akriti", role: "Web Developer", desc: "Builds websites that look right and work well on every screen." },
-  { name: "Prince", role: "PHP Developer", desc: "Develops the PHP side of websites, from forms to custom features." },
-  { name: "Mansi", role: "SEO Executive", desc: "Works on SEO so the right people can find your website on Google." },
-];
+/** A heading whose last part is shown in the brand gradient. */
+function Split({ start, highlight }: { start: string; highlight: string }) {
+  return (
+    <>
+      {start} {highlight && <span className={gradientText}>{highlight}</span>}
+    </>
+  );
+}
 
 export default async function AboutPage() {
-  const [settings, categories] = await Promise.all([getSiteSettings(), getCategories()]);
+  const [c, settings, categories] = await Promise.all([getAboutContent(), getSiteSettings(), getCategories()]);
   const socials = shownSocials(settings.socialLinks);
 
   return (
@@ -55,14 +42,20 @@ export default async function AboutPage() {
           </div>
           <div className="grid items-center gap-10 rounded-3xl border border-slate-200 bg-aurora p-7 shadow-sm sm:p-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16 lg:p-16">
             <div className="flex flex-col items-center">
-              <span
-                className={`flex h-48 w-48 items-center justify-center rounded-full font-display text-8xl font-extrabold text-white shadow-xl shadow-violet-600/25 sm:h-64 sm:w-64 sm:text-9xl ${brandGradient}`}
-                aria-hidden
-              >
-                H
-              </span>
+              {c.founder.photo ? (
+                <span className="relative block h-48 w-48 overflow-hidden rounded-full shadow-xl shadow-violet-600/25 sm:h-64 sm:w-64">
+                  <CardImage src={c.founder.photo} alt={c.founder.name} sizes="256px" priority />
+                </span>
+              ) : (
+                <span
+                  className={`flex h-48 w-48 items-center justify-center rounded-full font-display text-8xl font-extrabold text-white shadow-xl shadow-violet-600/25 sm:h-64 sm:w-64 sm:text-9xl ${brandGradient}`}
+                  aria-hidden
+                >
+                  {c.founder.initial || c.founder.name.charAt(0)}
+                </span>
+              )}
               <ul className="mt-8 flex flex-wrap justify-center gap-2.5">
-                {PILLS.map((p) => (
+                {c.founder.pills.filter(Boolean).map((p) => (
                   <li key={p} className="rounded-full border border-violet-200 bg-white px-4 py-1.5 text-sm font-semibold text-violet-700">
                     {p}
                   </li>
@@ -70,16 +63,13 @@ export default async function AboutPage() {
               </ul>
             </div>
             <div>
-              <p className={eyebrow}>Founder &amp; Developer</p>
-              <h1 className="mt-4 font-display text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 leading-[1.1]">Himanshu Verma</h1>
-              <p className="mt-6 text-lg text-slate-700 leading-relaxed">
-                I&apos;m the developer behind Meta Web Studio. I have 6+ years of experience and have delivered 40+ client websites for
-                businesses in the US, UK and Europe, using WordPress, WooCommerce and Next.js.
-              </p>
-              <p className="mt-4 text-lg text-slate-700 leading-relaxed">
-                You deal directly with our team, from the first call to launch. We agree the price upfront, keep you updated, and stay
-                available after go-live.
-              </p>
+              <p className={eyebrow}>{c.founder.eyebrow}</p>
+              <h1 className="mt-4 font-display text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 leading-[1.1]">{c.founder.name}</h1>
+              {c.founder.paragraphs.filter(Boolean).map((p, i) => (
+                <p key={i} className={`${i ? "mt-4" : "mt-6"} text-lg text-slate-700 leading-relaxed`}>
+                  {p}
+                </p>
+              ))}
               {socials.length > 0 && (
                 <ul className="mt-6 flex flex-wrap gap-2.5">
                   {socials.map(([key, url]) => (
@@ -106,22 +96,18 @@ export default async function AboutPage() {
         <div className={container}>
           <SectionHeading
             center
-            kicker="How We Help"
-            title={
-              <>
-                Clear Help at <span className={gradientText}>Every Step</span>
-              </>
-            }
-            desc="From the first plan to support after your website is live."
+            kicker={c.help.kicker}
+            title={<Split start={c.help.titleStart} highlight={c.help.titleHighlight} />}
+            desc={c.help.intro}
           />
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-            {STEPS.map((s) => (
-              <div key={s.title} className={`${card} p-7 text-center`}>
+            {c.help.steps.map((s, i) => (
+              <div key={i} className={`${card} p-7 text-center`}>
                 <span
                   className={`mx-auto flex h-16 w-16 items-center justify-center rounded-full font-display text-2xl font-extrabold text-white ${brandGradient}`}
                   aria-hidden
                 >
-                  {s.title[0]}
+                  {s.title.charAt(0)}
                 </span>
                 <h3 className="mt-5 text-xl font-bold text-slate-900">{s.title}</h3>
                 <p className="mt-2 text-slate-600 leading-relaxed">{s.desc}</p>
@@ -136,23 +122,25 @@ export default async function AboutPage() {
         <div className={container}>
           <SectionHeading
             center
-            kicker="Our People"
-            title={
-              <>
-                Meet Our <span className={gradientText}>Experts</span>
-              </>
-            }
-            desc="The people behind your website, from the first plan to support after launch."
+            kicker={c.team.kicker}
+            title={<Split start={c.team.titleStart} highlight={c.team.titleHighlight} />}
+            desc={c.team.intro}
           />
           <ul className="flex flex-wrap justify-center gap-6">
-            {TEAM.map((m) => (
-              <li key={m.name} className="w-full rounded-3xl border border-slate-200 bg-white px-7 py-10 text-center shadow-sm sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)] xl:w-[calc(20%-1.2rem)] xl:px-5">
-                <span
-                  className={`mx-auto flex h-28 w-28 items-center justify-center rounded-full font-display text-4xl font-extrabold text-white ${brandGradient}`}
-                  aria-hidden
-                >
-                  {m.name[0]}
-                </span>
+            {c.team.members.map((m, i) => (
+              <li key={i} className="w-full rounded-3xl border border-slate-200 bg-white px-7 py-10 text-center shadow-sm sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)] xl:w-[calc(20%-1.2rem)] xl:px-5">
+                {m.photo ? (
+                  <span className="relative mx-auto block h-28 w-28 overflow-hidden rounded-full">
+                    <CardImage src={m.photo} alt={m.name} sizes="112px" />
+                  </span>
+                ) : (
+                  <span
+                    className={`mx-auto flex h-28 w-28 items-center justify-center rounded-full font-display text-4xl font-extrabold text-white ${brandGradient}`}
+                    aria-hidden
+                  >
+                    {m.name.charAt(0)}
+                  </span>
+                )}
                 <h3 className="mt-6 text-xl font-bold text-slate-900">{m.name}</h3>
                 <p className="mt-1 font-semibold text-violet-600">{m.role}</p>
                 <p className="mt-4 text-slate-600 leading-relaxed">{m.desc}</p>
@@ -170,10 +158,10 @@ export default async function AboutPage() {
               <span className="w-11 h-11 rounded-xl flex items-center justify-center text-white bg-gradient-to-br from-indigo-500 via-violet-500 to-fuchsia-500">
                 <Wrench className="w-5 h-5" aria-hidden />
               </span>
-              <h2 className="text-lg font-bold text-slate-900">Skills we work with</h2>
+              <h2 className="text-lg font-bold text-slate-900">{c.skills.title}</h2>
             </div>
             <ul className="mt-5 flex flex-wrap gap-2">
-              {OWNER.skills.map((s) => (
+              {c.skills.items.filter(Boolean).map((s) => (
                 <li key={s} className="rounded-full bg-violet-50 px-3.5 py-1.5 text-sm font-semibold text-violet-700 ring-1 ring-violet-100">
                   {s}
                 </li>
@@ -188,9 +176,9 @@ export default async function AboutPage() {
               <span className="w-12 h-12 rounded-xl flex items-center justify-center text-violet-600 bg-violet-50">
                 <CheckCircle2 className="w-6 h-6" aria-hidden />
               </span>
-              <h2 className="mt-5 text-xl font-bold text-slate-900">What we stand for</h2>
+              <h2 className="mt-5 text-xl font-bold text-slate-900">{c.values.beliefsTitle}</h2>
               <ul className="mt-4 space-y-3 text-slate-600 leading-relaxed">
-                {BELIEFS.map((b) => (
+                {c.values.beliefs.filter(Boolean).map((b) => (
                   <li key={b} className="flex gap-3">
                     <span className="mt-[0.6em] h-1.5 w-1.5 shrink-0 rounded-full bg-violet-600" aria-hidden />
                     {b}
@@ -202,21 +190,15 @@ export default async function AboutPage() {
               <span className="w-12 h-12 rounded-xl flex items-center justify-center text-violet-600 bg-violet-50">
                 <Handshake className="w-6 h-6" aria-hidden />
               </span>
-              <h2 className="mt-5 text-xl font-bold text-slate-900">Working with us</h2>
-              <p className="mt-4 text-slate-600 leading-relaxed">
-                You deal with us directly on WhatsApp, phone and email. Scope and price are fixed in writing before we start, and at handover
-                you get full ownership of your website, domain and data.
-              </p>
+              <h2 className="mt-5 text-xl font-bold text-slate-900">{c.values.workingTitle}</h2>
+              <p className="mt-4 text-slate-600 leading-relaxed">{c.values.workingText}</p>
             </div>
             <div className={`${card} p-8`}>
               <span className="w-12 h-12 rounded-xl flex items-center justify-center text-emerald-600 bg-emerald-50">
                 <UserRound className="w-6 h-6" aria-hidden />
               </span>
-              <h2 className="mt-5 text-xl font-bold text-slate-900">Who we work with</h2>
-              <p className="mt-4 text-slate-600 leading-relaxed">
-                Small and growing businesses that want a website which brings in customers, and owners who prefer a small, reliable team over
-                a large agency.
-              </p>
+              <h2 className="mt-5 text-xl font-bold text-slate-900">{c.values.whoTitle}</h2>
+              <p className="mt-4 text-slate-600 leading-relaxed">{c.values.whoText}</p>
             </div>
           </div>
 
@@ -225,8 +207,8 @@ export default async function AboutPage() {
               <Video className="w-6 h-6" aria-hidden />
             </span>
             <div>
-              <h2 className="text-xl font-bold text-slate-900">Clients across India</h2>
-              <p className="mt-1.5 text-slate-600 leading-relaxed">We work remotely by phone, WhatsApp and video call, so it does not matter which city you are in.</p>
+              <h2 className="text-xl font-bold text-slate-900">{c.values.remoteTitle}</h2>
+              <p className="mt-1.5 text-slate-600 leading-relaxed">{c.values.remoteText}</p>
             </div>
           </div>
         </div>
@@ -234,8 +216,8 @@ export default async function AboutPage() {
 
       <section className="py-20 bg-aurora-soft">
         <div className={container}>
-          <p className={eyebrow}>Services</p>
-          <h2 className={`${h2} mt-3 mb-10`}>What We Can Build for You</h2>
+          <p className={eyebrow}>{c.services.kicker}</p>
+          <h2 className={`${h2} mt-3 mb-10`}>{c.services.title}</h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
             {categories.map((c) => (
               <Link key={c.id} href={`/services/${c.slug}`} className={`${card} p-6 hover:border-violet-300 hover:shadow-md transition`}>
@@ -249,9 +231,9 @@ export default async function AboutPage() {
       </section>
 
       <CtaBanner
-        title="Wondering if we are a good match?"
-        desc="Grab a free 20-minute call. We will hear your goals, share what we would do and give you an honest idea of the cost."
-        cta="Schedule a Call"
+        title={c.cta.title}
+        desc={c.cta.desc}
+        cta={c.cta.button}
         whatsapp={whatsappHref(settings.whatsappNumber)}
       />
     </>
