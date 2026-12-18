@@ -721,40 +721,78 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
   // ---------------------------------------------------------------- Website Development
   "wordpress-website-development": {
     title: "WordPress Website Development",
-    seoTitle: "WordPress Development Company in India | Meta Web Studio",
+    seoTitle: "Custom WordPress Website Development | Meta Web Studio",
     seoDesc:
-      "WordPress development company in India for editable, mobile-friendly business websites, WooCommerce stores and custom plugins. Get a free quote.",
-    h1: "WordPress Development Company in India for Easy-to-Manage Sites",
+      "Custom WordPress website development with tailored design, fast performance and SEO-ready structure. Meta Web Studio builds sites that win clients. Get a quote.",
+    h1: "Custom WordPress Website Development Built Around Your Business",
     intro:
-      "Meta Web Studio is a WordPress development company in India. We build websites where you can update text, images and posts yourself, without code, and you talk directly to the people building your site.",
+      "A template site looks like everyone else's site, and visitors can tell. Custom WordPress website development gives you a design, structure and feature set made for your brand and your customers. Meta Web Studio builds WordPress websites that load quickly, look professional on every device and are ready to rank in search engines. You can update your own content easily, and we handle the technical side.",
     sections: [
       {
-        heading: "What's included",
-        items: ["Custom design", "Elementor setup", "Plugin setup for forms, SEO and speed", "Handover guidance for editing"],
+        heading: "What Is Custom WordPress Website Development?",
+        body: "WordPress is the world's most widely used content management system. Custom development means we do not simply install a theme and change the logo. We plan your pages, design the layout to match your brand, and build the theme and functionality to fit your goals. Where plugins fall short, we write custom code. The result is a site that feels unique, performs well and stays easy to manage.",
       },
       {
-        heading: "What we build with WordPress",
-        body: "Company websites, service sites, blogs, landing pages, membership and booking features, and WooCommerce stores. We also handle migrations, speed tuning and security hardening. Need a store? See [eCommerce website development](/services/website-development/ecommerce-website-development) and our guide to [eCommerce website cost in India](/blog/ecommerce-website-development-cost-india). We also use it for [clinic website design](/industries/clinic-website-design) and [real estate website design](/industries/real-estate-website-design). Unsure whether WordPress is right? Read [WordPress vs Next.js for business](/blog/wordpress-vs-nextjs-for-business).",
+        heading: "Why WordPress Is a Great Choice for Business Websites",
         items: [
-          "Custom WordPress websites with Elementor or custom themes",
-          "Custom plugin development for features you cannot get off the shelf",
-          "WooCommerce stores",
-          "Speed optimisation and security hardening",
-          "API integrations with CRMs, payment gateways and booking tools",
-          "Migration from other platforms or hosts",
+          "**Easy content management.** Edit pages, add blog posts and update images without coding.",
+          "**Flexible.** WordPress handles brochure sites, blogs, online stores, booking sites, portfolios and membership platforms.",
+          "**SEO-friendly.** Clean structure and a wide range of SEO tools help your pages rank.",
+          "**Large ecosystem.** Thousands of well-supported plugins and integrations are available.",
+          "**Cost-effective.** Compared with building everything from scratch, WordPress often reduces development time and cost.",
+          "**Scalable.** The same platform can grow from a five-page site to a large content or ecommerce site.",
         ],
       },
       {
-        heading: "Why WordPress",
-        body: "WordPress powers a large share of business websites because it is flexible and easy to manage. You control your content, there is no per-month platform fee, and thousands of integrations are available.",
+        heading: "Our WordPress Website Development Services",
+        items: [
+          "**Custom theme development** based on your brand and design files.",
+          "**Figma-to-WordPress conversion,** pixel-accurate and responsive.",
+          "**Elementor and WPBakery builds** when you want a visual editor you can use yourself.",
+          "**WooCommerce stores** for selling products online.",
+          "**Custom plugin development** for features such as quote forms, booking tools, calculators and portals.",
+          "**API integrations** with CRMs, payment gateways, email tools and third-party platforms.",
+          "**Landing pages** designed for lead generation and ad campaigns.",
+          "**Website redesign and migration** from an old site, another platform or a slow host.",
+          "**Speed optimisation and security hardening** for existing WordPress sites.",
+          "**Ongoing maintenance,** including updates, backups and monitoring.",
+        ],
       },
       {
-        heading: "Keeping WordPress fast and tidy",
-        body: "Too many plugins and heavy themes slow a site down. We install only what the site needs, optimise images and caching, and plan updates carefully. Every page is structured for SEO, so the site stays fast as it grows. This is one of our [website development services](/services/website-development).",
+        heading: "Design That Supports Your Goals",
+        body: "A good website is not just attractive. It guides visitors to take action. We start with questions such as: Who is your ideal customer? What do they need to know before contacting you? What action should each page encourage? Then we design layouts that answer those questions with clear headlines, strong calls to action, simple navigation and mobile-first layouts. Every site is responsive, so it looks and works properly on phones, tablets and desktops.",
       },
       {
-        heading: "Working with a WordPress web development company online",
-        body: "We serve businesses in Noida, Delhi NCR and all India. Calls, design reviews and updates happen by phone, WhatsApp and video call, so your city does not matter. Scope, price and timeline are agreed in writing before we start, and you get full ownership of the website at handover.",
+        heading: "Built for Speed, SEO and Security",
+        body: "### Speed\n\nSlow websites lose visitors and rankings. We use lightweight code, optimised images, caching and quality hosting recommendations to keep load times low.\n\n### SEO\n\nEach site includes a logical page structure, clean URLs, proper heading hierarchy, meta tags, image alt text, schema markup and an XML sitemap. We also set up analytics and search console so you can track results.\n\n### Security\n\nWe use secure login practices, limit unnecessary plugins, keep software updated and configure backups, so a single vulnerability does not take your site down.",
+      },
+      {
+        heading: "Support and Growth After Launch",
+        body: "Launching your site is the beginning, not the end. WordPress needs regular updates to stay secure, and a growing business needs new pages, offers and features. We offer maintenance plans that cover core, theme and plugin updates, daily or weekly backups, uptime and security monitoring, and small content changes. When you are ready to grow, we can add a blog, a booking system, an online store or new landing pages for your ads, and connect your site to the SEO and marketing work that brings visitors in.",
+      },
+      {
+        heading: "Our WordPress Development Process",
+        ordered: true,
+        items: [
+          "**Discovery.** We discuss your business, audience, competitors and goals.",
+          "**Sitemap and wireframes.** We plan pages and layouts before visual design begins.",
+          "**Design.** You see your homepage and key pages designed in your brand style.",
+          "**Development.** We build the theme, pages and features, and connect required tools.",
+          "**Content and SEO setup.** We add your content, optimise page elements and prepare tracking.",
+          "**Testing.** We test across browsers and devices, check forms, speed and links.",
+          "**Launch and training.** We go live and show you how to manage your site.",
+          "**Support.** We offer maintenance plans if you want ongoing help.",
+        ],
+      },
+      {
+        heading: "Why Choose Meta Web Studio for WordPress Development?",
+        items: [
+          "**Developer-led.** The people who plan your site are the same people who build it.",
+          "**Experience with real business sites,** from service businesses to online stores and client portals.",
+          "**No page-builder bloat.** We keep code clean and sites fast.",
+          "**Clear pricing.** You receive a written scope and quote before work begins.",
+          "**Complete digital support.** We also handle SEO, ads and design if you need them.",
+        ],
       },
     ],
     benefits: [
@@ -765,65 +803,109 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
     ],
     faqs: [
       {
-        question: "What does a WordPress website cost?",
-        answer: `Your quote depends on the number of pages, the design and the features, such as an online store with WooCommerce. See our [website design prices](/pricing) or the guide to [WordPress website development cost in India](/blog/website-development-cost-india).`,
-      },
-      {
-        question: "Can I edit the website myself?",
-        answer: "Yes. That is one of the main reasons to choose WordPress, and we provide a short training video.",
-      },
-      {
-        question: "Can you move my old site to WordPress?",
-        answer: "Yes, with a plan for content and redirects, so your URLs and content are preserved.",
-      },
-      {
-        question: "Is WordPress good for SEO?",
+        question: "How much does custom WordPress website development cost?",
         answer:
-          "Yes, when built properly with clean code, fast hosting and good structure. Learn more about our [SEO services](/services/digital-marketing/search-engine-optimization).",
+          "The price depends on the number of pages, design complexity and features such as ecommerce or booking. We provide a fixed quote after understanding your requirements.",
       },
-      { question: "Can you convert my Figma design to WordPress?", answer: "Yes. We match your design closely and make it fully responsive." },
+      {
+        question: "How long does it take to build a WordPress website?",
+        answer:
+          "A typical business website takes a few weeks from approval of the design to launch. Larger sites with custom features take longer.",
+      },
+      {
+        question: "Can I update the website myself?",
+        answer:
+          "Yes. We build the site so that you can edit text, images and blog posts without technical knowledge, and we provide a short training session.",
+      },
+      {
+        question: "Do you provide maintenance after launch?",
+        answer:
+          "Yes. We offer maintenance plans covering updates, backups, security checks and small content changes.",
+      },
     ],
     cta: "Get a Free Quote",
+    ctaTitle: "Let's Build Your WordPress Website",
+    ctaDesc:
+      "Share your goals and any sites you like. We will propose a plan, timeline and quote tailored to your business. Contact Meta Web Studio to start your custom WordPress project.",
   },
   "php-website-development": {
     title: "PHP Website Development",
-    seoTitle: "PHP Website Development Company | Meta Web Studio",
+    seoTitle: "PHP Website Development Services | Meta Web Studio",
     seoDesc:
-      "PHP website development company for custom features, admin panels and integrations, plus fixes for existing PHP sites. Request a quote.",
-    h1: "PHP Website Development Company for Custom Requirements",
+      "Custom PHP website development services for business sites, portals and web apps. Secure, fast and scalable builds by Meta Web Studio. Get a free quote.",
+    h1: "PHP Website Development Services for Fast, Secure and Scalable Websites",
     intro:
-      "Some businesses need more than a ready-made theme: a booking flow, a member area or a connection with another system. As a PHP website development company, we build these features around the way you work.",
+      "Some websites need more than a theme and a few plugins. A booking system with custom rules, a customer portal, a membership platform or a web application with its own database all call for properly written code. Meta Web Studio offers PHP website development services for businesses that need a site built exactly to their requirements, with the performance and security that serious projects demand.",
     sections: [
       {
-        heading: "What's included",
+        heading: "Why PHP Is Still a Smart Choice",
+        body: "PHP powers a large share of the web, including WordPress and many of the biggest content platforms. It remains popular for good reasons:",
         items: [
-          "Custom modules and admin panels",
-          "Database design",
-          "API and third-party integrations",
-          "Bug fixing and upgrades for existing sites",
+          "**Mature and well supported.** Decades of use mean reliable libraries, documentation and a large developer community.",
+          "**Hosting is easy and affordable.** Almost every hosting provider supports PHP, so you are not tied to expensive infrastructure.",
+          "**Fast development.** Frameworks such as Laravel let us build features quickly without cutting corners.",
+          "**Works with major databases.** MySQL, MariaDB and PostgreSQL integrate smoothly.",
+          "**Easy to maintain.** You will never struggle to find developers who can work on your project later.",
         ],
       },
       {
-        heading: "Typical PHP projects",
+        heading: "What Our PHP Website Development Services Cover",
+        body: "We build a wide range of PHP-based projects:",
         items: [
-          "Customer or vendor portals",
-          "Booking and appointment systems",
-          "Membership and login-based websites",
-          "Custom admin dashboards",
-          "Directory and listing websites",
+          "**Custom business websites** with admin panels so you can update content yourself.",
+          "**Web portals** for clients, students, patients or partners, with login and role-based access.",
+          "**Booking and appointment systems** with calendars, availability rules and email confirmations.",
+          "**Membership and subscription sites** with gated content and payment integration.",
+          "**Directory and listing websites** with search, filters, submissions and moderation.",
+          "**Admin dashboards** for managing orders, leads, inventory or reports.",
+          "**API development and integration** so your site can talk to payment gateways, CRMs, SMS and email services.",
+          "**Custom WordPress plugins** written in PHP when you need functionality that existing plugins do not provide.",
+          "**Maintenance and upgrades** for existing PHP sites, including PHP version upgrades, bug fixes and speed improvements.",
         ],
       },
       {
-        heading: "Looking after older PHP code",
-        body: "Outdated PHP versions can cause errors and security gaps. A review shows what needs upgrading, and changes are tested before they go live.",
+        heading: "Custom PHP vs a Ready-Made CMS",
+        body: "Not every project needs custom code. A WordPress site is often the faster and cheaper option for content-based websites. We help you choose honestly:\n\n### Choose custom PHP when\n\n- You need unique business logic, such as pricing rules, approvals or complex user roles.\n- You want a web application, not just a website.\n- You need tight integration with internal systems.\n- Performance and security requirements are strict.\n\n### Choose a CMS like WordPress when\n\n- Your site is mainly pages, blogs and standard forms.\n- You want to launch quickly on a smaller budget.\n- Your team will manage content daily without developer help.\n\nWe also build hybrid solutions, using WordPress for content and custom PHP for the parts that need special logic.",
       },
       {
-        heading: "Technology and security",
-        body: "We work with PHP, Laravel, MySQL and REST APIs. Server-side input validation, protection against SQL injection and cross-site scripting, and secure password handling are part of the build.",
+        heading: "How We Build Secure PHP Websites",
+        body: "Security cannot be an afterthought. Our PHP development follows practices that protect your data and your customers:",
+        items: [
+          "**Input validation and sanitisation** to prevent SQL injection and cross-site scripting.",
+          "**Prepared statements** for all database queries.",
+          "**Secure authentication** with hashed passwords and optional two-factor login.",
+          "**Role-based permissions** so users only see what they should.",
+          "**HTTPS and secure headers** on every deployment.",
+          "**Regular backups** and a clear recovery plan.",
+          "**Updated dependencies,** so known vulnerabilities do not linger in your code.",
+        ],
       },
       {
-        heading: "PHP or something simpler?",
-        body: "If you mainly need pages you can edit yourself, [WordPress website development](/services/website-development/wordpress-website-development) is usually faster and cheaper. If you need to manage leads and teams, look at [CRM software development](/services/website-development/crm-software-development). Our guide to [website development cost in India](/blog/website-development-cost-india) explains what changes the price. See all our [website development services](/services/website-development).",
+        heading: "Speed, Hosting and Scalability",
+        body: "A website built with PHP should stay fast when traffic grows. We optimise database queries, use caching, compress assets and avoid heavy code that slows pages down. We also advise on hosting, from reliable shared plans for smaller sites to VPS or cloud servers for portals and applications that need more resources. Your project is structured so that new modules, user roles and integrations can be added later without rewriting everything. That means your website can grow with your business instead of becoming a problem you have to rebuild in two years.",
+      },
+      {
+        heading: "Our PHP Development Process",
+        ordered: true,
+        items: [
+          "**Requirements and planning.** We document features, user roles and any third-party integrations.",
+          "**Database and architecture design.** We plan how data is structured so the site stays fast as it grows.",
+          "**UI design.** You review layouts for key screens before development starts.",
+          "**Development.** We build in clear milestones and share progress regularly.",
+          "**Testing.** We test functionality, forms, payments, security and device compatibility.",
+          "**Deployment.** We set up hosting, SSL, email and backups, then launch.",
+          "**Support.** We remain available for updates, fixes and future features.",
+        ],
+      },
+      {
+        heading: "Why Hire Meta Web Studio for PHP Development?",
+        items: [
+          "**Clean, documented code** that another developer can understand if you ever need one.",
+          "**Performance-focused builds** with optimised queries and caching.",
+          "**Fixed scope and clear communication,** with no vague hourly billing.",
+          "**Full ownership.** You receive the source code and admin access.",
+          "**One team for everything.** Design, development, SEO and marketing under one roof.",
+        ],
       },
     ],
     benefits: [
@@ -834,69 +916,101 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
     ],
     faqs: [
       {
-        question: "Can you fix my existing PHP website?",
+        question: "How much do PHP website development services cost?",
         answer:
-          "Yes, after checking the code and hosting. We fix urgent issues first, then can offer monthly maintenance and upgrades.",
+          "Cost depends on features, user roles and integrations. A simple custom business site costs much less than a portal with payments and dashboards. We provide a fixed quote after reviewing your requirements.",
       },
       {
-        question: "Is PHP still a good choice?",
-        answer: "It remains widely used and well supported by hosting providers.",
-      },
-      { question: "Can it connect to third-party tools?", answer: "Yes, where the tool offers an API." },
-      {
-        question: "Will I get the source code?",
-        answer: "Yes. Once the project is paid in full, you own the complete source code and database.",
-      },
-      {
-        question: "How much does a custom PHP web app cost?",
+        question: "Do you use frameworks like Laravel?",
         answer:
-          "The price depends on the modules and integrations you need. You get a fixed quote once the scope is clear. See the [pricing page](/pricing) for our plans.",
+          "Yes, when the project benefits from it. For smaller sites, plain PHP or WordPress may be more suitable. We choose based on your needs.",
+      },
+      {
+        question: "Can you fix or upgrade my existing PHP website?",
+        answer:
+          "Yes. We handle bug fixes, PHP version upgrades, security hardening, speed optimisation and new features on existing sites.",
+      },
+      {
+        question: "Can I hire a PHP developer on a project basis?",
+        answer:
+          "Yes. We work on fixed-scope projects and can also support ongoing development as your needs grow.",
       },
     ],
     cta: "Get a Free Quote",
+    ctaTitle: "Need a Custom PHP Website or Web App?",
+    ctaDesc:
+      "Tell us what you want to build and who will use it. We will suggest the right approach and share a clear quote. Contact Meta Web Studio to discuss your PHP project.",
   },
   "ecommerce-website-development": {
     title: "eCommerce Website Development",
-    seoTitle: "eCommerce Website Development Company in India",
+    seoTitle: "B2B eCommerce Website Development | Meta Web Studio",
     seoDesc:
-      "eCommerce website development company in India for online stores with catalogue, cart, UPI payments and order management. Get a free quote.",
-    h1: "eCommerce Website Development Company in India for Online Stores",
+      "B2B ecommerce website development with bulk pricing, quote requests, customer accounts and ERP-ready integrations. Talk to Meta Web Studio for a free plan.",
+    h1: "B2B eCommerce Website Development That Turns Repeat Buyers Into Online Customers",
     intro:
-      "Meta Web Studio is an eCommerce website development company in India. We build online stores that take orders reliably, and you talk directly to the people building yours.",
+      "Business buyers do not shop like consumers. They reorder the same items, ask for quotes, need different prices for different accounts, and expect invoices that match their purchase orders. A standard online store built for individual shoppers rarely handles this well. Meta Web Studio provides B2B ecommerce website development for manufacturers, wholesalers, distributors and service suppliers who want to sell online without losing the flexibility of a sales-led relationship.",
     sections: [
       {
-        heading: "What's included",
-        body: "**Custom eCommerce development** for features that off-the-shelf themes cannot do. **WooCommerce stores** on [WordPress](/services/website-development/wordpress-website-development) that you can manage yourself. **Payment and UPI setup** with Indian payment gateways. **Shipping and inventory integrations**, order management and customer accounts. **Admin and reporting tools**, including a custom [CRM](/services/website-development/crm-software-development) when you need to track leads and repeat customers.",
+        heading: "What Makes B2B eCommerce Different?",
+        body: "A B2C store sells one product to one person at one price. A B2B store often has to handle:\n\n- **Account-based pricing.** Different customers or customer groups see different prices.\n- **Bulk and tiered discounts.** The price drops as order quantity rises.\n- **Minimum order quantities and pack sizes.**\n- **Quote requests** for custom or high-value orders.\n- **Approval workflows,** where a buyer builds a cart and a manager approves it.\n- **Payment on account,** net-30 terms or purchase-order payments alongside cards.\n- **Repeat ordering,** so customers can reorder past purchases in a few clicks.\n\nIf your current website cannot do these things, your sales team ends up taking orders by email and phone, which is slow and error-prone. A well-built B2B store moves that work online.",
+      },
+      {
+        heading: "Our eCommerce Website Development Services",
+        body: "We design and build online stores for both B2B and B2C businesses. Our services include:",
         items: [
-          "Product catalogue and categories, with variants, filters and search",
-          "Cart, checkout and payment gateways: Razorpay, PayU, Stripe, PayPal, UPI and cash on delivery",
-          "Shipping and courier integration",
-          "Order, stock and inventory management",
-          "Coupons, discounts and abandoned cart emails",
-          "GST invoices and tax settings",
+          "**Custom ecommerce website development** on WordPress with WooCommerce, or fully custom builds when your requirements go beyond a plugin.",
+          "**Product catalogue setup** with categories, attributes, variations, images and bulk import from spreadsheets.",
+          "**Customer portals** where buyers view order history, download invoices and manage saved addresses.",
+          "**Wholesale and tiered pricing** rules by customer group, quantity or product.",
+          "**Payment gateway integration** including Stripe, PayPal and local gateways, plus invoice and purchase-order options.",
+          "**Shipping and tax setup** for multiple regions, carriers and tax rules.",
+          "**Integrations** with your ERP, accounting software, inventory system or CRM through APIs.",
+          "**Migration** from an older store or platform without losing products, customers or search rankings.",
         ],
       },
       {
-        heading: "Plan the store before building it",
-        body: "Product count, variants, delivery areas, payment options and returns all affect the build. Listing them early keeps the quote and timeline realistic.",
+        heading: "Features That Help Your Store Sell",
+        body: "A good ecommerce website is more than a catalogue. We focus on the features that move buyers from browsing to ordering:",
+        items: [
+          "**Fast search and filters** so buyers find the right part number or product in seconds.",
+          "**Clear product pages** with specifications, downloadable data sheets and stock availability.",
+          "**Quick order forms** where buyers paste a list of SKUs and quantities.",
+          "**Saved lists and reorder buttons** for frequent purchases.",
+          "**Request-a-quote buttons** for products that need custom pricing.",
+          "**Mobile-friendly checkout** with minimal steps and clear shipping costs.",
+          "**Trust signals** such as secure payment badges, return policies and contact details.",
+        ],
       },
       {
-        heading: "From store design to sales growth",
-        body: "A store sells when it is easy to use and easy to find. Our [eCommerce website designing](/services/website-designing/ecommerce-website-designing) work plans product pages and checkout for conversions. After launch, our [SEO service](/services/digital-marketing/search-engine-optimization) helps shoppers find you on Google and our [Meta Ads service](/services/digital-marketing/meta-ads-lead-generation) brings traffic from Facebook and Instagram. See an example in our [LuxeCart fashion store concept project](/portfolio/luxecart-fashion-store).",
+        heading: "Built for Search and Speed",
+        body: "An online store that nobody finds does not generate orders. Every ecommerce site we build includes SEO foundations: clean URL structure, optimised category and product page templates, schema markup for products, XML sitemaps and proper heading structure. We also work on page speed through image compression, caching and lightweight code, because slow stores lose buyers before the page even loads.",
       },
       {
-        heading: "How we build your online store",
+        heading: "Industries We Build B2B Stores For",
+        body: "We have the right structure for businesses that sell to other businesses, including manufacturers, industrial suppliers, wholesalers, distributors, packaging and printing companies, medical and lab supply sellers, office and hospitality suppliers, and professional service providers. Each of these industries has its own product data, minimum order rules and buying behaviour. For example, a wholesaler may need pack-size pricing and credit terms, while a parts supplier may need search by part number and compatibility. We design the catalogue, filters and checkout around those details so buyers can order without calling your team.",
+      },
+      {
+        heading: "Our eCommerce Development Process",
         ordered: true,
         items: [
-          { title: "Plan", desc: "Goals, products, payment and shipping needs." },
-          { title: "Design", desc: "Product, category, cart and checkout layouts." },
-          { title: "Build", desc: "Development and integrations in stages, with demos." },
-          { title: "Launch and support", desc: "Testing, go-live and post-launch help." },
+          "**Requirements workshop.** We learn about your products, customers, pricing rules and current order process.",
+          "**Platform recommendation.** We tell you honestly whether WooCommerce, a custom PHP build or another approach fits best, based on catalogue size and complexity.",
+          "**Design.** We create a clean, brand-consistent design focused on easy navigation and conversion.",
+          "**Development and integration.** We build the store, connect payments, shipping, tax and any business systems.",
+          "**Content and data import.** We load your products, categories and customer accounts.",
+          "**Testing.** We test the full buying journey on desktop and mobile, including payments and emails.",
+          "**Launch and support.** We go live, monitor early orders and fix any issues quickly.",
         ],
       },
       {
-        heading: "Which platform should I choose?",
-        body: "WooCommerce suits businesses that want full control and no platform fee. Shopify suits teams that want a simple managed setup. Custom builds suit unique business models. We recommend one after understanding your catalogue and budget.",
+        heading: "Why Choose Meta Web Studio for eCommerce?",
+        items: [
+          "**We understand both design and development,** so your store looks good and works properly.",
+          "**Honest platform advice.** We recommend the simplest solution that meets your needs, not the most expensive one.",
+          "**Transparent pricing.** You receive a written scope and quote before work begins.",
+          "**Ready to grow.** The store is structured so you can add products, markets and features later.",
+          "**Marketing-ready.** Because we also offer SEO and paid ads, we can help you bring buyers to the store once it is live.",
+        ],
       },
     ],
     benefits: [
@@ -907,70 +1021,100 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
     ],
     faqs: [
       {
-        question: "How much does eCommerce website development cost in India?",
+        question: "What is the best platform for a B2B ecommerce website?",
         answer:
-          "The number of products, custom features and integrations change the price, and you get a fixed quote before work starts. Read our full guide to [eCommerce website development cost in India](/blog/ecommerce-website-development-cost-india) or see the [pricing](/pricing).",
+          "It depends on your catalogue and pricing rules. WooCommerce works well for many small and mid-sized B2B stores, especially with wholesale extensions. Larger catalogues or complex pricing may need a custom build. We recommend the right option after reviewing your needs.",
       },
       {
-        question: "Which payment methods can be added?",
+        question: "Can you add wholesale pricing and quote requests?",
         answer:
-          "UPI, cards, net banking and cash on delivery. Online payments are usually handled through a payment gateway, subject to its approval.",
+          "Yes. We set up customer-group pricing, bulk discounts, minimum quantities and request-a-quote workflows.",
       },
       {
-        question: "Which platform do you build online stores on?",
+        question: "Can the website connect to our ERP or accounting software?",
         answer:
-          "Commonly WooCommerce on WordPress or Shopify, and a custom build for unique business models. We choose based on your catalogue, budget and how you want to manage the store.",
+          "In most cases, yes. We integrate through APIs or scheduled data sync so that products, stock and orders stay consistent.",
       },
       {
-        question: "How long does it take to build an online store?",
+        question: "How long does ecommerce website development take?",
         answer:
-          "Usually 6 to 12 weeks, depending on catalogue size, custom features and how quickly content is ready. We confirm the timeline in writing.",
-      },
-      {
-        question: "Are you an eCommerce development company near me?",
-        answer: "We work with clients across India, over calls, WhatsApp and video meetings.",
+          "A standard store can launch in a few weeks. Stores with custom pricing, integrations or thousands of products take longer. We give a timeline in your quote.",
       },
     ],
     cta: "Get a Free Quote",
+    ctaTitle: "Start Selling Online With a Store Built for Your Buyers",
+    ctaDesc:
+      "Share your product range and how customers buy from you today. We will outline a practical ecommerce plan and give you a clear quote. Contact Meta Web Studio for a free ecommerce consultation.",
   },
   "crm-software-development": {
     title: "CRM Software Development",
-    seoTitle: "Custom CRM Development Company | Meta Web Studio",
+    seoTitle: "CRM Software Development Company | Meta Web Studio",
     seoDesc:
-      "Custom CRM development company for managing leads, follow-ups and customers in one place. Tell us your workflow and get a quote.",
-    h1: "Custom CRM Development Company for Your Sales Workflow",
+      "Meta Web Studio is a CRM software development company building custom CRMs for sales, support and operations. Book a free consultation and get a clear quote.",
+    h1: "CRM Software Development Company for Teams That Have Outgrown Spreadsheets",
     intro:
-      "Leads scattered across spreadsheets and chats are easy to miss. As a custom CRM development company, we build software that keeps enquiries, follow-ups and customer records together, and follows the way your team works.",
+      "Most growing businesses reach a point where leads sit in spreadsheets, follow-ups live in chat apps, and nobody can say which deals are about to close. Off-the-shelf tools help for a while, but they force your process to fit their screens. Meta Web Studio is a CRM software development company that works the other way round. We study how your team actually sells, serves and reports, then build a CRM that matches it. You get one system for leads, customers, tasks and reports, and you own the code and the data.",
     sections: [
       {
-        heading: "What's included",
-        body: "The modules depend on your process. A custom CRM can include:",
+        heading: "What Is Custom CRM Software Development?",
+        body: "Custom CRM software development means designing and building a customer relationship management system around your own workflow instead of renting a generic one. The pipeline stages, fields, permissions, automations and reports are all decided by you. If your sales process has seven steps, the CRM has seven steps. If your support team needs a field that no template offers, we add it.\n\nA custom CRM can be a simple lead tracker for a five-person team or a full platform with role-based dashboards, document storage, payment tracking and integrations. We scope it to what you need today and structure it so it can grow.",
+      },
+      {
+        heading: "Why Choose a Custom CRM Over Ready-Made Software?",
+        body: "Ready-made CRMs are a good starting point, but they come with trade-offs that show up as your team grows:",
         items: [
-          "Lead capture from website forms, WhatsApp and ads",
-          "Lead stages, assignment and status tracking",
-          "Follow-up reminders",
-          "Customer profiles with notes and document upload",
-          "User roles and permissions for admins, managers and staff",
-          "Call logs and activity history",
-          "Payout, commission or invoice tracking",
-          "Dashboards, reports and data export",
+          "**Per-user pricing adds up.** A tool that costs little for five users becomes a serious monthly bill at fifty. A custom CRM has no per-seat fees.",
+          "**You adapt to the tool.** Generic software pushes you toward its way of working. Custom software follows yours.",
+          "**Features you never use.** You pay for modules and menus your team ignores, while the one feature you need is missing or locked in a higher plan.",
+          "**Data stays with the vendor.** With a custom build, your customer data sits in your own database and your own infrastructure.",
+          "**Integration limits.** We connect your CRM directly to your website, billing, email, WhatsApp or accounting tools, without waiting for a vendor to add an integration.",
         ],
       },
       {
-        heading: "Custom or ready-made?",
-        body: "A ready-made CRM is often cheaper to start with. Custom software makes sense when your process does not fit one, or per-user fees keep growing.",
+        heading: "CRM Features We Build",
+        body: "Every project is different, but these are the building blocks we use most often:",
+        items: [
+          "**Lead and contact management:** capture leads from forms, ads, email and manual entry, then assign them to the right person automatically.",
+          "**Sales pipeline:** drag-and-drop stages, deal values, expected close dates and win/loss reasons.",
+          "**Task and follow-up reminders:** so no enquiry goes cold because someone forgot to call back.",
+          "**Email and call tracking:** keep conversation history attached to each customer record.",
+          "**Document and quote handling:** store contracts, generate quotations and track approval status.",
+          "**Role-based access:** managers see everything, agents see only their own leads.",
+          "**Reports and dashboards:** conversion rates, team performance, revenue forecasts and source-wise lead quality.",
+          "**Automation:** auto-assign leads, send reminders, move deals between stages and trigger notifications.",
+          "**Mobile-friendly interface:** your team can update records from the field without a separate app.",
+        ],
       },
       {
-        heading: "Who it is for",
-        body: "Finance and loan agents, real estate teams (see [real estate website design](/industries/real-estate-website-design)), education consultants, agencies and any business with a repeatable sales process.",
+        heading: "Industry-Specific CRM Development",
+        body: "Different industries track different things, so we build CRMs with those details in mind:\n\n- **Real estate:** property listings, buyer preferences, site visit scheduling and agent commissions.\n- **Loan and finance agents:** applicant documents, bank-wise status tracking and payout records.\n- **Healthcare and wellness:** appointments, patient follow-ups and consent records.\n- **Salons and spas:** bookings, client history, packages and repeat-visit reminders.\n- **Agencies and service businesses:** lead-to-proposal workflows, project handover and client reporting.\n\nIf your industry is not listed, that is fine. We start from your process, not from a template.",
       },
       {
-        heading: "How we build",
-        body: "Requirement workshop, prototype for your approval, phased development, then training and support. You can start with core features and add modules later. Our guide to [website development cost in India](/blog/website-development-cost-india) explains how custom work is priced.",
+        heading: "Our CRM Software Development Process",
+        ordered: true,
+        items: [
+          "**Discovery call.** We ask how leads arrive, who handles them, where deals get stuck and what reports you wish you had.",
+          "**Scope and quote.** You receive a written feature list, timeline and fixed price, so there are no surprises.",
+          "**Design.** We prepare screen layouts for the main views and share them for feedback before any code is written.",
+          "**Development.** We build in stages and share working demos, so you can test real screens early.",
+          "**Testing and data migration.** We import your existing contacts and deals, then test each role and workflow.",
+          "**Launch and training.** We deploy the system, train your team and stay available for questions.",
+          "**Support and updates.** As your process changes, we add features and fix issues.",
+        ],
       },
       {
-        heading: "Connect your CRM to your marketing",
-        body: "A CRM works best when leads flow in automatically. We can connect it to your website forms, [Meta Ads lead campaigns](/services/digital-marketing/meta-ads-lead-generation) and [Google Ads](/services/digital-marketing/google-adwords-ppc). CRM projects are part of our [website development services](/services/website-development), alongside custom [PHP development](/services/website-development/php-website-development).",
+        heading: "Technology We Use",
+        body: "We build modern web-based CRMs using proven tools such as React and Next.js for the interface, Node.js or PHP for the back end, and MySQL or MongoDB for data. Where it helps, we connect REST APIs for payment gateways, email services, WhatsApp messaging and your existing software. Security is part of the build: encrypted passwords, role-based permissions, regular backups and secure hosting.",
+      },
+      {
+        heading: "Why Work With Meta Web Studio?",
+        items: [
+          "**Built around your workflow,** not a template with your logo on it.",
+          "**Fixed scope and clear pricing,** agreed in writing before we start.",
+          "**You own the source code and data,** with no lock-in.",
+          "**Direct communication.** You talk to the people building your system, not a sales layer.",
+          "**Experience beyond CRMs.** Because we also build websites, apps and marketing funnels, your CRM connects cleanly to everything else you run.",
+        ],
       },
     ],
     benefits: [
@@ -981,71 +1125,111 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
     ],
     faqs: [
       {
-        question: "Can website enquiries go into the CRM?",
-        answer: "Yes. Forms can create leads automatically.",
-      },
-      {
-        question: "Can the CRM be built in stages?",
-        answer: "Yes. Start with leads and follow-ups, then add features.",
-      },
-      {
-        question: "Why build a custom CRM instead of using an off-the-shelf tool?",
+        question: "How much does custom CRM software development cost?",
         answer:
-          "A custom CRM fits your workflow, has no per-user subscription fees and can connect with the systems you already use, where they offer an API.",
+          "The cost depends on the number of modules, user roles and integrations. A focused lead-and-pipeline CRM costs far less than a multi-department platform. After a short discovery call we give you a fixed quote.",
       },
       {
-        question: "Is my CRM data secure?",
+        question: "How long does it take to build a CRM?",
         answer:
-          "We use role-based access, encrypted connections and regular backups to protect it, and you own all the data.",
+          "A basic CRM can be ready in a few weeks. Larger systems with several roles, automations and integrations take longer. We agree on a timeline before starting.",
       },
       {
-        question: "How much does a custom CRM cost?",
+        question: "Can you move our data from spreadsheets or another CRM?",
         answer:
-          "The price depends on the modules, users and integrations you need. You get a fixed quote once the scope is clear. See the [pricing page](/pricing) for our plans.",
+          "Yes. We import contacts, deals and notes from Excel, CSV files or your current tool and clean up duplicates during migration.",
+      },
+      {
+        question: "Will we own the software?",
+        answer:
+          "Yes. You receive the source code and full access to your database.",
       },
     ],
     cta: "Get a Free Quote",
+    ctaTitle: "Ready to Build a CRM That Fits Your Business?",
+    ctaDesc:
+      "Tell us how your team works today and where it hurts. We will suggest a practical CRM plan and a fixed quote. Contact Meta Web Studio for a free CRM consultation.",
   },
 
   // ---------------------------------------------------------------- Graphics Designing
   "logo-designing": {
     title: "Logo Designing",
-    seoTitle: "Logo Design Services for Small Business | Meta Web Studio",
+    seoTitle: "Logo Design Service for Businesses | Meta Web Studio",
     seoDesc:
-      "Logo design services for new and growing businesses, with versions for web, print and social media. Request a quote.",
-    h1: "Logo Design Services for Small Businesses",
+      "Professional logo design service with original concepts, unlimited clarity on usage and all final files. Get a logo that fits your brand with Meta Web Studio.",
+    h1: "Logo Design Service That Gives Your Business a Mark People Remember",
     intro:
-      "A logo appears on your website, invoices, signboard and profile pictures, so it has to stay clear at every size. With our logo design services, you get original concepts based on your business and audience, not stock templates.",
+      "Your logo appears on your website, invoices, social media, signboards and packaging. It is often the first thing a potential customer notices and the one thing they will see again and again. A weak logo makes a business look temporary. A strong one signals trust and makes you easier to recognise. Meta Web Studio offers a logo design service for startups, local businesses and growing brands that want an original mark, designed with their audience and industry in mind.",
     sections: [
       {
-        heading: "What's included",
+        heading: "What Makes a Good Logo?",
+        body: "A good logo is not about decoration. It does a job. These are the qualities we design for:",
         items: [
-          "3 original logo concepts based on your business",
-          "Feedback and refinement on the concept you choose",
-          "Colour and black-and-white versions",
-          "Final files in PNG, SVG and PDF, with a transparent background",
-          "A one-page brand guide with colours and fonts",
+          "**Simple.** It is clear at a glance and easy to describe.",
+          "**Memorable.** It has one distinct idea that sticks.",
+          "**Versatile.** It works in colour, black and white, large and small.",
+          "**Appropriate.** It suits your industry and the people you want to reach.",
+          "**Timeless.** It avoids short-lived trends so that it lasts for years.",
         ],
       },
       {
-        heading: "Simple logos travel further",
-        body: "Fine detail disappears on a small screen. A clean shape and readable lettering work better across uses.",
+        heading: "Our Logo Design Service",
+        body: "We offer a complete branding-focused logo process rather than a quick template:",
+        items: [
+          "**Custom logo design.** Original concepts created from scratch, never copied from stock designs.",
+          "**Wordmark, lettermark, icon and combination logos.** We recommend the style that best fits your name and audience.",
+          "**Colour palette selection.** Colours chosen for meaning, contrast and consistency.",
+          "**Typography selection.** Fonts that match your brand's personality and remain readable.",
+          "**Logo variations.** Horizontal, stacked and icon-only versions for different uses.",
+          "**Complete file delivery.** You receive print-ready and web-ready files in the formats you need.",
+          "**Basic brand guidelines.** A short guide explaining correct use of colours, spacing and fonts.",
+        ],
       },
       {
-        heading: "Our logo design process",
-        items: [
-          "Short questionnaire",
-          "Research on your industry and competitors",
-          "Sketches",
-          "Digital concepts",
-          "Feedback and final delivery",
-        ],
+        heading: "Types of Logos We Design",
+        body: "**Wordmark logos** use your business name in a distinctive typeface. They suit brands with short or unique names.\n\n**Lettermark logos** use initials, which work well for longer names.\n\n**Icon or symbol logos** use a graphic mark. They are memorable when paired with consistent use.\n\n**Combination logos** pair a symbol with text. They are the most flexible choice for new businesses.\n\n**Emblem logos** place text inside a badge or crest, popular for cafes, schools and heritage brands.\n\nWe explain the pros and cons of each so that you choose with confidence.",
+      },
+      {
+        heading: "Our Logo Design Process",
         ordered: true,
+        items: [
+          "**Briefing.** You tell us about your business, customers, competitors and preferences. A short questionnaire helps us capture everything.",
+          "**Research.** We study your industry and competitors so your logo stands apart rather than blending in.",
+          "**Concept development.** We sketch and explore ideas, then refine the strongest ones digitally.",
+          "**Presentation.** You see the concepts applied to realistic examples such as a website header, business card or social media profile.",
+          "**Feedback and revisions.** You tell us what works and what does not. We refine the chosen concept until it feels right.",
+          "**Final delivery.** We prepare all final files and a usage guide.",
+        ],
       },
-      { heading: "Timeline", body: "5 to 7 working days." },
       {
-        heading: "Use your new logo everywhere",
-        body: "Once your logo is ready, carry it into a matching [company brochure](/services/graphics-designing/pdf-brochure-design), [social media posts](/services/graphics-designing/social-media-post-design) and a new [website](/services/website-designing). Our [website design checklist](/blog/high-converting-website-design-checklist) shows how branding fits into a page. See our [Veloce EV brand identity concept project](/portfolio/veloce-ev-brand-identity), and more sample designs in our [portfolio](/portfolio).",
+        heading: "Files You Receive",
+        body: "When your logo is approved, you receive a complete package so you can use it anywhere:",
+        items: [
+          "Vector files (AI, SVG, EPS, PDF) for unlimited scaling",
+          "PNG files with transparent backgrounds",
+          "JPG files for general use",
+          "Colour, black and white, and reversed versions",
+          "Social media profile and cover images",
+          "A short brand guide with colour codes and font names",
+        ],
+      },
+      {
+        heading: "Common Logo Mistakes We Help You Avoid",
+        body: "Many business owners come to us after a logo that did not work. The usual problems are easy to prevent: too much detail that disappears at small sizes, fonts that are hard to read, colours that clash or print badly, clip art or stock icons that other companies also use, and trend-driven styles that look dated within a year. We avoid these by testing each concept at favicon size, on dark and light backgrounds and in single colour before it reaches you. If you have a logo that has some of these issues, we can tell you honestly whether it needs a small fix or a fresh start.",
+      },
+      {
+        heading: "Logo Design for Different Businesses",
+        body: "We design logos for:\n\n- **Startups** that need a professional identity from day one\n- **Local service businesses** such as salons, clinics, contractors and consultants\n- **Online stores** that need a logo that works on product pages and packaging\n- **Agencies and freelancers** who want to look established\n- **Rebranding projects** where the existing logo feels outdated or inconsistent\n\nIf you already have a logo that needs refreshing rather than replacing, we can modernise it while keeping what your customers already recognise.",
+      },
+      {
+        heading: "Why Choose Meta Web Studio for Logo Design?",
+        items: [
+          "**Original work.** Every logo is designed specifically for you.",
+          "**Strategy first.** We ask questions about your business before we open any design software.",
+          "**Designed for real use.** We test logos on websites, social media, documents and signage.",
+          "**Clear communication.** You always know what stage the project is at and what comes next.",
+          "**Connected services.** We can build your website, social media graphics and marketing materials to match your new logo.",
+        ],
       },
     ],
     benefits: [
@@ -1056,73 +1240,108 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
     ],
     faqs: [
       {
-        question: "Can you refresh my current logo?",
-        answer: "Yes, keeping the parts customers recognise.",
-      },
-      {
-        question: "How many changes are included?",
-        answer: "You get 3 concepts first. Revision rounds on the concept you choose are agreed in the quote.",
-      },
-      {
-        question: "Do I get editable files?",
+        question: "How much does a logo design service cost?",
         answer:
-          "You receive an SVG, which is an editable vector file, along with PNG and PDF. If you need another format, mention it before the quote so it can be included.",
+          "The price depends on the scope, such as the number of concepts, revisions and brand materials included. We share a clear quote after learning about your project.",
       },
       {
-        question: "Do I own the copyright to my logo?",
-        answer: "Yes. After final payment, the logo and its final files are fully yours.",
-      },
-      {
-        question: "How much does a logo cost?",
+        question: "How long does logo design take?",
         answer:
-          "A logo with brand kit includes 3 concepts and all final files. See the [pricing page](/pricing) for the current price.",
+          "Most logo projects take around one to two weeks, depending on how quickly we receive feedback.",
+      },
+      {
+        question: "Will I own the logo?",
+        answer:
+          "Yes. Once the project is complete and paid for, you own the final logo and receive all source files.",
+      },
+      {
+        question: "Can you redesign my existing logo?",
+        answer:
+          "Yes. We can refresh your current logo, improve it for digital use or create a completely new identity.",
       },
     ],
     cta: "Get a Free Quote",
+    ctaTitle: "Get a Logo You Are Proud to Use",
+    ctaDesc:
+      "Tell us about your business and the impression you want to make. We will recommend a direction and give you a clear quote. Contact Meta Web Studio to start your logo design project.",
   },
   "pdf-brochure-design": {
     title: "PDF Brochure Design",
-    seoTitle: "PDF Brochure Design Services | Meta Web Studio",
+    seoTitle: "Brochure Design Services | PDF Brochures | Meta Web Studio",
     seoDesc:
-      "Brochure design services for company profiles, service lists and product catalogues that are easy to share or print. Get a quote.",
-    h1: "PDF Brochure Design Services for Sharing and Printing",
+      "Professional brochure design services for company profiles, product catalogues and trifold brochures. Print-ready and PDF-ready files from Meta Web Studio.",
+    h1: "Brochure Design Services That Explain Your Business Clearly and Look Professional",
     intro:
-      "A brochure lets a customer understand your offer at their own pace and forward it to others. Our brochure design services give you a clean, easy-to-read PDF that you can email, share on WhatsApp or print for meetings.",
+      "Many sales conversations end with the words \"Can you send me something about your company?\" A well-designed brochure answers that request in a polished and persuasive way. It can win trust before you speak, support your sales team and give prospects something to share internally. Meta Web Studio provides brochure design services for businesses that want a clear, professional document, delivered as a print-ready file and as an easy-to-share PDF.",
     sections: [
       {
-        heading: "What's included",
+        heading: "Why a Professional Brochure Still Matters",
+        body: "Websites are essential, but a brochure does things a website cannot:",
         items: [
-          "Page structure and layout",
-          "Service and product sections",
-          "Readable type and clear images",
-          "Files sized for WhatsApp, email or print",
+          "**It is easy to send.** A PDF can be attached to emails, shared on WhatsApp or downloaded from your website.",
+          "**It is easy to present.** Sales teams can walk prospects through a structured story.",
+          "**It travels.** Decision makers can forward it to colleagues who never visit your site.",
+          "**It works offline.** Printed brochures are useful at events, meetings and showrooms.",
+          "**It organises your message.** Writing a brochure forces you to explain what you do, for whom and why it matters.",
         ],
       },
       {
-        heading: "What we design",
+        heading: "Our Brochure Design Services",
         items: [
-          "Company profiles and capability decks",
-          "Product and service brochures",
-          "Catalogues and price lists",
-          "Event and program brochures",
-          "Real estate and project brochures, to go with [real estate website design](/industries/real-estate-website-design)",
+          "**Company profile brochures** that introduce your business, team, services and credentials.",
+          "**Product and service brochures** that highlight features, benefits and pricing information.",
+          "**Trifold brochure design,** a classic format for events, clinics, schools and local businesses.",
+          "**Bi-fold and multi-page brochures** for more detailed information.",
+          "**Product catalogues** with consistent layouts for many items.",
+          "**Sales presentations in PDF format** for email outreach and proposals.",
+          "**Real estate, hospitality and education brochures** with image-led layouts.",
+          "**Brochure redesign** to modernise outdated material and align it with a new brand.",
         ],
       },
       {
-        heading: "Built to be read on a phone",
-        body: "Many PDFs are opened on mobile. Short sections and larger type keep them readable.",
+        heading: "Print-Ready and Digital PDF Brochures",
+        body: "We prepare each brochure for the way you will use it:\n\n### For print\n\ncorrect page sizes, bleed, margins, CMYK colour settings and high-resolution images, so your printer receives a file that prints cleanly.\n\n### For digital\n\na compressed PDF that opens quickly, with clickable links for your website, email, phone number and social profiles. Interactive elements such as a clickable table of contents can be added when the brochure is longer.\n\nYou receive both versions so that you do not need to ask twice.",
       },
       {
-        heading: "Formats",
-        body: "Digital PDF optimised for small file size, and print-ready PDF with bleed and crop marks.",
+        heading: "What Goes Into a Good Brochure",
+        body: "Good design is only part of it. We also think about structure and message:\n\n- **A clear cover** that tells readers what the brochure is about in seconds.\n- **Short, scannable sections** with headings, icons and visual hierarchy.\n- **Benefits before features.** We help you describe what customers gain, not just what you offer.\n- **Proof.** Testimonials, project examples, certifications and numbers build credibility.\n- **A visible call to action** that tells readers what to do next, such as call, book a meeting or visit your website.\n- **Consistent branding** across colours, fonts, images and tone.\n\nIf you do not have text ready, we can organise your existing material and suggest a structure. Copywriting support is available on request.",
       },
       {
-        heading: "What we need from you",
-        body: "Your text, logo, product images and any brand colours. If you do not have copy ready, we can help write it.",
+        heading: "Brochure Sizes and Formats We Work With",
+        body: "The right format depends on how your brochure will be used. A **trifold brochure** fits easily in a standard envelope and works well for events, clinics and local businesses. A **bi-fold brochure** gives a clean four-panel story for products or services. **Multi-page brochures and catalogues** suit company profiles and product ranges that need more detail. Digital PDFs can be designed in landscape for screen viewing, which suits sales presentations. We recommend the format that matches your content, budget and printing plan, and we prepare the file in the correct size, with bleed and margins, for your printer.",
       },
       {
-        heading: "Keep your brand consistent",
-        body: "Brochures look best when they match the rest of your brand, including your website. Our [website design checklist](/blog/high-converting-website-design-checklist) helps you keep the same message in both. Start with a [logo and brand kit](/services/graphics-designing/logo-designing), reuse the same style in [social media posts](/services/graphics-designing/social-media-post-design), and see all our [graphic design services](/services/graphics-designing).",
+        heading: "Our Brochure Design Process",
+        ordered: true,
+        items: [
+          "**Brief.** You tell us the purpose, audience and size of your brochure, and send existing logos, images and content.",
+          "**Structure.** We outline the page flow and key messages.",
+          "**Design concept.** You review a first design that shows layout, colours and imagery.",
+          "**Revisions.** We refine the design according to your feedback.",
+          "**Final files.** We deliver print-ready and digital PDF versions, plus editable source files if agreed.",
+        ],
+      },
+      {
+        heading: "Industries We Design Brochures For",
+        items: [
+          "Software and IT companies",
+          "Real estate developers and agents",
+          "Healthcare, wellness and beauty businesses",
+          "Manufacturers and exporters",
+          "Education and training providers",
+          "Consultants, agencies and professional services",
+          "Hospitality, travel and events",
+        ],
+      },
+      {
+        heading: "Why Choose Meta Web Studio?",
+        items: [
+          "**Design with purpose.** Every layout is planned to guide readers, not just to look attractive.",
+          "**Brand consistency.** We match your logo, colours and website so everything feels connected.",
+          "**Fast turnaround.** Clear timelines and prompt communication.",
+          "**Flexible formats.** Print, PDF, or both.",
+          "**One partner for everything.** We can also design your logo, social media posts and website.",
+        ],
       },
     ],
     benefits: [
@@ -1133,58 +1352,116 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
     ],
     faqs: [
       {
-        question: "Who provides the text?",
+        question: "How much do brochure design services cost?",
         answer:
-          "You share the facts and the layout organises them. If your copy is not ready, we can help write it from a short call and your existing material.",
+          "Pricing depends on the number of pages, amount of content and custom illustration or photography needed. We provide a clear quote after reviewing your requirements.",
       },
       {
-        question: "Can it be printed?",
+        question: "What size should my brochure be?",
         answer:
-          "Yes, if print size and bleed are planned from the start. You get a print-ready PDF with bleed and crop marks, plus a lighter PDF for email and WhatsApp.",
+          "Common sizes include A4 and US Letter for multi-page brochures and A4 trifold for folded leaflets. We recommend the best size for your purpose and printer.",
       },
       {
-        question: "Can I update it later?",
-        answer: "Changes can be requested when your services or prices change.",
+        question: "Can you design the brochure if I only have rough notes?",
+        answer:
+          "Yes. We can structure your notes into a clear layout and suggest wording improvements.",
       },
       {
-        question: "How many pages can a brochure have?",
-        answer: "Anything from a single-page flyer to a 40+ page catalogue. Pricing depends on page count.",
+        question: "Will I get editable files?",
+        answer:
+          "Yes, if you need them. We can provide source files so your team can update the brochure later.",
       },
     ],
     cta: "Get a Free Quote",
+    ctaTitle: "Create a Brochure That Helps You Win Business",
+    ctaDesc:
+      "Send us your logo and the content you have, and tell us who the brochure is for. We will propose a layout and a quote. Contact Meta Web Studio to start your brochure design project.",
   },
   "social-media-post-design": {
     title: "Social Media Post Design",
     seoTitle: "Social Media Post Design Services | Meta Web Studio",
     seoDesc:
-      "Social media post design services for Instagram, Facebook and LinkedIn, made to match your brand. Ask for a quote.",
-    h1: "Social Media Post Design Services That Match Your Brand",
+      "Social media post design that matches your brand and gets noticed. Instagram, Facebook and LinkedIn post designs from Meta Web Studio. Ask for a free sample.",
+    h1: "Social Media Post Design That Makes People Stop Scrolling",
     intro:
-      "Regular, recognisable posts help people remember what you do. Our social media post design services give you on-brand graphics that are clear at a glance, even when someone is scrolling fast.",
+      "People decide in a second whether to pause on a post or keep scrolling. Strong social media post design is what earns that second. Meta Web Studio creates branded post designs for Instagram, Facebook, LinkedIn and other platforms, so your business looks consistent, professional and easy to recognise in a crowded feed.",
     sections: [
       {
-        heading: "What's included",
+        heading: "Why Social Media Post Design Matters",
+        body: "Posting regularly is not enough. If your posts look random, visitors do not remember you. Good design helps you:",
         items: [
-          "Post templates in your brand style",
-          "Offer, service and festival creatives",
-          "Carousels for tips, services and case studies",
-          "Instagram Stories and Reels covers",
-          "LinkedIn banners and post graphics",
-          "Facebook and YouTube cover images",
-          "Sizes for each platform",
+          "**Look credible.** A consistent visual style signals that your business is serious and established.",
+          "**Be recognised.** Repeated colours, fonts and layouts make your posts identifiable even before people read the name.",
+          "**Communicate faster.** Clear layouts and visual hierarchy deliver your message in seconds.",
+          "**Increase engagement.** Posts that are easy to read and visually appealing are more likely to be liked, saved and shared.",
+          "**Support your marketing goals.** Whether you want leads, bookings or sales, design guides people toward the next step.",
         ],
       },
       {
-        heading: "One idea per post",
-        body: "A clear headline, one image and one action are easier to take in than a crowded graphic.",
+        heading: "Our Social Media Post Design Services",
+        items: [
+          "**Monthly post design packages** with a fixed number of posts every month.",
+          "**Single posts and campaign graphics** for launches, offers and events.",
+          "**Carousel designs** for Instagram and LinkedIn, perfect for tips, case studies and step-by-step guides.",
+          "**Story and reel cover designs** that keep your profile consistent.",
+          "**Festival and occasion posts** timed with holidays and industry events.",
+          "**Promotional offer designs** with strong calls to action.",
+          "**Testimonial and review graphics** that turn customer feedback into trust-building content.",
+          "**Profile and cover images** for every platform.",
+          "**Reusable templates** if your team wants to create some posts in-house.",
+        ],
       },
       {
-        heading: "Monthly packages",
-        body: "Choose a set number of designs each month, delivered on a content calendar so you always know what is coming next.",
+        heading: "Platforms We Design For",
+        body: "### Instagram\n\nSquare, portrait and carousel formats designed for mobile viewing.\n\n### Facebook\n\nFeed posts, cover images and event graphics that work for business pages and ads.\n\n### LinkedIn\n\nProfessional visuals, document carousels and thought-leadership graphics.\n\n### X (Twitter) and Threads\n\nEye-catching images that support short text posts.\n\n### Pinterest and YouTube\n\nPin images and thumbnail-style graphics when your strategy includes them.\n\nEach platform has its own size, safe areas and behaviour. We design with those details in mind so nothing is cropped or hard to read.",
       },
       {
-        heading: "Designs that support your marketing",
-        body: "Want the posts planned and published too? See [social media marketing](/services/digital-marketing/social-media-marketing). Running ads? We design creatives for [Meta Ads lead generation](/services/digital-marketing/meta-ads-lead-generation). Posting links to your website? Check it against our [website design checklist](/blog/high-converting-website-design-checklist). No logo yet? Start with [logo designing](/services/graphics-designing/logo-designing). See all our [graphic design services](/services/graphics-designing).",
+        heading: "What We Focus On in Every Design",
+        items: [
+          "**A clear message.** One main idea per post, supported by a short headline.",
+          "**Visual hierarchy.** The most important information is easy to see first.",
+          "**Brand consistency.** We use your logo, colours, fonts and tone across all posts.",
+          "**Readable text.** Good contrast and font sizes that work on small phone screens.",
+          "**Quality imagery.** We use appropriate photos, icons and illustrations, and we avoid cluttered layouts.",
+          "**A call to action.** Each post tells viewers what to do next, such as message us, book now or visit the website.",
+        ],
+      },
+      {
+        heading: "Content Ideas We Design For",
+        body: "If you are not sure what to post, we can help. Common post types include educational tips, before-and-after results, customer testimonials, behind-the-scenes photos, team introductions, product highlights, limited-time offers, event announcements, frequently asked questions and industry news. A good mix of these content types keeps your feed useful rather than purely promotional, which helps your audience trust you before they buy. We design each format with its own layout but the same brand style, so your page looks organised even when the content varies.",
+      },
+      {
+        heading: "Who Needs Social Media Post Design?",
+        items: [
+          "**Local businesses,** such as salons, clinics, restaurants, gyms and shops, that want to attract nearby customers.",
+          "**Service providers and consultants** who build trust through educational content.",
+          "**Ecommerce brands** promoting products and offers.",
+          "**Real estate agents** showcasing properties and market updates.",
+          "**Agencies** that need reliable design support for client accounts.",
+          "**Startups** launching a new brand and building an audience.",
+        ],
+      },
+      {
+        heading: "Our Process",
+        ordered: true,
+        items: [
+          "**Brand review.** We look at your logo, colours, existing posts and competitors.",
+          "**Style direction.** We create a few sample posts to show the look and feel.",
+          "**Approval.** You choose the direction and give feedback.",
+          "**Content calendar input.** You send topics, offers and key dates, or we help you plan them.",
+          "**Regular delivery.** We design your posts in batches and send them for approval.",
+          "**Revisions and final files.** We adjust small details and deliver files in the right sizes for each platform.",
+        ],
+      },
+      {
+        heading: "Why Choose Meta Web Studio for Social Media Post Design?",
+        items: [
+          "**Design-led and brand-aware.** We do not use generic templates repeatedly.",
+          "**Reliable delivery.** You receive posts on schedule so your content calendar stays on track.",
+          "**Flexible packages.** Start small and grow when you are ready.",
+          "**Joined-up services.** We also offer social media marketing, ads, websites and logo design, so everything works together.",
+          "**Simple communication.** Clear feedback rounds without long delays.",
+        ],
       },
     ],
     benefits: [
@@ -1195,62 +1472,118 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
     ],
     faqs: [
       {
-        question: "Do you also publish the posts?",
+        question: "How much do social media post design services cost?",
         answer:
-          "Publishing and management come under our [social media marketing](/services/digital-marketing/social-media-marketing) service.",
-      },
-      { question: "Can I get reusable templates?", answer: "Yes, this can be included." },
-      {
-        question: "Are captions included?",
-        answer:
-          "Captions and hashtags are part of our [social media marketing](/services/digital-marketing/social-media-marketing) service. If you only need designs but want captions too, say so while requesting the quote.",
+          "Pricing depends on the number of posts per month and whether you need carousels or animated graphics. We offer packages and custom quotes.",
       },
       {
-        question: "Which sizes do you design for?",
+        question: "Can you create posts if I do not have a brand guide?",
         answer:
-          "Feed posts, carousels, stories and covers in the right size for Instagram, Facebook, LinkedIn and YouTube.",
+          "Yes. If you have a logo, we can define colours and fonts for social media. If you do not have a logo, we can design one first.",
       },
       {
-        question: "Can the designs match my brand?",
-        answer: "Yes. We use your logo, colours and fonts so every post looks consistent.",
+        question: "Do you write the captions too?",
+        answer:
+          "Captions and content planning can be added as an extra service if you need them.",
+      },
+      {
+        question: "How many revisions do I get?",
+        answer:
+          "Each package includes a set number of revisions. We will explain it clearly before we begin.",
       },
     ],
     cta: "Get a Free Quote",
+    ctaTitle: "Want Better-Looking Posts?",
+    ctaDesc:
+      "Send us your logo and a few examples of posts you like. We will share a free sample direction and a clear quote. Contact Meta Web Studio to get started.",
   },
 
   // ---------------------------------------------------------------- Mobile App Development
   "android-app-development": {
     title: "Android App Development",
-    seoTitle: "Android App Development Company | Meta Web Studio",
+    seoTitle: "Custom Android App Development | Meta Web Studio",
     seoDesc:
-      "Android app development company for businesses, from screen planning to testing and Google Play submission. Get a quote.",
-    h1: "Android App Development Company for Your Business",
+      "Custom Android app development for startups and businesses. From idea and design to Play Store launch and support. Get a free consultation from Meta Web Studio.",
+    h1: "Custom Android App Development From First Idea to Play Store Launch",
     intro:
-      "Android runs on a wide range of phones, so an app has to behave well on different screens and hardware. As an Android app development company, we plan, design and build apps with that in mind.",
+      "Android runs on the majority of smartphones worldwide, which makes it a smart platform for reaching customers, employees and partners. But an app only succeeds if it solves a real problem, feels smooth to use and is built to last. Meta Web Studio provides custom Android app development for startups and established businesses that want a dependable app without wasted time or budget.",
     sections: [
       {
-        heading: "What's included",
+        heading: "What Is Custom Android App Development?",
+        body: "Custom Android app development means building an app tailored to your business goals instead of using a generic template. We work with you to define what the app should do, design the screens and user flow, develop the app, test it on real devices and publish it on Google Play. You control the features, the design and the roadmap.",
+      },
+      {
+        heading: "Why Build an Android App?",
         items: [
-          "User flow and screen design",
-          "Development with Kotlin or cross-platform tools",
-          "Backend, database, admin panel and API connection",
-          "Push notifications and payment integration",
-          "Testing on real devices and varied screen sizes",
-          "Google Play listing and submission support",
+          "**Reach a large audience.** Android devices are used across a wide range of regions and price points.",
+          "**Stay close to customers.** Push notifications, saved preferences and one-tap access increase repeat use.",
+          "**Improve internal operations.** Field staff, delivery teams and sales agents can update records on the go.",
+          "**Create new revenue.** Sell products, subscriptions or services directly through the app.",
+          "**Use device features.** Camera, GPS, biometric login, offline mode and payments can all be integrated.",
         ],
       },
       {
-        heading: "Types of apps",
-        body: "Business and service apps, booking and delivery apps, eCommerce apps, learning apps, and internal tools for staff or field teams.",
+        heading: "Our Android App Development Services",
+        items: [
+          "**Business and utility apps** for operations, bookings, tracking and reporting.",
+          "**Ecommerce and delivery apps** with catalogues, carts, payments and order tracking.",
+          "**On-demand and booking apps** for services, appointments and rentals.",
+          "**Social and community apps** with profiles, chat and content feeds.",
+          "**Education and training apps** with courses, quizzes and progress tracking.",
+          "**Internal enterprise apps** that connect to your CRM, ERP or database.",
+          "**App redesign and upgrades** for existing apps that feel outdated or slow.",
+          "**Backend and API development** to power your app with secure, scalable servers.",
+          "**Play Store publishing** including listing, screenshots, compliance forms and release management.",
+          "**Maintenance and support** after launch.",
+        ],
       },
       {
-        heading: "Preparing for Google Play",
-        body: "You need a developer account, a privacy policy, screenshots and a description. Google reviews the app before it goes live.",
+        heading: "Native and Cross-Platform Options",
+        body: "We help you choose the approach that fits your goals and budget:\n\n### Native Android (Kotlin)\n\nBest when you need the highest performance, deep device integration or Android-specific features.\n\n### Cross-platform (Flutter or React Native)\n\nBest when you want an Android and iOS app from one codebase, which can reduce cost and speed up delivery.\n\nWe explain trade-offs openly, so you can decide with the facts in front of you.",
       },
-      { heading: "After launch", body: "Bug fixes, OS updates and new features are available under a support plan." },
       {
-        heading: "Android, iPhone or both",
-        body: "You can launch on Android first, then add [iOS app development](/services/mobile-app-development/ios-app-development). Not sure you need an app yet? Compare it with a website in our guide to [website development cost in India](/blog/website-development-cost-india). See all our [mobile app development services](/services/mobile-app-development), our [SwiftRide mobility app concept project](/portfolio/swiftride-mobility-app), and how [digital marketing](/services/digital-marketing) can help you reach your first users.",
+        heading: "Features We Commonly Build",
+        items: [
+          "User registration and secure login, including OTP and social login",
+          "Push notifications and in-app messaging",
+          "Payment gateway integration",
+          "Maps, location tracking and geofencing",
+          "Camera, file upload and document scanning",
+          "Offline mode and data sync",
+          "Admin panel to manage users, content and orders",
+          "Analytics and crash reporting",
+          "Multi-language support",
+        ],
+      },
+      {
+        heading: "Our Android Development Process",
+        ordered: true,
+        items: [
+          "**Discovery and planning.** We define your goals, audience, features and success measures.",
+          "**UX and UI design.** We create wireframes and visual designs, so you can see and test the flow before development.",
+          "**Development.** We build the app in stages and share working builds regularly.",
+          "**Quality testing.** We test on multiple devices and Android versions to catch bugs and performance issues.",
+          "**Launch.** We prepare the Play Store listing, privacy policy details and release.",
+          "**Post-launch support.** We monitor performance, fix issues and plan updates based on user feedback.",
+        ],
+      },
+      {
+        heading: "Designed for the Android Ecosystem",
+        body: "Android runs on thousands of device models with different screen sizes, processors and manufacturer customisations. We design layouts that adapt to small phones, large phones and tablets, and we test on a range of real devices and Android versions rather than only on an emulator. We follow Google's Material Design principles so the app feels familiar to Android users, and we optimise for battery use, startup time and poor network conditions, because many of your users will not always have a strong connection.",
+      },
+      {
+        heading: "Starting With an MVP",
+        body: "If you are launching a new product, we often recommend starting with a minimum viable product. This means building only the core features, putting the app in front of real users and learning what they actually use. It lowers risk and avoids spending money on features nobody wants. Once the MVP is working, we add features in phases.",
+      },
+      {
+        heading: "Why Choose Meta Web Studio for Android App Development?",
+        items: [
+          "**Practical advice.** We tell you what to build first and what can wait.",
+          "**Design and development in one team,** so the final app matches the design.",
+          "**Security-minded.** We follow safe practices for data storage, authentication and API communication.",
+          "**Transparent scope and pricing.** You see features and costs in writing.",
+          "**Long-term partnership.** We can handle updates, new features and Android version changes as your app grows.",
+        ],
       },
     ],
     benefits: [
@@ -1260,53 +1593,124 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
       "Analytics to understand how people use the app",
     ],
     faqs: [
-      { question: "Who owns the Play account?", answer: "It is best created in your business's own name." },
-      { question: "Can it work with my website data?", answer: "Yes, through an API." },
       {
-        question: "How much does an Android app cost?",
+        question: "How much does custom Android app development cost?",
         answer:
-          "The cost depends on features and integrations, and covers UI design, development and store publishing. See the [pricing page](/pricing) for our plans.",
+          "Cost depends on features, design complexity, integrations and backend requirements. A simple app costs much less than a marketplace or on-demand platform. After a discovery call we give you a clear estimate.",
       },
       {
-        question: "Will you publish the app on the Play Store?",
+        question: "How long does it take to develop an Android app?",
         answer:
-          "Yes. We prepare the listing, assets and builds and handle the submission. Google makes the final decision on approval.",
+          "A simple app can take a few weeks. Complex apps with payments, real-time features and admin panels take several months. We agree on milestones from the start.",
       },
       {
-        question: "Can the same app also run on iPhone?",
+        question: "Do you also publish the app on Google Play?",
         answer:
-          "A cross-platform build can serve Android and iPhone from one codebase, depending on the features. We advise which option fits your budget and goals.",
+          "Yes. We set up your developer listing, prepare store assets and handle the release process.",
+      },
+      {
+        question: "Can you build the iOS version too?",
+        answer:
+          "Yes. We can build iOS separately or use a cross-platform approach to cover both.",
       },
     ],
     cta: "Get a Free Quote",
+    ctaTitle: "Ready to Build Your Android App?",
+    ctaDesc:
+      "Tell us your idea, who will use it and what problem it solves. We will recommend a plan and give you a clear quote. Contact Meta Web Studio for a free app consultation.",
   },
   "ios-app-development": {
     title: "iOS App Development",
     seoTitle: "iOS App Development Company | Meta Web Studio",
     seoDesc:
-      "iOS app development company for iPhone apps with clear screens, proper testing and App Store submission support. Request a quote.",
-    h1: "iOS App Development Company for iPhone Apps",
+      "Meta Web Studio is an iOS app development company building secure, polished iPhone and iPad apps. From design to App Store launch. Get a free consultation.",
+    h1: "iOS App Development Company for Polished, Secure iPhone and iPad Apps",
     intro:
-      "iPhone users expect apps that feel natural on their device, with simple navigation and clear permissions. As an iOS app development company, we build apps around Apple's design guidelines.",
+      "Apple users expect apps that feel smooth, look refined and respect their privacy. Meeting that standard takes careful design, clean code and a good understanding of Apple's guidelines. Meta Web Studio is an iOS app development company that helps startups and businesses turn ideas into stable apps, and gets them approved and live on the App Store.",
     sections: [
       {
-        heading: "What's included",
+        heading: "Why Build an iOS App?",
         items: [
-          "Screens that follow iOS patterns",
-          "Development with Swift or cross-platform tools",
-          "Secure login, payments and push notifications",
-          "Backend and API connection",
-          "Device testing and TestFlight builds before launch",
-          "App Store submission support",
+          "**Engaged audience.** iPhone users often spend more on apps and subscriptions, which can be valuable for paid products and services.",
+          "**Consistent devices.** A smaller range of devices and screen sizes makes it easier to deliver a refined experience.",
+          "**Strong security and privacy standards.** Apple's ecosystem supports secure payments, biometric login and data protection.",
+          "**Brand perception.** A high-quality iOS app can improve how customers see your business.",
+          "**Wider ecosystem.** Your app can connect with Apple Pay, Apple Maps, Face ID, widgets and notifications.",
         ],
       },
       {
-        heading: "Preparing for App Store review",
-        body: "Apple checks functionality, privacy details and store information. Planning for these early helps avoid delays.",
+        heading: "Our iOS App Development Services",
+        items: [
+          "**Custom iOS app development** for iPhone and iPad.",
+          "**Business apps** that streamline bookings, orders, support and internal operations.",
+          "**Ecommerce and subscription apps** with secure payments and in-app purchases.",
+          "**Healthcare, fitness and wellness apps** with careful data handling.",
+          "**Education and learning apps** with video, quizzes and progress tracking.",
+          "**On-demand and marketplace apps** connecting customers and service providers.",
+          "**Backend and API development** for secure data storage, user accounts and admin dashboards.",
+          "**App Store submission** including metadata, screenshots, privacy details and review support.",
+          "**App redesign and modernisation** to meet current iOS design standards.",
+          "**Maintenance and updates** to keep your app compatible with new iOS versions.",
+        ],
       },
       {
-        heading: "One app for both platforms?",
-        body: "If your budget is tight, a cross-platform app can serve Android and iPhone from one codebase. We will advise on the best option for your goal. iPad layouts can be added to the scope if you need them.\n\nSee [Android app development](/services/mobile-app-development/android-app-development) and all our [mobile app development services](/services/mobile-app-development). Need an admin panel or website for the app? See [website development](/services/website-development) and our guide to [website development cost in India](/blog/website-development-cost-india).",
+        heading: "Native iOS or Cross-Platform?",
+        body: "The right approach depends on your goals:\n\n### Native iOS (Swift and SwiftUI)\n\nThe best choice when you want top performance, smooth animation, deep access to Apple features or a premium user experience.\n\n### Cross-platform (Flutter or React Native)\n\nA good option when you need iOS and Android apps together, with shared code to reduce cost and time to market.\n\nWe explain the pros and cons openly and recommend what suits your project, rather than pushing a single technology.",
+      },
+      {
+        heading: "Features We Build Into iOS Apps",
+        items: [
+          "Secure sign-in with email, OTP, Apple ID and Face ID or Touch ID",
+          "Push notifications with segmentation and scheduling",
+          "Apple Pay, Stripe and in-app purchase integration",
+          "Maps, location and real-time tracking",
+          "Camera, photo library and document upload",
+          "Offline access and background sync",
+          "Widgets and shortcuts for quick access",
+          "Admin panels for managing content, users and analytics",
+          "Multi-language and accessibility support",
+        ],
+      },
+      {
+        heading: "Our iOS App Development Process",
+        ordered: true,
+        items: [
+          "**Discovery.** We understand your goals, audience, competitors and the problem the app should solve.",
+          "**Scope and roadmap.** We define features and decide what belongs in version one.",
+          "**UX and UI design.** We design screens that follow Apple's Human Interface Guidelines and your brand style.",
+          "**Development.** We build in sprints and give you regular builds to test, typically through TestFlight.",
+          "**Testing.** We test across devices and iOS versions, and review performance, security and usability.",
+          "**App Store submission.** We prepare your listing, privacy information and screenshots, and handle review feedback.",
+          "**Launch and support.** We monitor crashes and reviews, and plan updates.",
+        ],
+      },
+      {
+        heading: "Designing to Apple's Standards",
+        body: "iOS users notice details. We follow Apple's Human Interface Guidelines for navigation, spacing, typography and gestures, so your app feels natural on iPhone and iPad. We support Dynamic Type, dark mode and accessibility features such as VoiceOver where appropriate, and we design for different screen sizes, including the notch and Dynamic Island. Small touches like smooth transitions, haptic feedback and clear loading states make an app feel finished, and they are part of every iOS project we deliver.",
+      },
+      {
+        heading: "Getting Through App Store Review",
+        body: "Apple reviews every app before it appears on the App Store. Apps are commonly rejected for reasons such as incomplete features, unclear privacy information, broken links or login issues. We build with Apple's guidelines in mind from the start, test the full review path, prepare demo accounts and write clear submission notes, so that the approval process is as smooth as possible.",
+      },
+      {
+        heading: "Security and Privacy",
+        body: "Customers trust apps with personal information, so we treat security as part of the design:",
+        items: [
+          "Encrypted data transfer and secure API authentication",
+          "Safe storage of sensitive information using Apple's recommended methods",
+          "Clear permission requests that explain why access is needed",
+          "Privacy policy and data handling that match regulations and store requirements",
+        ],
+      },
+      {
+        heading: "Why Choose Meta Web Studio as Your iOS App Development Company?",
+        items: [
+          "**Design-conscious engineering.** Apps that look right and work properly.",
+          "**Clear communication.** You know what is being built, when it will be ready and what it costs.",
+          "**Start small, scale smart.** We help you launch an MVP, then grow based on real usage.",
+          "**End-to-end capability.** From backend to design to publishing to marketing, we can handle every stage.",
+          "**Reliable support.** We stay with you after launch for updates, improvements and new features.",
+        ],
       },
     ],
     benefits: [
@@ -1317,24 +1721,30 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
     ],
     faqs: [
       {
-        question: "Do I need an Apple developer account?",
+        question: "How much does iOS app development cost?",
         answer:
-          "Yes, and it has an annual fee paid to Apple. The app is published under your own account, and we help you set it up.",
-      },
-      { question: "Can you make an Android version too?", answer: "Yes, it can be planned together." },
-      { question: "How are updates released?", answer: "Each update goes through Apple's review." },
-      {
-        question: "How long does App Store approval take?",
-        answer:
-          "Often a few days, but the timing is up to Apple. We prepare the listing carefully to reduce the chance of rejection.",
+          "The cost depends on features, design requirements, integrations and whether you need a backend and admin panel. We provide a clear estimate after a discovery call.",
       },
       {
-        question: "How much does an iOS app cost?",
+        question: "How long does it take to build an iOS app?",
         answer:
-          "The cost depends on features and integrations, and covers design, development and App Store publishing. See the [pricing page](/pricing) for our plans.",
+          "A simple app can take a few weeks, while a feature-rich app can take several months. We agree on a milestone plan at the start.",
+      },
+      {
+        question: "Will you handle App Store submission?",
+        answer:
+          "Yes. We prepare your App Store listing, submit the app and respond to review feedback.",
+      },
+      {
+        question: "Can I get both iOS and Android apps?",
+        answer:
+          "Yes. We can build them separately or use a cross-platform approach that covers both.",
       },
     ],
     cta: "Get a Free Quote",
+    ctaTitle: "Ready to Launch Your iOS App?",
+    ctaDesc:
+      "Share your idea and your audience, and we will suggest the best way to build it. Contact Meta Web Studio for a free iOS app consultation.",
   },
 
   // ---------------------------------------------------------------- Digital Marketing
@@ -1404,30 +1814,80 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
   },
   "ai-seo-geo-optimization": {
     title: "AI SEO & GEO Optimization",
-    seoTitle: "AI SEO Services and GEO Optimization | Meta Web Studio",
+    seoTitle: "AI SEO Services & GEO Optimization | Meta Web Studio",
     seoDesc:
-      "AI SEO services and GEO optimization to make your content clear for search engines and AI answer tools. Ask for a review.",
-    h1: "AI SEO Services and Generative Engine Optimization",
+      "AI SEO services that help your brand rank on Google and get cited by ChatGPT, Gemini and Perplexity. GEO strategy and content by Meta Web Studio.",
+    h1: "AI SEO Services That Help You Rank on Google and Get Cited by AI Search",
     intro:
-      "People now ask AI tools for recommendations as well as searching. Our AI SEO services make your content clear, factual and well structured, so these systems have something reliable to read.",
+      "Search is changing. People still use Google, but they also ask ChatGPT, Gemini, Perplexity and AI-generated search summaries for recommendations. If your business is not mentioned in those answers, you are losing visibility to competitors who are. Meta Web Studio offers AI SEO services that combine strong traditional search optimisation with GEO, or Generative Engine Optimization, so that your brand can be found in both classic search results and AI-generated answers.",
     sections: [
       {
-        heading: "What's included",
+        heading: "What Are AI SEO Services?",
+        body: "AI SEO services have two sides:\n\n1. **Using AI to improve SEO work.** Faster keyword research, content briefs, technical audits, clustering and reporting, always checked by humans.\n2. **Optimising your brand for AI search.** Making your content easy for AI systems to understand, trust and cite when they answer user questions.\n\nGood AI SEO does not replace fundamentals. Your site still needs fast pages, clear structure, helpful content and authority. AI simply raises the bar on clarity and credibility.",
+      },
+      {
+        heading: "What Is GEO (Generative Engine Optimization)?",
+        body: "GEO is the practice of shaping your content and online presence so that AI tools mention, summarise or recommend your business. When someone asks \"Who is a good web development agency for small businesses?\" or \"How do I choose a CRM?\", AI systems pull from sources they consider clear, consistent and trustworthy.\n\nGEO focuses on:",
         items: [
-          "Key pages structured around real customer questions, with clear answers",
-          "Schema markup that matches the page: business, services and FAQs",
-          "Consistent business details, profiles and mentions across the web",
-          "Strong \"about\" and expertise pages, plus content on your main topics",
-          "Checks for how AI tools describe your brand, and fixes for gaps",
+          "**Clear answers.** Pages that answer real questions directly, near the top of the content.",
+          "**Structured content.** Headings, lists, tables and FAQs that are easy for machines to parse.",
+          "**Entity clarity.** Consistent information about who you are, what you do and where you operate.",
+          "**Authority signals.** Mentions, reviews, citations and quality backlinks from trusted sources.",
+          "**Schema markup.** Structured data that helps search engines understand your pages.",
+          "**Fresh, accurate content.** Pages that are updated and factually reliable.",
         ],
       },
       {
-        heading: "Built on solid SEO",
-        body: "GEO does not replace [SEO](/services/digital-marketing/search-engine-optimization). A page that cannot be crawled or trusted is unlikely to be picked up by either, so we usually start there.",
+        heading: "Our AI SEO and GEO Services",
+        items: [
+          "**SEO and AI visibility audit.** We review your technical health, content, backlinks and how your brand appears in AI answers today.",
+          "**Keyword and question research.** We find the terms and questions your buyers use, including conversational queries asked to AI tools.",
+          "**Content strategy and creation.** We plan and write helpful pages, guides and FAQs built around real search intent.",
+          "**On-page optimisation.** Titles, meta descriptions, headings, internal links, images and page structure.",
+          "**Technical SEO.** Speed, crawlability, indexing, mobile usability, sitemaps and Core Web Vitals.",
+          "**Schema and structured data.** Organisation, service, FAQ, article and product markup where relevant.",
+          "**Local SEO.** Google Business Profile optimisation, local citations and review strategy for location-based businesses.",
+          "**Link building and digital PR.** Earning mentions and links from relevant, reputable websites.",
+          "**AI mention tracking.** We check how your brand appears across major AI platforms and track improvement over time.",
+          "**Monthly reporting.** Plain-language reports on rankings, traffic, leads and AI visibility.",
+        ],
       },
       {
-        heading: "Who this is for",
-        body: "Service businesses, clinics, agencies, eCommerce brands and B2B companies that want AI tools to understand what they offer. Read our [AI SEO and GEO guide](/blog/ai-seo-geo-optimization-guide) for a deeper look.\n\nSchema and site speed often need developer work, which our [website development](/services/website-development) service handles. See all our [digital marketing services](/services/digital-marketing).",
+        heading: "How We Work",
+        ordered: true,
+        items: [
+          "**Discovery.** We learn about your services, customers, competitors and goals.",
+          "**Audit.** We identify technical problems, content gaps and opportunities in both traditional and AI search.",
+          "**Strategy.** We prioritise actions by impact and effort, and give you a clear roadmap.",
+          "**Implementation.** We fix technical issues, optimise pages, publish content and build authority.",
+          "**Measurement.** We track rankings, traffic, enquiries and AI citations.",
+          "**Refinement.** We improve what works and replace what does not, month after month.",
+        ],
+      },
+      {
+        heading: "Why AI SEO Needs Human Judgement",
+        body: "AI tools can produce content quickly, but speed alone does not create trust. Search engines and AI systems both favour content that is accurate, original and genuinely helpful. We use AI to speed up research and analysis, then rely on human strategy, editing and fact checking. Every page we publish has a clear purpose, a real audience and information you can stand behind.",
+      },
+      {
+        heading: "Who Benefits From AI SEO Services?",
+        items: [
+          "**Service businesses** that rely on enquiries from search",
+          "**Agencies and consultants** who want to be recommended in AI-generated answers",
+          "**Ecommerce brands** competing for product and category searches",
+          "**SaaS and tech companies** targeting comparison and how-to queries",
+          "**Local businesses** that want visibility in maps and nearby searches",
+          "**Businesses with an older website** that has lost traffic as search behaviour changed",
+        ],
+      },
+      {
+        heading: "Why Choose Meta Web Studio?",
+        items: [
+          "**Fundamentals first.** We fix the basics that actually move rankings before chasing trends.",
+          "**Prepared for AI search.** Our content and site structure are designed for both Google and AI platforms.",
+          "**Honest expectations.** SEO takes time. We explain what to expect and report progress clearly.",
+          "**Web development in-house.** We can fix site speed, structure and design issues ourselves instead of sending a list to someone else.",
+          "**Complete marketing support.** We can also manage Google Ads, Meta Ads and social media to complement your organic growth.",
+        ],
       },
     ],
     benefits: [
@@ -1438,30 +1898,30 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
     ],
     faqs: [
       {
-        question: "Can you guarantee mentions in AI answers?",
+        question: "What is the difference between SEO and GEO?",
         answer:
-          "No. No one controls what these tools say. We improve the signals that make your business easier to understand and cite.",
+          "SEO focuses on ranking in traditional search results. GEO focuses on being understood, trusted and cited by AI-generated answers. The two overlap, and strong SEO is a good foundation for GEO.",
       },
       {
-        question: "What is GEO?",
-        answer: "Generative engine optimisation: improving content so AI answer tools can understand and refer to it.",
-      },
-      {
-        question: "Is it only for large brands?",
-        answer: "No. Small businesses with specific expertise can benefit too.",
-      },
-      {
-        question: "Is GEO different from SEO?",
+        question: "How much do AI SEO services cost?",
         answer:
-          "They overlap. Good SEO supports GEO, but GEO adds structured, answer-first content and stronger brand signals.",
+          "Cost depends on your industry, competition, website size and goals. After an audit, we provide a monthly plan with clear deliverables.",
       },
       {
-        question: "How do you measure AI search visibility?",
+        question: "How long does AI SEO take to show results?",
         answer:
-          "We ask the main AI tools the questions your customers ask, note whether and how your brand appears, and report changes monthly.",
+          "Many sites see early improvements in a few months, while competitive keywords take longer. We track progress monthly so you can see movement along the way.",
+      },
+      {
+        question: "Can you guarantee rankings or AI mentions?",
+        answer:
+          "No honest agency can. We can improve the factors that influence visibility and show measurable progress, but search engines and AI platforms make their own decisions.",
       },
     ],
     cta: "Get a Free Quote",
+    ctaTitle: "Get Found Where Your Customers Are Searching",
+    ctaDesc:
+      "Ask us for an SEO and AI visibility audit. We will show you where you stand today and what to fix first. Contact Meta Web Studio to start with a free audit discussion.",
   },
   "google-adwords-ppc": {
     title: "Google Ads (PPC)",
@@ -1663,5 +2123,5 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
 
 /** The section list for a service page uses its own process when it has one. */
 export function hasOwnProcess(content: ServiceContent) {
-  return content.sections.some((s) => /process|how (we|i) build/i.test(s.heading));
+  return content.sections.some((s) => /process|how (we|i) (build|work)/i.test(s.heading));
 }

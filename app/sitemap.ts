@@ -13,6 +13,16 @@ const PAGE_UPDATED: Record<string, Date> = {
   "/services/website-designing/ecommerce-website-designing": new Date("2026-12-18"),
   "/services/website-designing/website-redesigning": new Date("2026-12-18"),
   "/services/website-designing/mobile-responsive-designing": new Date("2026-12-18"),
+  "/services/website-development/crm-software-development": new Date("2026-12-19"),
+  "/services/website-development/ecommerce-website-development": new Date("2026-12-19"),
+  "/services/website-development/php-website-development": new Date("2026-12-19"),
+  "/services/website-development/wordpress-website-development": new Date("2026-12-19"),
+  "/services/graphics-designing/logo-designing": new Date("2026-12-19"),
+  "/services/graphics-designing/pdf-brochure-design": new Date("2026-12-19"),
+  "/services/graphics-designing/social-media-post-design": new Date("2026-12-19"),
+  "/services/mobile-app-development/android-app-development": new Date("2026-12-19"),
+  "/services/mobile-app-development/ios-app-development": new Date("2026-12-19"),
+  "/services/digital-marketing/ai-seo-geo-optimization": new Date("2026-12-19"),
 };
 const updated = (path: string, ...dates: Date[]) =>
   [PAGE_UPDATED[path] ?? CONTENT_UPDATED, ...dates].reduce((a, b) => (b > a ? b : a));
