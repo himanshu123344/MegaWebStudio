@@ -22,6 +22,9 @@ export type CategoryContent = {
   sections: ContentSection[];
   faqs?: Faq[];
   cta: string;
+  /** Heading and text of the box at the bottom of the page. Optional: a standard text is used when empty. {phone} is replaced. */
+  ctaTitle?: string;
+  ctaDesc?: string;
 };
 
 export type ServiceContent = {
@@ -34,6 +37,9 @@ export type ServiceContent = {
   benefits: string[];
   faqs: Faq[];
   cta: string;
+  /** Heading and text of the box at the bottom of the page. Optional: a standard text is used when empty. {phone} is replaced. */
+  ctaTitle?: string;
+  ctaDesc?: string;
 };
 
 export type ProcessStep = { step: string; title: string; desc: string };
@@ -46,46 +52,72 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
   "website-designing": {
     title: "Website Designing",
     shortDesc: "Clean, mobile-first designs for business sites, online stores and redesigns.",
-    seoTitle: "Website Designing Company in Noida | Meta Web Studio",
+    seoTitle: "Professional Website Designing Company in India | Website Designer in India",
     seoDesc:
-      "Website designing company in Noida for business websites, online stores and redesigns. Serving Delhi NCR and all India. Get a free quote.",
-    h1: "Website Designing Company in Noida for Growing Businesses",
+      "Get a fast, modern and SEO-friendly website from an expert website designer in India. Clear website design India price, quick delivery and a free consultation.",
+    h1: "Website Designing That Turns Visitors into Customers",
     intro:
-      "Looking for a website designing company in Noida? We design websites that make your offer clear and make it easy to get in touch. Every layout is planned for phones first, prepared for search and tested before launch.",
+      "Your website is the first thing a potential customer sees before they call, visit or buy. If it loads slowly, looks outdated or is hard to use, they leave within seconds and move to a competitor. Our website designing service is built to prevent that. We create clean, fast and search-friendly websites that look professional, explain your business clearly and turn visitors into enquiries and sales.\n\nAs an experienced website designer in India, we work with startups, local shops, clinics, studios and growing companies across India. Every website is designed around your brand, your audience and your business goals, never a generic copy-paste template.",
     sections: [
       {
-        heading: "What's included",
-        body: "Business websites, landing pages and [eCommerce website designing](/services/website-designing/ecommerce-website-designing), [website redesigning](/services/website-designing/website-redesigning) for outdated sites, and [mobile responsive designing](/services/website-designing/mobile-responsive-designing) so your site works on every screen.",
+        heading: "Why Professional Website Designing Matters",
+        body: "A website is more than a digital brochure. It works for you 24 hours a day, builds trust and supports every marketing channel you use, from Google search to social media and paid ads. A well-designed website helps you:",
         items: [
-          "Page layout planned around your goals, not a recycled template",
-          "Colours and fonts that match your brand",
-          "Clear page structure and navigation",
-          "Layouts for mobile, tablet and desktop",
-          "Clear calls to action on every key page",
-          "Contact forms, WhatsApp button and click-to-call",
-          "Basic on-page SEO: titles, descriptions, headings and image names",
-          "Fast loading images and clean code",
+          "Build credibility with a polished, consistent brand look",
+          "Rank better on Google with clean code and fast loading speed",
+          "Generate leads through clear calls to action and simple enquiry forms",
+          "Reduce bounce rate with easy navigation and readable content",
+          "Save time by answering common customer questions upfront",
         ],
       },
       {
-        heading: "Design starts with your customer",
-        body: "Before choosing colours, we look at who visits, what they want to know and what you want them to do next. That decides which pages you need and what goes at the top of each one.",
+        heading: "What Our Website Designing Service Includes",
+        body: "Every project is planned as a complete solution, not just a pretty layout. Depending on your package, you get:",
+        items: [
+          "Custom homepage and inner page design that matches your brand colours, logo and tone",
+          "Mobile-friendly layout that works smoothly on phones, tablets and desktops",
+          "On-page SEO basics: page titles, meta descriptions, heading structure, image optimisation and clean URLs",
+          "Contact forms, click-to-call buttons and WhatsApp chat integration",
+          "Google Maps, social media links and Google Analytics setup",
+          "Speed optimisation, SSL certificate setup and basic security",
+          "Easy admin panel so you can update text and images yourself",
+          "Training and post-launch support",
+        ],
       },
       {
-        heading: "Design and build in one place",
-        body: "Design and build are handled together, so nothing gets lost between a designer and a developer. You get a fixed price and scope before work starts. After launch, our [SEO service](/services/digital-marketing/search-engine-optimization) can help your new site get found, and our [development service](/services/website-development) can add features as you grow. See sample designs in our [portfolio](/portfolio).\n\nPlanning a new site? Our [high-converting website design checklist](/blog/high-converting-website-design-checklist) shows what every page needs before launch.",
+        heading: "Our Website Designing Process",
+        body: "A clear process keeps your project on time and on budget. Here is how we work:",
+        ordered: true,
+        items: [
+          "**Discovery call.** We learn about your business, customers, competitors and goals, and agree on the pages and features you need.",
+          "**Planning and sitemap.** We map out your page structure and user journey so visitors find what they want in two or three clicks.",
+          "**Design.** We prepare a custom design for your homepage first. You review it, share feedback and we refine it until you are happy.",
+          "**Development.** Approved designs are built into a fast, secure website, with content, images and SEO basics added.",
+          "**Testing and launch.** We test every page on different devices and browsers, fix issues and then take your website live.",
+          "**Support.** After launch, we stay available for updates, fixes and future growth.",
+        ],
       },
       {
-        heading: "A web design company in Delhi NCR that works online",
-        body: "We design for businesses in Noida, Delhi, Gurugram, Ghaziabad and the rest of India. We do not have a walk-in office. Calls, design reviews and feedback happen by phone, WhatsApp and video call, and you deal directly with the people designing your website.",
+        heading: "WordPress Website Design for Easy Management",
+        body: "WordPress powers a huge share of the websites on the internet, and for good reason. It is flexible, SEO-friendly and simple to manage without coding knowledge. As a trusted WordPress website design company in India, we build custom WordPress websites that you can edit yourself, from blog posts and service pages to images and contact details. Your site stays easy to scale as your business grows, with plugins for forms, SEO, security and speed.",
       },
       {
-        heading: "Websites for your industry",
-        body: "Patients, home buyers and shoppers look for different things. See how we plan [clinic website design](/industries/clinic-website-design) and [real estate website design](/industries/real-estate-website-design), or read our guide to [website development cost in India](/blog/website-development-cost-india).",
+        heading: "Website Designing for Every Industry",
+        body: "We understand that a clinic, a design studio and a retail store all need different things from their website. Our team has the experience to design for your specific audience.\n\n### Interior design websites\n\nFor interior designers, visuals sell. We create elegant portfolio-style interior design websites with large image galleries, project case studies, before-and-after sections and simple enquiry forms, so your work speaks for itself and prospects can book a consultation easily.\n\n### Healthcare websites\n\nAs a healthcare website design agency, we focus on trust, clarity and accessibility. Doctors, clinics and wellness brands get websites with appointment booking, service pages, doctor profiles, patient information and fast-loading layouts that work well on mobile.\n\nWe also design websites for real estate, education, restaurants, consultants, manufacturers and local service businesses.",
       },
       {
-        heading: "Timeline",
-        body: "A 5 to 8 page business website usually takes 2 to 4 weeks. We confirm the timeline in writing before we start.",
+        heading: "Website Design India Price: What to Expect",
+        body: "Website design India price depends on the number of pages, features, design complexity and content needs. As a rough guide:\n\n| Type of website | Best for |\n| --- | --- |\n| Basic business website (5 to 8 pages) | Small businesses, freelancers |\n| Standard custom website (10 to 15 pages) | Growing businesses, clinics, studios |\n| Advanced custom website | Larger companies, special features |\n\nFinal pricing depends on your exact requirements. We share a clear, itemised quote after a free consultation, with no hidden charges.\n\nSee our [pricing page](/pricing) for current plan prices.",
+      },
+      {
+        heading: "Why Choose Us as Your Website Designer in India",
+        items: [
+          "Custom designs made for your brand, not recycled templates",
+          "SEO-ready structure from day one",
+          "Transparent pricing and clear timelines",
+          "Friendly, responsive communication in Hindi and English",
+          "Ongoing support after your website goes live",
+        ],
       },
     ],
     faqs: [
@@ -110,7 +142,10 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
         answer: "Yes. We work with clients across India, mostly over calls and WhatsApp.",
       },
     ],
-    cta: "Get a Free Quote",
+    cta: "Get Free Consultation",
+    ctaTitle: "Get Your Free Website Consultation",
+    ctaDesc:
+      "Ready to build a website that looks great and brings you customers? Contact us today for a free consultation and a custom quote. Tell us about your business and we will suggest the right design, features and budget for you.",
   },
   "website-development": {
     title: "Website Development",
@@ -379,32 +414,72 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
   // (The old "website-designing" service page duplicated its category page. It now redirects there.)
   "ecommerce-website-designing": {
     title: "eCommerce Website Designing",
-    seoTitle: "eCommerce Website Design Services | Meta Web Studio",
+    seoTitle: "Ecommerce Website Designing Company in India | WordPress and WooCommerce Experts",
     seoDesc:
-      "eCommerce website design services with clear product pages, simple navigation and an easy checkout on mobile. Request a quote.",
-    h1: "eCommerce Website Design Services for Online Stores",
+      "Launch a fast, secure and conversion-focused online store with our ecommerce website designing service. WordPress ecommerce experts serving all of India.",
+    h1: "Ecommerce Website Designing That Helps You Sell Online",
     intro:
-      "Shoppers leave when they cannot find a product or understand the next step. Good eCommerce website design makes browsing and buying feel easy.",
+      "Selling online is no longer optional. Customers search, compare and buy on their phones, and they expect a store that loads fast, looks trustworthy and makes checkout effortless. Our ecommerce website designing service helps you launch an online store that does exactly that, so you can reach customers across India and grow sales around the clock.\n\nWe are a WordPress website design company in India with hands-on experience building online stores for fashion, jewellery, handicrafts, home decor, food, health products and more. From a small catalogue of ten products to a store with thousands, we design and develop the right solution for your budget.",
     sections: [
       {
-        heading: "What's included",
-        body: "Home, category and product page layouts, cart and checkout screens, trust elements (reviews, returns, secure payments) and mobile-first shopping views. When your design is ready, our [eCommerce website development](/services/website-development/ecommerce-website-development) work builds it on the platform that suits you. See an example in our [LuxeCart fashion store concept project](/portfolio/luxecart-fashion-store), and more sample designs in our [portfolio](/portfolio).",
+        heading: "Why Your Online Store Needs Professional Design",
+        body: "A store that looks good but frustrates buyers will not make sales. Professional ecommerce design focuses on the details that decide whether a visitor becomes a customer:",
         items: [
-          "Home page with clear offers and best sellers",
-          "Category pages with search, filters and sorting",
-          "Product pages with large images, reviews and clear delivery details",
-          "Cart and one-page checkout",
-          "Trust elements: secure payment badges, return policy and customer reviews",
+          "Clear product pages with sharp images, descriptions, prices and reviews",
+          "Simple navigation, search and filters so shoppers find products quickly",
+          "A short, mobile-friendly checkout with fewer steps and fewer abandoned carts",
+          "Trust signals such as secure payment badges, return policy and contact details",
+          "Fast loading pages, because every extra second costs you orders",
         ],
       },
       {
-        heading: "Product pages that answer questions",
-        body: "Photos, price, size or variant options, delivery details and returns information should be easy to find. The design gives each one a clear place.",
+        heading: "Our Ecommerce Website Designing Services",
+        body: "We build complete online stores, not just storefronts. Your ecommerce website can include:",
+        items: [
+          "**Custom store design** that reflects your brand and stands apart from competitors",
+          "**WooCommerce and WordPress development** for flexible, easy-to-manage stores",
+          "**Product catalogue setup** with categories, variations, attributes and bulk upload",
+          "**Payment gateway integration** for UPI, cards, net banking, wallets and cash on delivery",
+          "**Shipping and tax setup** including GST-ready invoices and courier integration",
+          "**Inventory and order management** so you can track stock and orders in one place",
+          "**Discount coupons, offers and abandoned cart reminders** to lift repeat sales",
+          "**Customer accounts, wishlists and order tracking**",
+          "**SEO-friendly product pages** with proper titles, descriptions and schema markup",
+        ],
       },
-      { heading: "Platforms", body: "WooCommerce, Shopify and custom stores." },
       {
-        heading: "Why design matters for sales",
-        body: "Clear product pages and fewer checkout steps make it easier for shoppers to finish an order. We design with that in mind and recommend what to test after launch. [Social media post design](/services/graphics-designing/social-media-post-design) in the same style keeps your store and your posts looking like one brand.\n\nThe price depends on your products, payments and features. Read our guide to [eCommerce website development cost in India](/blog/ecommerce-website-development-cost-india) or see the [pricing](/pricing).",
+        heading: "Why Choose WordPress and WooCommerce",
+        body: "WooCommerce is one of the most popular ecommerce platforms in the world, and it works especially well for Indian businesses. You own your store, avoid heavy monthly platform fees and can add features as you grow. Because it runs on WordPress, you also get strong SEO tools and a simple blog for content marketing. If you need a different platform for a specific requirement, we will advise you honestly on the best fit.",
+      },
+      {
+        heading: "Built for Mobile Shoppers",
+        body: "Most online shopping in India happens on mobile phones, so every store we build is designed mobile-first. Buttons are easy to tap, images load quickly, menus are simple and checkout works smoothly on small screens. Our mobile-friendly approach improves both customer experience and your Google rankings.",
+      },
+      {
+        heading: "Our Ecommerce Design Process",
+        ordered: true,
+        items: [
+          "**Requirement analysis.** We understand your products, customers, payment and shipping needs and competitors.",
+          "**Store structure.** We plan categories, filters, product pages and the checkout journey.",
+          "**Design.** We create a custom look for your homepage, category and product pages, and share it for your feedback.",
+          "**Development and integration.** We build the store and connect payments, shipping, taxes and tracking.",
+          "**Product upload and testing.** We add your products and test the full buying journey on multiple devices.",
+          "**Launch and support.** We take your store live, train your team and remain available for updates.",
+        ],
+      },
+      {
+        heading: "Ecommerce Website Design India Price",
+        body: "The website design India price for an online store depends on the number of products, features and design customisation. A typical range is shown below.\n\n| Type of store | Best for |\n| --- | --- |\n| Starter online store (up to 50 products) | New brands, small sellers |\n| Business ecommerce website | Growing brands, wider catalogues |\n| Advanced custom store | Large catalogues, custom features |\n\nWe provide a detailed quote after understanding your needs, so you pay only for what your store requires.\n\nSee our [pricing page](/pricing) for current plan prices.",
+      },
+      {
+        heading: "Why Choose Us as Your Ecommerce Website Designer",
+        items: [
+          "Experienced website designer serving clients across India",
+          "Conversion-focused design, not just attractive layouts",
+          "Secure, fast and SEO-ready stores",
+          "Transparent pricing with no hidden costs",
+          "Training and support after launch",
+        ],
       },
     ],
     benefits: [
@@ -437,47 +512,80 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
           "Yes, through [SEO](/services/digital-marketing/search-engine-optimization) and [Meta Ads](/services/digital-marketing/meta-ads-lead-generation).",
       },
     ],
-    cta: "Get a Free Quote",
+    cta: "Get Free Consultation",
+    ctaTitle: "Start Selling Online Today",
+    ctaDesc:
+      "Ready to launch your online store? Contact us for a free consultation. Share your product range and goals, and we will suggest the right platform, features and budget to get you selling quickly.",
   },
   "website-redesigning": {
     title: "Website Redesigning",
-    seoTitle: "Website Redesign Services | Meta Web Studio",
+    seoTitle: "Website Redesign Services in India | Revamp Your Old Website",
     seoDesc:
-      "Website redesign services to refresh an outdated or slow site while protecting useful content and search rankings. Get a quote.",
-    h1: "Website Redesign Services for Outdated Websites",
+      "Is your website outdated, slow or not getting enquiries? Our website redesign service gives it a modern, fast and SEO-friendly makeover. Serving all of India.",
+    h1: "Website Redesigning That Gives Your Business a Fresh Start",
     intro:
-      "If your site looks dated, is hard to use on a phone or no longer describes your business, our website redesign services can fix it without throwing away what already works.",
+      "Your website should grow with your business. If it was built years ago, it may now look outdated, load slowly, break on mobile phones or fail to bring in new customers. A website redesign fixes these problems. We rebuild the look, structure and performance of your existing website while keeping what already works, so you get better results without starting from zero.\n\nAs an experienced website designer in India, we have helped businesses of different sizes refresh their online presence with modern design, cleaner code and clearer messaging.",
     sections: [
       {
-        heading: "What's included",
+        heading: "Signs Your Website Needs a Redesign",
+        body: "Not sure if it is time? Here are the most common warning signs:",
         items: [
-          "Review of current pages and content",
-          "New layout and visual style",
-          "Redirect plan for changed URLs",
-          "Checks before and after launch",
+          "**The design looks old.** Visitors judge your business in a few seconds. An outdated look makes them doubt your quality.",
+          "**It is not mobile-friendly.** Text is tiny, buttons are hard to tap or the layout breaks on phones.",
+          "**It loads slowly.** Slow pages push visitors away and hurt your Google rankings.",
+          "**Traffic or enquiries have dropped.** Your site may no longer match what customers and search engines expect.",
+          "**It is hard to update.** If simple edits need a developer every time, your platform is holding you back.",
+          "**Your business has changed.** New services, a new brand or a new target audience need a website that reflects them.",
+          "**Security warnings appear.** Missing SSL or outdated software puts your visitors and your reputation at risk.",
         ],
       },
       {
-        heading: "Redesign without losing search traffic",
-        body: "Changing URLs or removing pages carelessly can hurt rankings. Existing pages are listed first, useful content is kept and old addresses are redirected to new ones.",
+        heading: "What a Website Redesign Includes",
+        body: "A redesign is more than a new colour scheme. We look at your whole website and improve what matters:",
+        items: [
+          "**Website audit.** We review design, speed, content, SEO and user behaviour to find what is working and what is not.",
+          "**Modern visual design.** A fresh look aligned with your brand, with better layouts, typography and images.",
+          "**Improved navigation and structure.** Simpler menus and page flow so visitors find answers quickly.",
+          "**Mobile-responsive layout.** A design that works well on every screen size.",
+          "**Speed optimisation.** Compressed images, cleaner code and better hosting setup for faster loading.",
+          "**Content refresh.** Clearer, more persuasive text and stronger calls to action.",
+          "**SEO protection.** We keep your valuable URLs, set up proper 301 redirects and preserve your search rankings.",
+          "**Platform upgrade.** If needed, we move your site to WordPress so you can manage it easily.",
+        ],
       },
       {
-        heading: "Our redesign process",
+        heading: "Protecting Your SEO During a Redesign",
+        body: "Many businesses worry that a redesign will make them lose their Google rankings. A careless redesign can do exactly that, which is why we handle SEO carefully. Before any change, we record your current pages, rankings and traffic. We keep your best-performing content, map old URLs to new ones with redirects, retain your titles and meta tags where they work well and check for errors after launch. The result is a website that looks better and is ready to rank higher, not one that starts over with Google.",
+      },
+      {
+        heading: "Our Website Redesign Process",
         ordered: true,
         items: [
-          { title: "Audit", desc: "We review design, speed, SEO and traffic to see what to keep and what to change." },
-          { title: "Plan", desc: "We map old URLs to new ones to protect the rankings you have." },
-          { title: "Redesign", desc: "New look, better structure and a stronger message." },
-          { title: "Redirect and launch", desc: "301 redirects, testing and submission to Google Search Console." },
+          "**Audit and goals.** We study your current website and agree on what the new one must achieve.",
+          "**Strategy and sitemap.** We plan a cleaner structure and decide which content stays, changes or goes.",
+          "**New design.** We prepare a modern design and refine it with your feedback.",
+          "**Development and migration.** We build the new website and carefully move your content, images and data.",
+          "**Testing.** We test speed, forms, links and mobile display on multiple devices and browsers.",
+          "**Launch and monitoring.** We launch with redirects in place and monitor performance after going live.",
         ],
       },
       {
-        heading: "Signs you need a redesign",
-        items: ["Slow loading", "Not mobile-friendly", "Outdated look", "High bounce rate", "Difficult to update", "Low enquiries"],
+        heading: "Redesign for Different Industries",
+        body: "We redesign websites for many types of businesses. For **interior design websites**, we refresh portfolios with larger visuals, stronger project stories and easier enquiry options. For clinics and hospitals, our **healthcare website design agency** approach improves trust, appointment booking and patient information. We also revamp websites for real estate, education, ecommerce, professional services and local businesses.",
       },
       {
-        heading: "Part of a complete website service",
-        body: "A redesign is one of our [website designing services](/services/website-designing). We make every redesign [mobile responsive](/services/website-designing/mobile-responsive-designing), and after relaunch our [SEO service](/services/digital-marketing/search-engine-optimization) can help the new site climb further. Use our [website design checklist](/blog/high-converting-website-design-checklist) to see what to improve first. We also plan redesigns by industry, such as [clinic website design](/industries/clinic-website-design).",
+        heading: "Website Redesign Price in India",
+        body: "The cost of redesigning a website depends on its size, current platform, amount of content and the features you want. As a rough guide for website design India price:\n\n| Type of redesign | Best for |\n| --- | --- |\n| Basic refresh (up to 8 pages) | Small business websites |\n| Full redesign (10 to 20 pages) | Growing businesses |\n| Complete rebuild with new features | Larger or ecommerce websites |\n\nWe share a clear quote after reviewing your current website, so you know exactly what is included.\n\nSee our [pricing page](/pricing) for current plan prices.",
+      },
+      {
+        heading: "Why Choose Us for Website Redesigning",
+        items: [
+          "Honest audit that tells you what really needs to change",
+          "Careful SEO handling to protect your rankings",
+          "Modern, fast and mobile-friendly results",
+          "Clear pricing and timelines",
+          "Support after launch",
+        ],
       },
     ],
     benefits: [
@@ -506,35 +614,80 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
         answer: "Every redesign is different, so you get a custom quote after a free website review. See the [pricing](/pricing).",
       },
     ],
-    cta: "Get a Free Quote",
+    cta: "Get Free Consultation",
+    ctaTitle: "Ready to Refresh Your Website?",
+    ctaDesc:
+      "If your website is not performing the way it should, let us help. Send us your website link for a free review, and we will suggest the improvements that will make the biggest difference to your enquiries and sales.",
   },
   "mobile-responsive-designing": {
     title: "Mobile Responsive Designing",
-    seoTitle: "Responsive Website Design Services | Meta Web Studio",
-    seoDesc: "Responsive website design that reads well and works smoothly on phones, tablets and desktops. Get a free quote.",
-    h1: "Responsive Website Design for Every Screen",
+    seoTitle: "Mobile Responsive Website Design in India | Website Designer in India",
+    seoDesc:
+      "Get a mobile responsive website that looks and works perfectly on every phone, tablet and desktop. Fast, SEO-friendly design from a trusted website designer in India.",
+    h1: "Mobile Responsive Website Designing for Every Screen",
     intro:
-      "Many of your visitors will arrive on a phone. With responsive website design, the layout adjusts to each screen, so text stays readable and buttons stay easy to tap.",
+      "Today, most people visit websites on their mobile phones. They check your services on the go, compare prices while shopping and look up your address before visiting. If your website is hard to read or use on a small screen, they will leave and choose a competitor whose site works better. Our mobile responsive designing service makes sure your website looks sharp and works smoothly on every device, from small smartphones to large desktop monitors.\n\nAs a website designer serving clients across India, we build every website with mobile users in mind from the very first sketch.",
     sections: [
       {
-        heading: "What's included",
+        heading: "What Is a Mobile Responsive Website?",
+        body: "A responsive website automatically adjusts its layout, images, text and menus to fit the screen it is viewed on. Instead of building separate sites for phones and computers, one responsive website adapts itself. Text stays readable without zooming, buttons are easy to tap, images resize properly and the page never needs sideways scrolling. Visitors get a comfortable experience whatever device they use.",
+      },
+      {
+        heading: "Why Mobile Responsive Design Matters",
         items: [
-          "Flexible layouts that adapt to every screen size",
-          "Text and buttons that are easy to read and tap",
-          "Menus that work with a thumb",
-          "Images that load fast on mobile data",
-          "Forms that are easy to fill on mobile",
-          "Testing across common screen sizes",
+          "**Better user experience.** Visitors stay longer and explore more when a site is easy to use on their phone.",
+          "**Higher Google rankings.** Google uses the mobile version of your website for indexing and ranking, so a poor mobile experience can hurt your visibility.",
+          "**More enquiries and sales.** Easy tap-to-call buttons, short forms and quick checkout reduce drop-offs.",
+          "**Lower bounce rate.** People do not leave because the page is hard to read or slow to load.",
+          "**Easier maintenance.** One website to update instead of separate desktop and mobile versions.",
+          "**A stronger brand image.** A site that works everywhere shows you are modern and professional.",
         ],
       },
       {
-        heading: "More than shrinking the desktop page",
-        body: "On a small screen the order of information matters. Key details and contact options move up, and heavy elements are reduced so pages load sooner. Our [website design checklist](/blog/high-converting-website-design-checklist) covers what every page needs.",
+        heading: "Our Mobile Responsive Designing Services",
+        items: [
+          "**Mobile-first design.** We design for the smallest screen first, then scale up to tablets and desktops, so the essentials always come first.",
+          "**Flexible layouts and images.** Grids, fonts and images that resize smoothly across all screen sizes.",
+          "**Touch-friendly navigation.** Clear menus, properly sized buttons and simple forms that are easy to use with a thumb.",
+          "**Speed optimisation for mobile networks.** Compressed images, lightweight code and caching so pages load fast even on slower connections.",
+          "**Cross-device and cross-browser testing.** We test on popular phones, tablets and browsers, including Chrome, Safari and Firefox.",
+          "**Responsive redesign of existing websites.** We convert old, desktop-only sites into modern responsive ones.",
+          "**Mobile-friendly WordPress themes and custom layouts.** Easy for you to manage and update.",
+        ],
       },
-      { heading: "How we test", body: "On real Android and iPhone devices and in common browsers, not only in a desktop preview." },
       {
-        heading: "When responsive fixes are not enough",
-        body: "If the site is old or slow at its core, a full [website redesign](/services/website-designing/website-redesigning) is often cheaper than patching it. Every website from our [website designing](/services/website-designing) and [website development](/services/website-development) work is mobile-first from day one, and a fast mobile site gives our [SEO work](/services/digital-marketing/search-engine-optimization) a strong base.",
+        heading: "Mobile Responsive WordPress Website Design",
+        body: "As a WordPress website design company in India, we build responsive WordPress websites that are fast, secure and simple to manage. Whether you need a business site, a blog or an online store, we create layouts that adapt beautifully to every screen. You can edit your content yourself, and your pages stay consistent and professional on every device.",
+      },
+      {
+        heading: "Responsive Design for Different Industries",
+        body: "Every industry has its own mobile needs. **Interior design websites** need large, beautiful galleries that load quickly and look stunning on phones, because clients often browse portfolios on their mobiles. As a **healthcare website design agency**, we create mobile-friendly clinic and hospital websites with one-tap calling, easy appointment booking and clear service information for patients who need help quickly. For retail and ecommerce, we build smooth mobile shopping and checkout experiences. We also serve real estate, education, restaurants and local services.",
+      },
+      {
+        heading: "Our Mobile Responsive Design Process",
+        ordered: true,
+        items: [
+          "**Understanding your audience.** We study who visits your website and on which devices.",
+          "**Mobile-first planning.** We plan content and layout for small screens first.",
+          "**Design and prototype.** We create designs for mobile, tablet and desktop and share them for your approval.",
+          "**Development.** We build clean, flexible code that adapts to every screen.",
+          "**Device testing.** We test on real devices and browsers and fix issues before launch.",
+          "**Launch and support.** We take your site live and remain available for updates.",
+        ],
+      },
+      {
+        heading: "Mobile Responsive Website Design India Price",
+        body: "Website design India price for a responsive website depends on the number of pages and features. Responsive design is included in all our new website packages. For existing websites that need to be made mobile-friendly, the approximate cost is below.\n\n| Service | Best for |\n| --- | --- |\n| Mobile-friendly upgrade (up to 8 pages) | Small business websites |\n| Full responsive redesign (10 to 20 pages) | Growing businesses |\n| Responsive ecommerce website | Online stores |\n\nExact pricing depends on your current website and requirements. We share a clear quote after a free review.\n\nSee our [pricing page](/pricing) for current plan prices.",
+      },
+      {
+        heading: "Why Choose Us for Mobile Responsive Designing",
+        items: [
+          "Mobile-first approach on every project",
+          "Tested on real devices and browsers",
+          "SEO-ready, fast-loading websites",
+          "Transparent pricing and timelines",
+          "Friendly support in Hindi and English",
+        ],
       },
     ],
     benefits: [
@@ -559,7 +712,10 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
         answer: "Real Android phones and iPhones in common sizes, plus tablets and the main desktop browsers.",
       },
     ],
-    cta: "Get a Free Quote",
+    cta: "Get Free Consultation",
+    ctaTitle: "Make Your Website Work on Every Screen",
+    ctaDesc:
+      "Is your website difficult to use on mobile? Contact us today for a free review. We will check how your site performs on phones and tablets and suggest the best way to make it fast, responsive and ready to bring you more customers.",
   },
 
   // ---------------------------------------------------------------- Website Development

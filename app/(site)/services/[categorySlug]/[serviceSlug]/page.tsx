@@ -133,7 +133,11 @@ export default async function ServicePage({ params }: Props) {
                 {serviceTag(service.slug, service.category.title)}
               </span>
               <h1 className="mt-6 font-display text-4xl sm:text-5xl font-extrabold tracking-tight text-white leading-[1.1]">{content.h1}</h1>
-              <p className="mt-6 text-lg text-slate-300 leading-relaxed">{content.intro}</p>
+              {content.intro.split(/\n{2,}/).map((para, i) => (
+                <p key={i} className={`${i ? "mt-4" : "mt-6"} text-lg text-slate-300 leading-relaxed`}>
+                  {para}
+                </p>
+              ))}
               <div className="mt-8 flex flex-wrap gap-3.5">
                 <Link href={contactHref} className={btnLight}>
                   {content.cta} <ArrowRight className="w-4 h-4" aria-hidden />
@@ -155,7 +159,7 @@ export default async function ServicePage({ params }: Props) {
       {/* Main content + benefits */}
       <section className="py-20">
         <div className={`${container} grid lg:grid-cols-12 gap-12 items-start`}>
-          <div className="lg:col-span-8">
+          <div className="lg:col-span-8 min-w-0">
             <ContentSections sections={content.sections} />
           </div>
           <aside className="lg:col-span-4 space-y-6 lg:sticky lg:top-28">
@@ -236,8 +240,8 @@ export default async function ServicePage({ params }: Props) {
       )}
 
       <CtaBanner
-        title={`Ready to Start Your ${title} Project?`}
-        desc={`Tell us your goal and we will reply within 24 hours with a clear plan and a fixed quote. Call or WhatsApp ${settings.contactPhone}.`}
+        title={content.ctaTitle || `Ready to Start Your ${title} Project?`}
+        desc={(content.ctaDesc || "Tell us your goal and we will reply within 24 hours with a clear plan and a fixed quote. Call or WhatsApp {phone}.").replaceAll("{phone}", settings.contactPhone)}
         cta={content.cta}
         href={contactHref}
         whatsapp={whatsappHref(settings.whatsappNumber)}

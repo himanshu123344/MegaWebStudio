@@ -99,7 +99,11 @@ export default async function CategoryPage({ params }: Props) {
               <h1 className="mt-3 font-display text-4xl sm:text-5xl font-extrabold tracking-tight text-white">
                 {content?.h1 ?? `${category.title} Services`}
               </h1>
-              <p className={`${leadDark} mt-4`}>{content?.intro ?? category.shortDesc}</p>
+              {(content?.intro ?? category.shortDesc).split(/\n{2,}/).map((para, i) => (
+                <p key={i} className={`${leadDark} mt-4`}>
+                  {para}
+                </p>
+              ))}
             </div>
           </div>
         </div>

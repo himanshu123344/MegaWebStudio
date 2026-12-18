@@ -7,6 +7,16 @@ import { SITE_URL } from "@/lib/site";
 /** Last content update for pages whose copy lives in code (static pages and service categories). */
 const CONTENT_UPDATED = new Date("2026-12-14");
 
+/** Pages whose copy changed after CONTENT_UPDATED, with the date of that change. */
+const PAGE_UPDATED: Record<string, Date> = {
+  "/services/website-designing": new Date("2026-12-18"),
+  "/services/website-designing/ecommerce-website-designing": new Date("2026-12-18"),
+  "/services/website-designing/website-redesigning": new Date("2026-12-18"),
+  "/services/website-designing/mobile-responsive-designing": new Date("2026-12-18"),
+};
+const updated = (path: string, ...dates: Date[]) =>
+  [PAGE_UPDATED[path] ?? CONTENT_UPDATED, ...dates].reduce((a, b) => (b > a ? b : a));
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [categories, posts, projects] = await Promise.all([
     prisma.serviceCategory.findMany({ include: { services: { select: { slug: true, updatedAt: true } } } }),
@@ -28,12 +38,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   return [
     ...staticRoutes,
-    ...categories.map((cat) => ({ url: `${SITE_URL}/services/${cat.slug}`, lastModified: CONTENT_UPDATED, priority: 0.8 })),
+    ...categories.map((cat) => ({ url: `${SITE_URL}/services/${cat.slug}`, lastModified: updated(`/services/${cat.slug}`), priority: 0.8 })),
     ...categories.flatMap((cat) =>
       cat.services.map((srv) => ({
         url: `${SITE_URL}/services/${cat.slug}/${srv.slug}`,
         // Service copy lives in lib/content/services.ts, so use whichever is newer.
-        lastModified: srv.updatedAt > CONTENT_UPDATED ? srv.updatedAt : CONTENT_UPDATED,
+        lastModified: updated(`/services/${cat.slug}/${srv.slug}`, srv.updatedAt),
         priority: 0.8,
       }))
     ),

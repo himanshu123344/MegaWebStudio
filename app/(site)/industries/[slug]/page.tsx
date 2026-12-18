@@ -73,7 +73,11 @@ export default async function IndustryLandingPage({ params }: Props) {
                 {page.tag}
               </span>
               <h1 className="mt-6 font-display text-4xl sm:text-5xl font-extrabold tracking-tight text-white leading-[1.1]">{page.h1}</h1>
-              <p className="mt-6 text-lg text-slate-300 leading-relaxed">{page.intro}</p>
+              {page.intro.split(/\n{2,}/).map((para, i) => (
+                <p key={i} className={`${i ? "mt-4" : "mt-6"} text-lg text-slate-300 leading-relaxed`}>
+                  {para}
+                </p>
+              ))}
               <div className="mt-8 flex flex-wrap gap-3.5">
                 <Link href={contactHref} className={btnLight}>
                   {page.cta} <ArrowRight className="w-4 h-4" aria-hidden />
@@ -94,7 +98,7 @@ export default async function IndustryLandingPage({ params }: Props) {
 
       <section className="py-20">
         <div className={`${container} grid lg:grid-cols-12 gap-12 items-start`}>
-          <div className="lg:col-span-8">
+          <div className="lg:col-span-8 min-w-0">
             <ContentSections sections={page.sections} />
           </div>
           <aside className="lg:col-span-4 lg:sticky lg:top-28">

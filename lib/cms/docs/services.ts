@@ -36,9 +36,11 @@ const SECTIONS_FIELD = list(
 
 const FAQ_FIELD = list("faqs", "Questions and answers", "Question", "question", [text("question", "Question"), rich("answer", "Answer", undefined, 4)]);
 
+const CTA_DESC = "Tell us your goal and we will reply within 24 hours with a clear plan and a fixed quote. Call or WhatsApp {phone}.";
+
 const HERO_FIELDS = [
   text("h1", "Main heading", "The large heading at the top of the page."),
-  area("intro", "Intro text", "The paragraph under the main heading."),
+  area("intro", "Intro text", "The text under the main heading. Leave an empty line for a new paragraph."),
   text("cta", "Button text", "The main button, which opens the contact form."),
 ];
 
@@ -56,8 +58,8 @@ export function categoryDefaults(slug: string) {
     cta: c.cta,
     sections: toEditable(c.sections),
     faqs: faqsOf(c.faqs),
-    ctaTitle: `Need ${c.title}? Let's talk.`,
-    ctaDesc: "Tell us your goal and we will reply within 24 hours with a clear plan and a fixed quote. Call or WhatsApp {phone}.",
+    ctaTitle: c.ctaTitle ?? `Need ${c.title}? Let's talk.`,
+    ctaDesc: c.ctaDesc ?? CTA_DESC,
     process: (CATEGORY_PROCESS[slug] ?? []).map(({ title, desc }) => ({ title, desc })),
   };
 }
@@ -93,6 +95,8 @@ export function serviceDefaults(slug: string) {
     sections: toEditable(s.sections),
     benefits: [...s.benefits],
     faqs: faqsOf(s.faqs),
+    ctaTitle: s.ctaTitle ?? `Ready to Start Your ${s.title} Project?`,
+    ctaDesc: s.ctaDesc ?? CTA_DESC,
   };
 }
 
@@ -103,6 +107,8 @@ export const SERVICE_FIELDS: Field[] = [
   SECTIONS_FIELD,
   strings("benefits", "Benefits", "Benefit", "The ticked list in the side box."),
   FAQ_FIELD,
+  text("ctaTitle", "Bottom box heading"),
+  area("ctaDesc", "Bottom box text", "{phone} is replaced with your phone number from Settings.", 2),
 ];
 
 export async function getServiceContent(slug: string) {

@@ -7,6 +7,11 @@ import { SOCIAL, SocialIcon, shownSocials } from "./social";
 import type { SiteContent } from "@/lib/cms/docs/site";
 
 const headCls = "font-display text-lg font-bold text-white mb-6";
+/** Services listed in the footer under their category, in this order. */
+const FOOTER_SERVICES: Record<string, string[]> = {
+  "website-designing": ["ecommerce-website-designing", "website-redesigning", "mobile-responsive-designing"],
+};
+
 const linkCls = "text-[15px] text-slate-300 transition hover:text-white hover:translate-x-0.5 inline-block";
 
 export default function Footer({ settings, categories, text }: { settings: SiteSettingsData; categories: NavCategory[]; text: SiteContent["footer"] }) {
@@ -64,13 +69,25 @@ export default function Footer({ settings, categories, text }: { settings: SiteS
             <nav aria-label="Services" className="lg:col-span-3">
               <p className={headCls}>{text.servicesTitle}</p>
               <ul className="space-y-3.5">
-                {categories.map((cat) => (
+                {categories.flatMap((cat) => [
                   <li key={cat.id}>
                     <Link href={`/services/${cat.slug}`} className={linkCls}>
                       {cat.title}
                     </Link>
-                  </li>
-                ))}
+                  </li>,
+                  ...(FOOTER_SERVICES[cat.slug] ?? []).flatMap((slug) => {
+                    const srv = cat.services.find((s) => s.slug === slug);
+                    return srv
+                      ? [
+                          <li key={srv.id}>
+                            <Link href={`/services/${cat.slug}/${srv.slug}`} className={linkCls}>
+                              {srv.title}
+                            </Link>
+                          </li>,
+                        ]
+                      : [];
+                  }),
+                ])}
                 {android && (
                   <li>
                     <Link href={android.href} className={linkCls}>

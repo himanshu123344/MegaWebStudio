@@ -1,6 +1,9 @@
 import { CheckCircle2 } from "lucide-react";
 import type { ContentItem, ContentSection } from "@/lib/content/services";
-import { inline } from "./RichText";
+import RichText, { inline } from "./RichText";
+
+/** A block with a sub-heading (### …), a list or a table goes through RichText; plain paragraphs keep this layout. */
+const isBlockMarkup = (block: string) => /^(#{2,3} |- |\d+\.\s|\|)/.test(block.trim());
 
 function Item({ item }: { item: ContentItem }) {
   if (typeof item === "string") return <>{inline(item)}</>;
@@ -13,7 +16,10 @@ function Item({ item }: { item: ContentItem }) {
   );
 }
 
-/** Headings with paragraphs and/or a list, used on service and category pages. Text supports **bold** and [links](/path). */
+/**
+ * Headings with paragraphs and/or a list, used on service and category pages. Text supports **bold** and [links](/path);
+ * inside the text, "### " starts a sub-heading and lines starting with "|" make a table.
+ */
 export default function ContentSections({ sections }: { sections: ContentSection[] }) {
   return (
     <div className="space-y-12">
@@ -21,11 +27,15 @@ export default function ContentSections({ sections }: { sections: ContentSection
         <section key={i}>
           <h2 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">{s.heading}</h2>
           {s.body &&
-            s.body.split(/\n{2,}/).map((para, i) => (
-              <p key={i} className="mt-4 text-lg text-slate-600 leading-relaxed">
-                {inline(para)}
-              </p>
-            ))}
+            s.body.split(/\n{2,}/).map((para, i) =>
+              isBlockMarkup(para) ? (
+                <RichText key={i} text={para} className="mt-4 text-lg text-slate-600 leading-relaxed" />
+              ) : (
+                <p key={i} className="mt-4 text-lg text-slate-600 leading-relaxed">
+                  {inline(para)}
+                </p>
+              )
+            )}
           {!!s.items?.length && s.ordered && (
             <ol className="mt-5 space-y-3">
               {s.items.map((item, n) => (
