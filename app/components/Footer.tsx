@@ -117,6 +117,13 @@ export default function Footer({ settings, categories, text }: { settings: SiteS
                     {settings.contactEmail}
                   </a>
                 </li>
+                <li className="border-t border-white/10 pt-5">
+                  {/* TechBehemoths profile badge: keep the link, the data attribute and the image URL as given, their check looks for them. */}
+                  <a href="https://techbehemoths.com/company/meta-web-studio" target="_blank" rel="noopener" data-techbehemoths-verification="" className="inline-block rounded-xl bg-white px-4 py-2.5 transition hover:opacity-90">
+                    {/* eslint-disable-next-line @next/next/no-img-element -- external badge, served by TechBehemoths. White card: its text is dark navy. */}
+                    <img src="https://cdn.techbehemoths.com/public/static/validation/tb-verified-logo.svg" alt="TechBehemoths Verification" width={123} height={40} loading="lazy" className="h-10 w-auto" />
+                  </a>
+                </li>
               </ul>
             </div>
           </div>
