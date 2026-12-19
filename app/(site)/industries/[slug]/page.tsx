@@ -9,6 +9,7 @@ import { INDUSTRY_PAGES } from "@/lib/content/industries";
 import { getIndustryContent } from "@/lib/cms/docs/services";
 import Breadcrumbs from "@/app/components/Breadcrumbs";
 import JsonLd from "@/app/components/JsonLd";
+import { SERVICE_AREAS } from "@/lib/business-schema";
 import CardImage from "@/app/components/CardImage";
 import CtaBanner from "@/app/components/CtaBanner";
 import ContentSections from "@/app/components/ContentSections";
@@ -53,7 +54,7 @@ export default async function IndustryLandingPage({ params }: Props) {
             name: page.title,
             description: page.seoDesc,
             url: `${SITE_URL}${path}`,
-            areaServed: { "@type": "Country", name: "India" },
+            areaServed: SERVICE_AREAS,
             provider: { "@id": BUSINESS_ID },
           },
           {

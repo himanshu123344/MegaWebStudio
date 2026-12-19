@@ -1,7 +1,7 @@
 import { BUSINESS_ID, SITE_URL, type NavCategory, type SiteSettingsData } from "./site";
 import type { Testimonial } from "./testimonials";
 
-/** Markets the services are offered in, for the Service schema on service pages (and the business node). */
+/** Markets the services are offered in, for the Service schema on service and industry pages (and the business node). */
 export const SERVICE_AREAS = [
   { "@type": "Country", name: "India" },
   { "@type": "Country", name: "United States" },
