@@ -84,17 +84,17 @@ Re-running both commands is safe:
 3. Build settings are read from `netlify.toml` automatically. Don't change them.
 4. **Before clicking Deploy**, open **Environment variables** and add:
 
-| Key | Value |
-|---|---|
-| `DATABASE_URL` | `libsql://megawebstudio-<you>.turso.io` |
-| `DATABASE_AUTH_TOKEN` | Turso token |
+| Key                    | Value                                                                      |
+| ---------------------- | -------------------------------------------------------------------------- |
+| `DATABASE_URL`         | `libsql://megawebstudio-<you>.turso.io`                                    |
+| `DATABASE_AUTH_TOKEN`  | Turso token                                                                |
 | `NEXT_PUBLIC_SITE_URL` | `https://www.yourdomain.com` (your final domain, https, no `/` at the end) |
-| `ADMIN_SECRET` | a new random string of 32+ characters (command below) |
-| `NOTIFY_EMAIL` | `himanshusoni8013@gmail.com` |
-| `SMTP_HOST` | `smtp.gmail.com` |
-| `SMTP_PORT` | `465` |
-| `SMTP_USER` | the Gmail address that sends the mail |
-| `SMTP_PASS` | Gmail App Password (16 letters, no spaces) |
+| `ADMIN_SECRET`         | a new random string of 32+ characters (command below)                      |
+| `NOTIFY_EMAIL`         | `himanshusoni8013@gmail.com`                                               |
+| `SMTP_HOST`            | `smtp.gmail.com`                                                           |
+| `SMTP_PORT`            | `465`                                                                      |
+| `SMTP_USER`            | the Gmail address that sends the mail                                      |
+| `SMTP_PASS`            | Gmail App Password (16 letters, no spaces)                                 |
 
 Generate `ADMIN_SECRET`:
 
@@ -142,7 +142,7 @@ Then:
 
 ## 7. SEO after launch
 
-1. **Google Search Console** → add a *Domain* property → verify with the DNS TXT record → **Sitemaps** → submit `sitemap.xml`.
+1. **Google Search Console** → add a _Domain_ property → verify with the DNS TXT record → **Sitemaps** → submit `sitemap.xml`.
 2. **Bing Webmaster Tools** → import from Search Console.
 3. **Google Business Profile** with the same name, address and phone as the website.
 4. Check speed at **pagespeed.web.dev** with your live URL.
