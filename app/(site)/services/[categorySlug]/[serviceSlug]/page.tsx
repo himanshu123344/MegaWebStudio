@@ -12,6 +12,7 @@ import { CATEGORY_PROCESS, hasOwnProcess, SERVICE_CONTENT, type ServiceContent }
 import { getCategoryContent, getServiceContent } from "@/lib/cms/docs/services";
 import Breadcrumbs from "@/app/components/Breadcrumbs";
 import JsonLd from "@/app/components/JsonLd";
+import { SERVICE_AREAS } from "@/lib/business-schema";
 import CardImage from "@/app/components/CardImage";
 import ServiceCard from "@/app/components/ServiceCard";
 import CtaBanner from "@/app/components/CtaBanner";
@@ -99,7 +100,7 @@ export default async function ServicePage({ params }: Props) {
             name: title,
             description: content.seoDesc,
             url: new URL(service.canonicalUrl || `/services/${service.category.slug}/${service.slug}`, SITE_URL).href,
-            areaServed: { "@type": "Country", name: "India" },
+            areaServed: SERVICE_AREAS,
             // Reference only, no "@type": the full business node is on the home page.
             provider: { "@id": BUSINESS_ID },
           },

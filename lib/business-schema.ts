@@ -1,6 +1,14 @@
 import { BUSINESS_ID, SITE_URL, type NavCategory, type SiteSettingsData } from "./site";
 import type { Testimonial } from "./testimonials";
 
+/** Markets the services are offered in, for the Service schema on service pages (and the business node). */
+export const SERVICE_AREAS = [
+  { "@type": "Country", name: "India" },
+  { "@type": "Country", name: "United States" },
+  { "@type": "Country", name: "United Kingdom" },
+  { "@type": "Continent", name: "Europe" },
+];
+
 /**
  * The one full business node (JSON-LD). Render it on the home page only. Every other page points to it
  * with { "@id": BUSINESS_ID }.
@@ -24,7 +32,7 @@ export function businessSchema(settings: SiteSettingsData, categories: NavCatego
     areaServed: [
       { "@type": "City", name: "Noida" },
       { "@type": "AdministrativeArea", name: "Delhi NCR" },
-      { "@type": "Country", name: "India" },
+      ...SERVICE_AREAS,
     ],
     contactPoint: {
       "@type": "ContactPoint",

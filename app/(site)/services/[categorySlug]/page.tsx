@@ -12,6 +12,7 @@ import ServiceCard from "@/app/components/ServiceCard";
 import CtaBanner from "@/app/components/CtaBanner";
 import ContentSections from "@/app/components/ContentSections";
 import JsonLd from "@/app/components/JsonLd";
+import { SERVICE_AREAS } from "@/lib/business-schema";
 import { FaqAccordion } from "@/app/components/HomeInteractive";
 import { CategoryIcon } from "@/app/components/icons";
 import { container, DarkBanner, eyebrow, eyebrowDark, h2, leadDark } from "@/app/components/ui";
@@ -67,7 +68,7 @@ export default async function CategoryPage({ params }: Props) {
               description: seoDesc || category.shortDesc,
               url,
               provider: { "@id": BUSINESS_ID },
-              areaServed: { "@type": "Country", name: "India" },
+              areaServed: SERVICE_AREAS,
             },
             ...(faqs.length
               ? [
