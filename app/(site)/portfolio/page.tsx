@@ -61,11 +61,15 @@ export default async function PortfolioPage() {
         <div className={container}>
           <h2 id="concept-designs-title" className={h2}>Concept projects</h2>
           <p className={`mt-3 mb-10 max-w-3xl ${lead}`}>
-            Sample designs we made to show how a project for each kind of business could look. Planning a clinic website? See our{" "}
+            Sample designs we made to show how a project for each kind of business could look. Planning a clinic or property website? See our{" "}
             <Link href="/industries/clinic-website-design" className="font-semibold text-violet-600 underline decoration-violet-200 underline-offset-4 hover:decoration-violet-600">
               aesthetic clinic website design
             </Link>{" "}
-            page.
+            and{" "}
+            <Link href="/industries/real-estate-website-design" className="font-semibold text-violet-600 underline decoration-violet-200 underline-offset-4 hover:decoration-violet-600">
+              real estate website design
+            </Link>{" "}
+            pages.
           </p>
           {projects.length === 0 ? (
             <p className="p-10 rounded-2xl border border-slate-200 bg-slate-50 text-center text-slate-500">More projects are being added. Please check back soon.</p>

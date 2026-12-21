@@ -129,11 +129,12 @@ export const INDUSTRY_PAGES: IndustryPage[] = [
     tag: "Builders, Agents & Projects",
     image: "/images/projects/greenaxis-real-estate-microsite.jpg",
     imageAlt: "Concept real estate website design by Meta Web Studio for a residential project",
-    seoTitle: "Real Estate Website Design | Meta Web Studio",
-    seoDesc: `Real estate website design for builders, agents and property projects: listings, floor plans and site-visit enquiries. Get a free quote.`,
+    seoTitle: "Real Estate Website Design in India | Meta Web Studio",
+    seoDesc:
+      "Real estate website design in India for builders, agents and new projects: floor plans, maps, site-visit booking and WhatsApp. Get a free website review.",
     h1: "Real Estate Website Design for Builders, Agents and Projects",
     intro:
-      "Property buyers compare many options online before they visit one. Our real estate website design helps them see the location, layout and price details quickly, and then makes it easy to call you or ask for a site visit.",
+      "Property buyers compare many options online before they visit one. Our real estate website design helps them see the location, layout and price details quickly, and then makes it easy to call you or ask for a site visit.\n\nSend us your current website or your project details, and we will reply with a free review and a clear quote.",
     sections: [
       {
         heading: "Which type of property website do you need?",
@@ -145,16 +146,18 @@ export const INDUSTRY_PAGES: IndustryPage[] = [
         ],
       },
       {
-        heading: "What buyers look for on the page",
+        heading: "What your real estate website includes",
+        body: "Buyers decide whether to visit from what they see on a phone, often while comparing several projects. Every property website we build gives them the answers they look for and an easy way to reach you.",
         items: [
-          "Location with map and nearby schools, roads and transport",
-          "Floor plans and unit sizes",
-          "Price, or a clear way to ask for the price list",
-          "Amenities and project photos",
-          "Current project status",
-          "Space for your RERA registration number and documents",
-          "Brochure download",
-          "Call, WhatsApp and site-visit buttons",
+          { title: "Project and property pages", desc: "Configuration, unit sizes, project status and highlights for each project or listing." },
+          { title: "Floor plans", desc: "Clear plans for every unit type that open well on a phone." },
+          { title: "Location and map", desc: "A map with nearby schools, hospitals, roads, metro and markets." },
+          { title: "Photo and video gallery", desc: "Project photos, construction updates and a walkthrough video if you have one." },
+          { title: "Site-visit booking", desc: "A short form to pick a day for a visit, on every project page." },
+          { title: "WhatsApp and call buttons", desc: "Buttons that stay within reach on a phone, because many buyers want a quick answer first." },
+          { title: "Brochure and price list", desc: "A brochure download, and a clear way to ask for the current price list." },
+          { title: "RERA details", desc: "Space for your RERA registration number and approval documents." },
+          { title: "Fast loading", desc: "Compressed photos and light pages that open quickly on mobile data, even with large galleries." },
         ],
       },
       {
@@ -162,12 +165,24 @@ export const INDUSTRY_PAGES: IndustryPage[] = [
         body: "A long form puts people off. We ask for a name, a phone number and one useful detail, such as the unit size or budget. Each enquiry can go to your email, and to a [custom CRM](/services/website-development/crm-software-development) if your team needs to share leads and follow up.",
       },
       {
+        heading: "Real estate website cost in India",
+        body: "Most project and agent websites fit one of two plans on our [pricing page](/pricing): **Starter** from {price:Starter}, a simple 5-page website, or **Business Website** from {price:Business Website}, a 6 to 8 page website with custom design, which suits a builder with a few projects. A property listing website with search, filters or user accounts needs a custom quote. These are starting prices.\n\nAfter a free review of your needs, you get a fixed quote in writing before any work starts. The cost mainly depends on:",
+        items: [
+          { title: "Number of projects and pages", desc: "Each project, unit type or location page adds design and content work." },
+          { title: "Design", desc: "A layout made for your brand takes longer than adapting a ready structure." },
+          { title: "Listings and search", desc: "A few fixed projects cost less than many listings with search, filters and an admin to manage them." },
+          { title: "Gallery and media", desc: "Large photo galleries, construction updates, videos and virtual tours add work." },
+          { title: "Lead handling", desc: "Sending enquiries to email is simple; routing them to a CRM or several sales staff takes more setup." },
+          { title: "Extra features", desc: "More than one language, user accounts for buyers or brokers, or a brochure designed with the website." },
+        ],
+      },
+      {
         heading: "Pages ready for ad campaigns",
         body: "Many projects are promoted with [Google Ads](/services/digital-marketing/google-adwords-ppc) and [Meta Ads](/services/digital-marketing/meta-ads-lead-generation). We plan the page so that the ad and the page say the same thing, and set up tracking so you can see which campaign brought the enquiry. A matching [project brochure](/services/graphics-designing/pdf-brochure-design) can be designed at the same time.",
       },
       {
         heading: "See a sample project page",
-        body: "Our [GreenAxis Residences concept project](/portfolio/greenaxis-real-estate-microsite) shows floor plans, amenities, a map and site-visit booking on one page. It is a sample design, not a client website.",
+        body: "Our [GreenAxis Residences concept project](/portfolio/greenaxis-real-estate-microsite) shows floor plans, amenities, a map and site-visit booking on one page. It is a sample design, not a client website. See more in our [portfolio](/portfolio).",
       },
       {
         heading: "How to compare real estate website design companies",
@@ -182,8 +197,8 @@ export const INDUSTRY_PAGES: IndustryPage[] = [
         ],
       },
       {
-        heading: "Platform and price",
-        body: "Most project and builder websites work well on [WordPress](/services/website-development/wordpress-website-development), where your team can update photos, prices and status. Large listing websites may need [PHP development](/services/website-development/php-website-development). Read our guide to [website development cost in India](/blog/website-development-cost-india) to see what changes the price.",
+        heading: "Choosing the platform",
+        body: "Most project and builder websites work well on [WordPress](/services/website-development/wordpress-website-development), where your team can update photos, prices and status. Large listing websites may need [PHP development](/services/website-development/php-website-development). Our guide to [website development cost in India](/blog/website-development-cost-india) explains what changes the price of any website.",
       },
     ],
     benefits: [
@@ -194,8 +209,14 @@ export const INDUSTRY_PAGES: IndustryPage[] = [
     ],
     faqs: [
       {
-        question: "How much does a real estate website cost?",
-        answer: `The price depends on the number of pages and the design: a simple 5-page website costs less than a 6 to 8 page website with custom design. A property listing website with search, filters or user accounts needs a custom quote. See our [pricing page](/pricing) for the plans.`,
+        question: "How much does a real estate website cost in India?",
+        answer:
+          "A project or agent website starts from {price:Starter} for a simple 5-page site and from {price:Business Website} for a 6 to 8 page website with custom design. A property listing website with search, filters or user accounts needs a custom quote. See our [pricing page](/pricing) for what each plan includes.",
+      },
+      {
+        question: "How long does a real estate website take?",
+        answer:
+          "A project or builder website usually takes 2 to 4 weeks. It is faster when floor plans, photos and project details are ready. A listing website with search and filters takes longer, and we confirm the timeline in writing before we start.",
       },
       {
         question: "Can we update properties ourselves?",
@@ -203,20 +224,25 @@ export const INDUSTRY_PAGES: IndustryPage[] = [
           "Yes. We set up the website so your team can add photos, change prices and mark a property as sold. We show you how at handover.",
       },
       {
-        question: "Can you build a website for a single project?",
-        answer: "Yes. A single-project website works well for a new launch, with floor plans, amenities, location and a site-visit form.",
-      },
-      {
         question: "Can enquiries go to our CRM or WhatsApp?",
         answer:
-          "Yes. Visitors can message you on WhatsApp, and form enquiries can go to email or to a CRM that allows connections.",
+          "Yes. Visitors can message you on WhatsApp, and form enquiries can go to email or to a CRM that allows connections. Site-visit requests can include the preferred day, so your team can call back with a time.",
       },
       {
-        question: "Do you work with real estate businesses outside Noida?",
-        answer: "Yes. We serve Noida, Delhi NCR and all India. Calls, reviews and updates happen online.",
+        question: "Will our property website rank on Google?",
+        answer:
+          "Every website includes basic on-page SEO: a page for each project, page titles and descriptions, fast loading and correct location details. Ranking for searches such as \"2 BHK flats in [your area]\" also depends on your Google Business Profile, reviews and ongoing work, which our [SEO services](/services/digital-marketing/search-engine-optimization) cover. For quick enquiries at launch, most projects also run ads. No one can honestly guarantee a ranking.",
+      },
+      {
+        question: "Will the website work well on mobile?",
+        answer:
+          "Yes. We design for phones first, because most buyers browse projects on a phone. Floor plans and galleries open quickly, and WhatsApp, call and site-visit buttons stay within reach.",
       },
     ],
-    cta: "Plan My Property Website",
+    cta: "Get a Free Website Review",
+    ctaTitle: "Get a free review of your property website",
+    ctaDesc:
+      "Send us your current website or your project details. We reply within 24 hours with what to improve and a clear quote. Call or WhatsApp {phone}.",
   },
 ];
 

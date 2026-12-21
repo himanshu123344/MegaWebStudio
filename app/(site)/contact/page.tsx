@@ -77,11 +77,15 @@ export default async function ContactPage() {
                 ))}
               </ol>
               <p className="mt-5 border-t border-slate-100 pt-4 text-sm text-slate-600">
-                Running a clinic? See what our{" "}
+                Running a clinic or a real estate business? See what our{" "}
                 <Link href="/industries/clinic-website-design" className="font-semibold text-violet-600 underline decoration-violet-200 underline-offset-4 hover:decoration-violet-600">
-                  aesthetic clinic website design
+                  clinic websites
                 </Link>{" "}
-                includes and what it costs.
+                and{" "}
+                <Link href="/industries/real-estate-website-design" className="font-semibold text-violet-600 underline decoration-violet-200 underline-offset-4 hover:decoration-violet-600">
+                  real estate websites
+                </Link>{" "}
+                include and what they cost.
               </p>
             </div>
           </div>
