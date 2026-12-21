@@ -62,7 +62,7 @@ export const ABOUT_DEFAULTS = {
       "You deal with us directly on WhatsApp, phone and email. Scope and price are fixed in writing before we start, and at handover you get full ownership of your website, domain and data.",
     whoTitle: "Who we work with",
     whoText:
-      "Small and growing businesses that want a website which brings in customers, and owners who prefer a small, reliable team over a large agency.",
+      "Small and growing businesses that want a website which brings in customers, such as [aesthetic and dental clinics](/industries/clinic-website-design), and owners who prefer a small, reliable team over a large agency.",
     remoteTitle: "Clients across India",
     remoteText: "We work remotely by phone, WhatsApp and video call, so it does not matter which city you are in.",
   },
@@ -107,7 +107,7 @@ export const ABOUT_FIELDS: Field[] = [
     text("workingTitle", "Second box heading"),
     area("workingText", "Second box text"),
     text("whoTitle", "Third box heading"),
-    area("whoText", "Third box text"),
+    area("whoText", "Third box text", "[link text](/page) makes a link."),
     text("remoteTitle", "Wide box heading"),
     area("remoteText", "Wide box text", undefined, 2),
   ]),

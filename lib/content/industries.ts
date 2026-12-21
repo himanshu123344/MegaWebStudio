@@ -18,21 +18,25 @@ export const INDUSTRY_PAGES: IndustryPage[] = [
     tag: "Aesthetic, Dental & Physiotherapy",
     image: "/images/projects/brightsmile-dental-clinic-website.jpg",
     imageAlt: "Concept clinic website design by Meta Web Studio for a dental clinic",
-    seoTitle: "Aesthetic Clinic Website Design | Meta Web Studio",
-    seoDesc: `Aesthetic clinic website design with treatment pages, doctor profiles and easy booking. Also for dental and physiotherapy clinics. Get a free quote.`,
+    seoTitle: "Aesthetic Clinic Website Design in India | Meta Web Studio",
+    seoDesc:
+      "Aesthetic clinic website design in India with treatment pages, before-and-after galleries, online booking and WhatsApp. Get a free website review.",
     h1: "Aesthetic Clinic Website Design That Makes Booking Easy",
     intro:
-      "Good aesthetic clinic website design answers three questions quickly: what do you treat, who will treat me and how do I book? We design clinic websites around those questions, for aesthetic, dental and physiotherapy clinics across India.",
+      "Good aesthetic clinic website design answers three questions quickly: what do you treat, who will treat me and how do I book? We design clinic websites around those questions, for aesthetic, skin, dental and physiotherapy clinics across India.\n\nSend us your current website, or tell us about your clinic, and we will reply with a free review and a clear quote.",
     sections: [
       {
-        heading: "What a clinic website needs",
+        heading: "What your aesthetic clinic website includes",
+        body: "Every clinic website we build is planned around how patients choose a clinic: they read about the treatment, look at results and reviews, then book in the easiest way they can.",
         items: [
-          { title: "Treatment pages", desc: "One page for each main treatment, written in plain words." },
-          { title: "Doctor profiles", desc: "Photo, qualifications, registration details and areas of work." },
-          { title: "Easy booking", desc: "Call, WhatsApp and an appointment request form on every page." },
-          { title: "Clinic details", desc: "Timings, map, parking and how to reach you." },
-          { title: "Answers before the visit", desc: "Preparation, number of sessions, aftercare and common worries." },
-          { title: "Fast mobile pages", desc: "Patients often search on a phone, so we plan for small screens first." },
+          { title: "Online booking", desc: "An appointment request form and WhatsApp booking on every page. A live calendar with open slots and reminders can be added." },
+          { title: "Treatment pages", desc: "One page for each main treatment, such as laser hair removal, chemical peels, HydraFacial, PRP or anti-ageing injectables, covering who it suits, sessions, downtime and aftercare." },
+          { title: "Before-and-after gallery", desc: "Results grouped by treatment, using only real photos with written patient consent." },
+          { title: "Google reviews", desc: "Your Google rating and recent reviews shown on the website and linked to your Google Business Profile." },
+          { title: "WhatsApp and call buttons", desc: "Buttons that stay within reach on a phone, because many patients prefer to ask a quick question first." },
+          { title: "Fast loading", desc: "Compressed images and light pages that open quickly on mobile data, which also helps your Google ranking." },
+          { title: "Doctor profiles", desc: "Photo, qualifications, registration details and areas of work, so patients know who will treat them." },
+          { title: "Clinic details", desc: "Timings, map, parking and how to reach you, on every page." },
         ],
       },
       {
@@ -40,16 +44,32 @@ export const INDUSTRY_PAGES: IndustryPage[] = [
         body: "People considering a skin, hair or laser treatment usually read a lot before they enquire. They want to know how a treatment works, who it suits, how many sessions it may take and what the recovery is like. We give each treatment its own page with room for these answers and a clear way to book a consultation.\n\nIf you want to show before-and-after photos, use only real ones with written consent from the patient. We do not use stock photos as results, and we do not write promises such as \"guaranteed results\".",
       },
       {
+        heading: "Aesthetic clinic website cost in India",
+        body: "Most clinic websites fit one of two plans on our [pricing page](/pricing): **Starter** from {price:Starter}, a simple 5-page website, or **Business Website** from {price:Business Website}, a 6 to 8 page website with custom design, made for service businesses and clinics. These are starting prices.\n\nA live booking calendar, online payments or patient login are quoted separately. After a free review of your needs, you get a fixed quote in writing before any work starts. The cost mainly depends on:",
+        items: [
+          { title: "Number of pages", desc: "Each treatment, doctor or location page adds design and writing work." },
+          { title: "Design", desc: "A layout made for your brand takes longer than adapting a ready structure." },
+          { title: "Booking system", desc: "A request form or WhatsApp button costs less than a live calendar with slots, reminders and staff logins." },
+          { title: "Gallery and photos", desc: "Before-and-after galleries, photo editing and video add work." },
+          { title: "Content writing", desc: "You can share the treatment details, or we can write the pages for an additional fee." },
+          { title: "Extra features", desc: "Online payments, several branches, more than one language or a patient login." },
+        ],
+      },
+      {
         heading: "Dental clinic website design",
-        body: "Dental patients are often in pain, nervous or comparing clinics nearby. A dental clinic website design should put the phone number, timings and location first, then explain treatments such as root canals, braces, implants and cleaning in simple language.\n\nOur [BrightSmile Dental concept project](/portfolio/brightsmile-dental-clinic-website) shows how this can look. It is a sample design, not a client website.",
+        body: "Dental patients are often in pain, nervous or comparing clinics nearby. A dental clinic website design should put the phone number, timings and location first, then explain treatments such as root canals, braces, implants and cleaning in simple language.",
       },
       {
         heading: "Physiotherapy clinic website design",
         body: "Many patients search for their problem, not for a treatment name. A physiotherapy clinic website design works better with pages for back pain, neck pain, sports injuries or recovery after surgery. If you offer home visits, they need their own page with the areas you cover and how to book.",
       },
       {
+        heading: "Sample clinic designs",
+        body: "Our [BrightSmile Dental concept](/portfolio/brightsmile-dental-clinic-website) shows treatment pages, doctor profiles and appointment booking for a clinic. Our [MedCore Diagnostics concept](/portfolio/medcore-diagnostics-portal) shows online test booking and a patient portal. Both are sample designs we made, not client websites. See more in our [portfolio](/portfolio).",
+      },
+      {
         heading: "Help patients nearby find you",
-        body: "Clear treatment pages, correct clinic details and a complete Google Business Profile all help local patients find you. Basic on-page SEO is part of our website plans. For ongoing work, see our [SEO services](/services/digital-marketing/search-engine-optimization), or bring in enquiries with [Meta Ads lead generation](/services/digital-marketing/meta-ads-lead-generation).",
+        body: "Clear treatment pages, correct clinic details and a complete Google Business Profile all help local patients find you. Basic on-page SEO is part of every website plan. For ongoing work, see our [SEO services](/services/digital-marketing/search-engine-optimization), or bring in enquiries with [Meta Ads lead generation](/services/digital-marketing/meta-ads-lead-generation).",
       },
       {
         heading: "Patient details need care",
@@ -57,7 +77,7 @@ export const INDUSTRY_PAGES: IndustryPage[] = [
       },
       {
         heading: "Pages we usually suggest",
-        body: "A small clinic can start with five pages: home, treatments, doctors, about and contact. Clinics with several treatments usually need more. We often build these websites on [WordPress](/services/website-development/wordpress-website-development), so your team can update timings and treatments. If you already have a website, a [redesign](/services/website-designing/website-redesigning) may be enough.\n\nOur [guide to website development cost in India](/blog/website-development-cost-india) explains what changes the price.",
+        body: "A small clinic can start with five pages: home, treatments, doctors, about and contact. Clinics with several treatments usually need more. We often build these websites on [WordPress](/services/website-development/wordpress-website-development), so your team can update timings and treatments. If you already have a website, a [redesign](/services/website-designing/website-redesigning) may be enough.\n\nOur [guide to website development cost in India](/blog/website-development-cost-india) explains what changes the price of any website.",
       },
     ],
     benefits: [
@@ -68,30 +88,40 @@ export const INDUSTRY_PAGES: IndustryPage[] = [
     ],
     faqs: [
       {
-        question: "How much does a clinic website cost?",
-        answer: `The price depends on the number of pages and the design: a simple 5-page website costs less than a 6 to 8 page website with custom design. Online payments, patient login and other special features are quoted separately. See our [pricing page](/pricing) for the plans.`,
+        question: "How much does an aesthetic clinic website cost in India?",
+        answer:
+          "A clinic website starts from {price:Starter} for a simple 5-page site and from {price:Business Website} for a 6 to 8 page website with custom design. A live booking calendar, online payments or patient login are quoted separately. See our [pricing page](/pricing) for what each plan includes.",
+      },
+      {
+        question: "How long does a clinic website take?",
+        answer:
+          "Usually 2 to 4 weeks. It is faster when your treatment list, doctor details and photos are ready. A live booking calendar or patient login adds time, and we confirm the timeline in writing before we start.",
       },
       {
         question: "Can patients book appointments on the website?",
         answer:
-          "Yes. The simplest option is a request form or WhatsApp button, and your staff confirm the time. A live calendar with open slots is also possible and is quoted separately.",
+          "Yes. The simplest option is an appointment request form or WhatsApp button, and your staff confirm the time. A live calendar that shows open slots and sends reminders is also possible and is quoted separately.",
+      },
+      {
+        question: "Will my clinic website rank on Google?",
+        answer:
+          "Every website includes basic on-page SEO: a page for each treatment, page titles and descriptions, fast loading and correct clinic details. Ranking for searches such as \"laser hair removal near me\" also depends on your Google Business Profile, reviews and ongoing work, which our [SEO services](/services/digital-marketing/search-engine-optimization) cover. No one can honestly guarantee a ranking.",
+      },
+      {
+        question: "Will the website work well on mobile?",
+        answer:
+          "Yes. We design for phones first, because most patients search and book on a phone. Buttons are easy to tap, WhatsApp and call stay within reach, and pages load quickly on mobile data.",
       },
       {
         question: "Can we show before-and-after photos?",
         answer:
           "Yes, if the photos are real, the patient has agreed in writing and the advertising rules for your profession allow it. Please check those rules before we publish.",
       },
-      {
-        question: "Who writes the treatment information?",
-        answer:
-          "You share the medical facts and we arrange them in simple language. We can write the pages for an additional fee. A doctor from your clinic should always check the final text.",
-      },
-      {
-        question: "How long does a clinic website take?",
-        answer: "Usually 2 to 4 weeks for a business website. It is faster when photos, doctor details and the treatment list are ready.",
-      },
     ],
-    cta: "Plan My Clinic Website",
+    cta: "Get a Free Website Review",
+    ctaTitle: "Get a free review of your clinic website",
+    ctaDesc:
+      "Send us your current website, or tell us about your clinic if you do not have one yet. We reply within 24 hours with what to improve and a clear quote. Call or WhatsApp {phone}.",
   },
   {
     slug: "real-estate-website-design",

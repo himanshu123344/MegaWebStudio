@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { seoMetadata } from "@/lib/seo-override";
 import Link from "next/link";
+import { inline } from "@/app/components/RichText";
 import { CheckCircle2, Handshake, UserRound, Video, Wrench } from "lucide-react";
 import { getCategories, getSiteSettings, whatsappHref } from "@/lib/site";
 import { getAboutContent } from "@/lib/cms/docs/pages";
@@ -198,7 +199,7 @@ export default async function AboutPage() {
                 <UserRound className="w-6 h-6" aria-hidden />
               </span>
               <h2 className="mt-5 text-xl font-bold text-slate-900">{c.values.whoTitle}</h2>
-              <p className="mt-4 text-slate-600 leading-relaxed">{c.values.whoText}</p>
+              <p className="mt-4 text-slate-600 leading-relaxed">{inline(c.values.whoText)}</p>
             </div>
           </div>
 

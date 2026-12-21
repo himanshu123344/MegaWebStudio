@@ -134,6 +134,8 @@ export function industryDefaults(slug: string) {
     sections: toEditable(p.sections),
     benefits: [...p.benefits],
     faqs: faqsOf(p.faqs),
+    ctaTitle: p.ctaTitle ?? `Need ${p.title}? Let's talk.`,
+    ctaDesc: p.ctaDesc ?? CTA_DESC,
   };
 }
 
@@ -146,6 +148,8 @@ export const INDUSTRY_FIELDS: Field[] = [
   SECTIONS_FIELD,
   strings("benefits", "Benefits", "Benefit", "The ticked list in the side box."),
   FAQ_FIELD,
+  text("ctaTitle", "Bottom box heading"),
+  area("ctaDesc", "Bottom box text", "{phone} is replaced with your phone number from Settings. {price:Starter} (or any plan name) shows that plan's price from the pricing page.", 2),
 ];
 
 export async function getIndustryContent(slug: string) {

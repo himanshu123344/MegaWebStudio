@@ -7,6 +7,7 @@ import { seoMetadata } from "@/lib/seo-override";
 import { BUSINESS_ID, getSiteSettings, SITE_URL, whatsappHref } from "@/lib/site";
 import { INDUSTRY_PAGES } from "@/lib/content/industries";
 import { getIndustryContent } from "@/lib/cms/docs/services";
+import { fillPrices, planPrices } from "@/lib/price-tokens";
 import Breadcrumbs from "@/app/components/Breadcrumbs";
 import JsonLd from "@/app/components/JsonLd";
 import { SERVICE_AREAS } from "@/lib/business-schema";
@@ -38,9 +39,10 @@ export default async function IndustryLandingPage({ params }: Props) {
   const { slug } = await params;
   const base = getPage(slug);
   if (!base) notFound();
-  const [edited, settings] = await Promise.all([getIndustryContent(slug), getSiteSettings()]);
+  const [edited, settings, prices] = await Promise.all([getIndustryContent(slug), getSiteSettings(), planPrices()]);
   // Text edited in Admin → Content wins; SEO title and description stay with the SEO tab.
-  const page = edited ? { ...base, ...edited } : base;
+  // {price:Plan} tokens in the text become the current prices from the pricing page.
+  const page = fillPrices(edited ? { ...base, ...edited } : base, prices);
   const path = `/industries/${slug}`;
   const contactHref = `/contact?service=${encodeURIComponent(page.title)}`;
 
@@ -127,8 +129,8 @@ export default async function IndustryLandingPage({ params }: Props) {
       </section>
 
       <CtaBanner
-        title={`Need ${page.title}? Let's talk.`}
-        desc={`Tell us your goal and we will reply within 24 hours with a clear plan and a fixed quote. Call or WhatsApp ${settings.contactPhone}.`}
+        title={page.ctaTitle || `Need ${page.title}? Let's talk.`}
+        desc={(page.ctaDesc || "Tell us your goal and we will reply within 24 hours with a clear plan and a fixed quote. Call or WhatsApp {phone}.").replaceAll("{phone}", settings.contactPhone)}
         cta={page.cta}
         href={contactHref}
         whatsapp={whatsappHref(settings.whatsappNumber)}

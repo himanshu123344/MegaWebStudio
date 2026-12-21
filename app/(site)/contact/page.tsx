@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { seoMetadata } from "@/lib/seo-override";
+import Link from "next/link";
 import { getContactContent } from "@/lib/cms/docs/pages";
 import { Clock, Mail, Phone } from "lucide-react";
 import WhatsAppIcon from "@/app/components/WhatsAppIcon";
@@ -75,6 +76,13 @@ export default async function ContactPage() {
                   </li>
                 ))}
               </ol>
+              <p className="mt-5 border-t border-slate-100 pt-4 text-sm text-slate-600">
+                Running a clinic? See what our{" "}
+                <Link href="/industries/clinic-website-design" className="font-semibold text-violet-600 underline decoration-violet-200 underline-offset-4 hover:decoration-violet-600">
+                  aesthetic clinic website design
+                </Link>{" "}
+                includes and what it costs.
+              </p>
             </div>
           </div>
 
