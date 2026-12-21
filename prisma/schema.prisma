@@ -43,6 +43,12 @@ model Inquiry {
   source    String   @default("Contact Page")
   status    String   @default("NEW") // NEW | CONTACTED | QUALIFIED | WON | LOST
   notes     String?
+  /// Page the form was sent from.
+  pageUrl   String?
+  /// Email to the team about this enquiry: SENT | FAILED | SKIPPED | TIMEOUT. Empty for enquiries saved before this was recorded.
+  emailStatus String?
+  /// Why the email failed or was skipped, in plain words (no secrets).
+  emailError  String?
   createdAt DateTime @default(now())
   updatedAt DateTime @default(now()) @updatedAt
 

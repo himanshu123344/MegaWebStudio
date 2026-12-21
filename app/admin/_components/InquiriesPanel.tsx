@@ -7,12 +7,13 @@ import { INQUIRY_STATUSES } from "@/lib/inquiries";
 import type { PanelProps } from "./AdminDashboard";
 import { api, cardCls, fmtDateTime, ghostBtn, iconBtn, inputCls, UnauthorizedError } from "./ui";
 import StatusBadge from "./StatusBadge";
+import EmailTest, { EmailBadge } from "./EmailTest";
 import type { ProposalPrefill } from "./ProposalsPanel";
 
 type Row = Omit<Inquiry, "createdAt" | "updatedAt"> & { createdAt: string; updatedAt: string };
 
 function toCsv(rows: Row[]) {
-  const cols = ["createdAt", "name", "email", "phone", "service", "budget", "status", "source", "message", "notes"] as const;
+  const cols = ["createdAt", "name", "email", "phone", "service", "budget", "status", "source", "message", "notes", "pageUrl", "emailStatus", "emailError"] as const;
   const esc = (v: unknown) => `"${String(v ?? "").replace(/"/g, '""')}"`;
   return [cols.join(","), ...rows.map((r) => cols.map((c) => esc(r[c])).join(","))].join("\r\n");
 }
@@ -110,6 +111,8 @@ export default function InquiriesPanel({ flash, onUnauthorized, onCreateProposal
         </button>
       </div>
 
+      <EmailTest onUnauthorized={onUnauthorized} />
+
       <div className="flex flex-col md:flex-row gap-3 mb-6">
         <div className="relative md:max-w-xs flex-1">
           <Search className="w-4 h-4 text-slate-500 absolute left-4 top-1/2 -translate-y-1/2" aria-hidden />
@@ -162,6 +165,7 @@ export default function InquiriesPanel({ flash, onUnauthorized, onCreateProposal
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 mb-1">
                       <StatusBadge status={r.status} />
+                      <EmailBadge status={r.emailStatus} />
                       <span className="text-[11px] text-slate-500">{fmtDateTime(r.createdAt)}</span>
                     </div>
                     <div className="text-sm font-bold text-white truncate">
@@ -184,6 +188,21 @@ export default function InquiriesPanel({ flash, onUnauthorized, onCreateProposal
                         <dd className="text-white">{r.budget || "—"}</dd>
                         <dt className="text-slate-500">Source</dt>
                         <dd className="text-white">{r.source}</dd>
+                        {r.pageUrl && (
+                          <>
+                            <dt className="text-slate-500">Page</dt>
+                            <dd className="text-white break-all">
+                              <a href={r.pageUrl} target="_blank" rel="noopener noreferrer" className="underline decoration-white/30 underline-offset-4 hover:decoration-white">
+                                {r.pageUrl.replace(/^https?:\/\/[^/]+/, "") || "/"}
+                              </a>
+                            </dd>
+                          </>
+                        )}
+                        <dt className="text-slate-500">Email to you</dt>
+                        <dd className="text-white">
+                          {r.emailStatus ? <EmailBadge status={r.emailStatus} /> : <span className="text-slate-500">Not recorded (older enquiry)</span>}
+                          {r.emailError && <p className="mt-1.5 text-xs text-amber-200/90">{r.emailError}</p>}
+                        </dd>
                       </dl>
                       <div>
                         <div className="text-xs font-bold text-slate-400 mb-1.5">Message</div>

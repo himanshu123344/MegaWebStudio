@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { sendInquiryEmails } from "@/lib/mailer";
+import { sendInquiryEmails, type InquiryEmailResult } from "@/lib/mailer";
 import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/admin-auth";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
@@ -9,6 +9,8 @@ import { SITE_URL } from "@/lib/site";
 
 const EMAIL_RE = /^[A-Za-z0-9._%+'-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/;
 const MIN_FILL_MS = 3000; // real people need more than 3 seconds to fill the form
+/** How long the form waits for the emails. Kept under the host's 10-second function limit. */
+const INQUIRY_EMAIL_WAIT_MS = 7000;
 
 /** Single-line text: no control characters or line breaks (blocks email header injection), trimmed and capped. */
 function line(v: unknown, max: number) {
@@ -72,16 +74,29 @@ export async function POST(req: NextRequest) {
   if (!/^[+\d\s().-]+$/.test(phone) || digits.length < 7 || digits.length > 15) return fail("Please enter a valid phone number.");
   if (!service) return fail("Please choose a service.");
 
+  const page = pageUrl(body.page);
   const inquiry = await prisma.inquiry.create({
-    data: { name, email, phone, service, budget: budget || null, message, source },
+    data: { name, email, phone, service, budget: budget || null, message, source, pageUrl: page || null },
   });
 
   // Email the owner and the visitor before responding (work after the response can be cut off on serverless hosts).
-  // Capped so a slow mail server can never push the request past the host's function time limit.
-  await Promise.race([
-    sendInquiryEmails({ ...inquiry, pageUrl: pageUrl(body.page) }),
-    new Promise((resolve) => setTimeout(resolve, 6000)),
+  // Capped so a slow mail server can never push the request past the host's function time limit; the mail
+  // timeouts in lib/mailer.ts are shorter, so a slow server normally comes back as FAILED with its reason.
+  const result: InquiryEmailResult = await Promise.race([
+    sendInquiryEmails({ ...inquiry, pageUrl: page }),
+    new Promise<InquiryEmailResult>((resolve) =>
+      setTimeout(
+        () => resolve({ status: "TIMEOUT", error: `The mail server did not finish within ${INQUIRY_EMAIL_WAIT_MS / 1000} seconds. The email may still arrive; if this repeats, use Send test email in the admin panel.` }),
+        INQUIRY_EMAIL_WAIT_MS
+      )
+    ),
   ]);
+  if (result.status !== "SENT" || result.error) console.error(`[inquiry ${inquiry.id}] email ${result.status}: ${result.error}`);
+
+  // The enquiry is saved either way; recording the email result must never fail the form.
+  await prisma.inquiry
+    .update({ where: { id: inquiry.id }, data: { emailStatus: result.status, emailError: result.error } })
+    .catch((err) => console.error(`[inquiry ${inquiry.id}] could not save the email status:`, err));
 
   return NextResponse.json({ ok: true }, { status: 201 });
 }

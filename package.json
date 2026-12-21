@@ -15,7 +15,8 @@
     "db:seed:overwrite": "tsx prisma/seed.ts --overwrite",
     "db:studio": "prisma studio",
     "db:backup:remote": "node scripts/backup-remote.mjs",
-    "db:migrate:remote": "node scripts/migrate-remote.mjs"
+    "db:migrate:remote": "node scripts/migrate-remote.mjs",
+    "email:test": "node scripts/test-email.mjs"
   },
   "dependencies": {
     "@libsql/client": "^0.17.4",
