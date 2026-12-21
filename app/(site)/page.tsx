@@ -45,9 +45,9 @@ import { toExplorerCategories } from "@/lib/service-meta";
 
 export async function generateMetadata(): Promise<Metadata> {
   return seoMetadata({
-    title: "Website Development Company in India | Meta Web Studio",
+    title: "Meta Web Studio | Web Design, Apps & SEO Agency in India",
     description:
-      "Website development company in India for business websites, WordPress, online stores and SEO. Work directly with our small team. Get a free quote.",
+      "Web design studio in India with 40+ client websites. WordPress, eCommerce, apps, SEO and ads that turn visitors into leads. Get a free website review.",
     path: "/",
   });
 }

@@ -12,9 +12,9 @@ import { brandGradient, card, container, eyebrow, gradientText, h2, SectionHeadi
 
 export async function generateMetadata(): Promise<Metadata> {
   return seoMetadata({
-    title: "About Meta Web Studio | Independent Web Studio",
+    title: "About Meta Web Studio | Web Design Studio in India",
     description:
-      "Meta Web Studio is an independent web studio with a small team. WordPress, WooCommerce, Figma to WordPress, custom plugins and SEO, with no middleman.",
+      "Meta Web Studio is an Indian web design and digital growth studio with 40+ client websites across India, USA, UK and Europe. Get a free website review.",
     path: "/about",
   });
 }
