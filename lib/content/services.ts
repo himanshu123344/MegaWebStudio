@@ -288,7 +288,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
       },
       {
         heading: "App ideas for small businesses",
-        body: "We serve businesses in Noida, Delhi NCR and all India. The project runs online through calls, WhatsApp and test builds on your own phone. Some app ideas to consider:",
+        body: "We serve businesses across India. The project runs online through calls, WhatsApp and test builds on your own phone. Some app ideas to consider:",
         items: [
           { title: "Clinics and salons", desc: "Appointment booking, reminders and visit history." },
           { title: "Coaching institutes", desc: "Class schedules, study material, tests and fee reminders." },

@@ -9,7 +9,7 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3
 export const BUSINESS_ID = `${SITE_URL}/#business`;
 
 /** Shown instead of an address: the studio works remotely and has no office open to visitors. */
-export const SERVICE_AREA = "Serving Noida, Delhi NCR and all India";
+export const SERVICE_AREA = "Serving businesses across India";
 
 export type Stat = { label: string; value: string };
 export const SOCIAL_KEYS = ["linkedin", "upwork", "fiverr", "behance", "instagram", "facebook", "twitter", "youtube"] as const;

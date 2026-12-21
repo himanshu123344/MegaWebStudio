@@ -17,7 +17,7 @@ export const HOME_FAQS = [
   },
   {
     q: "Are you a website development company in India?",
-    a: "Yes. Meta Web Studio is a small, independent team serving Noida, Delhi NCR and all India. We handle both design and development, and you deal directly with the people doing the work.",
+    a: "Yes. Meta Web Studio is a small, independent team serving businesses across India. We handle both design and development, and you deal directly with the people doing the work.",
   },
   {
     q: "What is the difference between web design and web development?",
