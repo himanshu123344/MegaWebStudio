@@ -3,7 +3,7 @@
 import { Suspense, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { CheckCircle2, Loader2 } from "lucide-react";
-import { safeService, trackEvent } from "@/lib/analytics";
+import { trackLead } from "@/lib/analytics";
 import { BUDGET_OPTIONS } from "@/lib/inquiries";
 import { TURNSTILE_SITE_KEY } from "@/lib/turnstile";
 
@@ -171,7 +171,7 @@ function Form({
         return;
       }
       // The server has accepted the enquiry. A filled honeypot means a bot, which it accepts but does not save.
-      if (!form.website) trackEvent("generate_lead", { form_name: formName(source), service: safeService(form.service) });
+      if (!form.website) trackLead(formName(source), form.service);
       setStatus("sent");
       setForm(empty);
       setToken("");

@@ -3,12 +3,10 @@
 import { useSyncExternalStore } from "react";
 import Script from "next/script";
 import { parseConsent, readConsentRaw, subscribeConsent } from "@/lib/consent";
+import { isLiveHost } from "@/lib/analytics";
 
 /** Google Tag Manager container. GA4, Meta Pixel and other tags are configured inside GTM, not here. */
 export const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID ?? "GTM-WRMH4TP3";
-
-/** Analytics runs only on the live domain, so local testing and Netlify preview links are never counted. */
-const LIVE_HOSTS = ["metawebstudio.in", "www.metawebstudio.in"];
 
 /**
  * Loads GTM only after the visitor allows analytics or marketing cookies.
@@ -20,7 +18,8 @@ export default function GoogleTagManager() {
   const consent = parseConsent(raw);
   if (!GTM_ID || !consent || (!consent.analytics && !consent.marketing)) return null;
   // Safe to read here: the server render and hydration have no consent yet, so they return above.
-  if (!LIVE_HOSTS.includes(window.location.hostname)) return null;
+  // Only on the live domain (see LIVE_HOSTS in lib/analytics.ts): localhost and *.netlify.app never load GTM.
+  if (!isLiveHost()) return null;
 
   const a = consent.analytics ? "granted" : "denied";
   const m = consent.marketing ? "granted" : "denied";

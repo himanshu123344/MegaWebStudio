@@ -2,14 +2,30 @@ import { readConsent } from "./consent";
 
 type Gtag = (command: "event", name: string, params?: Record<string, string>) => void;
 
+/** Analytics runs only on the live domain, so local testing and Netlify preview links are never counted. */
+export const LIVE_HOSTS = ["metawebstudio.in", "www.metawebstudio.in"];
+
+/** True on the live site only (never on localhost or any *.netlify.app address). Browser-only. */
+export function isLiveHost() {
+  return typeof window !== "undefined" && LIVE_HOSTS.includes(window.location.hostname);
+}
+
 /**
- * Send an event to Google Analytics 4. Browser-only.
- * Does nothing without analytics consent, or where Tag Manager is not loaded (local testing, preview links).
+ * Send an event to Google Analytics 4 (through Google Tag Manager). Browser-only.
+ * Does nothing without analytics consent, or off the live domain (local testing, preview links).
  * Never pass a name, phone number, email address or message text.
  */
 export function trackEvent(name: string, params?: Record<string, string>) {
-  if (!readConsent()?.analytics) return;
+  if (!isLiveHost() || !readConsent()?.analytics) return;
   (window as unknown as { gtag?: Gtag }).gtag?.("event", name, params);
+}
+
+/**
+ * The one lead event, sent by every enquiry form only after the server has saved the enquiry
+ * (never on form start, a validation error or a failed request).
+ */
+export function trackLead(formName: string, service: string) {
+  trackEvent("generate_lead", { form_name: formName, service: safeService(service), page_path: window.location.pathname });
 }
 
 /** A service name that is safe to send. It can come from the page address, so anything like an email or phone number is dropped. */

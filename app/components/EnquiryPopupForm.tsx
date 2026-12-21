@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { CheckCircle2, Loader2 } from "lucide-react";
-import { safeService, trackEvent } from "@/lib/analytics";
+import { trackLead } from "@/lib/analytics";
 import { TURNSTILE_SITE_KEY } from "@/lib/turnstile";
 import { formName, Turnstile } from "@/app/(site)/contact/ContactForm";
 
@@ -76,7 +76,7 @@ export default function EnquiryPopupForm({ services, source, submitLabel }: { se
         setAttempt((n) => n + 1);
         return;
       }
-      if (!form.website) trackEvent("generate_lead", { form_name: formName(source), service: safeService(form.service) });
+      if (!form.website) trackLead(formName(source), form.service);
       setStatus("sent");
       setForm(empty);
       setToken("");
