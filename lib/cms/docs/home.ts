@@ -4,7 +4,7 @@ import { getContent } from "../store";
 
 export const HOME_DEFAULTS = {
   hero: {
-    badge: "India's Performance-First Web & SEO Agency · Trusted by 50+ Brands",
+    badge: "India's Performance-First Web & SEO Agency · 50+ Websites Delivered",
     titleStart: "Website Development Company in India for",
     titleHighlight: "Growing Businesses",
     intro:
@@ -14,11 +14,11 @@ export const HOME_DEFAULTS = {
     primaryService: "Free SEO Audit",
     secondaryLabel: "See Our Work",
     secondaryLink: "/portfolio",
-    ticks: ["No retainers required", "100% Code Ownership", "GST Registered"],
+    ticks: ["No retainers required", "100% Code Ownership"],
   },
   services: {
     kicker: "Core Services",
-    title: "Website design and development services",
+    title: "Structured digital solutions built for ROI.",
     intro: "Every deliverable is scoped clearly with fixed timelines, full code ownership and an SEO-first structure.",
     linkLabel: "Explore Every Service",
   },

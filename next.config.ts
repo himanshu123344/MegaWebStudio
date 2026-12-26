@@ -14,6 +14,22 @@ if (process.env.NETLIFY === "true" || process.env.VERCEL === "1") {
 // Content Security Policy. Inline scripts stay allowed because Next.js and the GTM snippet use them; nonces would
 // force every page to render on each request (no static caching). Third parties: Google Tag Manager / Analytics,
 // Meta Pixel (only after consent), Cloudflare Turnstile and OneSignal push (only after the visitor subscribes).
+/** Slugs of the removed concept project pages, redirected to /portfolio. */
+const CONCEPT_PROJECT_SLUGS = [
+  "fintech-expense-dashboard",
+  "luxecart-fashion-store",
+  "medcore-diagnostics-portal",
+  "swiftride-mobility-app",
+  "veloce-ev-brand-identity",
+  "scalepulse-b2b-growth-engine",
+  "brightsmile-dental-clinic-website",
+  "greenaxis-real-estate-microsite",
+  "spice-trail-restaurant-ordering",
+  "scholarpath-coaching-institute",
+  "ledgerwise-ca-firm-website",
+  "fitforge-gym-app",
+];
+
 const isDev = process.env.NODE_ENV !== "production";
 const csp = [
   "default-src 'self'",
@@ -64,6 +80,8 @@ const nextConfig: NextConfig = {
     return [
       // This service page duplicated its own category page. Merged into the category page.
       { source: "/services/website-designing/website-designing", destination: "/services/website-designing", statusCode: 301 },
+      // Concept project pages were removed from the site (2026-12-26). Their old URLs go to the portfolio.
+      ...CONCEPT_PROJECT_SLUGS.map((slug) => ({ source: `/portfolio/${slug}`, destination: "/portfolio", statusCode: 301 as const })),
     ];
   },
   async headers() {

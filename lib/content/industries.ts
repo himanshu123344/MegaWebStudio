@@ -65,7 +65,7 @@ export const INDUSTRY_PAGES: IndustryPage[] = [
       },
       {
         heading: "Sample clinic designs",
-        body: "Our [BrightSmile Dental concept](/portfolio/brightsmile-dental-clinic-website) shows treatment pages, doctor profiles and appointment booking for a clinic. Our [MedCore Diagnostics concept](/portfolio/medcore-diagnostics-portal) shows online test booking and a patient portal. Both are sample designs we made, not client websites. See more in our [portfolio](/portfolio).",
+        body: "Our [website design concepts](/design-concepts) include an aesthetic clinic and a dental clinic, with treatment pages, clinic timings and appointment booking. They are sample designs for fictional brands, not client websites. Live websites we have worked on are in our [portfolio](/portfolio).",
       },
       {
         heading: "Help patients nearby find you",
@@ -182,7 +182,7 @@ export const INDUSTRY_PAGES: IndustryPage[] = [
       },
       {
         heading: "See a sample project page",
-        body: "Our [GreenAxis Residences concept project](/portfolio/greenaxis-real-estate-microsite) shows floor plans, amenities, a map and site-visit booking on one page. It is a sample design, not a client website. See more in our [portfolio](/portfolio).",
+        body: "Our [website design concepts](/design-concepts) include a real estate concept with property search, featured homes and a site visit form. It is a sample design for a fictional brand, not a client website. Live websites we have worked on are in our [portfolio](/portfolio).",
       },
       {
         heading: "How to compare real estate website design companies",

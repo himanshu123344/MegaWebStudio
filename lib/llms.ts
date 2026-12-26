@@ -19,7 +19,8 @@ async function load() {
     getSiteSettings(),
     getCategories(),
     getPublicPosts(),
-    prisma.project.findMany({ orderBy: [{ order: "asc" }, { createdAt: "desc" }] }),
+    // Concept projects have no public page any more.
+    prisma.project.findMany({ where: { concept: false }, orderBy: [{ order: "asc" }, { createdAt: "desc" }] }),
     getHomeContent(),
     getPricingContent(),
   ]);
@@ -38,7 +39,7 @@ function intro({ settings }: Data) {
 - Contact: ${settings.contactPhone}, ${settings.contactEmail}. Enquiries get a reply within 24 hours.
 - Hours: Monday to Saturday, 10 AM to 7 PM IST.
 - Languages: English and Hindi.
-- Portfolio pieces marked "concept" are sample designs, not client projects.`;
+- Design concepts (/design-concepts) are self-initiated samples for fictional brands, not client projects.`;
 }
 
 // Plan names only: amounts are shown on the pricing page and nowhere else, this file included.

@@ -4,7 +4,7 @@ import { projectLinks } from "@/lib/related-links";
 import RelatedServices from "@/app/components/RelatedServices";
 import Link from "next/link";
 import ContactLink from "@/app/components/ContactLink";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { cache } from "react";
 import { ArrowRight, ExternalLink, Lightbulb } from "lucide-react";
 import { prisma } from "@/lib/prisma";
@@ -25,7 +25,8 @@ const getProject = cache(async (slug: string) => {
 });
 
 export async function generateStaticParams() {
-  const rows = await prisma.project.findMany({ select: { slug: true } });
+  // Only real projects have a page; concept projects were removed from the site.
+  const rows = await prisma.project.findMany({ where: { concept: false }, select: { slug: true } });
   return rows.map((r) => ({ slug: r.slug }));
 }
 
@@ -47,6 +48,8 @@ export default async function ProjectPage({ params }: Props) {
   const { slug } = await params;
   const [project, settings] = await Promise.all([getProject(slug), getSiteSettings()]);
   if (!project) notFound();
+  // A concept project added later in the admin panel still has no public page.
+  if (project.concept) permanentRedirect("/portfolio");
 
   return (
     <>

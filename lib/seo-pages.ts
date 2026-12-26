@@ -26,7 +26,7 @@ export async function getSeoPages(): Promise<SeoPage[]> {
       select: { slug: true, title: true, services: { select: { slug: true, title: true }, orderBy: { title: "asc" } } },
     }),
     getPublicPosts(),
-    prisma.project.findMany({ orderBy: { order: "asc" }, select: { slug: true, title: true } }),
+    prisma.project.findMany({ where: { concept: false }, orderBy: { order: "asc" }, select: { slug: true, title: true } }),
   ]);
 
   return [

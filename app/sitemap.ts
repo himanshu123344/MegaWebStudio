@@ -24,6 +24,7 @@ const PAGE_UPDATED: Record<string, Date> = {
   "/services/mobile-app-development/ios-app-development": new Date("2026-12-19"),
   "/services/digital-marketing/ai-seo-geo-optimization": new Date("2026-12-19"),
   "/design-concepts": new Date("2026-12-26"),
+  "/website-development-company-noida": new Date("2026-12-26"),
 };
 const updated = (path: string, ...dates: Date[]) =>
   [PAGE_UPDATED[path] ?? CONTENT_UPDATED, ...dates].reduce((a, b) => (b > a ? b : a));
@@ -32,7 +33,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [categories, posts, projects] = await Promise.all([
     prisma.serviceCategory.findMany({ include: { services: { select: { slug: true, updatedAt: true } } } }),
     getPublicPosts(),
-    prisma.project.findMany({ select: { slug: true, updatedAt: true } }),
+    prisma.project.findMany({ where: { concept: false }, select: { slug: true, updatedAt: true } }),
   ]);
 
   const staticRoutes: MetadataRoute.Sitemap = [
@@ -42,6 +43,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/pricing", priority: 0.8 },
     { path: "/portfolio", priority: 0.8 },
     { path: "/design-concepts", priority: 0.7 },
+    { path: "/website-development-company-noida", priority: 0.8 },
     { path: "/about", priority: 0.7 },
     { path: "/blog", priority: 0.7 },
     { path: "/privacy-policy", priority: 0.2 },

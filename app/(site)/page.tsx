@@ -50,7 +50,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return seoMetadata({
     title: "Meta Web Studio | Web Design, Apps & SEO Agency in India",
     description:
-      "Web design studio in India with 40+ client websites. WordPress, eCommerce, apps, SEO and ads that turn visitors into leads. Get a free website review.",
+      "Web design studio in India with 50+ client websites. WordPress, eCommerce, apps, SEO and ads that turn visitors into leads. Get a free website review.",
     path: "/",
   });
 }
@@ -68,14 +68,14 @@ const INDUSTRY_ICONS = [HeartPulse, Building2, GraduationCap, ShoppingBag, Landm
 
 // Company figures chosen by the owner (2026-12-26, from their design). No client rating: there are no published reviews.
 const STATS = [
-  { value: "50+", label: "Projects launched" },
+  { value: "50+", label: "Websites launched" },
   { value: "6+", label: "Years building websites" },
   { value: "99/100", label: "Avg. PageSpeed" },
   { value: "24h", label: "Support response" },
 ];
 
 // Tools we build with and measure in.
-const PLATFORMS = ["WordPress", "WooCommerce", "Google Analytics", "Search Console", "Razorpay", "Cloudflare"];
+const PLATFORMS = ["WordPress", "WooCommerce", "Google Analytics", "Search Console", "Cloudflare"];
 
 const h2Cls = "font-display text-3xl sm:text-4xl font-extrabold tracking-[-0.02em] text-slate-900 leading-[1.12]";
 const linkCls = "inline-flex items-center gap-1.5 text-sm font-bold text-blue-700 hover:text-blue-900 shrink-0";

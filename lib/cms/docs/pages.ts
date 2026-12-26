@@ -20,7 +20,7 @@ export const ABOUT_DEFAULTS = {
     eyebrow: "Founder & Developer",
     name: "Himanshu Verma",
     paragraphs: [
-      "I'm the developer behind Meta Web Studio. I have 6+ years of experience and have delivered 40+ client websites for businesses in the US, UK and Europe, using WordPress, WooCommerce and Next.js.",
+      "I'm the developer behind Meta Web Studio. I have 6+ years of experience and have delivered 50+ client websites for businesses in the US, UK and Europe, using WordPress, WooCommerce and Next.js.",
       "You deal directly with our team, from the first call to launch. We agree the price upfront, keep you updated, and stay available after go-live.",
     ],
   },
@@ -231,7 +231,7 @@ export const PORTFOLIO_PAGE_DEFAULTS = {
   hero: {
     kicker: "Recent Projects",
     title: "Our Work",
-    intro: "Live websites we have worked on, followed by concept projects that show our approach for different kinds of businesses.",
+    intro: "Live websites we have worked on, with our exact role on each project.",
   },
   cta: {
     title: "Have something similar in mind?",

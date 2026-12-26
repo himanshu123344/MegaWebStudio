@@ -33,7 +33,7 @@ export const SITE_DEFAULTS = {
   popup: {
     label: "How we work",
     headline: "Websites, apps and marketing that bring you enquiries",
-    text: "6+ years and 40+ client websites. Tell us what you need and we will suggest the right plan, with a clear price.",
+    text: "6+ years and 50+ client websites. Tell us what you need and we will suggest the right plan, with a clear price.",
     formTitle: "Start Your Project Discussion",
     formNote: "Free consultation. No obligation.",
     button: "Get a Free Consultation",

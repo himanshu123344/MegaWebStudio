@@ -230,7 +230,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
       },
       {
         heading: "Put your brand to work",
-        body: "Pair your new brand with a [website](/services/website-designing) and promote it through [social media marketing](/services/digital-marketing/social-media-marketing). Planning the website too? Our [website design checklist](/blog/high-converting-website-design-checklist) shows what each page needs. See our [Veloce EV brand identity concept project](/portfolio/veloce-ev-brand-identity).",
+        body: "Pair your new brand with a [website](/services/website-designing) and promote it through [social media marketing](/services/digital-marketing/social-media-marketing). Planning the website too? Our [website design checklist](/blog/high-converting-website-design-checklist) shows what each page needs.",
       },
     ],
     faqs: [
@@ -284,7 +284,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
       },
       {
         heading: "Our approach",
-        body: "We begin with the problem the app must solve, build a clickable prototype for your approval, then develop in short phases so you can follow the progress. See our [SwiftRide mobility app concept project](/portfolio/swiftride-mobility-app).",
+        body: "We begin with the problem the app must solve, build a clickable prototype for your approval, then develop in short phases so you can follow the progress.",
       },
       {
         heading: "App ideas for small businesses",
@@ -346,7 +346,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
       },
       {
         heading: "Marketing that starts with a good website",
-        body: "Marketing works best when the website behind it converts. If yours needs work, our [website designing](/services/website-designing) and [development](/services/website-development) work can fix it first, so ad spend and SEO effort are not wasted.\n\nSee how this comes together in our [ScalePulse B2B growth concept project](/portfolio/scalepulse-b2b-growth-engine), and read our [AI SEO and GEO guide](/blog/ai-seo-geo-optimization-guide) to see where search is heading.",
+        body: "Marketing works best when the website behind it converts. If yours needs work, our [website designing](/services/website-designing) and [development](/services/website-development) work can fix it first, so ad spend and SEO effort are not wasted.\n\nRead our [AI SEO and GEO guide](/blog/ai-seo-geo-optimization-guide) to see where search is heading.",
       },
       {
         heading: "How we report",
@@ -2088,7 +2088,7 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
       },
       {
         heading: "Works well with",
-        body: "Need fresh creatives? Our [social media post design](/services/graphics-designing/social-media-post-design) service makes ad images and posts. For organic reach, see [social media marketing](/services/digital-marketing/social-media-marketing). Want search traffic as well? See [Google Ads](/services/digital-marketing/google-adwords-ppc), our [ScalePulse B2B growth concept project](/portfolio/scalepulse-b2b-growth-engine) and all our [digital marketing services](/services/digital-marketing).",
+        body: "Need fresh creatives? Our [social media post design](/services/graphics-designing/social-media-post-design) service makes ad images and posts. For organic reach, see [social media marketing](/services/digital-marketing/social-media-marketing). Want search traffic as well? See [Google Ads](/services/digital-marketing/google-adwords-ppc) and all our [digital marketing services](/services/digital-marketing).",
       },
     ],
     benefits: [

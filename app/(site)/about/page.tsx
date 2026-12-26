@@ -15,7 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return seoMetadata({
     title: "About Meta Web Studio | Web Design Studio in India",
     description:
-      "Meta Web Studio is an Indian web design and digital growth studio with 40+ client websites across India, USA, UK and Europe. Get a free website review.",
+      "Meta Web Studio is an Indian web design and digital growth studio with 50+ client websites across India, USA, UK and Europe. Get a free website review.",
     path: "/about",
   });
 }
