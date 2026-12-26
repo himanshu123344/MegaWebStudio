@@ -409,7 +409,7 @@ export default async function HomePage() {
 
             <ol className="relative mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
               <span className="absolute left-0 right-0 top-[22px] hidden h-px bg-white/10 lg:block" aria-hidden />
-              {c.process.steps.map(({ title, desc }, i) => {
+              {c.process.steps.map(({ title, desc, gets }, i) => {
                 const Icon = PROCESS_ICONS[i % PROCESS_ICONS.length];
                 const step = String(i + 1).padStart(2, "0");
                 return (
@@ -424,6 +424,12 @@ export default async function HomePage() {
                     </span>
                     <h3 className="mt-8 font-display text-xl font-bold">{title}</h3>
                     <p className="mt-3 text-[15px] text-slate-300 leading-relaxed">{desc}</p>
+                    {gets && (
+                      <div className="mt-6 border-t border-white/10 pt-5">
+                        <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-violet-300">You get</p>
+                        <h4 className="mt-1.5 font-display text-base font-semibold leading-snug text-white">{gets}</h4>
+                      </div>
+                    )}
                   </div>
                 </li>
                 );

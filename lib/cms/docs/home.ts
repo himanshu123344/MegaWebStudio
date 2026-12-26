@@ -28,10 +28,10 @@ export const HOME_DEFAULTS = {
     titleHighlight: "gets built",
     intro: "A clear routine, so you always know what is happening now, what comes next and what it costs.",
     steps: [
-      { title: "Discuss", desc: "Share your business, goals and examples of websites you like." },
-      { title: "Plan and quote", desc: "Pages, features and price are agreed before work begins." },
-      { title: "Design and develop", desc: "You review the design, then it is built and tested on different screen sizes." },
-      { title: "Launch", desc: "The website goes live and the contact forms are checked." },
+      { title: "Discuss", desc: "Share your business, goals and examples of websites you like.", gets: "A free consultation call" },
+      { title: "Plan and quote", desc: "Pages, features and price are agreed before work begins.", gets: "A written scope, price and timeline" },
+      { title: "Design and develop", desc: "You review the design, then it is built and tested on different screen sizes.", gets: "A design to approve before the build" },
+      { title: "Launch", desc: "The website goes live and the contact forms are checked.", gets: "A live, tested website with help after go-live" },
     ],
     footnote: "Every stage ends with a written update and your approval, so nothing moves forward on guesswork.",
   },
@@ -108,7 +108,7 @@ export const HOME_FIELDS = [
     text("kicker", "Small label"),
     ...splitTitle(),
     area("intro", "Intro text"),
-    list("steps", "Steps", "Step", "title", [text("title", "Step name"), area("desc", "Step text", undefined, 2)], "Shown as Step 01, Step 02 and so on.", true),
+    list("steps", "Steps", "Step", "title", [text("title", "Step name"), area("desc", "Step text", undefined, 2), text("gets", "What the client gets", "A short sub-heading (H4) under the step text. Leave empty to hide it.")], "Shown as Step 01, Step 02 and so on.", true),
     area("footnote", "Text under the steps", undefined, 2),
   ]),
   group("why", "Why choose us", [
