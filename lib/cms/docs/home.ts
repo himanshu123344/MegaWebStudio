@@ -1,5 +1,5 @@
 import { HOME_FAQS, HOME_PARTNER_COPY } from "@/app/components/home-data";
-import { area, faqList, group, image, list, rich, splitTitle, strings, text } from "../fields";
+import { area, faqList, group, list, rich, splitTitle, strings, text } from "../fields";
 import { getContent } from "../store";
 
 export const HOME_DEFAULTS = {
@@ -9,19 +9,29 @@ export const HOME_DEFAULTS = {
     titleHighlight: "Growing Businesses",
     intro:
       "Meta Web Studio is a website development company in India. We design and build fast, mobile-friendly websites, and you speak directly to the people who work on yours.",
-    primaryLabel: "Get a Free Quote",
-    primaryLink: "/contact",
-    secondaryLabel: "See Prices",
-    secondaryLink: "/pricing",
+    primaryLabel: "Get Free SEO Audit",
+    primaryLink: "/contact?service=Free%20SEO%20Audit",
+    secondaryLabel: "See Our Work",
+    secondaryLink: "/portfolio",
     ticks: ["Price agreed upfront", "Mobile-first, quick pages", "Help after go-live"],
-    mainImage: "/images/projects/scalepulse-b2b-growth-engine.jpg",
-    mainImageAlt: "Planning a website layout on a whiteboard",
-    smallImage: "/images/services/website-designing.jpg",
-    smallImageAlt: "Website design shown on a laptop and a phone",
   },
   services: { kicker: "Services", title: "Website design and development services", linkLabel: "Explore Every Service" },
   about: { title: "A website designing company in India, without the layers", body: HOME_PARTNER_COPY },
   projects: { kicker: "Selected Projects", title: "Recent Projects", linkLabel: "Browse All Work" },
+  report: {
+    kicker: "Sample SEO Report",
+    title: "What your monthly SEO report looks like",
+    intro:
+      "Our SEO plans include Search Console setup, a ranking report and monthly reporting. This is a sample of that report with example numbers, so you know what you will see each month.",
+  },
+  audit: {
+    kicker: "Free SEO Audit",
+    title: "Get a free SEO audit and consultation",
+    intro:
+      "Share your website and what you want to achieve. We will review it and reply within 24 hours with what is holding it back and what we would fix first.",
+    points: ["A review of your website and its Google visibility", "Clear next steps, in plain language", "A written quote only if you want one"],
+    whatsappLabel: "Chat on WhatsApp",
+  },
   process: {
     kicker: "Process",
     titleStart: "How your website",
@@ -96,15 +106,19 @@ export const HOME_FIELDS = [
     text("secondaryLabel", "Second button text"),
     text("secondaryLink", "Second button link", "A page on the site, e.g. /pricing."),
     strings("ticks", "Ticks under the buttons", "Tick", "Short promises shown with green ticks."),
-    image("mainImage", "Large picture", "The tall picture on the right."),
-    text("mainImageAlt", "Large picture description", "Describes the picture for Google and screen readers."),
-    image("smallImage", "Small picture", "The smaller picture that floats over the large one."),
-    text("smallImageAlt", "Small picture description"),
-  ], "The first thing visitors see. The two small number boxes on the pictures come from Settings → Homepage statistics."),
+  ], "The first thing visitors see. The sample dashboard under the buttons is built in."),
   group("services", "Services section", sectionHead("The link to the services page, next to the heading."), "The service cards come from your services automatically."),
   group("about", "About text", [text("title", "Heading"), rich("body", "Text")], "The box under the services, about how you work."),
-  group("projects", "Projects section", sectionHead("The link to the portfolio, next to the heading."), "The projects shown are the ones marked featured in the Portfolio tab."),
-  group("process", "How we work (dark section)", [
+  group("projects", "Projects section", sectionHead("The link to the portfolio, next to the heading."), "The projects shown are the ones marked featured in the Portfolio tab, plus the live websites from the portfolio page."),
+  group("report", "Sample SEO report", [text("kicker", "Small label"), text("title", "Heading"), area("intro", "Intro text")], "The tabs with the sample charts are built in and always marked as sample data."),
+  group("audit", "Free audit form (bottom of the page)", [
+    text("kicker", "Small label"),
+    text("title", "Heading"),
+    area("intro", "Intro text"),
+    strings("points", "Ticks", "Tick"),
+    text("whatsappLabel", "WhatsApp button text"),
+  ]),
+  group("process", "How we work", [
     text("kicker", "Small label"),
     ...splitTitle(),
     area("intro", "Intro text"),

@@ -86,6 +86,8 @@ type FormOptions = {
   submitLabel?: string;
   message?: string; // sent as the message when the form has no message field (the chat transcript)
   idPrefix?: string; // keeps field ids unique when two forms are on one page
+  askWebsite?: boolean; // adds a "Website URL" field (sent as the first line of the message; "website" is the honeypot)
+  accent?: "brand" | "blue"; // submit button colour: the site gradient, or the home page blue
 };
 
 /** A link like /contact?service=Website%20Designing%20-%20Basic preselects that option. */
@@ -112,6 +114,8 @@ function Form({
   submitLabel = "Get My Free Quote",
   message,
   idPrefix = "",
+  askWebsite = false,
+  accent = "brand",
 }: FormOptions & { initialService: string }) {
   const id = (field: string) => `${idPrefix}${field}`;
   const options = initialService && !services.includes(initialService) ? [initialService, ...services] : services;
@@ -122,6 +126,7 @@ function Form({
     service: initialService,
     budget: compact ? "" : BUDGET_OPTIONS[0],
     message: "",
+    siteUrl: "",
     website: "", // honeypot
   };
 
@@ -150,12 +155,14 @@ function Form({
     setStatus("sending");
     setError("");
     try {
+      const { siteUrl, ...fields } = form;
+      const text = form.message || message || "";
       const res = await fetch("/api/inquiries", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          ...form,
-          message: form.message || message || "",
+          ...fields,
+          message: siteUrl.trim() ? `Website: ${siteUrl.trim()}${text ? `\n\n${text}` : ""}` : text,
           source,
           page: window.location.href,
           elapsed: Date.now() - openedAt.current,
@@ -258,6 +265,25 @@ function Form({
         </div>
       </div>
 
+      {askWebsite && (
+      <div>
+        <label htmlFor={id("siteUrl")} className={labelCls}>
+          Website URL <span className="font-normal text-slate-400">(optional)</span>
+        </label>
+        <input
+          id={id("siteUrl")}
+          type="text"
+          inputMode="url"
+          autoComplete="url"
+          maxLength={300}
+          value={form.siteUrl}
+          onChange={set("siteUrl")}
+          placeholder="yourbusiness.com"
+          className={fieldCls}
+        />
+      </div>
+      )}
+
       {!compact && (
       <div>
         <label htmlFor={id("budget")} className={labelCls}>
@@ -293,7 +319,7 @@ function Form({
       <button
         disabled={status === "sending"}
         type="submit"
-        className="w-full bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-500 text-white py-4 rounded-xl font-bold text-[15px] shadow-lg shadow-violet-600/25 hover:brightness-110 transition disabled:opacity-60 flex items-center justify-center gap-2"
+        className={`w-full ${accent === "blue" ? "bg-gradient-to-r from-blue-600 to-indigo-600 shadow-blue-600/25" : "bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-500 shadow-violet-600/25"} text-white py-4 rounded-xl font-bold text-[15px] shadow-lg hover:brightness-110 transition disabled:opacity-60 flex items-center justify-center gap-2`}
       >
         {status === "sending" && <Loader2 className="w-4 h-4 animate-spin" aria-hidden />}
         {status === "sending" ? "Sending..." : submitLabel}
