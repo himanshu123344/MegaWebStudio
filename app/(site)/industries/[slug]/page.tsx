@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import ContactLink from "@/app/components/ContactLink";
 import { notFound } from "next/navigation";
 import { ArrowRight, CheckCircle2, Phone } from "lucide-react";
 import { plainText } from "@/lib/seo";
@@ -42,7 +42,7 @@ export default async function IndustryLandingPage({ params }: Props) {
   // Text edited in Admin → Content wins; SEO title and description stay with the SEO tab.
   const page = edited ? { ...base, ...edited } : base;
   const path = `/industries/${slug}`;
-  const contactHref = `/contact?service=${encodeURIComponent(page.title)}`;
+  const contactService = page.title;
 
   return (
     <>
@@ -80,9 +80,9 @@ export default async function IndustryLandingPage({ params }: Props) {
                 </p>
               ))}
               <div className="mt-8 flex flex-wrap gap-3.5">
-                <Link href={contactHref} className={btnLight}>
+                <ContactLink service={contactService} className={btnLight}>
                   {page.cta} <ArrowRight className="w-4 h-4" aria-hidden />
-                </Link>
+                </ContactLink>
                 <a href={`tel:${settings.contactPhone.replace(/[^\d+]/g, "")}`} className={btnGhostDark}>
                   <Phone className="w-4 h-4 text-violet-300" aria-hidden /> {settings.contactPhone}
                 </a>
@@ -130,7 +130,7 @@ export default async function IndustryLandingPage({ params }: Props) {
         title={page.ctaTitle || `Need ${page.title}? Let's talk.`}
         desc={(page.ctaDesc || "Tell us your goal and we will reply within 24 hours with a clear plan and a fixed quote. Call or WhatsApp {phone}.").replaceAll("{phone}", settings.contactPhone)}
         cta={page.cta}
-        href={contactHref}
+        service={contactService}
         whatsapp={whatsappHref(settings.whatsappNumber)}
       />
     </>

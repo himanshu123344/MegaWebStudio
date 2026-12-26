@@ -35,6 +35,7 @@ import CommandBoard from "@/app/components/home/CommandBoard";
 import SeoDashboard from "@/app/components/home/SeoDashboard";
 import HomeReviews from "@/app/components/home/HomeReviews";
 import ConceptGallery from "@/app/components/ConceptGallery";
+import ContactLink from "@/app/components/ContactLink";
 import { DESIGN_CONCEPTS, HOME_CONCEPT_SLUGS } from "@/lib/content/design-concepts";
 import { getHomeContent } from "@/lib/cms/docs/home";
 import { container } from "@/app/components/ui";
@@ -217,13 +218,14 @@ export default async function HomePage() {
             </h1>
             <p className="mx-auto mt-6 max-w-2xl text-lg text-slate-600 leading-relaxed animate-fade-up [animation-delay:120ms]">{c.hero.intro}</p>
             <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row animate-fade-up [animation-delay:220ms]">
-              <Link
+              <ContactLink
                 href={c.hero.primaryLink || "/contact"}
+                service={c.hero.primaryService}
                 className="group inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 px-7 py-3.5 font-bold text-white shadow-lg shadow-blue-600/25 transition hover:-translate-y-0.5 hover:shadow-blue-600/35 sm:w-auto"
               >
                 {c.hero.primaryLabel}
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
-              </Link>
+              </ContactLink>
               {c.hero.secondaryLabel && (
                 <Link
                   href={c.hero.secondaryLink || "/portfolio"}

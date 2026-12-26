@@ -10,7 +10,8 @@ export const HOME_DEFAULTS = {
     intro:
       "Meta Web Studio is a website development company in India. We design and build fast, mobile-friendly websites, and you speak directly to the people who work on yours.",
     primaryLabel: "Get Free SEO Audit",
-    primaryLink: "/contact?service=Free%20SEO%20Audit",
+    primaryLink: "/contact",
+    primaryService: "Free SEO Audit",
     secondaryLabel: "See Our Work",
     secondaryLink: "/portfolio",
     ticks: ["No retainers required", "100% Code Ownership", "GST Registered"],
@@ -106,6 +107,7 @@ export const HOME_FIELDS = [
     area("intro", "Intro text", "The paragraph under the main heading."),
     text("primaryLabel", "Main button text"),
     text("primaryLink", "Main button link", "A page on the site, e.g. /contact."),
+    text("primaryService", "Service to pre-select", "When the main button goes to /contact, this service is already chosen on the form. Leave empty for none."),
     text("secondaryLabel", "Second button text"),
     text("secondaryLink", "Second button link", "A page on the site, e.g. /pricing."),
     strings("ticks", "Ticks under the buttons", "Tick", "Short promises shown with green ticks."),

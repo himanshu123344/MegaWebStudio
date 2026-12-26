@@ -1,18 +1,20 @@
-import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import WhatsAppIcon from "./WhatsAppIcon";
+import ContactLink from "./ContactLink";
 
 export default function CtaBanner({
   title = "Have a Project in Mind?",
   desc = "Send us a short note about your goals. Within 24 hours you get a practical plan and a fixed price.",
   cta = "Plan My Project",
   href = "/contact",
+  service,
   whatsapp,
 }: {
   title?: string;
   desc?: string;
   cta?: string;
   href?: string;
+  service?: string; // pre-selected on the contact form
   whatsapp?: string | null;
 }) {
   return (
@@ -28,9 +30,9 @@ export default function CtaBanner({
               <p className="mt-4 text-slate-300 leading-relaxed">{desc}</p>
             </div>
             <div className="flex flex-wrap gap-3 shrink-0">
-              <Link href={href} className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-500 via-violet-500 to-fuchsia-500 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-fuchsia-900/30 hover:brightness-110 transition">
+              <ContactLink href={href} service={service} className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-500 via-violet-500 to-fuchsia-500 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-fuchsia-900/30 hover:brightness-110 transition">
                 {cta} <ArrowRight className="w-4 h-4" aria-hidden />
-              </Link>
+              </ContactLink>
               {whatsapp && (
                 <a
                   href={whatsapp}

@@ -1,10 +1,10 @@
 "use client";
 
-import { Suspense, useEffect, useRef, useState } from "react";
-import { useSearchParams } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 import { CheckCircle2, Loader2 } from "lucide-react";
 import { trackLead } from "@/lib/analytics";
 import { BUDGET_OPTIONS } from "@/lib/inquiries";
+import { takeService } from "@/lib/contact-preselect";
 import { TURNSTILE_SITE_KEY } from "@/lib/turnstile";
 
 const fieldCls =
@@ -89,26 +89,23 @@ type FormOptions = {
   askMessage?: boolean; // shows the message box even on a compact form
   askWebsite?: boolean; // adds a "Website URL" field (sent as the first line of the message; "website" is the honeypot)
   accent?: "brand" | "blue"; // submit button colour: the site gradient, or the home page blue
+  preselect?: boolean; // the /contact form: picks up a service chosen on a ContactLink, or from an old ?service= link
 };
 
-/** A link like /contact?service=Website%20Designing%20-%20Basic preselects that option. */
-function WithSearchParams(props: FormOptions) {
-  const service = useSearchParams().get("service")?.slice(0, 150) ?? "";
-  return <Form key={service} {...props} initialService={service} />;
+/** Reads a legacy ?service= (or ?plan= / ?package=) value, then removes it from the address bar. */
+function takeLegacyParam(): string {
+  const params = new URLSearchParams(window.location.search);
+  const keys = ["service", "plan", "package"].filter((k) => params.has(k));
+  if (keys.length === 0) return "";
+  const value = params.get(keys[0])?.slice(0, 150) ?? "";
+  keys.forEach((k) => params.delete(k));
+  const rest = params.toString();
+  window.history.replaceState(window.history.state, "", window.location.pathname + (rest ? `?${rest}` : "") + window.location.hash);
+  return value;
 }
 
-// The page is static; the query string is only known in the browser, so the plain form renders until it is read.
-export default function ContactForm(props: FormOptions) {
-  return (
-    <Suspense fallback={<Form {...props} initialService="" />}>
-      <WithSearchParams {...props} />
-    </Suspense>
-  );
-}
-
-function Form({
+export default function ContactForm({
   services,
-  initialService,
   compact = false,
   source = "Contact Page",
   title = "Request a Free Quote",
@@ -118,14 +115,14 @@ function Form({
   askWebsite = false,
   askMessage = false,
   accent = "brand",
-}: FormOptions & { initialService: string }) {
+  preselect = false,
+}: FormOptions) {
   const id = (field: string) => `${idPrefix}${field}`;
-  const options = initialService && !services.includes(initialService) ? [initialService, ...services] : services;
   const empty = {
     name: "",
     email: "",
     phone: "",
-    service: initialService,
+    service: "",
     budget: compact ? "" : BUDGET_OPTIONS[0],
     message: "",
     siteUrl: "",
@@ -133,6 +130,8 @@ function Form({
   };
 
   const [form, setForm] = useState(empty);
+  // A pre-selected service that is not in the list (e.g. "Project like LuxeCart") is added to the top of it.
+  const options = form.service && !services.includes(form.service) ? [form.service, ...services] : services;
   const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
   const [error, setError] = useState("");
   const [token, setToken] = useState("");
@@ -143,6 +142,16 @@ function Form({
   useEffect(() => {
     openedAt.current = Date.now();
   }, []);
+  useEffect(() => {
+    if (!preselect) return;
+    const legacy = takeLegacyParam();
+    const stored = takeService();
+    const service = legacy || stored;
+    if (!service) return;
+    // The page is static, so the choice is only known in the browser, after hydration: a one-time read.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setForm((f) => ({ ...f, service }));
+  }, [preselect]);
 
   const set = (key: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
     setForm((f) => ({ ...f, [key]: e.target.value }));

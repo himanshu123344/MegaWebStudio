@@ -50,7 +50,7 @@ export default async function CategoryPage({ params }: Props) {
   const [data] = toExplorerCategories([category]);
   const content = await getCategoryContent(category.slug);
   const seoDesc = CATEGORY_CONTENT[category.slug]?.seoDesc;
-  const contactHref = `/contact?service=${encodeURIComponent(category.title)}`;
+  const contactService = category.title;
 
   const faqs = content?.faqs ?? [];
   const url = `${SITE_URL}/services/${category.slug}`;
@@ -143,7 +143,7 @@ export default async function CategoryPage({ params }: Props) {
         title={content?.ctaTitle || `Need ${category.title}? Let's talk.`}
         desc={(content?.ctaDesc || "Tell us your goal and we will reply within 24 hours with a clear plan and a fixed quote. Call or WhatsApp {phone}.").replaceAll("{phone}", settings.contactPhone)}
         cta={content?.cta}
-        href={contactHref}
+        service={contactService}
         whatsapp={whatsappHref(settings.whatsappNumber)}
       />
     </>

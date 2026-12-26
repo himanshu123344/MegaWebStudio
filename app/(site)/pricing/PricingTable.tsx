@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
+import ContactLink from "@/app/components/ContactLink";
 import { Check, X, ArrowRight } from "lucide-react";
 import { useLiveOffer } from "@/app/components/useLiveOffer";
 import { offerDatesText, type Offer } from "@/lib/offer";
@@ -119,14 +119,14 @@ export default function PricingTable({ groups, offer }: { groups: PricingGroup[]
                 );
               })}
             </ul>
-            <Link
-              href={`/contact?service=${encodeURIComponent(plan.tier)}`}
+            <ContactLink
+              service={plan.tier}
               className={`mt-8 w-full py-3.5 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition ${
                 plan.popular ? "bg-gradient-to-r from-indigo-500 via-violet-500 to-fuchsia-500 text-white hover:brightness-110" : "bg-slate-900 text-white hover:bg-slate-800"
               }`}
             >
               Get a Quote <ArrowRight className="w-4 h-4" aria-hidden />
-            </Link>
+            </ContactLink>
           </div>
           );
         })}

@@ -18,7 +18,7 @@ export async function generateMetadata(): Promise<Metadata> {
   });
 }
 
-// Static page (served straight from the CDN). A ?service= preselect is read in the browser by ContactForm.
+// Static page (served straight from the CDN). A pre-selected service is read in the browser by ContactForm.
 export default async function ContactPage() {
   const [c, settings, categories] = await Promise.all([getContactContent(), getSiteSettings(), getCategories()]);
   const services = categories.flatMap((c) => c.services.map((s) => s.title));
@@ -92,7 +92,7 @@ export default async function ContactPage() {
 
           <div className="lg:col-span-7">
             <div className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-9 shadow-xl shadow-slate-200/60">
-              <ContactForm services={services} />
+              <ContactForm services={services} preselect />
             </div>
           </div>
         </div>

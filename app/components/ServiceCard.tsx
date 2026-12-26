@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ContactLink from "@/app/components/ContactLink";
 import { ArrowRight } from "lucide-react";
 import CardImage from "./CardImage";
 import { CategoryIcon } from "./icons";
@@ -40,9 +41,9 @@ export default function ServiceCard({ s }: { s: ServiceCardData }) {
         <Link href={href} className="inline-flex items-center gap-1 font-semibold text-violet-600 hover:text-violet-700" aria-label={`View ${s.title}`}>
           View Service <ArrowRight className="w-3.5 h-3.5" aria-hidden />
         </Link>
-        <Link href={`/contact?service=${encodeURIComponent(s.title)}`} className="font-medium text-slate-500 hover:text-slate-900">
+        <ContactLink service={s.title} className="font-medium text-slate-500 hover:text-slate-900">
           Get Quote
-        </Link>
+        </ContactLink>
       </div>
     </article>
   );

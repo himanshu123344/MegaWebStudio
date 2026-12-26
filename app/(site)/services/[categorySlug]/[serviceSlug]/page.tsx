@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { plainText } from "@/lib/seo";
 import { seoMetadata } from "@/lib/seo-override";
-import Link from "next/link";
+import ContactLink from "@/app/components/ContactLink";
 import { notFound } from "next/navigation";
 import { ArrowRight, CheckCircle2, Phone } from "lucide-react";
 import { prisma } from "@/lib/prisma";
@@ -88,7 +88,7 @@ export default async function ServicePage({ params }: Props) {
     : (categoryEdited?.process ?? CATEGORY_PROCESS[service.category.slug] ?? []).map((p, i) => ({ ...p, step: String(i + 1).padStart(2, "0") }));
   const [cat] = toExplorerCategories([service.category]);
   const related = cat.services.filter((s) => s.id !== service.id);
-  const contactHref = `/contact?service=${encodeURIComponent(title)}`;
+  const contactService = title;
 
   return (
     <>
@@ -140,9 +140,9 @@ export default async function ServicePage({ params }: Props) {
                 </p>
               ))}
               <div className="mt-8 flex flex-wrap gap-3.5">
-                <Link href={contactHref} className={btnLight}>
+                <ContactLink service={contactService} className={btnLight}>
                   {content.cta} <ArrowRight className="w-4 h-4" aria-hidden />
-                </Link>
+                </ContactLink>
                 <a href={`tel:${settings.contactPhone.replace(/[^\d+]/g, "")}`} className={btnGhostDark}>
                   <Phone className="w-4 h-4 text-violet-300" aria-hidden /> {settings.contactPhone}
                 </a>
@@ -244,7 +244,7 @@ export default async function ServicePage({ params }: Props) {
         title={content.ctaTitle || `Ready to Start Your ${title} Project?`}
         desc={(content.ctaDesc || "Tell us your goal and we will reply within 24 hours with a clear plan and a fixed quote. Call or WhatsApp {phone}.").replaceAll("{phone}", settings.contactPhone)}
         cta={content.cta}
-        href={contactHref}
+        service={contactService}
         whatsapp={whatsappHref(settings.whatsappNumber)}
       />
     </>

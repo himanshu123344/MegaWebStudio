@@ -3,6 +3,7 @@ import { seoMetadata } from "@/lib/seo-override";
 import { projectLinks } from "@/lib/related-links";
 import RelatedServices from "@/app/components/RelatedServices";
 import Link from "next/link";
+import ContactLink from "@/app/components/ContactLink";
 import { notFound } from "next/navigation";
 import { cache } from "react";
 import { ArrowRight, ExternalLink, Lightbulb } from "lucide-react";
@@ -183,9 +184,9 @@ export default async function ProjectPage({ params }: Props) {
                   Visit Live Site <ExternalLink className="w-4 h-4" aria-hidden />
                 </a>
               )}
-              <Link href={`/contact?service=${encodeURIComponent(`Project like ${project.title}`)}`} className={`${btnPrimary} w-full`}>
+              <ContactLink service={`Project like ${project.title}`} className={`${btnPrimary} w-full`}>
                 Request a Similar Project <ArrowRight className="w-4 h-4" aria-hidden />
-              </Link>
+              </ContactLink>
             </aside>
           </div>
         </div>
