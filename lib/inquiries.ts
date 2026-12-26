@@ -1,11 +1,15 @@
 export const INQUIRY_STATUSES = ["NEW", "CONTACTED", "QUALIFIED", "WON", "LOST"] as const;
 export type InquiryStatus = (typeof INQUIRY_STATUSES)[number];
 
+/**
+ * Budget choices on the contact form, named after the plans on /pricing. No amounts here: prices are shown only
+ * on the pricing page. Enquiries sent before this change keep the old text.
+ */
 export const BUDGET_OPTIONS = [
-  "Under ₹15,000",
-  "₹15,000 - ₹25,000 / $200 - $300",
-  "₹25,000 - ₹50,000 / $300 - $600",
-  "₹50,000 - ₹1,50,000 / $600 - $1,800",
-  "₹1,50,000+ / $1,800+",
   "Not sure yet",
+  "Starter plan",
+  "Business Website plan",
+  "eCommerce Website plan",
+  "Monthly SEO or ads plan",
+  "Custom project (app, CRM or larger build)",
 ];

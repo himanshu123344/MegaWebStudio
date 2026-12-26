@@ -120,7 +120,7 @@ function Form({
     email: "",
     phone: "",
     service: initialService,
-    budget: compact ? "" : BUDGET_OPTIONS[2],
+    budget: compact ? "" : BUDGET_OPTIONS[0],
     message: "",
     website: "", // honeypot
   };
@@ -261,7 +261,7 @@ function Form({
       {!compact && (
       <div>
         <label htmlFor={id("budget")} className={labelCls}>
-          Budget <span className="font-normal text-slate-400">(optional)</span>
+          Budget or plan <span className="font-normal text-slate-400">(optional)</span>
         </label>
         <select id={id("budget")} value={form.budget} onChange={set("budget")} className={fieldCls}>
           {BUDGET_OPTIONS.map((b) => (

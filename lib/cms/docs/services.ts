@@ -149,7 +149,7 @@ export const INDUSTRY_FIELDS: Field[] = [
   strings("benefits", "Benefits", "Benefit", "The ticked list in the side box."),
   FAQ_FIELD,
   text("ctaTitle", "Bottom box heading"),
-  area("ctaDesc", "Bottom box text", "{phone} is replaced with your phone number from Settings. {price:Starter} (or any plan name) shows that plan's price from the pricing page.", 2),
+  area("ctaDesc", "Bottom box text", "{phone} is replaced with your phone number from Settings. Prices are shown only on the pricing page, so link to it instead of typing an amount.", 2),
 ];
 
 export async function getIndustryContent(slug: string) {

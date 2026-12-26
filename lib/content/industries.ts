@@ -45,7 +45,7 @@ export const INDUSTRY_PAGES: IndustryPage[] = [
       },
       {
         heading: "Aesthetic clinic website cost in India",
-        body: "Most clinic websites fit one of two plans on our [pricing page](/pricing): **Starter** from {price:Starter}, a simple 5-page website, or **Business Website** from {price:Business Website}, a 6 to 8 page website with custom design, made for service businesses and clinics. These are starting prices.\n\nA live booking calendar, online payments or patient login are quoted separately. After a free review of your needs, you get a fixed quote in writing before any work starts. The cost mainly depends on:",
+        body: "Most clinic websites fit one of two plans on our [pricing page](/pricing): **Starter**, a simple 5-page website, or **Business Website**, a 6 to 8 page website with custom design, made for service businesses and clinics. The starting price of each plan is on that page.\n\nA live booking calendar, online payments or patient login are quoted separately. After a free review of your needs, you get a fixed quote in writing before any work starts. The cost mainly depends on:",
         items: [
           { title: "Number of pages", desc: "Each treatment, doctor or location page adds design and writing work." },
           { title: "Design", desc: "A layout made for your brand takes longer than adapting a ready structure." },
@@ -90,7 +90,7 @@ export const INDUSTRY_PAGES: IndustryPage[] = [
       {
         question: "How much does an aesthetic clinic website cost in India?",
         answer:
-          "A clinic website starts from {price:Starter} for a simple 5-page site and from {price:Business Website} for a 6 to 8 page website with custom design. A live booking calendar, online payments or patient login are quoted separately. See our [pricing page](/pricing) for what each plan includes.",
+          "Most clinic websites fit the Starter plan, a simple 5-page site, or the Business Website plan, a 6 to 8 page website with custom design. Our [pricing page](/pricing) shows the starting price and what each plan includes. A live booking calendar, online payments or patient login are quoted separately.",
       },
       {
         question: "How long does a clinic website take?",
@@ -166,7 +166,7 @@ export const INDUSTRY_PAGES: IndustryPage[] = [
       },
       {
         heading: "Real estate website cost in India",
-        body: "Most project and agent websites fit one of two plans on our [pricing page](/pricing): **Starter** from {price:Starter}, a simple 5-page website, or **Business Website** from {price:Business Website}, a 6 to 8 page website with custom design, which suits a builder with a few projects. A property listing website with search, filters or user accounts needs a custom quote. These are starting prices.\n\nAfter a free review of your needs, you get a fixed quote in writing before any work starts. The cost mainly depends on:",
+        body: "Most project and agent websites fit one of two plans on our [pricing page](/pricing): **Starter**, a simple 5-page website, or **Business Website**, a 6 to 8 page website with custom design, which suits a builder with a few projects. The starting price of each plan is on that page. A property listing website with search, filters or user accounts needs a custom quote.\n\nAfter a free review of your needs, you get a fixed quote in writing before any work starts. The cost mainly depends on:",
         items: [
           { title: "Number of projects and pages", desc: "Each project, unit type or location page adds design and content work." },
           { title: "Design", desc: "A layout made for your brand takes longer than adapting a ready structure." },
@@ -211,7 +211,7 @@ export const INDUSTRY_PAGES: IndustryPage[] = [
       {
         question: "How much does a real estate website cost in India?",
         answer:
-          "A project or agent website starts from {price:Starter} for a simple 5-page site and from {price:Business Website} for a 6 to 8 page website with custom design. A property listing website with search, filters or user accounts needs a custom quote. See our [pricing page](/pricing) for what each plan includes.",
+          "Most project and agent websites fit the Starter plan, a simple 5-page site, or the Business Website plan, a 6 to 8 page website with custom design. Our [pricing page](/pricing) shows the starting price and what each plan includes. A property listing website with search, filters or user accounts needs a custom quote.",
       },
       {
         question: "How long does a real estate website take?",

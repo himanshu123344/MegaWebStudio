@@ -7,7 +7,6 @@ import { seoMetadata } from "@/lib/seo-override";
 import { BUSINESS_ID, getSiteSettings, SITE_URL, whatsappHref } from "@/lib/site";
 import { INDUSTRY_PAGES } from "@/lib/content/industries";
 import { getIndustryContent } from "@/lib/cms/docs/services";
-import { fillPrices, planPrices } from "@/lib/price-tokens";
 import Breadcrumbs from "@/app/components/Breadcrumbs";
 import JsonLd from "@/app/components/JsonLd";
 import { SERVICE_AREAS } from "@/lib/business-schema";
@@ -39,10 +38,9 @@ export default async function IndustryLandingPage({ params }: Props) {
   const { slug } = await params;
   const base = getPage(slug);
   if (!base) notFound();
-  const [edited, settings, prices] = await Promise.all([getIndustryContent(slug), getSiteSettings(), planPrices()]);
+  const [edited, settings] = await Promise.all([getIndustryContent(slug), getSiteSettings()]);
   // Text edited in Admin → Content wins; SEO title and description stay with the SEO tab.
-  // {price:Plan} tokens in the text become the current prices from the pricing page.
-  const page = fillPrices(edited ? { ...base, ...edited } : base, prices);
+  const page = edited ? { ...base, ...edited } : base;
   const path = `/industries/${slug}`;
   const contactHref = `/contact?service=${encodeURIComponent(page.title)}`;
 

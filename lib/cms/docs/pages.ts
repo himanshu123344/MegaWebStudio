@@ -153,7 +153,7 @@ export const PRICING_DEFAULTS = {
   hero: {
     kicker: "Pricing",
     title: "Website Design Price in India, Clear and Upfront",
-    intro: `Our website design price in India starts from ${planPrice("Starter")} for a 5-page site, ${planPrice("Business Website")} for a business website and ${planPrice("eCommerce Website")} for an online store. You will also find prices for apps, branding, SEO and ads. These are starting prices, and you always get a fixed written quote before work begins.`,
+    intro: `Our website design price in India starts from ${planPrice("Starter")} for a 5-page site, ${planPrice("Business Website")} for a business website and ${planPrice("eCommerce Website")} for an online store. You will also find prices for apps, SEO and ads. These are starting prices, and you always get a fixed written quote before work begins.`,
   },
   groups: PRICING_PLANS.map(({ category, plans }) => ({
     category,

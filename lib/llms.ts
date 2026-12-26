@@ -1,4 +1,4 @@
-import { includedFeatures, priceText } from "./pricing";
+import { includedFeatures } from "./pricing";
 import { getHomeContent } from "./cms/docs/home";
 import { getPricingContent } from "./cms/docs/pages";
 import { CATEGORY_CONTENT, SERVICE_CONTENT, type ContentSection } from "./content/services";
@@ -41,7 +41,9 @@ function intro({ settings }: Data) {
 - Portfolio pieces marked "concept" are sample designs, not client projects.`;
 }
 
-const priceLines = ({ plans }: Data) => plans.map((p) => `- ${p.category}, ${p.tier}: ${priceText(p.inr, p.usd)}. ${p.desc}`).join("\n");
+// Plan names only: amounts are shown on the pricing page and nowhere else, this file included.
+const PRICES_NOTE = `Prices are listed only on the [pricing page](${SITE_URL}/pricing). Every project gets a fixed written quote before work begins.`;
+const planLines = ({ plans }: Data) => plans.map((p) => `- ${p.category}, ${p.tier}: ${p.desc}`).join("\n");
 
 /** Short index: what the site is and where to find each topic. */
 export async function llmsIndex() {
@@ -60,16 +62,18 @@ export async function llmsIndex() {
 
 ${[
   link("Services", "/services", "Every service in one place"),
-  link("Pricing", "/pricing", "Starting prices in INR and USD, and what each plan includes"),
+  link("Pricing", "/pricing", "Plans, starting prices and what each plan includes"),
   link("Portfolio", "/portfolio", "Project and concept designs"),
   link("About", "/about", "Who does the work and how"),
   link("Contact", "/contact", "Quote form, phone, WhatsApp and email"),
-  link("Full site content in one file", "/llms-full.txt", "Service details, prices, questions and articles as Markdown"),
+  link("Full site content in one file", "/llms-full.txt", "Service details, plans, questions and articles as Markdown"),
 ].join("\n")}
 
-## Starting prices
+## Plans
 
-${priceLines(d)}
+${PRICES_NOTE}
+
+${planLines(d)}
 
 ${services}
 
@@ -121,7 +125,7 @@ export async function llmsFull() {
     .join("\n\n");
 
   const plans = d.plans
-    .map((p) => `### ${p.category}: ${p.tier}\n\nPrice: ${priceText(p.inr, p.usd)}. ${p.desc}\n\n${includedFeatures(p.features).map((f) => `- ${f}`).join("\n")}`)
+    .map((p) => `### ${p.category}: ${p.tier}\n\n${p.desc}\n\n${includedFeatures(p.features).map((f) => `- ${f}`).join("\n")}`)
     .join("\n\n");
 
   // Article headings become level 4 so they sit under the article title.
@@ -133,9 +137,9 @@ export async function llmsFull() {
 
   return absolute(`${intro(d)}
 
-## Prices
+## Plans
 
-These are starting prices. The final quote depends on the scope.
+${PRICES_NOTE}
 
 ${plans}
 

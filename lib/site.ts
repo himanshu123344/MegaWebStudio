@@ -49,7 +49,7 @@ export const DEFAULT_SETTINGS: SiteSettingsData = {
 
 /** True when text names an amount of money. Prices are shown only on the pricing page. */
 export function hasPrice(text: string) {
-  return /[₹$€£]|\bRs\.?\s*\d|\bINR\b|\bUSD\b/i.test(text);
+  return /[₹$€£]|\bRs\.?\s*\d|\bINR\b|\bUSD\b|\{price:/i.test(text);
 }
 
 /** Drop placeholder links such as "https://facebook.com" that point at no actual profile. */
