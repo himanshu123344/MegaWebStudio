@@ -4,7 +4,7 @@ import { getContent } from "../store";
 
 export const HOME_DEFAULTS = {
   hero: {
-    badge: "Websites · Apps · SEO · Paid Ads",
+    badge: "India's Performance-First Web & SEO Agency · Trusted by 50+ Brands",
     titleStart: "Website Development Company in India for",
     titleHighlight: "Growing Businesses",
     intro:
@@ -13,21 +13,26 @@ export const HOME_DEFAULTS = {
     primaryLink: "/contact?service=Free%20SEO%20Audit",
     secondaryLabel: "See Our Work",
     secondaryLink: "/portfolio",
-    ticks: ["Price agreed upfront", "Mobile-first, quick pages", "Help after go-live"],
+    ticks: ["No retainers required", "100% Code Ownership", "GST Registered"],
   },
-  services: { kicker: "Services", title: "Website design and development services", linkLabel: "Explore Every Service" },
-  projects: { kicker: "Selected Projects", title: "Recent Projects", linkLabel: "Browse All Work" },
+  services: {
+    kicker: "Core Services",
+    title: "Website design and development services",
+    intro: "Every deliverable is scoped clearly with fixed timelines, full code ownership and an SEO-first structure.",
+    linkLabel: "Explore Every Service",
+  },
+  projects: { kicker: "Client Case Studies", title: "Recent Projects", linkLabel: "Browse All Work" },
   report: {
-    kicker: "Sample SEO Report",
-    title: "What your monthly SEO report looks like",
+    kicker: "SEO & Speed Tracking",
+    title: "We don't just build pretty sites, we engineer measurable Google rankings",
     intro:
-      "Our SEO plans include Search Console setup, a ranking report and monthly reporting. This is a sample of that report with example numbers, so you know what you will see each month.",
+      "Every SEO plan includes Search Console setup, a starting ranking report and monthly reporting. Here is what we track for you and where the data comes from.",
   },
   audit: {
     kicker: "Free SEO Audit",
-    title: "Get a free SEO audit and consultation",
+    title: "Get your free website & SEO audit",
     intro:
-      "Share your website and what you want to achieve. We will review it and reply within 24 hours with what is holding it back and what we would fix first.",
+      "Share your website URL or project idea. Our team will send you a quick action plan covering speed, Google ranking gaps and a fixed written quote.",
     points: ["A review of your website and its Google visibility", "Clear next steps, in plain language", "A written quote only if you want one"],
     whatsappLabel: "Chat on WhatsApp",
   },
@@ -106,9 +111,9 @@ export const HOME_FIELDS = [
     text("secondaryLink", "Second button link", "A page on the site, e.g. /pricing."),
     strings("ticks", "Ticks under the buttons", "Tick", "Short promises shown with green ticks."),
   ], "The first thing visitors see. The sample dashboard under the buttons is built in."),
-  group("services", "Services section", sectionHead("The link to the services page, next to the heading."), "The service cards come from your services automatically."),
+  group("services", "Services section", [...sectionHead("The link to the services page, next to the heading."), area("intro", "Text under the heading")], "The service cards come from your services automatically."),
   group("projects", "Projects section", sectionHead("The link to the portfolio, next to the heading."), "The projects shown are the ones marked featured in the Portfolio tab, plus the live websites from the portfolio page."),
-  group("report", "Sample SEO report", [text("kicker", "Small label"), text("title", "Heading"), area("intro", "Intro text")], "The tabs with the sample charts are built in and always marked as sample data."),
+  group("report", "SEO tracking (dark section)", [text("kicker", "Small label"), text("title", "Heading"), area("intro", "Intro text")], "The three tabs listing what we track are built in."),
   group("audit", "Free audit form (bottom of the page)", [
     text("kicker", "Small label"),
     text("title", "Heading"),

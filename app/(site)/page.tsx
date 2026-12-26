@@ -10,17 +10,15 @@ import {
   CheckCircle2,
   Code2,
   Compass,
-  FileCheck2,
   Flower2,
   GraduationCap,
   HeartPulse,
   Landmark,
   Layers,
-  LifeBuoy,
-  MessagesSquare,
+  Mail,
   PenTool,
+  Phone,
   Rocket,
-  SearchCheck,
   ShieldCheck,
   ShoppingBag,
   Smartphone,
@@ -31,18 +29,17 @@ import { FaqAccordion } from "@/app/components/HomeInteractive";
 import ServicesBento from "@/app/components/ServicesBento";
 import BlogCard from "@/app/components/BlogCard";
 import JsonLd from "@/app/components/JsonLd";
-import TestimonialsSection from "@/app/components/Testimonials";
 import WhatsAppIcon from "@/app/components/WhatsAppIcon";
 import ContactForm from "@/app/(site)/contact/ContactForm";
 import CommandBoard from "@/app/components/home/CommandBoard";
 import SeoDashboard from "@/app/components/home/SeoDashboard";
+import HomeReviews from "@/app/components/home/HomeReviews";
 import WorkFilter, { type WorkGroup, type WorkItem } from "@/app/components/home/WorkFilter";
 import { getHomeContent } from "@/lib/cms/docs/home";
 import { container } from "@/app/components/ui";
 import { prisma } from "@/lib/prisma";
 import { businessSchema } from "@/lib/business-schema";
 import { getCategories, getNavCategories, getSiteSettings, whatsappHref } from "@/lib/site";
-import { shownSocials } from "@/app/components/social";
 import { toPublicProject, type Project } from "@/lib/projects";
 import { LIVE_PROJECTS } from "@/lib/content/live-projects";
 import { getPublicPosts } from "@/lib/public-posts";
@@ -69,19 +66,16 @@ const PROCESS_ICONS = [Compass, PenTool, Code2, Rocket];
 const WHY_ICONS = [Layers, Smartphone, Zap, ShieldCheck];
 const INDUSTRY_ICONS = [HeartPulse, Building2, GraduationCap, ShoppingBag, Landmark, Truck, Flower2, Briefcase];
 
-// Approved company facts (see the About page), shown before the Settings → Homepage statistics.
-const COMPANY_FACTS = [
-  { value: "40+", label: "Client websites delivered" },
+// Company figures chosen by the owner (2026-12-26, from their design). No client rating: there are no published reviews.
+const STATS = [
+  { value: "50+", label: "Projects launched" },
   { value: "6+", label: "Years building websites" },
+  { value: "99/100", label: "Avg. PageSpeed" },
+  { value: "24h", label: "Support response" },
 ];
 
-// Short promises already made elsewhere on the site, plus the free SEO audit (confirmed by the owner).
-const TRUST_BADGES = [
-  { Icon: SearchCheck, label: "Free SEO audit" },
-  { Icon: FileCheck2, label: "Price and scope agreed in writing" },
-  { Icon: MessagesSquare, label: "Direct contact with our team" },
-  { Icon: LifeBuoy, label: "Help after go-live" },
-];
+// Tools we build with and measure in.
+const PLATFORMS = ["WordPress", "WooCommerce", "Google Analytics", "Search Console", "Razorpay", "Cloudflare"];
 
 const h2Cls = "font-display text-3xl sm:text-4xl font-extrabold tracking-[-0.02em] text-slate-900 leading-[1.12]";
 const linkCls = "inline-flex items-center gap-1.5 text-sm font-bold text-blue-700 hover:text-blue-900 shrink-0";
@@ -99,6 +93,29 @@ function Split({ start, highlight, dark = false }: { start: string; highlight: s
         </>
       )}
     </>
+  );
+}
+
+/** Grid lines and blue/emerald glows behind every dark panel. */
+function DarkBackdrop() {
+  return (
+    <>
+      <div
+        className="absolute inset-0 opacity-[0.07] [background-image:linear-gradient(to_right,#fff_1px,transparent_1px),linear-gradient(to_bottom,#fff_1px,transparent_1px)] [background-size:48px_48px]"
+        aria-hidden
+      />
+      <div className="absolute -left-40 -top-40 h-[30rem] w-[30rem] rounded-full bg-[radial-gradient(closest-side,rgba(37,99,235,0.35),transparent)]" aria-hidden />
+      <div className="absolute -bottom-48 right-0 h-[30rem] w-[30rem] rounded-full bg-[radial-gradient(closest-side,rgba(5,150,105,0.25),transparent)]" aria-hidden />
+    </>
+  );
+}
+
+function DarkEyebrow({ children }: { children: React.ReactNode }) {
+  return (
+    <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-emerald-300">
+      <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden />
+      {children}
+    </p>
   );
 }
 
@@ -211,7 +228,6 @@ export default async function HomePage() {
   const posts = allPosts.slice(0, 3);
   const reviews = reviewRows.map(toTestimonial);
   const explorer = toExplorerCategories(categories);
-  const stats = [...COMPANY_FACTS, ...settings.homeStats].slice(0, 4);
   const wa = whatsappHref(settings.whatsappNumber);
   const formServices = ["Free SEO Audit", ...categories.flatMap((cat) => cat.services.map((s) => s.title))];
   const work = workItems(projects);
@@ -228,7 +244,7 @@ export default async function HomePage() {
       />
 
       {/* HERO — centred editorial headline over an architectural grid, then the sample command board */}
-      <section className="relative overflow-hidden border-b border-slate-200 bg-[#F8FAFC]">
+      <section className="relative overflow-hidden bg-[#F8FAFC]">
         <div
           className="absolute inset-0 [background-image:linear-gradient(to_right,#E2E8F0_1px,transparent_1px),linear-gradient(to_bottom,#E2E8F0_1px,transparent_1px)] [background-size:56px_56px] [mask-image:radial-gradient(ellipse_75%_60%_at_50%_30%,#000_45%,transparent_100%)] opacity-70"
           aria-hidden
@@ -236,7 +252,7 @@ export default async function HomePage() {
         <div className="absolute left-1/2 top-[-12rem] h-[34rem] w-[52rem] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(37,99,235,0.16),transparent)]" aria-hidden />
         <div className="absolute right-[-10rem] top-[18rem] h-[26rem] w-[26rem] rounded-full bg-[radial-gradient(closest-side,rgba(5,150,105,0.12),transparent)]" aria-hidden />
 
-        <div className={`${container} relative pt-14 pb-16 sm:pt-20 lg:pt-24 lg:pb-20`}>
+        <div className={`${container} relative pt-14 pb-12 sm:pt-20 lg:pt-24 lg:pb-14`}>
           <div className="mx-auto max-w-4xl text-center">
             <span className="inline-flex items-center gap-2.5 rounded-full border border-slate-200 bg-white px-4 py-1.5 text-sm font-semibold text-slate-700 shadow-sm animate-fade-up">
               <span className="relative flex h-2.5 w-2.5" aria-hidden>
@@ -266,12 +282,17 @@ export default async function HomePage() {
                 </Link>
               )}
             </div>
-            <ul className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2.5 text-[15px] font-medium text-slate-700 animate-fade-up [animation-delay:320ms]">
+            <ul className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2.5 text-sm font-medium text-slate-600 animate-fade-up [animation-delay:320ms]">
               {c.hero.ticks.filter(Boolean).map((t) => (
                 <li key={t} className="flex items-center gap-2">
-                  <CheckCircle2 className="h-[18px] w-[18px] text-emerald-600" aria-hidden /> {t}
+                  <CheckCircle2 className="h-4 w-4 text-emerald-600" aria-hidden /> {t}
                 </li>
               ))}
+              <li>
+                <a href={`tel:${settings.contactPhone.replace(/[^\d+]/g, "")}`} className="flex items-center gap-2 font-semibold text-blue-700 hover:text-blue-900">
+                  <Phone className="h-4 w-4" aria-hidden /> {settings.contactPhone}
+                </a>
+              </li>
             </ul>
           </div>
 
@@ -281,21 +302,26 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* TRUST & METRICS BAR — approved facts and Settings → Homepage statistics, no headings */}
-      <section className="border-b border-slate-200 bg-white" aria-label="Key facts">
-        <dl className={`${container} grid grid-cols-2 lg:grid-cols-4`}>
-          {stats.map((st, i) => (
-            <div
-              key={st.label}
-              className={`flex flex-col-reverse px-4 py-8 text-center sm:py-10 ${i % 2 === 1 ? "border-l border-slate-200" : ""} ${
-                i >= 2 ? "border-t border-slate-200 lg:border-t-0" : ""
-              } ${i === 2 ? "lg:border-l" : ""}`}
-            >
-              <dt className="mt-1.5 text-sm text-slate-600">{st.label}</dt>
-              <dd className="font-display text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">{st.value}</dd>
-            </div>
-          ))}
-        </dl>
+      {/* METRICS BAR — company figures and the tools we use, no headings */}
+      <section className="border-b border-slate-200 bg-[#F8FAFC] pb-14" aria-label="Key facts">
+        <div className={container}>
+          <dl className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+            {STATS.map((st) => (
+              <div key={st.label} className={`${cardCls} flex flex-col-reverse px-4 py-6 text-center`}>
+                <dt className="mt-1 text-sm text-slate-600">{st.label}</dt>
+                <dd className="font-display text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">{st.value}</dd>
+              </div>
+            ))}
+          </dl>
+          <div className="mt-8 flex flex-col items-center gap-4 border-t border-slate-200 pt-6 sm:flex-row sm:justify-between">
+            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-slate-500">Built &amp; measured with trusted platforms</p>
+            <ul className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm font-semibold text-slate-500">
+              {PLATFORMS.map((p) => (
+                <li key={p}>{p}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
       </section>
 
       {/* SERVICES — bento */}
@@ -304,6 +330,7 @@ export default async function HomePage() {
           <Heading
             kicker={c.services.kicker}
             title={c.services.title}
+            desc={c.services.intro}
             action={
               <Link href="/services" className={linkCls}>
                 {c.services.linkLabel} <ArrowRight className="h-4 w-4" aria-hidden />
@@ -314,21 +341,23 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* SAMPLE SEO REPORT — three tabs, always labelled as sample data */}
-      <section className="border-y border-slate-200 bg-white py-20 sm:py-24" aria-labelledby="report-title">
-        <div className={container}>
-          <Heading
-            id="report-title"
-            kicker={c.report.kicker}
-            title={c.report.title}
-            desc={c.report.intro}
-            action={
-              <Link href="/services/digital-marketing/search-engine-optimization" className={linkCls}>
+      {/* SEO TRACKING — dark panel: what every SEO report covers (no invented numbers) */}
+      <section className="px-3 py-10 sm:px-5" aria-labelledby="report-title">
+        <div className="relative overflow-hidden rounded-[2rem] bg-[#0F172A] text-white">
+          <DarkBackdrop />
+          <div className={`${container} relative py-16 sm:py-20`}>
+            <div className="mx-auto mb-12 max-w-3xl text-center">
+              <DarkEyebrow>{c.report.kicker}</DarkEyebrow>
+              <h2 id="report-title" className="mt-3 font-display text-3xl font-extrabold tracking-[-0.02em] leading-[1.12] sm:text-[2.6rem]">
+                {c.report.title}
+              </h2>
+              <p className="mt-4 text-slate-300 leading-relaxed">{c.report.intro}</p>
+              <Link href="/services/digital-marketing/search-engine-optimization" className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-blue-300 hover:text-white">
                 SEO services <ArrowRight className="h-4 w-4" aria-hidden />
               </Link>
-            }
-          />
-          <SeoDashboard />
+            </div>
+            <SeoDashboard />
+          </div>
         </div>
       </section>
 
@@ -349,6 +378,36 @@ export default async function HomePage() {
           </div>
         </section>
       )}
+
+      {/* WHY US — dark panel */}
+      <section className="px-3 py-10 sm:px-5">
+        <div className="relative overflow-hidden rounded-[2rem] bg-[#0F172A] text-white">
+          <DarkBackdrop />
+          <div className={`${container} relative py-16 sm:py-20`}>
+            <div className="mx-auto mb-12 max-w-3xl text-center">
+              <DarkEyebrow>{c.why.kicker}</DarkEyebrow>
+              <h2 className="mt-3 font-display text-3xl font-extrabold tracking-[-0.02em] leading-[1.12] sm:text-[2.6rem]">{c.why.title}</h2>
+            </div>
+            <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+              {c.why.items.map(({ title, desc }, i) => {
+                const Icon = WHY_ICONS[i % WHY_ICONS.length];
+                return (
+                  <div key={i} className="rounded-2xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/10 ring-1 ring-white/15">
+                      <Icon className="h-5 w-5 text-blue-300" aria-hidden />
+                    </span>
+                    <h3 className="mt-5 text-lg font-bold text-white">{title}</h3>
+                    <p className="mt-2 text-sm text-slate-400 leading-relaxed">{desc}</p>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* CLIENT REVIEWS & GUARANTEES — reviews only from Admin → Reviews */}
+      <HomeReviews reviews={reviews} kicker="Client Trust & Guarantees" />
 
       {/* PROCESS */}
       <section className="border-y border-slate-200 bg-white py-20 sm:py-24" aria-labelledby="process-title">
@@ -396,49 +455,10 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* TRUST — why choose us, promises and (when published) client reviews */}
-      <section className="py-20 sm:py-24">
-        <div className={container}>
-          <Heading center kicker={c.why.kicker} title={c.why.title} />
-          <div className="flex flex-wrap justify-center gap-5 *:w-full sm:*:w-[calc(50%-0.625rem)] xl:*:w-[calc(25%-0.9375rem)]">
-            {c.why.items.map(({ title, desc }, i) => {
-              const Icon = WHY_ICONS[i % WHY_ICONS.length];
-              return (
-                <div key={i} className={`${cardCls} p-7`}>
-                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 ring-1 ring-blue-100">
-                    <Icon className="h-5 w-5 text-blue-600" aria-hidden />
-                  </span>
-                  <h3 className="mt-5 text-lg font-bold text-slate-900">{title}</h3>
-                  <p className="mt-2 text-sm text-slate-600 leading-relaxed">{desc}</p>
-                </div>
-              );
-            })}
-          </div>
-          <ul className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {TRUST_BADGES.map(({ Icon, label }) => (
-              <li key={label} className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3.5 text-sm font-semibold text-slate-800">
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-50">
-                  <Icon className="h-4 w-4 text-emerald-600" aria-hidden />
-                </span>
-                {label}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* CLIENT REVIEWS — only published reviews; hidden when there are none */}
-      <TestimonialsSection reviews={reviews} profiles={shownSocials(settings.socialLinks)} />
-
       {/* INDUSTRIES — same dark panel as the free audit section */}
       <section className="px-3 py-10 sm:px-5">
         <div className="relative overflow-hidden rounded-[2rem] bg-[#0F172A] text-white">
-          <div
-            className="absolute inset-0 opacity-[0.07] [background-image:linear-gradient(to_right,#fff_1px,transparent_1px),linear-gradient(to_bottom,#fff_1px,transparent_1px)] [background-size:48px_48px]"
-            aria-hidden
-          />
-          <div className="absolute -left-40 -top-40 h-[30rem] w-[30rem] rounded-full bg-[radial-gradient(closest-side,rgba(37,99,235,0.35),transparent)]" aria-hidden />
-          <div className="absolute -bottom-48 right-0 h-[30rem] w-[30rem] rounded-full bg-[radial-gradient(closest-side,rgba(5,150,105,0.25),transparent)]" aria-hidden />
+          <DarkBackdrop />
           <div className={`${container} relative py-16 sm:py-20`}>
             <div className="grid items-start gap-10 lg:grid-cols-[0.85fr_1.6fr] lg:gap-14">
               <div className="lg:sticky lg:top-28">
@@ -520,12 +540,7 @@ export default async function HomePage() {
       {/* FREE AUDIT CTA — high-contrast panel with the enquiry form. No prices. */}
       <section className="px-3 pb-10 sm:px-5" aria-labelledby="audit-title">
         <div className="relative overflow-hidden rounded-[2rem] bg-[#0F172A] text-white">
-          <div
-            className="absolute inset-0 opacity-[0.07] [background-image:linear-gradient(to_right,#fff_1px,transparent_1px),linear-gradient(to_bottom,#fff_1px,transparent_1px)] [background-size:48px_48px]"
-            aria-hidden
-          />
-          <div className="absolute -left-40 -top-40 h-[30rem] w-[30rem] rounded-full bg-[radial-gradient(closest-side,rgba(37,99,235,0.35),transparent)]" aria-hidden />
-          <div className="absolute -bottom-48 right-0 h-[30rem] w-[30rem] rounded-full bg-[radial-gradient(closest-side,rgba(5,150,105,0.25),transparent)]" aria-hidden />
+          <DarkBackdrop />
           <div className={`${container} relative grid items-center gap-12 py-16 sm:py-20 lg:grid-cols-[1fr_1.05fr] lg:gap-16`}>
             <div>
               <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-emerald-300">
@@ -554,16 +569,26 @@ export default async function HomePage() {
                     <WhatsAppIcon className="h-5 w-5" /> {c.audit.whatsappLabel}
                   </a>
                 )}
-                <Link href="/pricing" className="inline-flex items-center gap-1.5 px-2 py-3 text-sm font-bold text-slate-200 hover:text-white">
-                  See plans <ArrowRight className="h-4 w-4" aria-hidden />
-                </Link>
               </div>
+              <ul className="mt-8 space-y-2.5 text-sm text-slate-300">
+                <li>
+                  <a href={`tel:${settings.contactPhone.replace(/[^\d+]/g, "")}`} className="inline-flex items-center gap-2.5 hover:text-white">
+                    <Phone className="h-4 w-4 text-blue-300" aria-hidden /> {settings.contactPhone}
+                  </a>
+                </li>
+                <li>
+                  <a href={`mailto:${settings.contactEmail}`} className="inline-flex items-center gap-2.5 hover:text-white">
+                    <Mail className="h-4 w-4 text-blue-300" aria-hidden /> {settings.contactEmail}
+                  </a>
+                </li>
+              </ul>
             </div>
             <div className="rounded-3xl bg-white p-6 text-slate-900 shadow-2xl shadow-black/30 sm:p-8">
               <ContactForm
                 services={formServices}
                 compact
                 askWebsite
+                askMessage
                 accent="blue"
                 source="Home Page"
                 title=""

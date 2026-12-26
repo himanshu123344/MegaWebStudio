@@ -1,23 +1,20 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
-import CardImage from "./CardImage";
+import { ArrowUpRight, Code2, Megaphone, MonitorSmartphone, Palette, Smartphone, Sparkles } from "lucide-react";
 import type { ExplorerCategory } from "./ServicesExplorer";
 
 /**
- * Homepage services overview: one photo tile per category in a bento layout.
- * Desktop (5 categories, in order 1–5):
- *   [ 1 (tall) ][ 2 ][ 3 ]
- *   [ 1 (tall) ][ 5 (tall) ]
- *   [    4     ][ 5 (tall) ]
+ * Homepage services overview: one white card per category. The category title is the H3 and two or three of its
+ * services are H4 links under it; the rest stay as small pills. The outcome line names the goal of the service,
+ * not a measured result.
  */
-const LAYOUT = [
-  "min-h-[420px] lg:col-start-1 lg:row-start-1 lg:col-span-6 lg:row-span-2",
-  "min-h-[260px] lg:col-start-7 lg:row-start-1 lg:col-span-3",
-  "min-h-[260px] lg:col-start-10 lg:row-start-1 lg:col-span-3",
-  "min-h-[260px] lg:col-start-1 lg:row-start-3 lg:col-span-6",
-  "min-h-[420px] lg:col-start-7 lg:row-start-2 lg:col-span-6 lg:row-span-2",
-];
-const BIG = new Set([0, 4]);
+
+const META: Record<string, { Icon: typeof Code2; outcome: string }> = {
+  "website-designing": { Icon: MonitorSmartphone, outcome: "More qualified leads" },
+  "website-development": { Icon: Code2, outcome: "Effortless management" },
+  "graphics-designing": { Icon: Palette, outcome: "One consistent brand" },
+  "mobile-app-development": { Icon: Smartphone, outcome: "Seamless mobile reach" },
+  "digital-marketing": { Icon: Megaphone, outcome: "Higher Google visibility" },
+};
 
 /**
  * The services shown as H4 sub-headings under each card, in this order (at most 3). The rest stay as pills.
@@ -43,84 +40,75 @@ function splitServices(c: ExplorerCategory) {
 
 export default function ServicesBento({ categories }: { categories: ExplorerCategory[] }) {
   return (
-    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-12 lg:auto-rows-[minmax(240px,auto)]">
-      {categories.map((c, i) => {
-        const cover = c.services.find((s) => s.image)?.image ?? null;
-        const big = BIG.has(i);
-        const num = String(i + 1).padStart(2, "0");
+    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {categories.map((c) => {
         const { featured, rest } = splitServices(c);
+        const { Icon, outcome } = META[c.slug] ?? { Icon: Sparkles, outcome: "Built around your goals" };
         return (
           <article
             key={c.id}
-            className={`group relative overflow-hidden rounded-3xl bg-slate-900 text-white shadow-lg shadow-slate-900/10 ${
-              LAYOUT[i] ?? "lg:col-span-4 min-h-[260px]"
-            } ${big ? "sm:col-span-2" : ""}`}
+            className="group flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-[0_20px_40px_-24px_rgba(37,99,235,0.35)] sm:p-7"
           >
-            {cover && (
-              <CardImage
-                src={cover}
-                alt={`${c.title} services by Meta Web Studio`}
-                sizes={big ? "(min-width: 1024px) 50vw, 100vw" : "(min-width: 1024px) 25vw, 50vw"}
-                className="transition duration-700 group-hover:scale-105"
-              />
+            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 ring-1 ring-blue-100">
+              <Icon className="h-5 w-5 text-blue-600" aria-hidden />
+            </span>
+            <h3 className="mt-5 font-display text-xl font-bold text-slate-900">
+              <Link href={`/services/${c.slug}`} className="hover:text-blue-700">
+                {c.title}
+              </Link>
+            </h3>
+            <p className="mt-2 text-sm leading-relaxed text-slate-600">{c.shortDesc}</p>
+            <ul className="mt-5 space-y-2">
+              {featured.map((s) => (
+                <li key={s.id}>
+                  <h4 className="text-sm font-semibold leading-snug">
+                    <Link
+                      href={`/services/${c.slug}/${s.slug}`}
+                      className="group/sub inline-flex items-start gap-2 text-slate-800 transition hover:text-blue-700"
+                    >
+                      <span className="mt-[0.5em] h-1.5 w-1.5 shrink-0 rounded-full bg-blue-500" aria-hidden />
+                      {s.title}
+                      <ArrowUpRight className="mt-[0.2em] h-3.5 w-3.5 shrink-0 text-slate-400 transition group-hover/sub:text-blue-600" aria-hidden />
+                    </Link>
+                  </h4>
+                </li>
+              ))}
+            </ul>
+            {rest.length > 0 && (
+              <ul className="mt-4 flex flex-wrap gap-1.5">
+                {rest.map((s) => (
+                  <li key={s.id}>
+                    <Link
+                      href={`/services/${c.slug}/${s.slug}`}
+                      className="inline-block rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700 transition hover:border-blue-200 hover:text-blue-700"
+                    >
+                      {s.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             )}
-            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/55 to-slate-950/5" aria-hidden />
-
-            <div className="relative flex h-full flex-col justify-between p-6 sm:p-7">
-              <div className="flex items-start justify-between gap-4">
-                <span className="rounded-lg bg-white/15 backdrop-blur px-2.5 py-1 text-xs font-bold">{num}</span>
-                <Link
-                  href={`/services/${c.slug}`}
-                  aria-label={`Explore ${c.title}`}
-                  className="w-10 h-10 rounded-full bg-white text-slate-900 flex items-center justify-center transition group-hover:bg-blue-600 group-hover:text-white group-hover:rotate-45"
-                >
-                  <ArrowUpRight className="w-5 h-5" aria-hidden />
-                </Link>
-              </div>
-
-              <div>
-                <p className="text-xs font-bold uppercase tracking-[0.2em] text-sky-300">{c.services.length} Services</p>
-                <h3 className={`mt-2 font-bold leading-tight ${big ? "text-3xl sm:text-4xl" : "text-2xl"}`}>
-                  <Link href={`/services/${c.slug}`} className="hover:text-blue-200 transition">
-                    {c.title}
-                  </Link>
-                </h3>
-                {big && <p className="mt-3 max-w-md text-sm sm:text-base text-slate-300 leading-relaxed">{c.shortDesc}</p>}
-                <ul className={`mt-5 border-t border-white/15 pt-4 ${big ? "space-y-2" : "space-y-1.5"}`}>
-                  {featured.map((s) => (
-                    <li key={s.id}>
-                      <h4 className={`font-semibold leading-snug ${big ? "text-[15px] sm:text-base" : "text-sm"}`}>
-                        <Link
-                          href={`/services/${c.slug}/${s.slug}`}
-                          className="group/sub inline-flex items-start gap-2 text-white/95 hover:text-blue-200 transition"
-                        >
-                          <span className="mt-[0.5em] h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400" aria-hidden />
-                          {s.title}
-                          <ArrowUpRight className="mt-[0.2em] h-3.5 w-3.5 shrink-0 opacity-60 transition group-hover/sub:opacity-100" aria-hidden />
-                        </Link>
-                      </h4>
-                    </li>
-                  ))}
-                </ul>
-                {rest.length > 0 && (
-                <ul className="mt-4 flex flex-wrap gap-2">
-                  {rest.map((s) => (
-                    <li key={s.id}>
-                      <Link
-                        href={`/services/${c.slug}/${s.slug}`}
-                        className="inline-block rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-medium text-white/90 backdrop-blur hover:bg-white hover:text-slate-900 transition"
-                      >
-                        {s.title}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-                )}
-              </div>
-            </div>
+            <p className="mt-auto pt-6">
+              <span className="inline-flex rounded-lg bg-emerald-50 px-2.5 py-1 text-xs font-bold text-emerald-700">Outcome: {outcome}</span>
+            </p>
           </article>
         );
       })}
+      <Link
+        href="/services"
+        className="group flex flex-col justify-between rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-600 p-6 text-white shadow-lg shadow-blue-600/20 transition hover:-translate-y-0.5 sm:p-7"
+      >
+        <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/15">
+          <Sparkles className="h-5 w-5" aria-hidden />
+        </span>
+        <span>
+          <span className="mt-6 block font-display text-xl font-bold">Not sure what you need?</span>
+          <span className="mt-2 block text-sm leading-relaxed text-blue-100">See every service, or ask for a free SEO audit and we will suggest the right mix.</span>
+          <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold">
+            Explore every service <ArrowUpRight className="h-4 w-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
+          </span>
+        </span>
+      </Link>
     </div>
   );
 }

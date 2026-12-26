@@ -86,6 +86,7 @@ type FormOptions = {
   submitLabel?: string;
   message?: string; // sent as the message when the form has no message field (the chat transcript)
   idPrefix?: string; // keeps field ids unique when two forms are on one page
+  askMessage?: boolean; // shows the message box even on a compact form
   askWebsite?: boolean; // adds a "Website URL" field (sent as the first line of the message; "website" is the honeypot)
   accent?: "brand" | "blue"; // submit button colour: the site gradient, or the home page blue
 };
@@ -115,6 +116,7 @@ function Form({
   message,
   idPrefix = "",
   askWebsite = false,
+  askMessage = false,
   accent = "brand",
 }: FormOptions & { initialService: string }) {
   const id = (field: string) => `${idPrefix}${field}`;
@@ -297,7 +299,7 @@ function Form({
       </div>
       )}
 
-      {!compact && (
+      {(!compact || askMessage) && (
       <div>
         <label htmlFor={id("message")} className={labelCls}>
           Anything we should know? <span className="font-normal text-slate-400">(optional)</span>
