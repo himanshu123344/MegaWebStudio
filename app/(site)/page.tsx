@@ -32,7 +32,6 @@ import ServicesBento from "@/app/components/ServicesBento";
 import BlogCard from "@/app/components/BlogCard";
 import JsonLd from "@/app/components/JsonLd";
 import TestimonialsSection from "@/app/components/Testimonials";
-import RichText from "@/app/components/RichText";
 import WhatsAppIcon from "@/app/components/WhatsAppIcon";
 import ContactForm from "@/app/(site)/contact/ContactForm";
 import CommandBoard from "@/app/components/home/CommandBoard";
@@ -88,15 +87,15 @@ const h2Cls = "font-display text-3xl sm:text-4xl font-extrabold tracking-[-0.02e
 const linkCls = "inline-flex items-center gap-1.5 text-sm font-bold text-blue-700 hover:text-blue-900 shrink-0";
 const cardCls = "rounded-2xl border border-slate-200 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)]";
 
-/** A heading whose last part is shown in the blue-to-emerald accent. */
-function Split({ start, highlight }: { start: string; highlight: string }) {
+/** A heading whose last part is shown in the blue-to-emerald accent (lighter shades on the dark panels). */
+function Split({ start, highlight, dark = false }: { start: string; highlight: string; dark?: boolean }) {
   return (
     <>
       {start}
       {highlight && (
         <>
           {" "}
-          <span className="bg-gradient-to-r from-blue-600 via-indigo-600 to-emerald-600 bg-clip-text text-transparent">{highlight}</span>
+          <span className={`bg-gradient-to-r bg-clip-text text-transparent ${dark ? "from-blue-400 via-indigo-300 to-emerald-400" : "from-blue-600 via-indigo-600 to-emerald-600"}`}>{highlight}</span>
         </>
       )}
     </>
@@ -315,18 +314,6 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* SEO INTRO — who we are, with links into every service area */}
-      <section className="pb-20 sm:pb-24" aria-labelledby="partner-title">
-        <div className={container}>
-          <div className={`${cardCls} grid gap-10 p-8 sm:p-12 lg:grid-cols-12`}>
-            <h2 id="partner-title" className={`${h2Cls} lg:col-span-4`}>
-              {c.about.title}
-            </h2>
-            <RichText text={c.about.body} className="lg:col-span-8 text-lg text-slate-600 leading-relaxed" />
-          </div>
-        </div>
-      </section>
-
       {/* SAMPLE SEO REPORT — three tabs, always labelled as sample data */}
       <section className="border-y border-slate-200 bg-white py-20 sm:py-24" aria-labelledby="report-title">
         <div className={container}>
@@ -443,48 +430,59 @@ export default async function HomePage() {
       {/* CLIENT REVIEWS — only published reviews; hidden when there are none */}
       <TestimonialsSection reviews={reviews} profiles={shownSocials(settings.socialLinks)} />
 
-      {/* INDUSTRIES */}
-      <section className="border-y border-slate-200 bg-white py-20 sm:py-24">
-        <div className={container}>
-          <div className="grid items-start gap-10 lg:grid-cols-[0.85fr_1.6fr] lg:gap-14">
-            <div className="lg:sticky lg:top-28">
-              <Eyebrow>{c.industries.kicker}</Eyebrow>
-              <h2 className={`${h2Cls} mt-3`}>
-                <Split start={c.industries.titleStart} highlight={c.industries.titleHighlight} />
-              </h2>
-              <p className="mt-4 text-slate-600 leading-relaxed">{c.industries.intro}</p>
-              <Link
-                href="/contact"
-                className="group mt-8 inline-flex items-center gap-2 rounded-xl bg-slate-900 px-6 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-slate-800"
-              >
-                {c.industries.button} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
-              </Link>
+      {/* INDUSTRIES — same dark panel as the free audit section */}
+      <section className="px-3 py-10 sm:px-5">
+        <div className="relative overflow-hidden rounded-[2rem] bg-[#0F172A] text-white">
+          <div
+            className="absolute inset-0 opacity-[0.07] [background-image:linear-gradient(to_right,#fff_1px,transparent_1px),linear-gradient(to_bottom,#fff_1px,transparent_1px)] [background-size:48px_48px]"
+            aria-hidden
+          />
+          <div className="absolute -left-40 -top-40 h-[30rem] w-[30rem] rounded-full bg-[radial-gradient(closest-side,rgba(37,99,235,0.35),transparent)]" aria-hidden />
+          <div className="absolute -bottom-48 right-0 h-[30rem] w-[30rem] rounded-full bg-[radial-gradient(closest-side,rgba(5,150,105,0.25),transparent)]" aria-hidden />
+          <div className={`${container} relative py-16 sm:py-20`}>
+            <div className="grid items-start gap-10 lg:grid-cols-[0.85fr_1.6fr] lg:gap-14">
+              <div className="lg:sticky lg:top-28">
+                <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-emerald-300">
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden />
+                  {c.industries.kicker}
+                </p>
+                <h2 className="mt-3 font-display text-3xl font-extrabold tracking-[-0.02em] leading-[1.12] sm:text-4xl">
+                  <Split dark start={c.industries.titleStart} highlight={c.industries.titleHighlight} />
+                </h2>
+                <p className="mt-4 text-slate-300 leading-relaxed">{c.industries.intro}</p>
+                <Link
+                  href="/contact"
+                  className="group mt-8 inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3 text-sm font-bold text-slate-900 transition hover:-translate-y-0.5 hover:bg-blue-50"
+                >
+                  {c.industries.button} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
+                </Link>
+              </div>
+              <ul className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4" role="list">
+                {c.industries.items.map(({ name, link: href, desc }, i) => {
+                  const Icon = INDUSTRY_ICONS[i % INDUSTRY_ICONS.length];
+                  return (
+                    <li
+                      key={i}
+                      className="group relative rounded-2xl border border-white/10 bg-white/[0.04] p-4 backdrop-blur transition duration-300 hover:-translate-y-0.5 hover:border-white/25 hover:bg-white/[0.08] sm:p-5"
+                    >
+                      <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 ring-1 ring-white/15 transition group-hover:ring-blue-300/40">
+                        <Icon className="h-5 w-5 text-blue-300" aria-hidden />
+                      </span>
+                      <h3 className="mt-3.5 text-sm font-bold leading-snug text-white sm:mt-4 sm:text-[15px]">
+                        {href ? (
+                          <Link href={href} className="after:absolute after:inset-0 hover:text-blue-200">
+                            {name}
+                          </Link>
+                        ) : (
+                          name
+                        )}
+                      </h3>
+                      <p className="mt-1.5 hidden text-[13px] leading-relaxed text-slate-400 sm:block">{desc}</p>
+                    </li>
+                  );
+                })}
+              </ul>
             </div>
-            <ul className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4" role="list">
-              {c.industries.items.map(({ name, link: href, desc }, i) => {
-                const Icon = INDUSTRY_ICONS[i % INDUSTRY_ICONS.length];
-                return (
-                  <li
-                    key={i}
-                    className="group relative rounded-2xl border border-slate-200 bg-[#F8FAFC] p-4 transition duration-300 hover:-translate-y-0.5 hover:border-blue-200 hover:bg-white hover:shadow-[0_16px_32px_-20px_rgba(37,99,235,0.35)] sm:p-5"
-                  >
-                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white ring-1 ring-slate-200 transition group-hover:ring-blue-200">
-                      <Icon className="h-5 w-5 text-blue-600" aria-hidden />
-                    </span>
-                    <h3 className="mt-3.5 text-sm font-bold leading-snug text-slate-900 sm:mt-4 sm:text-[15px]">
-                      {href ? (
-                        <Link href={href} className="after:absolute after:inset-0 hover:text-blue-700">
-                          {name}
-                        </Link>
-                      ) : (
-                        name
-                      )}
-                    </h3>
-                    <p className="mt-1.5 hidden text-[13px] leading-relaxed text-slate-600 sm:block">{desc}</p>
-                  </li>
-                );
-              })}
-            </ul>
           </div>
         </div>
       </section>

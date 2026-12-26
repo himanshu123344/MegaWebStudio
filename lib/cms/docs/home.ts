@@ -1,5 +1,5 @@
-import { HOME_FAQS, HOME_PARTNER_COPY } from "@/app/components/home-data";
-import { area, faqList, group, list, rich, splitTitle, strings, text } from "../fields";
+import { HOME_FAQS } from "@/app/components/home-data";
+import { area, faqList, group, list, splitTitle, strings, text } from "../fields";
 import { getContent } from "../store";
 
 export const HOME_DEFAULTS = {
@@ -16,7 +16,6 @@ export const HOME_DEFAULTS = {
     ticks: ["Price agreed upfront", "Mobile-first, quick pages", "Help after go-live"],
   },
   services: { kicker: "Services", title: "Website design and development services", linkLabel: "Explore Every Service" },
-  about: { title: "A website designing company in India, without the layers", body: HOME_PARTNER_COPY },
   projects: { kicker: "Selected Projects", title: "Recent Projects", linkLabel: "Browse All Work" },
   report: {
     kicker: "Sample SEO Report",
@@ -108,7 +107,6 @@ export const HOME_FIELDS = [
     strings("ticks", "Ticks under the buttons", "Tick", "Short promises shown with green ticks."),
   ], "The first thing visitors see. The sample dashboard under the buttons is built in."),
   group("services", "Services section", sectionHead("The link to the services page, next to the heading."), "The service cards come from your services automatically."),
-  group("about", "About text", [text("title", "Heading"), rich("body", "Text")], "The box under the services, about how you work."),
   group("projects", "Projects section", sectionHead("The link to the portfolio, next to the heading."), "The projects shown are the ones marked featured in the Portfolio tab, plus the live websites from the portfolio page."),
   group("report", "Sample SEO report", [text("kicker", "Small label"), text("title", "Heading"), area("intro", "Intro text")], "The tabs with the sample charts are built in and always marked as sample data."),
   group("audit", "Free audit form (bottom of the page)", [

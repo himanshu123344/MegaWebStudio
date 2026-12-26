@@ -1,14 +1,3 @@
-/** Home page SEO copy (RichText format: blank line = new paragraph, "- " = list, [label](/path) = link). */
-export const HOME_PARTNER_COPY = `A good website should explain what you do, load quickly and make it easy to contact you. Every project starts with your business goals, then moves to page structure, design and development. You get one point of contact from the first call to launch.
-
-- **Website designing:** Clean, responsive designs for new websites, online stores and redesigns that look right on mobile, tablet and desktop. [Website designing services](/services/website-designing)
-- **Website development:** Custom, PHP and WordPress websites, plus CRM software for businesses that need to manage leads and customers. [Website development services](/services/website-development) and [WordPress development](/services/website-development/wordpress-website-development)
-- **eCommerce website development:** Online stores with product pages, cart and checkout, planned around how your customers buy. [eCommerce website development](/services/website-development/ecommerce-website-development)
-- **SEO services:** On-page SEO, technical fixes and content planning, including AI SEO and GEO, to help the right people find you. [SEO services](/services/digital-marketing/search-engine-optimization)
-- **Digital marketing services:** Google Ads, Meta Ads lead generation and social media marketing to bring enquiries while your SEO grows. [Digital marketing services](/services/digital-marketing)
-- **Mobile app development:** Android and iOS apps for businesses that need more than a website. [Mobile app development](/services/mobile-app-development)
-- **Graphic designing:** Logos, PDF brochures and social media posts that match your website. [Graphic design services](/services/graphics-designing)`;
-
 /** Answers support **bold** and [links](/path); the FAQ schema gets plain text. */
 export const HOME_FAQS = [
   {
