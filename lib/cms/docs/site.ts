@@ -22,6 +22,7 @@ export const SITE_DEFAULTS = {
       { label: "About Us", link: "/about" },
       { label: "Services", link: "/services" },
       { label: "Our Work", link: "/portfolio" },
+      { label: "Design Concepts", link: "/design-concepts" },
       { label: "Pricing", link: "/pricing" },
       { label: "Blog", link: "/blog" },
       { label: "Contact Us", link: "/contact" },

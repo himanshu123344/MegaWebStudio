@@ -23,6 +23,7 @@ const PAGE_UPDATED: Record<string, Date> = {
   "/services/mobile-app-development/android-app-development": new Date("2026-12-19"),
   "/services/mobile-app-development/ios-app-development": new Date("2026-12-19"),
   "/services/digital-marketing/ai-seo-geo-optimization": new Date("2026-12-19"),
+  "/design-concepts": new Date("2026-12-26"),
 };
 const updated = (path: string, ...dates: Date[]) =>
   [PAGE_UPDATED[path] ?? CONTENT_UPDATED, ...dates].reduce((a, b) => (b > a ? b : a));
@@ -40,11 +41,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/contact", priority: 0.9 },
     { path: "/pricing", priority: 0.8 },
     { path: "/portfolio", priority: 0.8 },
+    { path: "/design-concepts", priority: 0.7 },
     { path: "/about", priority: 0.7 },
     { path: "/blog", priority: 0.7 },
     { path: "/privacy-policy", priority: 0.2 },
     { path: "/terms", priority: 0.2 },
-  ].map(({ path, priority }) => ({ url: `${SITE_URL}${path}`, lastModified: CONTENT_UPDATED, priority }));
+  ].map(({ path, priority }) => ({ url: `${SITE_URL}${path}`, lastModified: updated(path), priority }));
 
   return [
     ...staticRoutes,

@@ -21,7 +21,6 @@ export const HOME_DEFAULTS = {
     intro: "Every deliverable is scoped clearly with fixed timelines, full code ownership and an SEO-first structure.",
     linkLabel: "Explore Every Service",
   },
-  projects: { kicker: "Client Case Studies", title: "Recent Projects", linkLabel: "Browse All Work" },
   report: {
     kicker: "SEO & Speed Tracking",
     title: "We don't just build pretty sites, we engineer measurable Google rankings",
@@ -112,7 +111,6 @@ export const HOME_FIELDS = [
     strings("ticks", "Ticks under the buttons", "Tick", "Short promises shown with green ticks."),
   ], "The first thing visitors see. The sample dashboard under the buttons is built in."),
   group("services", "Services section", [...sectionHead("The link to the services page, next to the heading."), area("intro", "Text under the heading")], "The service cards come from your services automatically."),
-  group("projects", "Projects section", sectionHead("The link to the portfolio, next to the heading."), "The projects shown are the ones marked featured in the Portfolio tab, plus the live websites from the portfolio page."),
   group("report", "SEO tracking (dark section)", [text("kicker", "Small label"), text("title", "Heading"), area("intro", "Intro text")], "The three tabs listing what we track are built in."),
   group("audit", "Free audit form (bottom of the page)", [
     text("kicker", "Small label"),

@@ -34,14 +34,13 @@ import ContactForm from "@/app/(site)/contact/ContactForm";
 import CommandBoard from "@/app/components/home/CommandBoard";
 import SeoDashboard from "@/app/components/home/SeoDashboard";
 import HomeReviews from "@/app/components/home/HomeReviews";
-import WorkFilter, { type WorkGroup, type WorkItem } from "@/app/components/home/WorkFilter";
+import ConceptGallery from "@/app/components/ConceptGallery";
+import { DESIGN_CONCEPTS, HOME_CONCEPT_SLUGS } from "@/lib/content/design-concepts";
 import { getHomeContent } from "@/lib/cms/docs/home";
 import { container } from "@/app/components/ui";
 import { prisma } from "@/lib/prisma";
 import { businessSchema } from "@/lib/business-schema";
 import { getCategories, getNavCategories, getSiteSettings, whatsappHref } from "@/lib/site";
-import { toPublicProject, type Project } from "@/lib/projects";
-import { LIVE_PROJECTS } from "@/lib/content/live-projects";
 import { getPublicPosts } from "@/lib/public-posts";
 import { toTestimonial } from "@/lib/testimonials";
 import { toExplorerCategories } from "@/lib/service-meta";
@@ -168,69 +167,21 @@ function Heading({
   );
 }
 
-/** Featured concept projects first, then the live websites from the portfolio, for the filterable work grid. */
-function workItems(projects: Project[]): WorkItem[] {
-  const conceptGroup = (p: Project): WorkGroup => {
-    const t = `${p.title} ${p.category}`.toLowerCase();
-    if (/fintech|finance|bank|insur|wealth|expense/.test(t)) return "Fintech";
-    if (/health|clinic|diagnos|dental|medic/.test(t)) return "Healthcare";
-    if (/hotel|restaurant|travel|hospitality/.test(t)) return "Hospitality";
-    return "Business";
-  };
-  const liveGroup = (category: string): WorkGroup => {
-    const t = category.toLowerCase();
-    if (/financ|insur/.test(t)) return "Fintech";
-    if (/health/.test(t)) return "Healthcare";
-    if (/hotel|hospitality/.test(t)) return "Hospitality";
-    return "Business";
-  };
-  const concepts: WorkItem[] = projects.map((p) => ({
-    key: p.id,
-    title: p.title,
-    summary: p.summary,
-    href: `/portfolio/${p.slug}`,
-    external: false,
-    image: p.imageUrl,
-    alt: `${p.title} – ${p.category} project by Meta Web Studio`,
-    live: false,
-    group: conceptGroup(p),
-    frameLabel: "Concept design",
-    chips: [...new Set([p.category, ...p.technologies])].slice(0, 3),
-  }));
-  const live: WorkItem[] = LIVE_PROJECTS.slice(0, 3).map((p) => ({
-    key: p.url,
-    title: p.name,
-    summary: p.description,
-    href: p.url,
-    external: true,
-    image: p.image,
-    alt: `Screenshot of the ${p.name} website`,
-    live: true,
-    group: liveGroup(p.category),
-    frameLabel: p.url.replace(/^https?:\/\//, "").replace(/\/$/, ""),
-    chips: [`Role: ${p.role}`, ...p.platform.slice(0, 1)],
-  }));
-  return [...concepts, ...live];
-}
-
 export default async function HomePage() {
-  const [c, settings, categories, navCategories, projectRows, allPosts, reviewRows] = await Promise.all([
+  const [c, settings, categories, navCategories, allPosts, reviewRows] = await Promise.all([
     getHomeContent(),
     getSiteSettings(),
     getCategories(),
     getNavCategories(),
-    prisma.project.findMany({ where: { featured: true }, orderBy: [{ order: "asc" }, { createdAt: "desc" }], take: 3 }),
     getPublicPosts(),
     prisma.testimonial.findMany({ where: { published: true }, orderBy: [{ order: "asc" }, { createdAt: "desc" }], take: 12 }),
   ]);
 
-  const projects = projectRows.map(toPublicProject);
   const posts = allPosts.slice(0, 3);
   const reviews = reviewRows.map(toTestimonial);
   const explorer = toExplorerCategories(categories);
   const wa = whatsappHref(settings.whatsappNumber);
   const formServices = ["Free SEO Audit", ...categories.flatMap((cat) => cat.services.map((s) => s.title))];
-  const work = workItems(projects);
 
   return (
     <div className="bg-[#F8FAFC]">
@@ -361,23 +312,23 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* WORK — filterable concept projects and live websites */}
-      {work.length > 0 && (
-        <section className="py-20 sm:py-24">
-          <div className={container}>
-            <Heading
-              kicker={c.projects.kicker}
-              title={c.projects.title}
-              action={
-                <Link href="/portfolio" className={linkCls}>
-                  {c.projects.linkLabel} <ArrowRight className="h-4 w-4" aria-hidden />
-                </Link>
-              }
-            />
-            <WorkFilter items={work} />
-          </div>
-        </section>
-      )}
+      {/* DESIGN CONCEPTS — our own samples for fictional brands, kept apart from real projects */}
+      <section className="border-t border-slate-200 py-20 sm:py-24" aria-labelledby="concepts-title">
+        <div className={container}>
+          <Heading
+            id="concepts-title"
+            kicker="Design Concepts"
+            title="How we approach different industries"
+            desc="Self-initiated website design concepts for fictional brands. Our own design samples, not client work."
+            action={
+              <Link href="/design-concepts" className={linkCls}>
+                View all concepts <ArrowRight className="h-4 w-4" aria-hidden />
+              </Link>
+            }
+          />
+          <ConceptGallery concepts={HOME_CONCEPT_SLUGS.map((s) => DESIGN_CONCEPTS.find((c) => c.slug === s)!)} />
+        </div>
+      </section>
 
       {/* WHY US — dark panel */}
       <section className="px-3 py-10 sm:px-5">

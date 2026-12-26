@@ -128,7 +128,7 @@ export default function CookieConsent() {
                   We use analytics cookies to see how the site is used, and marketing cookies only if you allow them. Nothing that tracks you loads
                   until you choose.{" "}
                   <Link href="/privacy-policy#cookies" className="font-semibold text-violet-700 underline underline-offset-2">
-                    Read more
+                    Read more about cookies
                   </Link>
                 </p>
               </div>
