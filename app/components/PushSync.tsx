@@ -1,72 +1,23 @@
 "use client";
 
-import { useEffect, useState, useSyncExternalStore } from "react";
-import { Bell, X } from "lucide-react";
+import { useEffect, useSyncExternalStore } from "react";
 import { parseConsent, readConsentRaw, subscribeConsent } from "@/lib/consent";
-import { canAskForPush, dismissPush, resumePush, stopPush, subscribeToPush } from "@/lib/push";
-
-const WAIT_MS = 5_000;
+import { resumePush, stopPush } from "@/lib/push";
 
 /**
- * Small box that offers push notifications 5 seconds after cookies are accepted (or after the page loads, if they were accepted earlier).
- * Shown only to visitors who allowed marketing cookies. The browser's own popup appears only after "Yes".
+ * Keeps push notifications in step with cookie consent for visitors who subscribed earlier: resumes their
+ * subscription while marketing cookies are allowed and ends it when they are turned off. It shows nothing.
+ * The "Get updates from Meta Web Studio?" box was removed from the site on 2026-12-27, so no new visitor is asked.
  */
-export default function PushPrompt() {
+export default function PushSync() {
   const consent = parseConsent(useSyncExternalStore(subscribeConsent, readConsentRaw, () => ""));
   const decided = consent !== null;
   const allowed = consent?.marketing === true;
-  const [open, setOpen] = useState(false);
 
   useEffect(() => {
     if (allowed) resumePush();
     else if (decided) stopPush().catch(() => {}); // tried again on the next page load
   }, [allowed, decided]);
 
-  useEffect(() => {
-    if (!allowed || !canAskForPush()) return;
-    const timer = setTimeout(() => setOpen(canAskForPush()), WAIT_MS);
-    return () => clearTimeout(timer);
-  }, [allowed]);
-
-  if (!open || !allowed) return null;
-
-  const dismiss = () => {
-    dismissPush();
-    setOpen(false);
-  };
-
-  return (
-    <section
-      aria-label="Push notifications"
-      className="fixed bottom-3 left-3 right-[5.5rem] z-50 rounded-2xl border border-slate-200 bg-white p-4 shadow-2xl shadow-slate-900/15 animate-fade-up sm:bottom-5 sm:left-5 sm:right-auto sm:w-[22rem]"
-    >
-      <div className="flex items-start gap-3">
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-violet-50 text-violet-700">
-          <Bell className="h-5 w-5" aria-hidden />
-        </span>
-        <div className="min-w-0 flex-1">
-          <h2 className="font-display text-sm font-bold text-slate-900">Get updates from Meta Web Studio?</h2>
-          <p className="mt-1 text-sm text-slate-600">You can turn them off any time.</p>
-        </div>
-        <button type="button" onClick={dismiss} aria-label="Close" className="-mr-1.5 -mt-1.5 rounded-lg p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-900">
-          <X className="h-4 w-4" aria-hidden />
-        </button>
-      </div>
-      <div className="mt-3 flex gap-2">
-        <button
-          type="button"
-          onClick={() => {
-            setOpen(false);
-            subscribeToPush().catch(() => {});
-          }}
-          className="flex-1 rounded-xl bg-violet-700 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-violet-800"
-        >
-          Yes
-        </button>
-        <button type="button" onClick={dismiss} className="flex-1 rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-bold text-slate-800 transition hover:bg-slate-50">
-          No thanks
-        </button>
-      </div>
-    </section>
-  );
+  return null;
 }

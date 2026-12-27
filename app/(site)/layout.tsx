@@ -11,7 +11,7 @@ import EnquiryDrawer from "@/app/components/EnquiryDrawer";
 import TopBar from "@/app/components/TopBar";
 import SmoothScroll from "@/app/components/SmoothScroll";
 import CookieConsent from "@/app/components/CookieConsent";
-import PushPrompt from "@/app/components/PushPrompt";
+import PushSync from "@/app/components/PushSync";
 import { BUSINESS_ID, getNavCategories, getSiteSettings, SITE_URL, whatsappHref } from "@/lib/site";
 import { chatProvider } from "@/lib/chat-provider";
 import { prisma } from "@/lib/prisma";
@@ -79,7 +79,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
         reviews={reviews}
         text={site.popup}
       />
-      <PushPrompt />
+      <PushSync />
       <CookieConsent />
     </>
   );
