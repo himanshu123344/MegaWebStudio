@@ -32,8 +32,9 @@ export async function PUT(req: NextRequest, { params }: Ctx) {
   const { id } = await params;
   const v = validateLetterInput(await req.json().catch(() => null));
   if (!v.ok) return NextResponse.json({ error: v.error }, { status: 400 });
-  const { type: _type, ...data } = v.data; // the type, number and token of a letter never change
+  const { type: _type, offerId: _offerId, ...data } = v.data; // the type, offer link, number and token of a letter never change
   void _type;
+  void _offerId;
   const { count } = await prisma.hrLetter.updateMany({ where: { id, status: "DRAFT" }, data });
   if (!count) return missingOrLocked(id);
   const row = await prisma.hrLetter.findUnique({ where: { id } });

@@ -30,6 +30,25 @@ export const DEFAULT_OFFER_TERMS = [
   "Leave, holidays and other policies follow the company's HR policy, which is shared with you on joining.",
 ].join("\n");
 
+export const DEFAULT_JOINING_TERMS = [
+  "Please bring originals and one copy of your ID proof, address proof, educational certificates and your last employer's relieving letter (if any) on your first day.",
+  "Share your bank account details for salary payment within your first week.",
+  "The terms of your offer letter continue to apply, including confidentiality and ownership of work.",
+  "Leave, holidays and other policies follow the company's HR policy, which is shared with you on joining.",
+].join("\n");
+
+/** Words used for each letter type, on the page, in the admin panel and in emails. */
+export const LETTER_WORDS: Record<LetterType, { name: string; prefix: string; accept: string; accepted: string; deadline: string }> = {
+  OFFER: { name: "Offer letter", prefix: "OL", accept: "Accept offer", accepted: "accepted", deadline: "Last date to accept" },
+  JOINING: { name: "Joining letter", prefix: "JL", accept: "Confirm joining", accepted: "confirmed", deadline: "Last date to confirm" },
+};
+
+/** The candidate's link to a sent letter. */
+export const letterPath = (token: string) => `/letter/${token}`;
+
+/** True while the candidate can still accept or decline: the letter is sent and its last day has not passed. */
+export const canRespond = (l: Pick<HrLetter, "status" | "validUntil">, now = Date.now()) => l.status === "SENT" && !isPastDeadline(l.validUntil, now);
+
 /** The breakup a new offer starts with: amounts are filled in per letter. */
 export const DEFAULT_BREAKUP: SalaryLine[] = [
   { label: "Basic salary", monthly: 0 },
@@ -150,6 +169,7 @@ export function validateLetterInput(body: unknown): { ok: true; data: ValidInput
   const validUntil = dateOrNull(b.validUntil);
   if (joiningDate === "invalid") return { ok: false, error: "Joining date is not a valid date." };
   if (validUntil === "invalid") return { ok: false, error: "Last date to accept is not a valid date." };
+  if (type === "JOINING" && !joiningDate) return { ok: false, error: "Date of joining is required for a joining letter." };
 
   const rawLines = Array.isArray(b.salaryBreakup) ? b.salaryBreakup : [];
   const salaryBreakup: SalaryLine[] = rawLines
@@ -183,7 +203,7 @@ export function validateLetterInput(body: unknown): { ok: true; data: ValidInput
       ctcAnnual: ctc,
       salaryBreakup: JSON.stringify(salaryBreakup),
       intro: str(b.intro, 3000),
-      terms: str(b.terms, 6000) || (type === "OFFER" ? DEFAULT_OFFER_TERMS : ""),
+      terms: str(b.terms, 6000) || (type === "OFFER" ? DEFAULT_OFFER_TERMS : DEFAULT_JOINING_TERMS),
       signatoryName: str(b.signatoryName, 120) || DEFAULT_SIGNATORY_NAME,
       signatoryTitle: str(b.signatoryTitle, 120) || DEFAULT_SIGNATORY_TITLE,
     },
@@ -201,4 +221,32 @@ export function sendBlockers(l: Pick<HrLetter, "status" | "signatoryName" | "sig
   if (!l.signatoryTitle.trim() || hasPlaceholder(l.signatoryTitle)) out.push("Fill in the signatory's designation (replace [designation]).");
   if (isPastDeadline(l.validUntil, now)) out.push("The last date to accept has passed. Set a new date first.");
   return out;
+}
+
+/** The fields of a new joining letter, copied from an accepted offer. HR can edit the draft before sending. */
+export function joiningFromOffer(o: HrLetter) {
+  return {
+    type: "JOINING",
+    offerId: o.id,
+    candidateName: o.candidateName,
+    candidateEmail: o.candidateEmail,
+    candidatePhone: o.candidatePhone,
+    candidateAddress: o.candidateAddress,
+    designation: o.designation,
+    department: o.department,
+    employmentType: o.employmentType,
+    workLocation: o.workLocation,
+    reportingTo: o.reportingTo,
+    workHours: o.workHours,
+    probation: o.probation,
+    noticePeriod: o.noticePeriod,
+    joiningDate: o.joiningDate,
+    validUntil: null,
+    ctcAnnual: o.ctcAnnual,
+    salaryBreakup: o.salaryBreakup,
+    intro: "",
+    terms: DEFAULT_JOINING_TERMS,
+    signatoryName: o.signatoryName,
+    signatoryTitle: o.signatoryTitle,
+  };
 }

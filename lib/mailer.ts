@@ -1,10 +1,13 @@
 import nodemailer, { type Transporter } from "nodemailer";
 import { getSiteSettings, SITE_URL, whatsappLink } from "./site";
 import { proposalPath, type Proposal } from "./proposals";
+import { letterPath, type HrLetter } from "./hr-letters";
 import {
   inquiryAutoReply,
   inquiryNotification,
   projectWelcome,
+  hrLetterEmail,
+  hrLetterResponseNotification,
   proposalAcceptedNotification,
   proposalEmail,
   proposalFollowUp,
@@ -218,5 +221,22 @@ export async function sendProposalAcceptedNotification(pr: Proposal) {
   await send(process.env.NOTIFY_EMAIL!, proposalAcceptedNotification(pr, brand), {
     fromName: `${brand.siteName} Website`,
     replyTo: { name: pr.clientName, address: pr.clientEmail },
+  });
+}
+
+/** Emails a candidate the link to their offer or joining letter. Returns an error message or null. */
+export async function sendHrLetterEmail(l: HrLetter): Promise<string | null> {
+  if (!smtpConfigured()) return "Email is not set up: add SMTP_USER and SMTP_PASS in the hosting environment variables.";
+  const brand = await getBrand();
+  return send(l.candidateEmail, hrLetterEmail(l, `${brand.siteUrl}${letterPath(l.token)}`, brand), { fromName: brand.siteName, replyTo: replyToAddress(brand) });
+}
+
+/** Tells the team (NOTIFY_EMAIL) that a candidate accepted or declined a letter. Never throws. */
+export async function sendHrResponseNotification(l: HrLetter) {
+  if (!mailConfigured()) return;
+  const brand = await getBrand();
+  await send(process.env.NOTIFY_EMAIL!, hrLetterResponseNotification(l, brand), {
+    fromName: `${brand.siteName} HR`,
+    replyTo: { name: l.candidateName, address: l.candidateEmail },
   });
 }

@@ -22,6 +22,7 @@ export default async function LetterPreviewPage({ params }: Props) {
   const [row, settings] = await Promise.all([prisma.hrLetter.findUnique({ where: { id } }), getSiteSettings()]);
   if (!row) notFound();
   const letter = toHrLetter(row);
+  const offer = row.offerId ? await prisma.hrLetter.findUnique({ where: { id: row.offerId }, select: { number: true } }) : null;
 
   return (
     <div className="min-h-screen bg-slate-100 py-6 sm:py-10 px-3 sm:px-6 print:bg-white print:p-0">
@@ -37,7 +38,7 @@ export default async function LetterPreviewPage({ params }: Props) {
           Draft preview: the candidate cannot see this letter until it is sent.
         </p>
       )}
-      <HrLetterDocument letter={letter} head={{ siteName: settings.siteName, email: settings.contactEmail, phone: settings.contactPhone }} />
+      <HrLetterDocument letter={letter} offerNumber={offer?.number} head={{ siteName: settings.siteName, email: settings.contactEmail, phone: settings.contactPhone }} />
     </div>
   );
 }

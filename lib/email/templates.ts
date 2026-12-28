@@ -3,6 +3,7 @@
  * Gmail, Outlook, Apple Mail and phone apps. Every template returns { subject, html, text }.
  */
 import { fmtDate, inr, proposalTotals, type Proposal } from "../proposals";
+import { LETTER_WORDS, type HrLetter } from "../hr-letters";
 
 export type Brand = {
   siteName: string;
@@ -109,7 +110,7 @@ function proposalSummary(pr: Proposal) {
 }
 
 /** Wraps content in the branded shell: dark header with logo, white card, contact footer. */
-function layout(b: Brand, opts: { preheader: string; eyebrow: string; title: string; body: string }) {
+function layout(b: Brand, opts: { preheader: string; eyebrow: string; title: string; body: string; footer?: string }) {
   const [first, last] = /^(.+?)([A-Z][a-z]+)$/.exec(b.siteName)?.slice(1) ?? [b.siteName, ""];
   const tel = b.phone.replace(/[^\d+]/g, "");
   return `<!doctype html>
@@ -140,7 +141,7 @@ ${opts.body}
 <tr><td align="center" style="padding:24px 16px;font-family:${FONT};font-size:12px;line-height:1.7;color:${C.muted}">
   ${b.whatsapp ? `<a href="${esc(b.whatsapp)}" style="color:#16a34a;font-weight:700;text-decoration:none">Chat on WhatsApp</a> &nbsp;·&nbsp; ` : ""}<a href="${esc(b.siteUrl)}" style="color:${C.muted};text-decoration:none">${esc(b.siteUrl.replace(/^https?:\/\//, ""))}</a><br>
   ${esc(b.siteName)}<br>
-  You are receiving this email because of your enquiry or project with ${esc(b.siteName)}.
+  ${esc(opts.footer ?? `You are receiving this email because of your enquiry or project with ${b.siteName}.`)}
 </td></tr>
 
 </table></td></tr></table>
@@ -345,5 +346,73 @@ export function proposalAcceptedNotification(pr: Proposal, b: Brand): Email {
     subject: oneLine(`Proposal accepted: ${pr.title} — ${pr.clientName}`),
     html: layout(b, { preheader: `${pr.clientName} accepted ${pr.number} (${inr(total)}).`, eyebrow: "Proposal accepted", title: `${pr.clientName} said yes!`, body }),
     text: `${pr.clientName} accepted proposal ${pr.number} (${pr.title}), total ${inr(total)}.\n${b.siteUrl}/admin?tab=proposals`,
+  };
+}
+
+// ---------------------------------------------------------------------------
+// HR: the offer or joining letter link to a candidate, and the team notice when they respond
+// ---------------------------------------------------------------------------
+function letterSummary(l: HrLetter) {
+  const w = LETTER_WORDS[l.type as keyof typeof LETTER_WORDS] ?? LETTER_WORDS.OFFER;
+  const rows: [string, string][] = [
+    [w.name, l.number],
+    ["Role", l.designation + (l.department ? `, ${l.department}` : "")],
+  ];
+  if (l.joiningDate) rows.push(["Joining date", fmtDate(l.joiningDate)]);
+  if (l.validUntil) rows.push([w.deadline, fmtDate(l.validUntil)]);
+  return detailsTable(rows);
+}
+
+export function hrLetterEmail(l: HrLetter, link: string, b: Brand): Email {
+  const name = firstName(l.candidateName);
+  const offer = l.type !== "JOINING";
+  const w = offer ? LETTER_WORDS.OFFER : LETTER_WORDS.JOINING;
+  const lead = offer
+    ? `We are pleased to offer you the role of <strong style="color:${C.ink}">${esc(l.designation)}</strong> at ${esc(b.siteName)}. Your offer letter is ready.`
+    : `Thank you for accepting our offer. Your joining letter for the role of <strong style="color:${C.ink}">${esc(l.designation)}</strong> is ready.`;
+  const ask = offer
+    ? `Open the letter to read the full details, save it as a PDF, and accept or decline it online${l.validUntil ? ` by ${esc(fmtDate(l.validUntil))}` : ""}.`
+    : `Open the letter to read it, save it as a PDF and confirm your joining online.`;
+  const body = [p(`Hi ${esc(name)},`), p(lead), letterSummary(l), `<div style="height:20px"></div>`, button(offer ? "View your offer letter" : "View your joining letter", link), p(`${ask} If you have any questions, simply reply to this email.`)].join("\n");
+  return {
+    subject: oneLine(`${w.name} for ${l.designation} | ${b.siteName}`),
+    html: layout(b, { preheader: `${w.name} ${l.number} for the role of ${l.designation}.`, eyebrow: `${w.name} ${l.number}`, title: offer ? `Welcome aboard, ${name}` : `Your joining letter, ${name}`, body, footer: `You are receiving this email because you applied for a role at ${b.siteName}.` }),
+    text:
+      [
+        `Hi ${name},`,
+        "",
+        offer ? `We are pleased to offer you the role of ${l.designation} at ${b.siteName}.` : `Your joining letter for the role of ${l.designation} is ready.`,
+        "",
+        `Open your letter: ${link}`,
+        l.joiningDate ? `Joining date: ${fmtDate(l.joiningDate)}` : null,
+        l.validUntil ? `${w.deadline}: ${fmtDate(l.validUntil)}` : null,
+      ]
+        .filter((x) => x !== null)
+        .join("\n") + signature(b),
+  };
+}
+
+export function hrLetterResponseNotification(l: HrLetter, b: Brand): Email {
+  const w = l.type === "JOINING" ? LETTER_WORDS.JOINING : LETTER_WORDS.OFFER;
+  const yes = l.status === "ACCEPTED";
+  const verb = yes ? w.accepted : "declined";
+  const rows: [string, string][] = [
+    [w.name, l.number],
+    ["Role", l.designation],
+    ["Email", l.candidateEmail],
+    ["Phone", l.candidatePhone || "—"],
+  ];
+  if (l.responseNote) rows.push(["Note", l.responseNote]);
+  const body = [
+    p(`<strong style="color:${C.ink}">${esc(l.candidateName)}</strong> ${verb} ${w.name.toLowerCase()} ${esc(l.number)} online.`),
+    detailsTable(rows),
+    `<div style="height:20px"></div>`,
+    p(yes && l.type !== "JOINING" ? "Next: create the joining letter from the HR tab in one click." : "The letter is updated in the HR tab."),
+    button("Open HR", `${b.siteUrl}/admin?tab=hr`),
+  ].join("\n");
+  return {
+    subject: oneLine(`${w.name} ${verb}: ${l.candidateName} (${l.designation})`),
+    html: layout(b, { preheader: `${l.candidateName} ${verb} ${l.number}.`, eyebrow: `${w.name} ${verb}`, title: `${l.candidateName} ${verb} the ${w.name.toLowerCase()}`, body, footer: `HR notification from ${b.siteName}.` }),
+    text: `${l.candidateName} ${verb} ${w.name.toLowerCase()} ${l.number} (${l.designation}).${l.responseNote ? `\nNote: ${l.responseNote}` : ""}\n${b.siteUrl}/admin?tab=hr`,
   };
 }

@@ -1,9 +1,13 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { AlertTriangle, ArrowLeft, ExternalLink, FilePlus2, Loader2, Lock, Pencil, Plus, Send, Trash2, X } from "lucide-react";
+import { AlertTriangle, ArrowLeft, BadgeCheck, CheckCircle2, Copy, ExternalLink, FilePlus2, Loader2, Lock, Mail, Pencil, Plus, Send, Trash2, X } from "lucide-react";
 import {
   DEFAULT_BREAKUP,
+  DEFAULT_JOINING_TERMS,
+  LETTER_WORDS,
+  canRespond,
+  isPastDeadline,
   DEFAULT_OFFER_TERMS,
   DEFAULT_SIGNATORY_NAME,
   DEFAULT_SIGNATORY_TITLE,
@@ -13,6 +17,7 @@ import {
   rupeesInWords,
   sendBlockers,
   type HrLetter,
+  type LetterType,
   type SalaryLine,
 } from "@/lib/hr-letters";
 import type { PanelProps } from "./AdminDashboard";
@@ -21,6 +26,7 @@ import { api, cardCls, fmtDateTime, ghostBtn, iconBtn, inputCls, labelCls, prima
 
 type Draft = {
   id?: string;
+  type: LetterType;
   candidateName: string;
   candidateEmail: string;
   candidatePhone: string;
@@ -47,7 +53,8 @@ type Draft = {
 const inDays = (n: number) => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);
 const day = (iso: string | null) => (iso ? iso.slice(0, 10) : "");
 
-const emptyDraft = (): Draft => ({
+const emptyDraft = (type: LetterType = "OFFER"): Draft => ({
+  type,
   candidateName: "",
   candidateEmail: "",
   candidatePhone: "",
@@ -61,18 +68,19 @@ const emptyDraft = (): Draft => ({
   probation: "",
   noticePeriod: "",
   joiningDate: "",
-  validUntil: inDays(7),
+  validUntil: type === "OFFER" ? inDays(7) : "",
   ctcAnnual: 0,
   useBreakup: false,
   salaryBreakup: DEFAULT_BREAKUP.map((l) => ({ ...l })),
   intro: "",
-  terms: DEFAULT_OFFER_TERMS,
+  terms: type === "OFFER" ? DEFAULT_OFFER_TERMS : DEFAULT_JOINING_TERMS,
   signatoryName: DEFAULT_SIGNATORY_NAME,
   signatoryTitle: DEFAULT_SIGNATORY_TITLE,
 });
 
 const toDraft = (l: HrLetter): Draft => ({
   id: l.id,
+  type: l.type === "JOINING" ? "JOINING" : "OFFER",
   candidateName: l.candidateName,
   candidateEmail: l.candidateEmail,
   candidatePhone: l.candidatePhone,
@@ -142,13 +150,13 @@ export default function HrPanel({ flash, onUnauthorized }: PanelProps) {
     setBusy("save");
     try {
       const { useBreakup, ...rest } = draft;
-      const body = { ...rest, type: "OFFER", salaryBreakup: useBreakup ? draft.salaryBreakup : [] };
+      const body = { ...rest, salaryBreakup: useBreakup ? draft.salaryBreakup : [] };
       const { letter } = draft.id
         ? await api<{ letter: HrLetter }>(`/api/hr/letters/${draft.id}`, { method: "PUT", json: body })
         : await api<{ letter: HrLetter }>("/api/hr/letters", { method: "POST", json: body });
       upsertRow(letter);
       setDraft(null);
-      flash(draft.id ? "Letter updated." : `Offer letter ${letter.number} saved as a draft.`);
+      flash(draft.id ? "Letter updated." : `${LETTER_WORDS[draft.type].name} ${letter.number} saved as a draft.`);
     } catch (e) {
       handle(e);
     } finally {
@@ -156,17 +164,50 @@ export default function HrPanel({ flash, onUnauthorized }: PanelProps) {
     }
   };
 
-  const markSent = async (l: HrLetter) => {
-    if (!window.confirm(`Mark ${l.number} for ${l.candidateName} as sent? After this the letter can no longer be edited or deleted.`)) return;
-    setBusy(`send:${l.id}`);
+  /** kind: "email" sends the link and locks the letter, "mark" only locks it, "resend" emails a sent letter again. */
+  const send = async (l: HrLetter, kind: "email" | "mark" | "resend") => {
+    const ask =
+      kind === "email"
+        ? `Email ${l.number} to ${l.candidateName} <${l.candidateEmail}>? After this the letter can no longer be edited or deleted.`
+        : kind === "mark"
+          ? `Mark ${l.number} as sent without emailing it (for example, handed over as a PDF)? After this it can no longer be edited or deleted.`
+          : `Email the link to ${l.number} to ${l.candidateEmail} again?`;
+    if (!window.confirm(ask)) return;
+    setBusy(`${kind}:${l.id}`);
     try {
-      const { letter } = await api<{ letter: HrLetter }>(`/api/hr/letters/${l.id}/send`, { method: "POST" });
+      const json = kind === "resend" ? { resend: true } : { email: kind === "email" };
+      const { letter } = await api<{ letter: HrLetter }>(`/api/hr/letters/${l.id}/send`, { method: "POST", json });
       upsertRow(letter);
-      flash(`${letter.number} marked as sent and locked.`);
+      flash(kind === "mark" ? `${letter.number} marked as sent and locked.` : `Emailed ${letter.number} to ${letter.candidateEmail}.`);
     } catch (e) {
       handle(e);
     } finally {
       setBusy(null);
+    }
+  };
+
+  /** One click: a joining letter draft from an accepted offer. */
+  const makeJoining = async (offer: HrLetter) => {
+    setBusy(`join:${offer.id}`);
+    try {
+      const { letter } = await api<{ letter: HrLetter }>("/api/hr/letters", { method: "POST", json: { fromOfferId: offer.id } });
+      upsertRow(letter);
+      setDraft(toDraft(letter));
+      flash(`Joining letter ${letter.number} created as a draft. Check the details, then send it.`);
+    } catch (e) {
+      handle(e);
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  const copyLink = async (l: HrLetter) => {
+    const link = `${window.location.origin}/letter/${l.token}`;
+    try {
+      await navigator.clipboard.writeText(link);
+      flash("Candidate link copied.");
+    } catch {
+      window.prompt("Copy the candidate link:", link);
     }
   };
 
@@ -213,7 +254,7 @@ export default function HrPanel({ flash, onUnauthorized }: PanelProps) {
           <button type="button" onClick={() => setDraft(null)} className={ghostBtn}>
             <ArrowLeft className="w-3.5 h-3.5" aria-hidden /> Back
           </button>
-          <h2 className="text-lg font-extrabold text-white">{draft.id ? "Edit offer letter" : "New offer letter"}</h2>
+          <h2 className="text-lg font-extrabold text-white">{`${draft.id ? "Edit" : "New"} ${LETTER_WORDS[draft.type].name.toLowerCase()}`}</h2>
         </div>
 
         <h3 className="text-sm font-extrabold text-white mb-3">Candidate</h3>
@@ -241,19 +282,19 @@ export default function HrPanel({ flash, onUnauthorized }: PanelProps) {
               ))}
             </select>
           </div>
-          {text("joiningDate", "Date of joining", { type: "date" })}
+          {text("joiningDate", "Date of joining", { type: "date", required: draft.type === "JOINING" })}
           {text("workLocation", "Work location", { placeholder: "Office / Remote / Hybrid" })}
           {text("reportingTo", "Reporting to")}
           {text("workHours", "Working hours", { placeholder: "10:00 am to 7:00 pm, Monday to Saturday" })}
           {text("probation", "Probation", { placeholder: "3 months" })}
           {text("noticePeriod", "Notice period", { placeholder: "30 days" })}
-          {text("validUntil", "Last date to accept", { type: "date" })}
+          {text("validUntil", LETTER_WORDS[draft.type].deadline, { type: "date" })}
         </div>
 
         <h3 className="text-sm font-extrabold text-white mt-8 mb-3">Compensation</h3>
         <div className="grid sm:grid-cols-2 gap-4 items-end">
           <div>
-            <label className={labelCls} htmlFor="hr-ctc">Annual CTC (₹) *</label>
+            <label className={labelCls} htmlFor="hr-ctc">Annual CTC (₹){draft.type === "OFFER" ? " *" : " (leave empty to leave out the salary section)"}</label>
             <input
               id="hr-ctc"
               type="number"
@@ -344,11 +385,18 @@ export default function HrPanel({ flash, onUnauthorized }: PanelProps) {
       <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
         <div>
           <h1 className="text-2xl font-extrabold text-white">HR letters</h1>
-          <p className="text-sm text-slate-400 mt-1">Write an offer letter, preview it on the letterhead and save it as PDF. Only drafts can be edited or deleted.</p>
+          <p className="text-sm text-slate-400 mt-1">
+            Write a letter, preview it on the letterhead, then email the candidate a link to accept online. Only drafts can be edited or deleted.
+          </p>
         </div>
-        <button type="button" onClick={() => setDraft(emptyDraft())} className={primaryBtn}>
-          <FilePlus2 className="w-4 h-4" aria-hidden /> New offer letter
-        </button>
+        <div className="flex flex-wrap gap-2">
+          <button type="button" onClick={() => setDraft(emptyDraft("JOINING"))} className={ghostBtn}>
+            <FilePlus2 className="w-3.5 h-3.5" aria-hidden /> New joining letter
+          </button>
+          <button type="button" onClick={() => setDraft(emptyDraft("OFFER"))} className={primaryBtn}>
+            <FilePlus2 className="w-4 h-4" aria-hidden /> New offer letter
+          </button>
+        </div>
       </div>
 
       <div className="mb-5 flex flex-wrap items-center gap-2">
@@ -390,6 +438,8 @@ export default function HrPanel({ flash, onUnauthorized }: PanelProps) {
           {shown.map((l) => {
             const isDraft = l.status === "DRAFT";
             const blockers = isDraft ? sendBlockers(l) : [];
+            const joiningFor = l.type === "OFFER" ? rows?.find((r) => r.type === "JOINING" && r.offerId === l.id) : undefined;
+            const lapsed = l.status === "SENT" && isPastDeadline(l.validUntil);
             return (
               <li key={l.id} className={`${cardCls} p-5 sm:p-6`}>
                 <div className="flex flex-wrap items-start justify-between gap-4">
@@ -405,18 +455,26 @@ export default function HrPanel({ flash, onUnauthorized }: PanelProps) {
                       {l.department ? ` · ${l.department}` : ""} · {l.candidateEmail}
                     </p>
                   </div>
-                  <p className="text-right text-lg font-extrabold text-white">
-                    {inr(l.ctcAnnual)}
-                    <span className="block text-[11px] font-semibold text-slate-500">CTC per year</span>
-                  </p>
+                  {l.ctcAnnual > 0 && (
+                    <p className="text-right text-lg font-extrabold text-white">
+                      {inr(l.ctcAnnual)}
+                      <span className="block text-[11px] font-semibold text-slate-500">CTC per year</span>
+                    </p>
+                  )}
                 </div>
 
                 <p className="mt-3 text-[11px] text-slate-500 flex flex-wrap gap-x-4 gap-y-1">
                   <span>Created {fmtDateTime(l.createdAt)}</span>
                   {l.createdBy && <span>by {l.createdBy}</span>}
                   {l.sentAt && <span>Sent {fmtDateTime(l.sentAt)}</span>}
-                  {l.respondedAt && <span>Responded {fmtDateTime(l.respondedAt)}</span>}
+                  {l.respondedAt && (
+                    <span className={l.status === "ACCEPTED" ? "text-emerald-400" : "text-red-300"}>
+                      {l.status === "ACCEPTED" ? LETTER_WORDS[l.type === "JOINING" ? "JOINING" : "OFFER"].accepted : "Declined"} online {fmtDateTime(l.respondedAt)}
+                    </span>
+                  )}
+                  {lapsed && <span className="text-amber-300">Last date passed without a reply</span>}
                 </p>
+                {l.responseNote && <p className="mt-2 text-sm text-slate-300 border-l-2 border-white/10 pl-3">“{l.responseNote}”</p>}
 
                 <div className="mt-4 flex flex-wrap items-center gap-2">
                   <a href={`/admin/hr/letter/${l.id}`} target="_blank" rel="noreferrer" className={ghostBtn}>
@@ -431,19 +489,44 @@ export default function HrPanel({ flash, onUnauthorized }: PanelProps) {
                         type="button"
                         disabled={!!busy || blockers.length > 0}
                         title={blockers.join(" ") || undefined}
-                        onClick={() => markSent(l)}
+                        onClick={() => send(l, "email")}
                         className={ghostBtn}
                       >
-                        {busy === `send:${l.id}` ? <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden /> : <Send className="w-3.5 h-3.5" aria-hidden />} Mark as sent
+                        {busy === `email:${l.id}` ? <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden /> : <Send className="w-3.5 h-3.5" aria-hidden />} Email to candidate
+                      </button>
+                      <button
+                        type="button"
+                        disabled={!!busy || blockers.length > 0}
+                        title={blockers.join(" ") || undefined}
+                        onClick={() => send(l, "mark")}
+                        className={ghostBtn}
+                      >
+                        {busy === `mark:${l.id}` ? <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden /> : <BadgeCheck className="w-3.5 h-3.5" aria-hidden />} Mark as sent (no email)
                       </button>
                       <button type="button" disabled={!!busy} onClick={() => remove(l)} className={`${ghostBtn} hover:text-red-300`}>
                         {busy === `del:${l.id}` ? <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden /> : <Trash2 className="w-3.5 h-3.5" aria-hidden />} Delete
                       </button>
                     </>
                   ) : (
-                    <span className="flex items-center gap-1.5 text-xs text-slate-500">
-                      <Lock className="w-3.5 h-3.5" aria-hidden /> Sent letters cannot be edited or deleted
-                    </span>
+                    <>
+                      <button type="button" onClick={() => copyLink(l)} className={ghostBtn}>
+                        <Copy className="w-3.5 h-3.5" aria-hidden /> Copy candidate link
+                      </button>
+                      {canRespond(l) && (
+                        <button type="button" disabled={!!busy} onClick={() => send(l, "resend")} className={ghostBtn}>
+                          {busy === `resend:${l.id}` ? <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden /> : <Mail className="w-3.5 h-3.5" aria-hidden />} Email again
+                        </button>
+                      )}
+                      {l.type === "OFFER" && l.status === "ACCEPTED" && !joiningFor && (
+                        <button type="button" disabled={!!busy} onClick={() => makeJoining(l)} className={primaryBtn.replace("px-5 py-3", "px-3.5 py-2").replace("text-sm", "text-xs")}>
+                          {busy === `join:${l.id}` ? <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden /> : <CheckCircle2 className="w-3.5 h-3.5" aria-hidden />} Create joining letter
+                        </button>
+                      )}
+                      {joiningFor && <span className="text-xs text-slate-400">Joining letter {joiningFor.number}</span>}
+                      <span className="flex items-center gap-1.5 text-xs text-slate-500">
+                        <Lock className="w-3.5 h-3.5" aria-hidden /> Locked
+                      </span>
+                    </>
                   )}
                 </div>
                 {blockers.length > 0 && (
