@@ -38,7 +38,7 @@ export default function BlogPreview() {
         <article className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-xl shadow-slate-200/50">
           {d.coverImage && (
             // eslint-disable-next-line @next/next/no-img-element -- preview of an uploaded picture
-            <img src={d.coverImage} alt={d.coverAlt || d.title} className="w-full aspect-[16/9] object-cover bg-slate-100" />
+            <img src={d.coverImage} alt={d.coverAlt || d.title} className="block w-full h-auto bg-slate-100" />
           )}
           <div className="p-6 sm:p-10">
             <div className="flex flex-wrap items-center gap-x-5 gap-y-3 border-b border-slate-100 pb-6 text-sm text-slate-500">

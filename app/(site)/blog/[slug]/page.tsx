@@ -14,7 +14,7 @@ import { getPublicPost, getPublicPosts } from "@/lib/public-posts";
 import { BUSINESS_ID, getSiteSettings, SITE_URL, whatsappHref } from "@/lib/site";
 import Breadcrumbs from "@/app/components/Breadcrumbs";
 import JsonLd from "@/app/components/JsonLd";
-import CardImage from "@/app/components/CardImage";
+import CardImage, { FullImage } from "@/app/components/CardImage";
 import CtaBanner from "@/app/components/CtaBanner";
 import RichText from "@/app/components/RichText";
 import { container } from "@/app/components/ui";
@@ -159,8 +159,8 @@ export default async function BlogPostPage({ params }: Props) {
         {/* Article card */}
         <article className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-xl shadow-slate-200/50">
           {post.coverImage && (
-            <div className="relative aspect-[16/9] bg-slate-100">
-              <CardImage src={post.coverImage} alt={post.coverAlt || post.title} sizes="(min-width: 1280px) 820px, (min-width: 1024px) 65vw, 100vw" priority />
+            <div className="bg-slate-100">
+              <FullImage src={post.coverImage} alt={post.coverAlt || post.title} sizes="(min-width: 1280px) 820px, (min-width: 1024px) 65vw, 100vw" priority />
             </div>
           )}
 
