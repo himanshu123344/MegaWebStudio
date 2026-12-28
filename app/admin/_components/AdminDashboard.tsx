@@ -2,7 +2,7 @@
 
 import { useCallback, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Briefcase, ExternalLink, FileSignature, FileText, Inbox, Info, LayoutDashboard, LayoutTemplate, LogOut, MessageSquareQuote, SearchCheck, Settings } from "lucide-react";
+import { Briefcase, ExternalLink, FileSignature, FileText, Inbox, Info, LayoutDashboard, LayoutTemplate, LogOut, MessageSquareQuote, SearchCheck, Settings, Users } from "lucide-react";
 import { ghostBtn } from "./ui";
 import Overview, { type OverviewStats, type RecentInquiry } from "./Overview";
 import InquiriesPanel from "./InquiriesPanel";
@@ -13,8 +13,9 @@ import ProposalsPanel, { type ProposalPrefill } from "./ProposalsPanel";
 import ReviewsPanel from "./ReviewsPanel";
 import SeoPanel from "./SeoPanel";
 import ContentPanel from "./ContentPanel";
+import HrPanel from "./HrPanel";
 
-export type AdminTab = "overview" | "content" | "inquiries" | "proposals" | "blog" | "portfolio" | "reviews" | "seo" | "settings";
+export type AdminTab = "overview" | "content" | "inquiries" | "proposals" | "blog" | "portfolio" | "reviews" | "seo" | "settings" | "hr";
 
 /** `help` says in plain words what the section is for and where its changes show on the website. */
 export const TABS: { id: AdminTab; label: string; Icon: typeof Inbox; help: string }[] = [
@@ -72,7 +73,16 @@ export const TABS: { id: AdminTab; label: string; Icon: typeof Inbox; help: stri
     Icon: Settings,
     help: "Business details (email, phone, WhatsApp), social links, homepage numbers and the festival offer banner.",
   },
+  {
+    id: "hr",
+    label: "HR",
+    Icon: Users,
+    help: "Offer letters and joining letters for new team members. An HR login sees only this tab.",
+  },
 ];
+
+/** Tabs an HR login may open. The server also refuses every other admin API for HR (403). */
+const HR_TABS: AdminTab[] = ["hr"];
 
 export default function AdminDashboard({
   admin,
@@ -80,13 +90,14 @@ export default function AdminDashboard({
   stats,
   recentInquiries,
 }: {
-  admin: { name: string; email: string };
+  admin: { name: string; email: string; role: "ADMIN" | "HR" };
   initialTab: AdminTab;
   stats: OverviewStats;
   recentInquiries: RecentInquiry[];
 }) {
   const router = useRouter();
-  const [tab, setTab] = useState<AdminTab>(initialTab);
+  const tabs = admin.role === "HR" ? TABS.filter((t) => HR_TABS.includes(t.id)) : TABS;
+  const [tab, setTab] = useState<AdminTab>(tabs.some((t) => t.id === initialTab) ? initialTab : tabs[0].id);
   const [toast, setToast] = useState<{ msg: string; error: boolean } | null>(null);
   const [prefill, setPrefill] = useState<ProposalPrefill | null>(null);
 
@@ -119,7 +130,7 @@ export default function AdminDashboard({
       <header className="border-b border-white/10 bg-[#050714]/90 backdrop-blur sticky top-0 z-20">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
           <div className="min-w-0">
-            <div className="text-sm font-extrabold text-white leading-tight">Meta Web Studio Admin</div>
+            <div className="text-sm font-extrabold text-white leading-tight">{admin.role === "HR" ? "Meta Web Studio HR" : "Meta Web Studio Admin"}</div>
             <div className="text-[11px] text-slate-500 leading-tight truncate">{admin.email}</div>
           </div>
           <div className="flex items-center gap-2">
@@ -132,7 +143,7 @@ export default function AdminDashboard({
           </div>
         </div>
         <nav aria-label="Admin sections" className="max-w-6xl mx-auto px-4 sm:px-6 flex gap-1 overflow-x-auto">
-          {TABS.map(({ id, label, Icon }) => (
+          {tabs.map(({ id, label, Icon }) => (
             <button
               key={id}
               type="button"
@@ -179,6 +190,7 @@ export default function AdminDashboard({
         {tab === "reviews" && <ReviewsPanel {...panelProps} />}
         {tab === "seo" && <SeoPanel {...panelProps} />}
         {tab === "settings" && <SettingsPanel {...panelProps} />}
+        {tab === "hr" && <HrPanel {...panelProps} />}
       </main>
 
       {toast && (

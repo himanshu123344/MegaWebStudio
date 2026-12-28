@@ -16,7 +16,8 @@
     "db:studio": "prisma studio",
     "db:backup:remote": "node scripts/backup-remote.mjs",
     "db:migrate:remote": "node scripts/migrate-remote.mjs",
-    "email:test": "node scripts/test-email.mjs"
+    "email:test": "node scripts/test-email.mjs",
+    "user:create": "node scripts/create-user.mjs"
   },
   "dependencies": {
     "@libsql/client": "^0.17.4",

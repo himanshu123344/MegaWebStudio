@@ -1,0 +1,465 @@
+"use client";
+
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { AlertTriangle, ArrowLeft, ExternalLink, FilePlus2, Loader2, Lock, Pencil, Plus, Send, Trash2, X } from "lucide-react";
+import {
+  DEFAULT_BREAKUP,
+  DEFAULT_OFFER_TERMS,
+  DEFAULT_SIGNATORY_NAME,
+  DEFAULT_SIGNATORY_TITLE,
+  LETTER_STATUSES,
+  breakupMonthly,
+  inr,
+  rupeesInWords,
+  sendBlockers,
+  type HrLetter,
+  type SalaryLine,
+} from "@/lib/hr-letters";
+import type { PanelProps } from "./AdminDashboard";
+import StatusBadge from "./StatusBadge";
+import { api, cardCls, fmtDateTime, ghostBtn, iconBtn, inputCls, labelCls, primaryBtn, UnauthorizedError } from "./ui";
+
+type Draft = {
+  id?: string;
+  candidateName: string;
+  candidateEmail: string;
+  candidatePhone: string;
+  candidateAddress: string;
+  designation: string;
+  department: string;
+  employmentType: string;
+  workLocation: string;
+  reportingTo: string;
+  workHours: string;
+  probation: string;
+  noticePeriod: string;
+  joiningDate: string;
+  validUntil: string;
+  ctcAnnual: number;
+  useBreakup: boolean;
+  salaryBreakup: SalaryLine[];
+  intro: string;
+  terms: string;
+  signatoryName: string;
+  signatoryTitle: string;
+};
+
+const inDays = (n: number) => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);
+const day = (iso: string | null) => (iso ? iso.slice(0, 10) : "");
+
+const emptyDraft = (): Draft => ({
+  candidateName: "",
+  candidateEmail: "",
+  candidatePhone: "",
+  candidateAddress: "",
+  designation: "",
+  department: "",
+  employmentType: "Full-time",
+  workLocation: "",
+  reportingTo: "",
+  workHours: "",
+  probation: "",
+  noticePeriod: "",
+  joiningDate: "",
+  validUntil: inDays(7),
+  ctcAnnual: 0,
+  useBreakup: false,
+  salaryBreakup: DEFAULT_BREAKUP.map((l) => ({ ...l })),
+  intro: "",
+  terms: DEFAULT_OFFER_TERMS,
+  signatoryName: DEFAULT_SIGNATORY_NAME,
+  signatoryTitle: DEFAULT_SIGNATORY_TITLE,
+});
+
+const toDraft = (l: HrLetter): Draft => ({
+  id: l.id,
+  candidateName: l.candidateName,
+  candidateEmail: l.candidateEmail,
+  candidatePhone: l.candidatePhone,
+  candidateAddress: l.candidateAddress,
+  designation: l.designation,
+  department: l.department,
+  employmentType: l.employmentType,
+  workLocation: l.workLocation,
+  reportingTo: l.reportingTo,
+  workHours: l.workHours,
+  probation: l.probation,
+  noticePeriod: l.noticePeriod,
+  joiningDate: day(l.joiningDate),
+  validUntil: day(l.validUntil),
+  ctcAnnual: l.ctcAnnual,
+  useBreakup: l.salaryBreakup.length > 0,
+  salaryBreakup: l.salaryBreakup.length ? l.salaryBreakup : DEFAULT_BREAKUP.map((x) => ({ ...x })),
+  intro: l.intro,
+  terms: l.terms,
+  signatoryName: l.signatoryName,
+  signatoryTitle: l.signatoryTitle,
+});
+
+const EMPLOYMENT_TYPES = ["Full-time", "Part-time", "Internship", "Contract"];
+
+type Filter = "ALL" | (typeof LETTER_STATUSES)[number];
+
+/** HR tab: offer letters. Drafts can be edited and deleted; sent letters are locked. */
+export default function HrPanel({ flash, onUnauthorized }: PanelProps) {
+  const [rows, setRows] = useState<HrLetter[] | null>(null);
+  const [error, setError] = useState("");
+  const [draft, setDraft] = useState<Draft | null>(null);
+  const [busy, setBusy] = useState<string | null>(null);
+  const [filter, setFilter] = useState<Filter>("ALL");
+  const [query, setQuery] = useState("");
+
+  const handle = useCallback(
+    (e: unknown) => {
+      if (e instanceof UnauthorizedError) return onUnauthorized();
+      flash(e instanceof Error ? e.message : "Something went wrong.", "error");
+    },
+    [flash, onUnauthorized]
+  );
+
+  useEffect(() => {
+    api<{ letters: HrLetter[] }>("/api/hr/letters")
+      .then((d) => setRows(d.letters))
+      .catch((e) => {
+        if (e instanceof UnauthorizedError) return onUnauthorized();
+        setError(e instanceof Error ? e.message : "Could not load letters.");
+      });
+  }, [onUnauthorized]);
+
+  const shown = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return (rows ?? []).filter(
+      (l) =>
+        (filter === "ALL" || l.status === filter) &&
+        (!q || [l.candidateName, l.candidateEmail, l.designation, l.number].some((v) => v.toLowerCase().includes(q)))
+    );
+  }, [rows, filter, query]);
+
+  const upsertRow = (l: HrLetter) => setRows((rs) => (rs ? (rs.some((r) => r.id === l.id) ? rs.map((r) => (r.id === l.id ? l : r)) : [l, ...rs]) : [l]));
+
+  const save = async () => {
+    if (!draft) return;
+    setBusy("save");
+    try {
+      const { useBreakup, ...rest } = draft;
+      const body = { ...rest, type: "OFFER", salaryBreakup: useBreakup ? draft.salaryBreakup : [] };
+      const { letter } = draft.id
+        ? await api<{ letter: HrLetter }>(`/api/hr/letters/${draft.id}`, { method: "PUT", json: body })
+        : await api<{ letter: HrLetter }>("/api/hr/letters", { method: "POST", json: body });
+      upsertRow(letter);
+      setDraft(null);
+      flash(draft.id ? "Letter updated." : `Offer letter ${letter.number} saved as a draft.`);
+    } catch (e) {
+      handle(e);
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  const markSent = async (l: HrLetter) => {
+    if (!window.confirm(`Mark ${l.number} for ${l.candidateName} as sent? After this the letter can no longer be edited or deleted.`)) return;
+    setBusy(`send:${l.id}`);
+    try {
+      const { letter } = await api<{ letter: HrLetter }>(`/api/hr/letters/${l.id}/send`, { method: "POST" });
+      upsertRow(letter);
+      flash(`${letter.number} marked as sent and locked.`);
+    } catch (e) {
+      handle(e);
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  const remove = async (l: HrLetter) => {
+    if (!window.confirm(`Delete draft ${l.number} for ${l.candidateName}?`)) return;
+    setBusy(`del:${l.id}`);
+    try {
+      await api(`/api/hr/letters/${l.id}`, { method: "DELETE" });
+      setRows((rs) => rs?.filter((r) => r.id !== l.id) ?? null);
+      flash("Draft deleted.");
+    } catch (e) {
+      handle(e);
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  // ---------------------------------------------------------------- editor
+  if (draft) {
+    const set = <K extends keyof Draft>(k: K, v: Draft[K]) => setDraft((d) => (d ? { ...d, [k]: v } : d));
+    const setLine = (i: number, patch: Partial<SalaryLine>) => set("salaryBreakup", draft.salaryBreakup.map((s, j) => (j === i ? { ...s, ...patch } : s)));
+    const monthly = breakupMonthly(draft.salaryBreakup);
+    const mismatch = draft.useBreakup && monthly > 0 && monthly * 12 !== draft.ctcAnnual;
+    const text = (k: keyof Draft, label: string, opts: { placeholder?: string; type?: string; span?: boolean; required?: boolean } = {}) => (
+      <div className={opts.span ? "sm:col-span-2" : ""}>
+        <label className={labelCls} htmlFor={`hr-${k}`}>
+          {label}
+          {opts.required ? " *" : ""}
+        </label>
+        <input
+          id={`hr-${k}`}
+          type={opts.type ?? "text"}
+          className={inputCls}
+          placeholder={opts.placeholder}
+          value={draft[k] as string}
+          onChange={(e) => set(k, e.target.value as never)}
+        />
+      </div>
+    );
+
+    return (
+      <section className={`${cardCls} p-6 sm:p-8`}>
+        <div className="flex items-center justify-between gap-3 mb-6">
+          <button type="button" onClick={() => setDraft(null)} className={ghostBtn}>
+            <ArrowLeft className="w-3.5 h-3.5" aria-hidden /> Back
+          </button>
+          <h2 className="text-lg font-extrabold text-white">{draft.id ? "Edit offer letter" : "New offer letter"}</h2>
+        </div>
+
+        <h3 className="text-sm font-extrabold text-white mb-3">Candidate</h3>
+        <div className="grid sm:grid-cols-2 gap-4">
+          {text("candidateName", "Full name", { required: true })}
+          {text("candidateEmail", "Email", { type: "email", required: true })}
+          {text("candidatePhone", "Phone")}
+          <div className="sm:col-span-2">
+            <label className={labelCls} htmlFor="hr-address">Address (printed under the name)</label>
+            <textarea id="hr-address" rows={2} className={`${inputCls} resize-y`} value={draft.candidateAddress} onChange={(e) => set("candidateAddress", e.target.value)} />
+          </div>
+        </div>
+
+        <h3 className="text-sm font-extrabold text-white mt-8 mb-3">Role</h3>
+        <div className="grid sm:grid-cols-2 gap-4">
+          {text("designation", "Designation", { required: true, placeholder: "Frontend Developer" })}
+          {text("department", "Department", { placeholder: "Development" })}
+          <div>
+            <label className={labelCls} htmlFor="hr-emptype">Employment type</label>
+            <select id="hr-emptype" className={inputCls} value={draft.employmentType} onChange={(e) => set("employmentType", e.target.value)}>
+              {EMPLOYMENT_TYPES.map((t) => (
+                <option key={t} value={t} className="bg-[#111828]">
+                  {t}
+                </option>
+              ))}
+            </select>
+          </div>
+          {text("joiningDate", "Date of joining", { type: "date" })}
+          {text("workLocation", "Work location", { placeholder: "Office / Remote / Hybrid" })}
+          {text("reportingTo", "Reporting to")}
+          {text("workHours", "Working hours", { placeholder: "10:00 am to 7:00 pm, Monday to Saturday" })}
+          {text("probation", "Probation", { placeholder: "3 months" })}
+          {text("noticePeriod", "Notice period", { placeholder: "30 days" })}
+          {text("validUntil", "Last date to accept", { type: "date" })}
+        </div>
+
+        <h3 className="text-sm font-extrabold text-white mt-8 mb-3">Compensation</h3>
+        <div className="grid sm:grid-cols-2 gap-4 items-end">
+          <div>
+            <label className={labelCls} htmlFor="hr-ctc">Annual CTC (₹) *</label>
+            <input
+              id="hr-ctc"
+              type="number"
+              min={0}
+              step={1000}
+              className={inputCls}
+              value={draft.ctcAnnual || ""}
+              onChange={(e) => set("ctcAnnual", Math.max(0, Math.round(Number(e.target.value) || 0)))}
+            />
+          </div>
+          <p className="text-xs text-slate-400 pb-3">{draft.ctcAnnual > 0 ? `${inr(draft.ctcAnnual)}: Rupees ${rupeesInWords(draft.ctcAnnual)} only` : "Printed in figures and in words."}</p>
+        </div>
+        <label className="mt-4 flex items-center gap-2 text-sm text-slate-300 cursor-pointer w-fit">
+          <input type="checkbox" checked={draft.useBreakup} onChange={(e) => set("useBreakup", e.target.checked)} className="accent-[#3B6EF5]" />
+          Add a monthly salary breakup (optional)
+        </label>
+        {draft.useBreakup && (
+          <div className="mt-3">
+            <ul className="space-y-2">
+              {draft.salaryBreakup.map((s, i) => (
+                <li key={i} className="grid grid-cols-[1fr_160px_auto] gap-2">
+                  <input aria-label={`Component ${i + 1}`} className={inputCls} value={s.label} onChange={(e) => setLine(i, { label: e.target.value })} />
+                  <input
+                    aria-label={`Component ${i + 1} monthly amount in rupees`}
+                    type="number"
+                    min={0}
+                    step={100}
+                    className={inputCls}
+                    placeholder="₹ per month"
+                    value={s.monthly || ""}
+                    onChange={(e) => setLine(i, { monthly: Math.max(0, Math.round(Number(e.target.value) || 0)) })}
+                  />
+                  <button
+                    type="button"
+                    aria-label={`Remove component ${i + 1}`}
+                    className={iconBtn}
+                    onClick={() => set("salaryBreakup", draft.salaryBreakup.filter((_, j) => j !== i))}
+                  >
+                    <X className="w-4 h-4" aria-hidden />
+                  </button>
+                </li>
+              ))}
+            </ul>
+            <button type="button" onClick={() => set("salaryBreakup", [...draft.salaryBreakup, { label: "", monthly: 0 }])} className={`${ghostBtn} mt-3`}>
+              <Plus className="w-3.5 h-3.5" aria-hidden /> Add component
+            </button>
+            <p className="mt-3 text-sm text-slate-300">
+              Monthly total <strong className="text-white">{inr(monthly)}</strong> · Annual <strong className="text-white">{inr(monthly * 12)}</strong>
+            </p>
+            {mismatch && (
+              <p className="mt-2 flex items-center gap-2 text-xs font-semibold text-amber-300">
+                <AlertTriangle className="w-3.5 h-3.5" aria-hidden /> The breakup adds up to {inr(monthly * 12)} a year, not the CTC of {inr(draft.ctcAnnual)}. Check before sending.
+              </p>
+            )}
+          </div>
+        )}
+
+        <h3 className="text-sm font-extrabold text-white mt-8 mb-3">Letter text</h3>
+        <div className="grid sm:grid-cols-2 gap-4">
+          <div className="sm:col-span-2">
+            <label className={labelCls} htmlFor="hr-intro">Opening paragraph (leave empty for the standard one)</label>
+            <textarea id="hr-intro" rows={3} className={`${inputCls} resize-y`} value={draft.intro} onChange={(e) => set("intro", e.target.value)} />
+          </div>
+          <div className="sm:col-span-2">
+            <label className={labelCls} htmlFor="hr-terms">Terms (one per line)</label>
+            <textarea id="hr-terms" rows={6} className={`${inputCls} resize-y`} value={draft.terms} onChange={(e) => set("terms", e.target.value)} />
+          </div>
+          {text("signatoryName", "Signed by (name)")}
+          {text("signatoryTitle", "Signatory designation")}
+        </div>
+
+        <div className="mt-8 flex flex-wrap justify-end gap-3">
+          <button type="button" onClick={() => setDraft(null)} className={ghostBtn}>
+            Cancel
+          </button>
+          <button type="button" onClick={save} disabled={busy === "save"} className={primaryBtn}>
+            {busy === "save" && <Loader2 className="w-4 h-4 animate-spin" aria-hidden />}
+            {draft.id ? "Save changes" : "Save draft"}
+          </button>
+        </div>
+      </section>
+    );
+  }
+
+  // ---------------------------------------------------------------- list
+  return (
+    <section>
+      <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
+        <div>
+          <h1 className="text-2xl font-extrabold text-white">HR letters</h1>
+          <p className="text-sm text-slate-400 mt-1">Write an offer letter, preview it on the letterhead and save it as PDF. Only drafts can be edited or deleted.</p>
+        </div>
+        <button type="button" onClick={() => setDraft(emptyDraft())} className={primaryBtn}>
+          <FilePlus2 className="w-4 h-4" aria-hidden /> New offer letter
+        </button>
+      </div>
+
+      <div className="mb-5 flex flex-wrap items-center gap-2">
+        {(["ALL", ...LETTER_STATUSES] as Filter[]).map((f) => (
+          <button
+            key={f}
+            type="button"
+            onClick={() => setFilter(f)}
+            aria-pressed={filter === f}
+            className={`${ghostBtn} ${filter === f ? "bg-white/10 text-white" : ""}`}
+          >
+            {f === "ALL" ? "All" : f.charAt(0) + f.slice(1).toLowerCase()}
+            <span className="text-slate-500">{f === "ALL" ? rows?.length ?? 0 : rows?.filter((r) => r.status === f).length ?? 0}</span>
+          </button>
+        ))}
+        <input
+          aria-label="Search letters"
+          className={`${inputCls} sm:max-w-xs sm:ml-auto py-2`}
+          placeholder="Search name, email, role or number"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+        />
+      </div>
+
+      {error && <p className="text-sm text-red-300">{error}</p>}
+      {!rows && !error && (
+        <p className="text-sm text-slate-400 flex items-center gap-2">
+          <Loader2 className="w-4 h-4 animate-spin" aria-hidden /> Loading…
+        </p>
+      )}
+      {rows && shown.length === 0 && (
+        <div className={`${cardCls} p-10 text-center text-slate-400`}>
+          {rows.length === 0 ? "No letters yet. Click New offer letter to write the first one." : "No letters match this filter."}
+        </div>
+      )}
+
+      {shown.length > 0 && (
+        <ul className="space-y-4">
+          {shown.map((l) => {
+            const isDraft = l.status === "DRAFT";
+            const blockers = isDraft ? sendBlockers(l) : [];
+            return (
+              <li key={l.id} className={`${cardCls} p-5 sm:p-6`}>
+                <div className="flex flex-wrap items-start justify-between gap-4">
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-2">
+                      <StatusBadge status={l.status} />
+                      <span className="text-[11px] text-slate-500">{l.number}</span>
+                      <span className="text-[11px] text-slate-500">· {l.type === "OFFER" ? "Offer letter" : "Joining letter"}</span>
+                    </div>
+                    <p className="mt-1.5 text-base font-bold text-white">{l.candidateName}</p>
+                    <p className="text-sm text-slate-400">
+                      {l.designation}
+                      {l.department ? ` · ${l.department}` : ""} · {l.candidateEmail}
+                    </p>
+                  </div>
+                  <p className="text-right text-lg font-extrabold text-white">
+                    {inr(l.ctcAnnual)}
+                    <span className="block text-[11px] font-semibold text-slate-500">CTC per year</span>
+                  </p>
+                </div>
+
+                <p className="mt-3 text-[11px] text-slate-500 flex flex-wrap gap-x-4 gap-y-1">
+                  <span>Created {fmtDateTime(l.createdAt)}</span>
+                  {l.createdBy && <span>by {l.createdBy}</span>}
+                  {l.sentAt && <span>Sent {fmtDateTime(l.sentAt)}</span>}
+                  {l.respondedAt && <span>Responded {fmtDateTime(l.respondedAt)}</span>}
+                </p>
+
+                <div className="mt-4 flex flex-wrap items-center gap-2">
+                  <a href={`/admin/hr/letter/${l.id}`} target="_blank" rel="noreferrer" className={ghostBtn}>
+                    <ExternalLink className="w-3.5 h-3.5" aria-hidden /> Preview / PDF
+                  </a>
+                  {isDraft ? (
+                    <>
+                      <button type="button" onClick={() => setDraft(toDraft(l))} className={ghostBtn}>
+                        <Pencil className="w-3.5 h-3.5" aria-hidden /> Edit
+                      </button>
+                      <button
+                        type="button"
+                        disabled={!!busy || blockers.length > 0}
+                        title={blockers.join(" ") || undefined}
+                        onClick={() => markSent(l)}
+                        className={ghostBtn}
+                      >
+                        {busy === `send:${l.id}` ? <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden /> : <Send className="w-3.5 h-3.5" aria-hidden />} Mark as sent
+                      </button>
+                      <button type="button" disabled={!!busy} onClick={() => remove(l)} className={`${ghostBtn} hover:text-red-300`}>
+                        {busy === `del:${l.id}` ? <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden /> : <Trash2 className="w-3.5 h-3.5" aria-hidden />} Delete
+                      </button>
+                    </>
+                  ) : (
+                    <span className="flex items-center gap-1.5 text-xs text-slate-500">
+                      <Lock className="w-3.5 h-3.5" aria-hidden /> Sent letters cannot be edited or deleted
+                    </span>
+                  )}
+                </div>
+                {blockers.length > 0 && (
+                  <ul className="mt-3 space-y-1 text-xs font-semibold text-amber-300">
+                    {blockers.map((b) => (
+                      <li key={b} className="flex items-center gap-2">
+                        <AlertTriangle className="w-3.5 h-3.5 shrink-0" aria-hidden /> {b}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </section>
+  );
+}

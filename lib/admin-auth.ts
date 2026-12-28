@@ -45,24 +45,47 @@ function readSessionToken(token: string | undefined): string | null {
   }
 }
 
-/** The signed-in admin (id, email, name), or null. */
-export async function getAdmin() {
+/** ADMIN can do everything. HR can use only the HR tab and the HR APIs. */
+export const ROLES = ["ADMIN", "HR"] as const;
+export type Role = (typeof ROLES)[number];
+const isRole = (v: unknown): v is Role => typeof v === "string" && (ROLES as readonly string[]).includes(v);
+
+/**
+ * The signed-in user (id, email, name, role), or null. The role is read from the database on every call,
+ * so a change in the database applies at once. An unknown role counts as signed out (fail closed).
+ */
+export async function getAdmin(): Promise<{ id: string; email: string; name: string; role: Role } | null> {
   const jar = await cookies();
   const id = readSessionToken(jar.get(COOKIE_NAME)?.value);
   if (!id) return null;
-  return prisma.adminUser.findUnique({
+  const user = await prisma.adminUser.findUnique({
     where: { id },
-    select: { id: true, email: true, name: true },
+    select: { id: true, email: true, name: true, role: true },
   });
+  return user && isRole(user.role) ? { ...user, role: user.role } : null;
 }
 
+/** True only for a full admin (role ADMIN). An HR login is not an admin. */
 export async function isAdmin() {
-  return (await getAdmin()) !== null;
+  return (await getAdmin())?.role === "ADMIN";
 }
 
-/** For route handlers: returns a 401 response when the caller is not an admin. */
-export async function requireAdmin(): Promise<NextResponse | null> {
-  return (await isAdmin()) ? null : NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+/** For route handlers: 401 when nobody is signed in, 403 when the signed-in role is not one of `roles`. */
+export async function requireRole(roles: readonly Role[]): Promise<NextResponse | null> {
+  const user = await getAdmin();
+  if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  if (!roles.includes(user.role)) return NextResponse.json({ error: "You do not have access to this." }, { status: 403 });
+  return null;
+}
+
+/** For every non-HR admin route: only a full admin may call it. An HR login gets 403. */
+export function requireAdmin(): Promise<NextResponse | null> {
+  return requireRole(["ADMIN"]);
+}
+
+/** For HR routes: a full admin or an HR login. */
+export function requireHr(): Promise<NextResponse | null> {
+  return requireRole(["ADMIN", "HR"]);
 }
 
 export const sessionCookieOptions = {

@@ -5,7 +5,10 @@ import { requireAdmin } from "@/lib/admin-auth";
 import { toProject, validateProjectInput } from "@/lib/projects";
 import { revalidateSite } from "@/lib/revalidate";
 
+// Admin only: the public pages read projects straight from the database, not from this route.
 export async function GET() {
+  const denied = await requireAdmin();
+  if (denied) return denied;
   const rows = await prisma.project.findMany({ orderBy: [{ order: "asc" }, { createdAt: "desc" }] });
   return NextResponse.json({ projects: rows.map(toProject) }, { headers: { "Cache-Control": "no-store" } });
 }

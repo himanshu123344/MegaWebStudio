@@ -1,12 +1,13 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { ArrowDown, ArrowLeft, ArrowUp, Eye, FileText, Loader2, Pencil, Plus, Search, Trash2, X } from "lucide-react";
+import { ArrowDown, ArrowLeft, ArrowUp, Eye, FileText, ImagePlus, Loader2, Pencil, Plus, Search, Trash2, X } from "lucide-react";
 import type { BlogPost, BlogSection } from "@/lib/blog";
 import { BLOG_CATEGORIES, estimateReadTime } from "@/lib/blog";
 import { slugify } from "@/lib/json";
 import type { PanelProps } from "./AdminDashboard";
 import { DEFAULT_AUTHOR } from "@/lib/owner";
+import MediaPicker from "./MediaPicker";
 import { api, cardCls, ghostBtn, iconBtn, inputCls, labelCls, primaryBtn, UnauthorizedError } from "./ui";
 
 type Form = {
@@ -62,6 +63,7 @@ export default function BlogPanel({ flash, onUnauthorized }: PanelProps) {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editing, setEditing] = useState(false);
   const [form, setForm] = useState<Form>(emptyForm);
+  const [pickingCover, setPickingCover] = useState(false);
   const [slugTouched, setSlugTouched] = useState(false);
   const [readTouched, setReadTouched] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -321,8 +323,19 @@ export default function BlogPanel({ flash, onUnauthorized }: PanelProps) {
               <input id="role" value={form.authorRole} onChange={(e) => set("authorRole", e.target.value)} className={inputCls} />
             </div>
             <div className="sm:col-span-2">
-              <label className={labelCls} htmlFor="cover">Cover image URL (optional)</label>
-              <input id="cover" value={form.coverImage} onChange={(e) => set("coverImage", e.target.value)} placeholder="https://..." className={inputCls} />
+              <label className={labelCls} htmlFor="cover">Cover image (optional)</label>
+              <div className="flex flex-col gap-2 sm:flex-row">
+                <input id="cover" value={form.coverImage} onChange={(e) => set("coverImage", e.target.value)} placeholder="Upload a picture, or paste an image URL" className={inputCls} />
+                <button type="button" onClick={() => setPickingCover(true)} className={`${ghostBtn} shrink-0 justify-center`}>
+                  <ImagePlus className="w-4 h-4" aria-hidden /> Upload / choose image
+                </button>
+                {form.coverImage && (
+                  <button type="button" onClick={() => set("coverImage", "")} className={`${ghostBtn} shrink-0 justify-center`} aria-label="Remove cover image">
+                    <X className="w-4 h-4" aria-hidden /> Remove
+                  </button>
+                )}
+              </div>
+              <p className="mt-1.5 text-xs text-slate-500">Pictures are resized to 1920px and saved as WebP before upload. A wide picture (about 16:9) looks best.</p>
             </div>
           </div>
 
@@ -416,6 +429,18 @@ export default function BlogPanel({ flash, onUnauthorized }: PanelProps) {
           </button>
         </div>
       </div>
+
+      {pickingCover && (
+        <MediaPicker
+          flash={flash}
+          onUnauthorized={onUnauthorized}
+          onClose={() => setPickingCover(false)}
+          onPick={(url) => {
+            set("coverImage", url);
+            setPickingCover(false);
+          }}
+        />
+      )}
     </div>
   );
 }

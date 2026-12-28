@@ -12,6 +12,7 @@ model AdminUser {
   email     String   @unique
   password  String
   name      String
+  role      String   @default("ADMIN") // ADMIN: everything. HR: only the HR tab and the HR APIs.
   createdAt DateTime @default(now())
 }
 
@@ -230,4 +231,44 @@ model Media {
   size      Int
   data      Bytes
   createdAt DateTime @default(now())
+}
+
+// HR letters: offer letters now, joining letters next. Sent or accepted letters are never edited or deleted.
+model HrLetter {
+  id               String    @id @default(cuid())
+  token            String    @unique // unguessable link id for the candidate
+  number           String    @unique // e.g. MWS-OL-2026-001
+  type             String    @default("OFFER") // OFFER | JOINING
+  status           String    @default("DRAFT") // DRAFT | SENT | ACCEPTED | DECLINED
+  offerId          String? // the offer a joining letter follows
+  candidateName    String
+  candidateEmail   String
+  candidatePhone   String    @default("")
+  candidateAddress String    @default("")
+  designation      String
+  department       String    @default("")
+  employmentType   String    @default("Full-time")
+  workLocation     String    @default("")
+  reportingTo      String    @default("")
+  workHours        String    @default("")
+  probation        String    @default("")
+  noticePeriod     String    @default("")
+  joiningDate      DateTime?
+  validUntil       DateTime? // last day the candidate can accept
+  ctcAnnual        Int       @default(0) // rupees per year
+  salaryBreakup    String    @default("[]") // JSON: [{ label, monthly }]
+  intro            String    @default("")
+  terms            String    @default("")
+  signatoryName    String    @default("[naam]")
+  signatoryTitle   String    @default("[designation]")
+  sentAt           DateTime?
+  respondedAt      DateTime?
+  responseNote     String    @default("")
+  createdBy        String    @default("")
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @default(now()) @updatedAt
+
+  @@index([status])
+  @@index([type])
+  @@index([createdAt])
 }
