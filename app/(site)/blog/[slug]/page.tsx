@@ -8,6 +8,8 @@ import { notFound } from "next/navigation";
 import { Fragment } from "react";
 import { ArrowLeft, ArrowRight, CalendarDays, Clock } from "lucide-react";
 import { blogFaqs, formatDate } from "@/lib/blog";
+import { htmlFaqs, htmlSections } from "@/lib/blog-html";
+import { sanitizeBlogHtml } from "@/lib/blog-sanitize";
 import { getPublicPost, getPublicPosts } from "@/lib/public-posts";
 import { BUSINESS_ID, getSiteSettings, SITE_URL, whatsappHref } from "@/lib/site";
 import Breadcrumbs from "@/app/components/Breadcrumbs";
@@ -99,11 +101,13 @@ export default async function BlogPostPage({ params }: Props) {
   if (!post) notFound();
 
   const recent = (await getPublicPosts()).filter((p) => p.slug !== post.slug).slice(0, 4);
-  const faqs = blogFaqs(post.sections);
+  // Posts saved in the rich text editor are HTML (cleaned again here); older posts keep their sections.
+  const htmlParts = post.contentHtml ? htmlSections(sanitizeBlogHtml(post.contentHtml)) : null;
+  const faqs = post.contentHtml ? htmlFaqs(post.contentHtml) : blogFaqs(post.sections);
   const socials = shownSocials(settings.socialLinks);
   const updated = Date.parse(post.updatedAt) - Date.parse(post.createdAt) > 864e5;
   // Inline call-to-action boxes: one after roughly the first third, a second after two thirds on longer posts.
-  const n = post.sections.length;
+  const n = htmlParts ? htmlParts.length : post.sections.length;
   const ctaAfter = new Set(n >= 5 ? [Math.floor(n / 3) - 1, Math.floor((2 * n) / 3) - 1] : n >= 3 ? [Math.floor(n / 2) - 1] : []);
 
   return (
@@ -156,7 +160,7 @@ export default async function BlogPostPage({ params }: Props) {
         <article className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-xl shadow-slate-200/50">
           {post.coverImage && (
             <div className="relative aspect-[16/9] bg-slate-100">
-              <CardImage src={post.coverImage} alt={post.coverAlt ?? post.title} sizes="(min-width: 1280px) 820px, (min-width: 1024px) 65vw, 100vw" priority />
+              <CardImage src={post.coverImage} alt={post.coverAlt || post.title} sizes="(min-width: 1280px) 820px, (min-width: 1024px) 65vw, 100vw" priority />
             </div>
           )}
 
@@ -185,7 +189,16 @@ export default async function BlogPostPage({ params }: Props) {
             </div>
 
             <div className="mt-10 space-y-10">
-              {post.sections.map((sec, i) => (
+              {htmlParts?.map((sec, i) => (
+                <Fragment key={i}>
+                  <section>
+                    {sec.heading && <h2 className="mb-4 font-display text-2xl sm:text-[1.7rem] font-bold text-slate-900 leading-snug">{sec.heading}</h2>}
+                    <div className="blog-html text-[17px] text-slate-700 leading-relaxed" dangerouslySetInnerHTML={{ __html: sec.html }} />
+                  </section>
+                  {ctaAfter.has(i) && <InlineCta {...INLINE_CTAS[[...ctaAfter].indexOf(i)]} phone={settings.contactPhone} />}
+                </Fragment>
+              ))}
+              {!htmlParts && post.sections.map((sec, i) => (
                 <Fragment key={i}>
                   <section>
                     {sec.heading && <h2 className="mb-4 font-display text-2xl sm:text-[1.7rem] font-bold text-slate-900 leading-snug">{sec.heading}</h2>}

@@ -5,7 +5,7 @@ import { DEFAULT_AUTHOR } from "./owner";
 import { prisma } from "./prisma";
 
 /** A blog post as visitors see it. */
-export type PublicPost = BlogPost & { coverAlt?: string };
+export type PublicPost = BlogPost;
 
 const CODE_POSTS: PublicPost[] = BLOG_POSTS.map((p) => ({
   ...p,
@@ -14,6 +14,8 @@ const CODE_POSTS: PublicPost[] = BLOG_POSTS.map((p) => ({
   authorRole: DEFAULT_AUTHOR.role,
   readTime: estimateReadTime(p.sections, p.excerpt),
   published: true,
+  contentHtml: null,
+  tags: "",
 }));
 
 /** Published posts, newest first: database posts with any code copy on top, plus the posts kept in code. */
@@ -24,7 +26,8 @@ export const getPublicPosts = cache(async (): Promise<PublicPost[]> => {
     .filter((r) => !inCode.has(r.slug))
     .map((r): PublicPost => {
       const post = { ...toBlogPost(r), ...BLOG_SEO[r.slug] };
-      return BLOG_SEO[r.slug]?.sections ? { ...post, readTime: estimateReadTime(post.sections, post.excerpt) } : post;
+      // Text kept in code (BLOG_SEO) wins over the database copy, editor HTML included.
+      return BLOG_SEO[r.slug]?.sections ? { ...post, contentHtml: null, readTime: estimateReadTime(post.sections, post.excerpt) } : post;
     });
   return [...CODE_POSTS, ...stored].sort((a, b) => b.createdAt.localeCompare(a.createdAt));
 });

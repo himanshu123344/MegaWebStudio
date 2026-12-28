@@ -1,4 +1,5 @@
 import { includedFeatures } from "./pricing";
+import { htmlSections, htmlText } from "./blog-html";
 import { getHomeContent } from "./cms/docs/home";
 import { getPricingContent } from "./cms/docs/pages";
 import { CATEGORY_CONTENT, SERVICE_CONTENT, type ContentSection } from "./content/services";
@@ -132,7 +133,7 @@ export async function llmsFull() {
   // Article headings become level 4 so they sit under the article title.
   const articles = d.posts
     .map((p) => {
-      return [`### ${p.title}`, `${SITE_URL}/blog/${p.slug} (by ${p.author})`, p.excerpt, ...p.sections.map((s) => [s.heading && `#### ${s.heading}`, s.body.replace(/^#{2,3} /gm, "##### ")].filter(Boolean).join("\n\n"))].join("\n\n");
+      return [`### ${p.title}`, `${SITE_URL}/blog/${p.slug} (by ${p.author})`, p.excerpt, ...(p.contentHtml ? htmlSections(p.contentHtml).map((s) => [s.heading && `#### ${s.heading}`, htmlText(s.html)].filter(Boolean).join("\n\n")) : p.sections.map((s) => [s.heading && `#### ${s.heading}`, s.body.replace(/^#{2,3} /gm, "##### ")].filter(Boolean).join("\n\n")))].join("\n\n");
     })
     .join("\n\n");
 

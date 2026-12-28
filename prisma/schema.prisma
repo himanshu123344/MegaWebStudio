@@ -130,7 +130,10 @@ model BlogPost {
   slug       String   @unique
   title      String
   excerpt    String
-  sections   String   // JSON string: [{ heading, body }]
+  sections   String   // JSON string: [{ heading, body }]. Older posts; used while contentHtml is empty.
+  contentHtml String? // Post body from the rich text editor, sanitized on the server. When set, it replaces sections.
+  tags       String   @default("") // comma separated
+  coverAlt   String?  // alt text of the featured image
   category   String
   author     String   @default("MegaWebStudio Team")
   authorRole String   @default("Digital Agency")

@@ -3,6 +3,7 @@ import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/admin-auth";
 import { toBlogPost, validateBlogInput } from "@/lib/blog";
+import { sanitizeBlogHtml } from "@/lib/blog-sanitize";
 import { revalidateSite } from "@/lib/revalidate";
 
 type Ctx = { params: Promise<{ id: string }> };
@@ -19,7 +20,7 @@ export async function PUT(req: NextRequest, { params }: Ctx) {
   const denied = await requireAdmin();
   if (denied) return denied;
   const { id } = await params;
-  const v = validateBlogInput(await req.json().catch(() => null));
+  const v = validateBlogInput(await req.json().catch(() => null), sanitizeBlogHtml);
   if (!v.ok) return NextResponse.json({ error: v.error }, { status: 400 });
   try {
     const row = await prisma.blogPost.update({ where: { id }, data: v.data });

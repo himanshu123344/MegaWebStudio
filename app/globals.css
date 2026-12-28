@@ -179,3 +179,41 @@ h4 {
     animation: none !important;
   }
 }
+
+/* Blog post bodies saved in the rich text editor. Matches the RichText styles of older posts. */
+.blog-html > * + * { margin-top: 1.25rem; }
+.blog-html h2 { padding-top: 1rem; font-family: var(--font-display); font-size: 1.5rem; line-height: 1.3; font-weight: 700; color: #0f172a; }
+.blog-html h3 { padding-top: 0.5rem; font-family: var(--font-display); font-size: 1.25rem; line-height: 1.4; font-weight: 700; color: #0f172a; }
+.blog-html h4 { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; color: #0f172a; }
+@media (min-width: 640px) { .blog-html h2 { font-size: 1.875rem; } }
+.blog-html strong { font-weight: 600; color: #0f172a; }
+.blog-html a { font-weight: 600; color: #7c3aed; text-decoration: underline; text-decoration-color: #ddd6fe; text-underline-offset: 4px; }
+.blog-html a:hover { text-decoration-color: #7c3aed; }
+.blog-html li > p { margin: 0; }
+.blog-html ul { list-style: none; padding-left: 0.25rem; }
+.blog-html ul > li { position: relative; padding-left: 1.125rem; }
+.blog-html ul > li + li { margin-top: 0.625rem; }
+.blog-html ul > li::before { content: ""; position: absolute; left: 0; top: 0.7em; width: 0.375rem; height: 0.375rem; border-radius: 9999px; background: #7c3aed; }
+.blog-html ol { list-style: none; counter-reset: blog-ol; padding: 0; }
+.blog-html ol[start] { counter-reset: blog-ol calc(attr(start type(<integer>), 1) - 1); }
+.blog-html ol > li { counter-increment: blog-ol; position: relative; padding-left: 2.5rem; min-height: 1.75rem; }
+.blog-html ol > li + li { margin-top: 0.75rem; }
+.blog-html ol > li::before { content: counter(blog-ol); position: absolute; left: 0; top: 0; display: flex; align-items: center; justify-content: center; width: 1.75rem; height: 1.75rem; border-radius: 0.5rem; background: #0f172a; color: #fff; font-size: 0.875rem; font-weight: 700; }
+.blog-html blockquote { border-left: 4px solid #8b5cf6; background: rgb(245 243 255 / 0.7); border-radius: 0 1rem 1rem 0; padding: 1rem 1.25rem; color: #334155; }
+.blog-html table { display: block; width: 100%; overflow-x: auto; border: 1px solid #e2e8f0; border-radius: 1rem; border-collapse: separate; border-spacing: 0; font-size: 1rem; text-align: left; }
+.blog-html th, .blog-html td { padding: 0.75rem 1rem; vertical-align: top; border-top: 1px solid #f1f5f9; }
+.blog-html tr:first-child > th, .blog-html tr:first-child > td { border-top: 0; }
+.blog-html tr:first-child > th { background: #f8fafc; font-weight: 700; }
+.blog-html th { font-weight: 600; color: #0f172a; }
+.blog-html th p, .blog-html td p { margin: 0; }
+.blog-html img { max-width: 100%; height: auto; border-radius: 1rem; }
+.blog-html hr { border-color: #e2e8f0; }
+
+/* Rich text editor canvas in the admin panel (the text itself uses .blog-html). */
+.blog-editor .ProseMirror { outline: none; }
+.blog-editor .ProseMirror p.is-editor-empty:first-child::before { content: attr(data-placeholder); float: left; height: 0; color: #94a3b8; pointer-events: none; }
+.blog-editor .ProseMirror table { display: table; table-layout: fixed; }
+.blog-editor .ProseMirror td, .blog-editor .ProseMirror th { position: relative; border: 1px solid #e2e8f0; min-width: 4rem; }
+.blog-editor .ProseMirror .selectedCell::after { content: ""; position: absolute; inset: 0; background: rgb(124 58 237 / 0.12); pointer-events: none; }
+.blog-editor .ProseMirror img.ProseMirror-selectednode { outline: 3px solid #7c3aed; }
+.blog-editor .ProseMirror .tableWrapper { overflow-x: auto; }
