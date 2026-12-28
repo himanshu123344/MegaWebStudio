@@ -272,3 +272,17 @@ model HrLetter {
   @@index([type])
   @@index([createdAt])
 }
+
+// HR defaults: the values every new letter starts with. One row (id "default"). Letters already written are not changed.
+model HrDefaults {
+  id             String   @id @default("default")
+  signatoryName  String   @default("")
+  signatoryTitle String   @default("")
+  workLocation   String   @default("")
+  employmentType String   @default("Full-time")
+  probation      String   @default("")
+  offerValidDays Int      @default(7) // last date to accept = today + this many days
+  extraTerms     String   @default("") // added after the standard terms, one per line
+  updatedBy      String   @default("")
+  updatedAt      DateTime @default(now()) @updatedAt
+}

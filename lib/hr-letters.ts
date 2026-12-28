@@ -250,3 +250,55 @@ export function joiningFromOffer(o: HrLetter) {
     signatoryTitle: o.signatoryTitle,
   };
 }
+
+/** Values every new letter starts with, saved once in HR defaults. Letters already written keep their own values. */
+export type HrDefaultsData = {
+  signatoryName: string;
+  signatoryTitle: string;
+  workLocation: string;
+  employmentType: string;
+  probation: string;
+  offerValidDays: number;
+  extraTerms: string;
+};
+
+export const EMPLOYMENT_TYPES = ["Full-time", "Part-time", "Internship", "Contract"];
+
+export const EMPTY_HR_DEFAULTS: HrDefaultsData = {
+  signatoryName: "",
+  signatoryTitle: "",
+  workLocation: "",
+  employmentType: "Full-time",
+  probation: "",
+  offerValidDays: 7,
+  extraTerms: "",
+};
+
+export function toHrDefaults(r: Partial<HrDefaultsData> | null | undefined): HrDefaultsData {
+  return { ...EMPTY_HR_DEFAULTS, ...(r ? Object.fromEntries(Object.entries(r).filter(([k]) => k in EMPTY_HR_DEFAULTS)) : {}) } as HrDefaultsData;
+}
+
+/** Validates HR input for the defaults. */
+export function validateHrDefaults(body: unknown): { ok: true; data: HrDefaultsData } | { ok: false; error: string } {
+  if (!body || typeof body !== "object") return { ok: false, error: "Invalid request." };
+  const b = body as Record<string, unknown>;
+  const days = Math.round(Number(b.offerValidDays));
+  if (!Number.isFinite(days) || days < 1 || days > 90) return { ok: false, error: "Days to accept an offer must be between 1 and 90." };
+  const employmentType = str(b.employmentType, 60);
+  return {
+    ok: true,
+    data: {
+      signatoryName: str(b.signatoryName, 120),
+      signatoryTitle: str(b.signatoryTitle, 120),
+      workLocation: str(b.workLocation, 200),
+      employmentType: EMPLOYMENT_TYPES.includes(employmentType) ? employmentType : "Full-time",
+      probation: str(b.probation, 200),
+      offerValidDays: days,
+      extraTerms: str(b.extraTerms, 4000),
+    },
+  };
+}
+
+/** The standard terms for a letter type, with the saved extra terms after them. */
+export const termsWithExtra = (type: LetterType, extra: string) =>
+  [type === "OFFER" ? DEFAULT_OFFER_TERMS : DEFAULT_JOINING_TERMS, extra.trim()].filter(Boolean).join("\n");

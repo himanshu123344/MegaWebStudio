@@ -1,14 +1,16 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
-import { AlertTriangle, ArrowLeft, BadgeCheck, CheckCircle2, Copy, ExternalLink, FilePlus2, Loader2, Lock, Mail, Pencil, Plus, Send, Trash2, X } from "lucide-react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { AlertTriangle, ArrowLeft, BadgeCheck, Settings2, CheckCircle2, Copy, ExternalLink, FilePlus2, Loader2, Lock, Mail, Pencil, Plus, Send, Trash2, X } from "lucide-react";
 import {
   DEFAULT_BREAKUP,
-  DEFAULT_JOINING_TERMS,
+  EMPLOYMENT_TYPES,
+  EMPTY_HR_DEFAULTS,
   LETTER_WORDS,
+  numberPrefix,
+  termsWithExtra,
   canRespond,
   isPastDeadline,
-  DEFAULT_OFFER_TERMS,
   DEFAULT_SIGNATORY_NAME,
   DEFAULT_SIGNATORY_TITLE,
   LETTER_STATUSES,
@@ -16,16 +18,21 @@ import {
   inr,
   rupeesInWords,
   sendBlockers,
+  type HrDefaultsData,
   type HrLetter,
   type LetterType,
   type SalaryLine,
 } from "@/lib/hr-letters";
 import type { PanelProps } from "./AdminDashboard";
+import LetterPreview from "./LetterPreview";
 import StatusBadge from "./StatusBadge";
 import { api, cardCls, fmtDateTime, ghostBtn, iconBtn, inputCls, labelCls, primaryBtn, UnauthorizedError } from "./ui";
 
 type Draft = {
   id?: string;
+  number?: string;
+  createdAt?: string;
+  offerId?: string | null;
   type: LetterType;
   candidateName: string;
   candidateEmail: string;
@@ -53,7 +60,8 @@ type Draft = {
 const inDays = (n: number) => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);
 const day = (iso: string | null) => (iso ? iso.slice(0, 10) : "");
 
-const emptyDraft = (type: LetterType = "OFFER"): Draft => ({
+/** A new letter, filled in from the saved HR defaults. Every field can still be changed. */
+const emptyDraft = (type: LetterType, d: HrDefaultsData): Draft => ({
   type,
   candidateName: "",
   candidateEmail: "",
@@ -61,25 +69,28 @@ const emptyDraft = (type: LetterType = "OFFER"): Draft => ({
   candidateAddress: "",
   designation: "",
   department: "",
-  employmentType: "Full-time",
-  workLocation: "",
+  employmentType: d.employmentType || "Full-time",
+  workLocation: d.workLocation,
   reportingTo: "",
   workHours: "",
-  probation: "",
+  probation: d.probation,
   noticePeriod: "",
   joiningDate: "",
-  validUntil: type === "OFFER" ? inDays(7) : "",
+  validUntil: type === "OFFER" ? inDays(d.offerValidDays || 7) : "",
   ctcAnnual: 0,
   useBreakup: false,
   salaryBreakup: DEFAULT_BREAKUP.map((l) => ({ ...l })),
   intro: "",
-  terms: type === "OFFER" ? DEFAULT_OFFER_TERMS : DEFAULT_JOINING_TERMS,
-  signatoryName: DEFAULT_SIGNATORY_NAME,
-  signatoryTitle: DEFAULT_SIGNATORY_TITLE,
+  terms: termsWithExtra(type, d.extraTerms),
+  signatoryName: d.signatoryName || DEFAULT_SIGNATORY_NAME,
+  signatoryTitle: d.signatoryTitle || DEFAULT_SIGNATORY_TITLE,
 });
 
 const toDraft = (l: HrLetter): Draft => ({
   id: l.id,
+  number: l.number,
+  createdAt: l.createdAt,
+  offerId: l.offerId,
   type: l.type === "JOINING" ? "JOINING" : "OFFER",
   candidateName: l.candidateName,
   candidateEmail: l.candidateEmail,
@@ -104,7 +115,45 @@ const toDraft = (l: HrLetter): Draft => ({
   signatoryTitle: l.signatoryTitle,
 });
 
-const EMPLOYMENT_TYPES = ["Full-time", "Part-time", "Internship", "Contract"];
+const dateIso = (d: string) => (d ? new Date(`${d}T00:00:00.000Z`).toISOString() : null);
+
+/** The draft as a letter, for the live preview. Nothing is saved. */
+const draftToLetter = (d: Draft): HrLetter => ({
+  id: d.id ?? "preview",
+  token: "",
+  number: d.number ?? `${numberPrefix(d.type)}### (given on save)`,
+  type: d.type,
+  status: "DRAFT",
+  offerId: d.offerId ?? null,
+  candidateName: d.candidateName || "Candidate name",
+  candidateEmail: d.candidateEmail,
+  candidatePhone: d.candidatePhone,
+  candidateAddress: d.candidateAddress,
+  designation: d.designation || "Designation",
+  department: d.department,
+  employmentType: d.employmentType,
+  workLocation: d.workLocation,
+  reportingTo: d.reportingTo,
+  workHours: d.workHours,
+  probation: d.probation,
+  noticePeriod: d.noticePeriod,
+  joiningDate: dateIso(d.joiningDate),
+  validUntil: dateIso(d.validUntil),
+  ctcAnnual: d.ctcAnnual,
+  salaryBreakup: d.useBreakup ? d.salaryBreakup.filter((l) => l.label.trim() && l.monthly > 0) : [],
+  intro: d.intro,
+  terms: d.terms,
+  signatoryName: d.signatoryName || DEFAULT_SIGNATORY_NAME,
+  signatoryTitle: d.signatoryTitle || DEFAULT_SIGNATORY_TITLE,
+  sentAt: null,
+  respondedAt: null,
+  responseNote: "",
+  createdBy: "",
+  createdAt: d.createdAt ?? new Date().toISOString(),
+  updatedAt: new Date().toISOString(),
+});
+
+type Head = { siteName: string; email: string; phone: string };
 
 type Filter = "ALL" | (typeof LETTER_STATUSES)[number];
 
@@ -116,6 +165,10 @@ export default function HrPanel({ flash, onUnauthorized }: PanelProps) {
   const [busy, setBusy] = useState<string | null>(null);
   const [filter, setFilter] = useState<Filter>("ALL");
   const [query, setQuery] = useState("");
+  const [defaults, setDefaults] = useState<HrDefaultsData>(EMPTY_HR_DEFAULTS);
+  const [head, setHead] = useState<Head>({ siteName: "Meta Web Studio", email: "", phone: "" });
+  const [defaultsForm, setDefaultsForm] = useState<HrDefaultsData | null>(null);
+  const editorRef = useRef<HTMLElement>(null);
 
   const handle = useCallback(
     (e: unknown) => {
@@ -132,7 +185,36 @@ export default function HrPanel({ flash, onUnauthorized }: PanelProps) {
         if (e instanceof UnauthorizedError) return onUnauthorized();
         setError(e instanceof Error ? e.message : "Could not load letters.");
       });
+    api<{ defaults: HrDefaultsData; head: Head }>("/api/hr/defaults")
+      .then((d) => {
+        setDefaults(d.defaults);
+        setHead(d.head);
+      })
+      .catch((e) => {
+        if (e instanceof UnauthorizedError) onUnauthorized();
+      });
   }, [onUnauthorized]);
+
+  // Opening the editor brings it to the top, so both columns get the full screen height.
+  const editing = draft !== null;
+  useEffect(() => {
+    if (editing) editorRef.current?.scrollIntoView({ block: "start" });
+  }, [editing]);
+
+  const saveDefaults = async () => {
+    if (!defaultsForm) return;
+    setBusy("defaults");
+    try {
+      const { defaults: saved } = await api<{ defaults: HrDefaultsData }>("/api/hr/defaults", { method: "PUT", json: defaultsForm });
+      setDefaults(saved);
+      setDefaultsForm(null);
+      flash("HR defaults saved. New letters will start with them.");
+    } catch (e) {
+      handle(e);
+    } finally {
+      setBusy(null);
+    }
+  };
 
   const shown = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -149,7 +231,8 @@ export default function HrPanel({ flash, onUnauthorized }: PanelProps) {
     if (!draft) return;
     setBusy("save");
     try {
-      const { useBreakup, ...rest } = draft;
+      const { useBreakup, number: _n, createdAt: _c, offerId: _o, ...rest } = draft;
+      void [_n, _c, _o];
       const body = { ...rest, salaryBreakup: useBreakup ? draft.salaryBreakup : [] };
       const { letter } = draft.id
         ? await api<{ letter: HrLetter }>(`/api/hr/letters/${draft.id}`, { method: "PUT", json: body })
@@ -248,8 +331,10 @@ export default function HrPanel({ flash, onUnauthorized }: PanelProps) {
       </div>
     );
 
+    const offerNumber = draft.offerId ? rows?.find((r) => r.id === draft.offerId)?.number : null;
     return (
-      <section className={`${cardCls} p-6 sm:p-8`}>
+      <section ref={editorRef} className="scroll-mt-[7.5rem] grid gap-6 lg:grid-cols-2 lg:h-[calc(100vh-8.5rem)]">
+        <div className={`${cardCls} p-6 sm:p-8 min-w-0 lg:overflow-y-auto overscroll-contain`}>
         <div className="flex items-center justify-between gap-3 mb-6">
           <button type="button" onClick={() => setDraft(null)} className={ghostBtn}>
             <ArrowLeft className="w-3.5 h-3.5" aria-hidden /> Back
@@ -375,6 +460,15 @@ export default function HrPanel({ flash, onUnauthorized }: PanelProps) {
             {draft.id ? "Save changes" : "Save draft"}
           </button>
         </div>
+        </div>
+
+        <div className={`${cardCls} p-4 sm:p-5 min-w-0 lg:overflow-y-auto overscroll-contain`} aria-label="Live preview of the letter">
+          <p className="mb-3 flex items-center justify-between gap-2 text-xs font-bold text-slate-400">
+            <span>Live preview, as it prints</span>
+            <span className="font-semibold text-slate-500">Updates as you type</span>
+          </p>
+          <LetterPreview letter={draftToLetter(draft)} head={head} offerNumber={offerNumber} />
+        </div>
       </section>
     );
   }
@@ -390,10 +484,13 @@ export default function HrPanel({ flash, onUnauthorized }: PanelProps) {
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <button type="button" onClick={() => setDraft(emptyDraft("JOINING"))} className={ghostBtn}>
+          <button type="button" onClick={() => setDefaultsForm(defaultsForm ? null : { ...defaults })} aria-expanded={!!defaultsForm} className={ghostBtn}>
+            <Settings2 className="w-3.5 h-3.5" aria-hidden /> HR defaults
+          </button>
+          <button type="button" onClick={() => setDraft(emptyDraft("JOINING", defaults))} className={ghostBtn}>
             <FilePlus2 className="w-3.5 h-3.5" aria-hidden /> New joining letter
           </button>
-          <button type="button" onClick={() => setDraft(emptyDraft("OFFER"))} className={primaryBtn}>
+          <button type="button" onClick={() => setDraft(emptyDraft("OFFER", defaults))} className={primaryBtn}>
             <FilePlus2 className="w-4 h-4" aria-hidden /> New offer letter
           </button>
         </div>
@@ -420,6 +517,63 @@ export default function HrPanel({ flash, onUnauthorized }: PanelProps) {
           onChange={(e) => setQuery(e.target.value)}
         />
       </div>
+
+      {defaultsForm && (
+        <div className={`${cardCls} p-6 mb-6`}>
+          <h2 className="text-base font-extrabold text-white">HR defaults</h2>
+          <p className="text-sm text-slate-400 mt-1">Every new letter starts with these. You can still change them in each letter. Letters already written are not changed.</p>
+          <div className="mt-5 grid sm:grid-cols-2 gap-4">
+            {(
+              [
+                ["signatoryName", "Signatory name", "Asha Verma"],
+                ["signatoryTitle", "Signatory designation", "HR Manager"],
+                ["workLocation", "Work location", "Office / Remote / Hybrid"],
+                ["probation", "Probation period", "3 months"],
+              ] as const
+            ).map(([k, label, ph]) => (
+              <div key={k}>
+                <label className={labelCls} htmlFor={`hd-${k}`}>{label}</label>
+                <input id={`hd-${k}`} className={inputCls} placeholder={ph} value={defaultsForm[k]} onChange={(e) => setDefaultsForm({ ...defaultsForm, [k]: e.target.value })} />
+              </div>
+            ))}
+            <div>
+              <label className={labelCls} htmlFor="hd-type">Job type</label>
+              <select id="hd-type" className={inputCls} value={defaultsForm.employmentType} onChange={(e) => setDefaultsForm({ ...defaultsForm, employmentType: e.target.value })}>
+                {EMPLOYMENT_TYPES.map((t) => (
+                  <option key={t} value={t} className="bg-[#111828]">
+                    {t}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label className={labelCls} htmlFor="hd-days">Days to accept an offer</label>
+              <input
+                id="hd-days"
+                type="number"
+                min={1}
+                max={90}
+                className={inputCls}
+                value={defaultsForm.offerValidDays || ""}
+                onChange={(e) => setDefaultsForm({ ...defaultsForm, offerValidDays: Math.round(Number(e.target.value) || 0) })}
+              />
+              <p className="mt-1 text-[11px] text-slate-500">The last date on a new offer is today plus this many days.</p>
+            </div>
+            <div className="sm:col-span-2">
+              <label className={labelCls} htmlFor="hd-terms">Extra terms (one per line, added after the standard terms)</label>
+              <textarea id="hd-terms" rows={4} className={`${inputCls} resize-y`} value={defaultsForm.extraTerms} onChange={(e) => setDefaultsForm({ ...defaultsForm, extraTerms: e.target.value })} />
+            </div>
+          </div>
+          <div className="mt-5 flex flex-wrap justify-end gap-3">
+            <button type="button" onClick={() => setDefaultsForm(null)} className={ghostBtn}>
+              Cancel
+            </button>
+            <button type="button" onClick={saveDefaults} disabled={busy === "defaults"} className={primaryBtn}>
+              {busy === "defaults" && <Loader2 className="w-4 h-4 animate-spin" aria-hidden />} Save defaults
+            </button>
+          </div>
+        </div>
+      )}
 
       {error && <p className="text-sm text-red-300">{error}</p>}
       {!rows && !error && (
