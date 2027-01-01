@@ -70,8 +70,8 @@ export function DarkBanner({ as: Tag = "section", children }: { as?: "section" |
   return (
     <Tag className="relative overflow-hidden bg-night text-white">
       <div className="absolute inset-0 bg-hero-grid opacity-20 invert" aria-hidden />
-      <div className="absolute -top-40 -right-24 h-[460px] w-[460px] rounded-full bg-violet-600/30 blur-3xl animate-blob motion-loop" aria-hidden />
-      <div className="absolute -bottom-48 -left-32 h-[420px] w-[420px] rounded-full bg-fuchsia-600/20 blur-3xl animate-blob motion-loop [animation-delay:-8s]" aria-hidden />
+      <div className="absolute -top-40 -right-24 h-[460px] w-[460px] rounded-full bg-violet-600/30 blur-3xl will-change-transform animate-blob [animation-iteration-count:2] motion-loop" aria-hidden />
+      <div className="absolute -bottom-48 -left-32 h-[420px] w-[420px] rounded-full bg-fuchsia-600/20 blur-3xl will-change-transform animate-blob [animation-iteration-count:2] motion-loop [animation-delay:-8s]" aria-hidden />
       <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-fuchsia-500/60 to-transparent" aria-hidden />
       <div className="relative">{children}</div>
     </Tag>

@@ -81,7 +81,7 @@ export default function Navbar({
     <header
       className={`sticky top-0 z-50 border-b transition-[background-color,box-shadow,border-color] duration-300 ${
         scrolled || megaOpen
-          ? "bg-white/95 backdrop-blur-xl border-slate-200 shadow-[0_8px_30px_-12px_rgb(15_23_42/0.18)]"
+          ? "bg-white border-slate-200 shadow-[0_8px_30px_-12px_rgb(15_23_42/0.18)]"
           : "bg-white/80 backdrop-blur-md border-transparent"
       }`}
     >
@@ -186,7 +186,7 @@ export default function Navbar({
             href="/contact"
             className="group relative hidden sm:inline-flex items-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-500 bg-[length:200%_100%] px-6 py-3 text-sm font-bold text-white shadow-lg shadow-violet-600/30 transition-[background-position,transform] duration-500 hover:bg-right hover:-translate-y-0.5"
           >
-            <span className="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/35 to-transparent animate-shine motion-loop" aria-hidden />
+            <span className="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/35 to-transparent animate-shine [animation-iteration-count:3] motion-loop" aria-hidden />
             <span className="relative">{ctaText}</span>
             <ArrowRight className="relative w-4 h-4 transition-transform group-hover:translate-x-1" aria-hidden />
           </Link>

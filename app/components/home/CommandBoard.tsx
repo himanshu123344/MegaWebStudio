@@ -126,7 +126,7 @@ function VitalsCard() {
 
 export default function CommandBoard() {
   return (
-    <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white/70 p-3 shadow-[0_30px_60px_-30px_rgba(15,23,42,0.25)] backdrop-blur sm:p-4">
+    <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white/90 p-3 shadow-[0_30px_60px_-30px_rgba(15,23,42,0.25)] sm:p-4">
       <div className="mb-3 flex items-center gap-3 px-1 sm:mb-4">
         <span className="flex gap-1.5" aria-hidden>
           <span className="h-2.5 w-2.5 rounded-full bg-rose-300" />

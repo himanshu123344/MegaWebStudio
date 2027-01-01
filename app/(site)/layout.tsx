@@ -9,7 +9,6 @@ import ChatWidget from "@/app/components/ChatWidget";
 import OfferBar from "@/app/components/OfferBar";
 import EnquiryDrawer from "@/app/components/EnquiryDrawer";
 import TopBar from "@/app/components/TopBar";
-import SmoothScroll from "@/app/components/SmoothScroll";
 import CookieConsent from "@/app/components/CookieConsent";
 import PushSync from "@/app/components/PushSync";
 import { BUSINESS_ID, getNavCategories, getSiteSettings, SITE_URL, whatsappHref } from "@/lib/site";
@@ -36,7 +35,6 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       <GoogleTagManager />
       <MetaPixel />
       <ContactClickTracking />
-      <SmoothScroll />
       <JsonLd
         data={{
           "@context": "https://schema.org",

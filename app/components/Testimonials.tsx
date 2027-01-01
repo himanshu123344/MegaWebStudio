@@ -191,7 +191,7 @@ export default function TestimonialsSection({ reviews, profiles = [] }: { review
         </div>
 
         <div className="mt-8 flex justify-center">
-          <div className="inline-flex flex-wrap items-center justify-center gap-x-6 gap-y-3 rounded-3xl lg:rounded-full border border-white/10 bg-white/[0.04] px-6 py-3.5 backdrop-blur">
+          <div className="inline-flex flex-wrap items-center justify-center gap-x-6 gap-y-3 rounded-3xl lg:rounded-full border border-white/10 bg-white/[0.04] px-6 py-3.5">
             <div className="flex items-center gap-3">
               <span className="text-3xl font-extrabold text-gradient">
                 {avg.toFixed(1)}

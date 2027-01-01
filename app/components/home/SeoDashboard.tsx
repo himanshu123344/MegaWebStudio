@@ -57,7 +57,7 @@ export default function SeoDashboard() {
   const [active, setActive] = useState<(typeof TABS)[number]["id"]>("console");
 
   return (
-    <div className="overflow-hidden rounded-3xl border border-white/10 bg-white/[0.04] backdrop-blur">
+    <div className="overflow-hidden rounded-3xl border border-white/10 bg-white/[0.04]">
       <div className="border-b border-white/10 p-3 sm:p-4">
         <div role="tablist" aria-label="What the SEO report tracks" className="grid grid-cols-3 gap-1.5 sm:flex">
           {TABS.map(({ id, label, short, Icon }) => {

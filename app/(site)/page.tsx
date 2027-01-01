@@ -208,7 +208,7 @@ export default async function HomePage() {
           <div className="mx-auto max-w-4xl text-center">
             <span className="inline-flex items-center gap-2.5 rounded-full border border-slate-200 bg-white px-4 py-1.5 text-sm font-semibold text-slate-700 shadow-sm animate-fade-up">
               <span className="relative flex h-2.5 w-2.5" aria-hidden>
-                <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75 animate-ping motion-loop" />
+                <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75 animate-ping [animation-iteration-count:4] motion-loop" />
                 <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500" />
               </span>
               {c.hero.badge}
@@ -345,7 +345,7 @@ export default async function HomePage() {
               {c.why.items.map(({ title, desc }, i) => {
                 const Icon = WHY_ICONS[i % WHY_ICONS.length];
                 return (
-                  <div key={i} className="rounded-2xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur">
+                  <div key={i} className="rounded-2xl border border-white/10 bg-white/[0.04] p-6">
                     <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/10 ring-1 ring-white/15">
                       <Icon className="h-5 w-5 text-blue-300" aria-hidden />
                     </span>
@@ -436,7 +436,7 @@ export default async function HomePage() {
                   return (
                     <li
                       key={i}
-                      className="group relative rounded-2xl border border-white/10 bg-white/[0.04] p-4 backdrop-blur transition duration-300 hover:-translate-y-0.5 hover:border-white/25 hover:bg-white/[0.08] sm:p-5"
+                      className="group relative rounded-2xl border border-white/10 bg-white/[0.04] p-4 transition duration-300 hover:-translate-y-0.5 hover:border-white/25 hover:bg-white/[0.08] sm:p-5"
                     >
                       <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 ring-1 ring-white/15 transition group-hover:ring-blue-300/40">
                         <Icon className="h-5 w-5 text-blue-300" aria-hidden />
